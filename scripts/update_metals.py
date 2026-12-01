@@ -117,6 +117,9 @@ SERIES = [
 ]
 # FX stored as USD per unit of the currency (the page expects that), from ECB rates per EUR
 FX_KEYS = ("EURUSD", "CNYUSD")
+# extra price sources {source name: function(series spec) -> {date: price}}; used by
+# scripts/update_agri.py, which runs this script's update functions with its own lists
+EXTRA_SOURCES = {}
 FX_START = dt.date(1999, 1, 4)
 
 # Forward curves. Sina: root + yymm (LC2707). (A Yahoo entry would be root + month code + yy +
@@ -336,6 +339,8 @@ def update_prices(args, today):
                 got = fetch_fred(s["id"])
             elif s["source"] == "sina_global":
                 got = fetch_sina(s["id"], start, spec=s)
+            elif s["source"] in EXTRA_SOURCES:
+                got = EXTRA_SOURCES[s["source"]](s)
             else:
                 got = fetch_sina(s["id"], start)
             got = plausible(s, got, s["key"])
@@ -345,7 +350,7 @@ def update_prices(args, today):
             print(f"::warning::{s['key']}: {e}")
             failures.append(s["key"])
             got = {}
-        full = old.get("full_history", False) or (bool(got) and (start == HISTORY_START or s["source"] == "fred"))
+        full = old.get("full_history", False) or (bool(got) and (start == HISTORY_START or s["source"] == "fred" or s["source"] in EXTRA_SOURCES))
         new_series[s["key"]] = {**meta, "full_history": full, "data": og.merge(old.get("data"), got, 4)}
 
     # one ECB request covers both rates; the full history is fetched until it has succeeded once
