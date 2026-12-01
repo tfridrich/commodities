@@ -51,6 +51,18 @@ jobs:
             python scripts/update_metals.py
           fi
 
+      - name: Fetch coffee, cocoa and vegetable oil prices (agriculture page)
+        continue-on-error: true    # never hold back the metals update
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install --quiet openpyxl   # reads the World Bank monthly price file
+          if [ "${{ github.event.inputs.full }}" = "yes" ]; then
+            python scripts/update_agri.py --full
+          else
+            python scripts/update_agri.py
+          fi
+
       - name: Fetch exchange rates and price indices (economics page)
         continue-on-error: true    # never hold back the metals update
         env:
@@ -63,10 +75,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/metals.json docs/data/metals_curves.json
           git add docs/data/economics.json 2>/dev/null || true
+          git add docs/data/agri.json docs/data/agri_curves.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new data."
           else
-            git commit -m "Update metals prices and economics $(date -u +%Y-%m-%d)"
+            git commit -m "Update metals, agriculture and economics prices $(date -u +%Y-%m-%d)"
             git pull --rebase --quiet
             git push
           fi
