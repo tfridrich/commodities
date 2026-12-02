@@ -52,11 +52,24 @@ jobs:
             python scripts/update_oil_gas.py
           fi
 
+      - name: Fetch gas storage levels (GIE AGSI+)
+        continue-on-error: true    # never hold back the price update
+        env:
+          GIE_API_KEY: ${{ secrets.GIE_API_KEY }}   # free key from https://agsi.gie.eu/account
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "${{ github.event.inputs.full }}" = "yes" ]; then
+            python scripts/update_gas_storage.py --full
+          else
+            python scripts/update_gas_storage.py
+          fi
+
       - name: Save updated data to the repository
         run: |
           git config user.name "tb-spread-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/oil_gas.json docs/data/oil_gas_curves.json
+          git add docs/data/gas_storage.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new data."
           else
