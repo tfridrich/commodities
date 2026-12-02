@@ -125,6 +125,7 @@ footer a { color: inherit; }
       <button type="button" role="tab" id="tab-oil" aria-controls="panel-oil" aria-selected="true">Crude oil</button>
       <button type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="false" tabindex="-1">Natural gas</button>
       <button type="button" role="tab" id="tab-coal" aria-controls="panel-coal" aria-selected="false" tabindex="-1">Coal</button>
+      <button type="button" role="tab" id="tab-storage" aria-controls="panel-storage" aria-selected="false" tabindex="-1">Gas storage</button>
       <button type="button" role="tab" id="tab-curves" aria-controls="panel-curves" aria-selected="false" tabindex="-1">Forward curves</button>
     </nav>
   </header>
@@ -132,6 +133,24 @@ footer a { color: inherit; }
   <div class="panel" id="panel-oil" role="tabpanel" aria-labelledby="tab-oil" data-group="oil"></div>
   <div class="panel" id="panel-gas" role="tabpanel" aria-labelledby="tab-gas" data-group="gas" hidden></div>
   <div class="panel" id="panel-coal" role="tabpanel" aria-labelledby="tab-coal" data-group="coal" hidden></div>
+  <div class="panel" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
+    <p class="lede" data-lede>Loading the gas storage levels…</p>
+    <div class="hero">
+      <div class="controls" data-controls></div>
+      <div class="chart" data-chart></div>
+      <div class="legend" data-legend></div>
+    </div>
+    <section>
+      <h2>Latest storage levels</h2>
+      <p class="sub" data-latest-sub></p>
+      <div class="table-wrap"><table data-latest></table></div>
+    </section>
+    <section class="full">
+      <h2>Level on the first of each month</h2>
+      <p class="sub">Filling level in %, the 1st of the month of each year (the storage year starts in April, when injection usually begins).</p>
+      <div class="table-wrap table-scroll"><table data-monthly></table></div>
+    </section>
+  </div>
   <div class="panel" id="panel-curves" role="tabpanel" aria-labelledby="tab-curves" hidden>
     <p class="lede" data-lede>Loading the forward curves…</p>
     <div class="hero">
@@ -189,12 +208,13 @@ footer a { color: inherit; }
     <li>Spot prices marked "EIA" are the US Energy Information Administration's daily spot assessments. They appear once a week, a few days after the trading day.</li>
     <li>Coal comes in two kinds. Thermal (steam) coal is burnt in power plants; metallurgical (coking) coal is baked into coke, which reduces iron ore to iron in blast furnaces. The daily European and international thermal coal benchmarks (API2 Rotterdam, API4 Richards Bay, Newcastle globalCOAL) and the seaborne coking coal assessments (Australian premium hard coking coal) are licensed by Argus, McCloskey and Platts, and the Chinese thermal coal futures on the Zhengzhou exchange are no longer actively traded, so thermal coal is shown as the IMF's monthly average of the Australian (Newcastle, 6,000 kcal/kg FOB) export price, drawn as a flat step for each month and published one to two months later.</li>
     <li>Coking coal and coke are the daily settlement prices of the Dalian Commodity Exchange (DCE) main contracts, for delivery in China and incl. 13% VAT; use "excl. VAT" to compare them with the export price. About 1.3–1.4 t of coking coal makes 1 t of coke. Their forward curves are on the Forward curves tab.</li>
+    <li>Gas storage: gas in storage and the filling level (gas in storage as a share of the working gas volume, the storage capacity in use) of all underground storage sites, for each gas day (06:00 to 06:00 CET), from GIE AGSI+. They appear at 18:00 CET the following day and are sometimes corrected later. The EU total includes all reporting EU member states. Austria's storage sites hold roughly as much gas as Austria uses in a year and some of them are connected only to the German grid, so Austrian levels partly reflect German and other customers. EU law sets a filling target for the start of each winter; the German and Austrian rules set their own interim targets.</li>
     <li>LNG: the Asian benchmark JKM (S&amp;P Global Platts) and the CME futures on it are licensed, and ACER's daily EU LNG assessment does not allow automated downloads, so LNG is shown as two free monthly prices. "LNG Asia" is the IMF's series for Japan's average LNG import price, which is mostly long-term contracts linked to oil prices, so it follows Brent with a delay rather than the spot market. "US LNG exports" is the EIA's average price of US LNG at the export terminal (before shipping), converted from USD per thousand cubic feet at 1.037 MMBtu/Mcf. Both appear one to a few months after the month ends and are drawn as a flat step for each month.</li>
   </ul>
 
   <footer>
     <p id="updated"></p>
-    <p class="full">Futures prices via Yahoo Finance; when Yahoo is unavailable, WTI and Henry Hub front-month settlements come from the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a>, which also provides the spot prices. Monthly Asian LNG and Australian thermal coal prices from the <a href="https://data.imf.org/">IMF Primary Commodity Prices</a> via FRED (<a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">LNG</a>, <a href="https://fred.stlouisfed.org/series/PCOALAUUSDM">coal</a>). Dalian coking coal and coke futures via Sina Finance. Exchange rates from the <a href="https://data.ecb.europa.eu/">European Central Bank</a>. For information only, no warranty.</p>
+    <p class="full">Futures prices via Yahoo Finance; when Yahoo is unavailable, WTI and Henry Hub front-month settlements come from the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a>, which also provides the spot prices. Monthly Asian LNG and Australian thermal coal prices from the <a href="https://data.imf.org/">IMF Primary Commodity Prices</a> via FRED (<a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">LNG</a>, <a href="https://fred.stlouisfed.org/series/PCOALAUUSDM">coal</a>). Dalian coking coal and coke futures via Sina Finance. Gas storage data: GIE AGSI+ (<a href="https://agsi.gie.eu/">Gas Infrastructure Europe, Aggregated Gas Storage Inventory</a>). Exchange rates from the <a href="https://data.ecb.europa.eu/">European Central Bank</a>. For information only, no warranty.</p>
   </footer>
 </div>
 
@@ -737,6 +757,164 @@ footer a { color: inherit; }
     return render;
   }
 
+  // ---------- gas storage (GIE AGSI+) ----------
+  function setupStorage(panel, store) {
+    const q = (sel) => panel.querySelector(sel);
+    const REG = [['EU', 'European Union'], ['DE', 'Germany'], ['AT', 'Austria']];
+    const cols = store.columns || ['full_pct', 'storage_twh', 'injection_gwh', 'withdrawal_gwh', 'wgv_twh'];
+    const ix = Object.fromEntries(cols.map((c, i) => [c, i]));
+    const reg = {};
+    for (const [k, name] of REG) {
+      const data = store.regions?.[k]?.data || {};
+      const days = Object.keys(data).sort();
+      if (days.length) reg[k] = { name, data, days };
+    }
+    const keys = REG.map(([k]) => k).filter((k) => reg[k]);
+    if (!keys.length) { q('[data-lede]').textContent = 'No storage data yet - they appear after the next update.'; return () => {}; }
+    const val = (k, d, c) => reg[k].data[d]?.[ix[c]] ?? null;
+    const shift = (d, years) => { const t = toDate(d); t.setUTCFullYear(t.getUTCFullYear() + years); return iso(t); };
+    const near = (k, d) => { // value on day d, or the closest earlier day within a week
+      for (let i = 0; i < 7; i++) { const dd = iso(new Date(toDate(d).getTime() - i * 86400000)); if (reg[k].data[dd]) return dd; }
+      return null;
+    };
+    const avg5 = (k, d, c) => { const v = [1, 2, 3, 4, 5].map((y) => { const dd = near(k, shift(d, -y)); return dd ? val(k, dd, c) : null; }).filter((x) => x != null); return v.length === 5 ? d3.mean(v) : null; };
+    const st = { region: keys[0], view: 'season', unit: 'pct', range: '1826' };
+
+    // lede
+    const L = q('[data-lede]'); L.replaceChildren();
+    const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
+    keys.forEach((k, i) => {
+      const d = reg[k].days.at(-1), v = val(k, d, 'full_pct'), prev = reg[k].days.at(-2);
+      const ly = near(k, shift(d, -1)), a5 = avg5(k, d, 'full_pct');
+      if (i === 0) L.append(`Gas storage on ${dayFmt(toDate(d))}: `);
+      L.append(i ? (i === keys.length - 1 ? ' and ' : ', ') : '', `${reg[k].name} `, b(`${fmt(v, 1)}% full`),
+        ` (${prev ? pp(v - val(k, prev, 'full_pct')) + ' on the day; ' : ''}a year earlier ${ly ? fmt(val(k, ly, 'full_pct'), 1) + '%' : '—'}${a5 != null ? `, 5-year average ${fmt(a5, 1)}%` : ''})`);
+    });
+    L.append('.');
+    function pp(x) { return x == null || !Number.isFinite(x) ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + d3.format('.2f')(Math.abs(x)) + ' pp'; }
+
+    // controls
+    const rangeSeg = seg('Time range', [['365', '1 year'], ['1095', '3 years'], ['1826', '5 years'], ['all', 'All']], st.range, (v) => { st.range = v; draw(); });
+    q('[data-controls]').append(
+      seg('Region', keys.map((k) => [k, k === 'EU' ? 'EU' : reg[k].name]), st.region, (v) => { st.region = v; draw(); }),
+      seg('View', [['season', 'Compare years'], ['history', 'History']], st.view, (v) => { st.view = v; rangeSeg.hidden = v === 'season'; draw(); }),
+      seg('Unit', [['pct', '% full'], ['twh', 'TWh']], st.unit, (v) => { st.unit = v; draw(); }),
+      rangeSeg);
+    rangeSeg.hidden = true;
+
+    const el = q('[data-chart]'), lg = q('[data-legend]');
+    function legendItems(items) {
+      lg.replaceChildren(...items.map((it) => {
+        const sp = document.createElement('span'); sp.className = 'toggle'; sp.style.cursor = 'default';
+        const sw = document.createElement('i'); sw.className = 'sw';
+        if (it.band) { sw.style.background = css(it.color); sw.style.opacity = 0.25; sw.style.height = '10px'; }
+        else { sw.style.background = it.dash ? `repeating-linear-gradient(90deg, ${css(it.color)} 0 5px, transparent 5px 8px)` : css(it.color); }
+        sp.append(sw, it.label); return sp;
+      }));
+    }
+    function draw() {
+      if (panel.hidden) return;
+      el.replaceChildren();
+      const k = st.region, c = st.unit === 'pct' ? 'full_pct' : 'storage_twh', unit = st.unit === 'pct' ? '% full' : 'TWh';
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 270 : 340, ml = 46, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `Gas storage ${reg[k].name}, ${st.view === 'season' ? 'by year' : 'history'}, ${unit}`);
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      let lines = [], band = null, x;
+      const lastDay = reg[k].days.at(-1), lastYear = Number(lastDay.slice(0, 4));
+      if (st.view === 'season') {
+        // x = day of the year (placed in the leap year 2000 so 29 Feb has a slot)
+        const md = (d) => toDate('2000' + d.slice(4));
+        x = d3.scaleUtc().domain([toDate('2000-01-01'), toDate('2000-12-31')]).range([ml + 4, W - 10]);
+        const yearRows = (y) => reg[k].days.filter((d) => d.startsWith(y + '-')).map((d) => ({ x: md(d), d, v: val(k, d, c) })).filter((r) => r.v != null);
+        const prevYears = [1, 2, 3, 4, 5].map((i) => lastYear - i);
+        const byMd = new Map();
+        for (const y of prevYears) for (const r of yearRows(y)) { const t = r.x.getTime(); if (!byMd.has(t)) byMd.set(t, []); byMd.get(t).push(r.v); }
+        const bandRows = [...byMd].filter(([, v]) => v.length >= 4).sort((a, b) => a[0] - b[0]).map(([t, v]) => ({ x: new Date(t), lo: d3.min(v), hi: d3.max(v), avg: d3.mean(v) }));
+        if (bandRows.length) band = { rows: bandRows, label: `${prevYears.at(-1)}–${prevYears[0]} range`, avgLabel: `${prevYears.at(-1)}–${prevYears[0]} average` };
+        lines = [
+          { key: String(lastYear), rows: yearRows(lastYear), color: '--s1', width: 2.6 },
+          { key: String(lastYear - 1), rows: yearRows(lastYear - 1), color: '--s2', width: 1.6 },
+          { key: String(lastYear - 2), rows: yearRows(lastYear - 2), color: '--s4', width: 1.3, dash: '5 3' },
+        ].filter((l) => l.rows.length);
+        if (band) lines.push({ key: band.avgLabel, rows: band.rows.map((r) => ({ x: r.x, v: r.avg })), color: '--ink-2', width: 1.3, dash: '2 3' });
+      } else {
+        const cut = st.range === 'all' ? '' : iso(new Date(toDate(lastDay).getTime() - Number(st.range) * 86400000));
+        const multi = st.unit === 'pct';
+        const regs = multi ? keys : [k];
+        lines = regs.map((rk, i) => ({ key: reg[rk].name, rows: reg[rk].days.filter((d) => d >= cut).map((d) => ({ x: toDate(d), d, v: val(rk, d, c) })).filter((r) => r.v != null),
+          color: ['--s1', '--s2', '--s3'][keys.indexOf(rk)], width: rk === k ? 2 : 1.2 }));
+        x = d3.scaleUtc().domain(d3.extent(lines.flatMap((l) => l.rows), (r) => r.x)).range([ml + 4, W - 10]);
+      }
+      const vals = [...lines.flatMap((l) => l.rows.map((r) => r.v)), ...(band ? band.rows.flatMap((r) => [r.lo, r.hi]) : [])];
+      const hi = st.unit === 'pct' ? Math.max(100, d3.max(vals)) : d3.max(vals) * 1.05;
+      const y = d3.scaleLinear().domain([0, hi]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(d3.format(',.0f')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      const xAxis = st.view === 'season' ? d3.axisBottom(x).ticks(d3.utcMonth.every(W < 560 ? 2 : 1)).tickFormat(d3.utcFormat('%b')) : d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90)));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(xAxis.tickSizeOuter(0));
+      if (band) svg.append('path').datum(band.rows).attr('fill', css('--ink-2')).attr('fill-opacity', 0.13)
+        .attr('d', d3.area().x((r) => x(r.x)).y0((r) => y(r.lo)).y1((r) => y(r.hi)));
+      for (const l of lines.slice().reverse()) svg.append('path').datum(l.rows).attr('fill', 'none').attr('stroke', css(l.color)).attr('stroke-width', l.width)
+        .attr('stroke-dasharray', l.dash || null).attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.v)));
+      legendItems([...lines.map((l) => ({ label: l.key, color: l.color, dash: l.dash })), ...(band ? [{ label: band.label, color: '--ink-2', band: true }] : [])]);
+      // hover
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const maps = lines.map((l) => new Map(l.rows.map((r) => [r.x.getTime(), r])));
+      const bandMap = band ? new Map(band.rows.map((r) => [r.x.getTime(), r])) : null;
+      const xs = [...new Set(lines.flatMap((l) => l.rows.map((r) => r.x.getTime())))].sort((a, b2) => a - b2);
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const tx = xs[Math.max(0, Math.min(xs.length - 1, d3.bisectCenter(xs, x.invert(mx).getTime())))];
+        guide.attr('x1', x(tx)).attr('x2', x(tx)).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date';
+        hd.textContent = (st.view === 'season' ? d3.utcFormat('%-d %B')(new Date(tx)) : dayFmt(new Date(tx))) + ' · ' + unit; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid';
+        lines.forEach((l, i) => { const r = maps[i].get(tx); if (!r) return; const a = document.createElement('div'); a.textContent = l.key; const v = document.createElement('div'); v.className = 'v'; v.textContent = fmt(r.v, 1); g.append(a, v); });
+        const br = bandMap?.get(tx); if (br) { const a = document.createElement('div'); a.textContent = band.label; const v = document.createElement('div'); v.className = 'v'; v.textContent = `${fmt(br.lo, 1)}–${fmt(br.hi, 1)}`; g.append(a, v); }
+        tip.append(g); tip.hidden = false;
+        const px = x(tx), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    }
+
+    // latest table
+    {
+      const t = q('[data-latest]'); t.replaceChildren();
+      const head = ['Region', 'Gas day', 'Filling level', 'Gas in storage', 'Capacity', 'Net injection', '1 week', 'A year earlier', '5-year average'];
+      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const k of keys) {
+        const d = reg[k].days.at(-1), wk = near(k, iso(new Date(toDate(d).getTime() - 7 * 86400000))), ly = near(k, shift(d, -1));
+        const inj = val(k, d, 'injection_gwh'), wd = val(k, d, 'withdrawal_gwh');
+        const cells = [reg[k].name, d3.utcFormat('%-d %b %Y')(toDate(d)), fmt(val(k, d, 'full_pct'), 2) + '%', fmt(val(k, d, 'storage_twh'), 1) + ' TWh', fmt(val(k, d, 'wgv_twh'), 1) + ' TWh',
+          inj != null && wd != null ? fmt(inj - wd, 0) + ' GWh/d' : '—', wk ? pp(val(k, d, 'full_pct') - val(k, wk, 'full_pct')) : '—',
+          ly ? fmt(val(k, ly, 'full_pct'), 1) + '%' : '—', (() => { const a = avg5(k, d, 'full_pct'); return a == null ? '—' : fmt(a, 1) + '%'; })()];
+        const tr = tb.insertRow(); cells.forEach((v) => { tr.insertCell().textContent = v; });
+      }
+      q('[data-latest-sub]').textContent = 'Net injection: injection minus withdrawal on the latest gas day (negative = withdrawal). "1 week": change of the filling level in percentage points. The 5-year average is the level on the same day of the five previous years.';
+    }
+    // monthly table: level on the 1st of each month, rows = storage years (Apr-Mar), per region
+    {
+      const t = q('[data-monthly]'); t.replaceChildren();
+      const months = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
+      const tr0 = t.createTHead().insertRow();
+      ['Region', 'Storage year', ...months.map((m) => d3.utcFormat('%b')(new Date(Date.UTC(2000, m - 1, 1))))].forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const k of keys) {
+        const y0 = Number(reg[k].days[0].slice(0, 4)), y1 = Number(reg[k].days.at(-1).slice(0, 4));
+        for (let y = y1; y >= y0; y--) {
+          const cells = months.map((m) => { const d = `${m < 4 ? y + 1 : y}-${String(m).padStart(2, '0')}-01`; const v = reg[k].data[d]?.[ix.full_pct]; return v == null ? '' : fmt(v, 1); });
+          if (cells.every((v) => !v)) continue;
+          const tr = tb.insertRow(); [k === 'EU' ? 'EU' : reg[k].name, `${y}/${String((y + 1) % 100).padStart(2, '0')}`, ...cells].forEach((v) => { tr.insertCell().textContent = v; });
+        }
+      }
+    }
+    return draw;
+  }
+
   // ---------- tabs and loading ----------
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const draws = {};
@@ -772,6 +950,9 @@ footer a { color: inherit; }
       const fxRate = makeFx(data.fx);
       for (const p of document.querySelectorAll('.panel[data-group]')) draws[p.dataset.group] = setupPanel(p, data, fxRate);
       draws.curves = setupCurves(document.getElementById('panel-curves'), curves, fxRate, data);
+      getJson('../data/gas_storage.json')
+        .then((gs) => { draws.storage = setupStorage(document.getElementById('panel-storage'), gs); draws.storage(); })
+        .catch(() => { document.querySelector('#panel-storage [data-lede]').textContent = 'No gas storage data yet - they appear after the first update with a GIE API key.'; });
       document.getElementById('updated').textContent = `Data last updated ${d3.utcFormat('%-d %b %Y, %H:%M UTC')(new Date(data.updated))}.`;
       const want = params.get('tab') || location.hash.slice(1);
       selectTab(tabs.find((t) => t.id === 'tab-' + want) || tabs[0]);

@@ -196,6 +196,7 @@ td.tot, th.tot { font-weight: 600; }
       <button type="button" role="tab" id="tab-da" aria-controls="panel-da" aria-selected="true">Day-ahead prices</button>
       <button type="button" role="tab" id="tab-tb" aria-controls="panel-tb" aria-selected="false" tabindex="-1">TB spreads</button>
       <button type="button" role="tab" id="tab-bal" aria-controls="panel-bal" aria-selected="false" tabindex="-1">FCR and aFRR</button>
+      <button type="button" role="tab" id="tab-mw" aria-controls="panel-mw" aria-selected="false" tabindex="-1">Marktwerte</button>
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="false" tabindex="-1">BESS revenues</button>
     </nav>
   </header>
@@ -373,6 +374,43 @@ td.tot, th.tot { font-weight: 600; }
     </ul>
   </div>
 
+  <div class="panel" id="panel-mw" role="tabpanel" aria-labelledby="tab-mw" hidden>
+    <p class="lede" id="mw-lede">Loading the market values…</p>
+    <section class="first">
+      <h2>Market values of solar, wind and hydro power</h2>
+      <p class="sub">What a megawatt-hour of each technology earned on the day-ahead market: the average price weighted by its generation, €/MWh (10 €/MWh = 1 ct/kWh). The grey line is the plain average day-ahead price (base).</p>
+      <div class="hero" data-chart="mw">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Capture rate (Marktwertfaktor)</h2>
+      <p class="sub">Market value as a share of the average price, in %. Below 100% the technology produces mainly when prices are low; for solar this share falls as more is installed.</p>
+      <div class="hero" data-chart="mwrate">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Monthly market values</h2>
+      <p class="sub" id="mw-monthly-sub">ct/kWh, newest first. Hours: hours with a negative day-ahead price.</p>
+      <div class="table-wrap table-scroll"><table id="mw-monthly"></table></div>
+    </section>
+    <section>
+      <h2>Annual market values</h2>
+      <p class="sub">ct/kWh. Germany: the official Jahresmarktwerte (JW) where published; the running year is calculated so far.</p>
+      <div class="table-wrap"><table id="mw-yearly"></table></div>
+    </section>
+    <ul class="notes">
+      <li>Germany: the official monthly market values (Monatsmarktwerte "MW Solar", "MW Wind an Land", "MW Wind auf See") are published by the four transmission system operators on Netztransparenz.de by the tenth working day of the following month; they set the market premium under the EEG. The average spot price is "MW-EPEX". Since October 2025 they are calculated per quarter-hour. Months not yet published, the running month and all daily and weekly values are calculated here (marked "calc."): the ENTSO-E generation data used for this differ from the TSOs' own feed-in extrapolation, so the calculated German values are typically a few percent off the official ones.</li>
+      <li>Austria: the Referenzmarktwert (§ 13 EAG) is the generation-weighted average of the Austrian day-ahead prices of each technology; E-Control publishes it at the start of every month for photovoltaics, wind and hydro power and uses it for the EAG market premium. The values here are calculated the same way from ENTSO-E generation data (hydro = run-of-river) and match E-Control's published figures. The Referenzmarktpreis used for biomass and biogas is the plain average price (base).</li>
+      <li>Negative hours count every hour, or quarter-hour as a quarter, with a negative day-ahead price. Under § 51 EEG the market premium is not paid for negative-price periods (the rules depend on when the plant was built).</li>
+    </ul>
+  </div>
+
   <div class="panel" id="panel-bess" role="tabpanel" aria-labelledby="tab-bess" hidden>
   <p class="lede" id="bess-lede">Loading…</p>
   <div class="hero">
@@ -474,7 +512,7 @@ td.tot, th.tot { font-weight: 600; }
 
   <footer id="power-foot">
     <p id="updated"></p>
-    <p class="full">Data from the <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a>: the SDAC day-ahead auction for the AT and DE-LU bidding zones, and the balancing data of the Austrian and German grid operators. Day-ahead days that ENTSO-E has not published are filled from <a href="https://www.smard.de/">SMARD.de</a> or <a href="https://energy-charts.info/">Energy-Charts</a> (Fraunhofer ISE), data © Bundesnetzagentur | SMARD.de, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Delivery days follow Central European time; daylight-saving days have 23 or 25 hours.</p>
+    <p class="full">Data from the <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a>: the SDAC day-ahead auction for the AT and DE-LU bidding zones, actual generation per production type, and the balancing data of the Austrian and German grid operators. Official German market values from <a href="https://www.netztransparenz.de/">Netztransparenz.de</a> (the four German transmission system operators); the Austrian Referenzmarktwerte are published by <a href="https://www.e-control.at/referenzmarktwert">E-Control</a>. Day-ahead days that ENTSO-E has not published are filled from <a href="https://www.smard.de/">SMARD.de</a> or <a href="https://energy-charts.info/">Energy-Charts</a> (Fraunhofer ISE), data © Bundesnetzagentur | SMARD.de, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Delivery days follow Central European time; daylight-saving days have 23 or 25 hours.</p>
   </footer>
 </div>
 
@@ -1311,7 +1349,7 @@ td.tot, th.tot { font-weight: 600; }
   }
 
   // ---------- balancing tab ----------
-  let drawCap, drawEn;
+  let drawCap, drawEn, drawMw, drawMwRate;
   function setupBal(bal) {
     const keys = ['fcr', 'afrr_cap_up', 'afrr_cap_down', 'afrr_en_up', 'afrr_en_down'];
     const data = {};
@@ -1329,13 +1367,101 @@ td.tot, th.tot { font-weight: 600; }
       ' in Germany; aFRR up capacity averaged ', b(`€${fmt(ua.afrr_cap_up, 2)}`), ' and ', b(`€${fmt(ud.afrr_cap_up, 2)}/MW/h`), '.');
   }
 
+  // ---------- Marktwerte ----------
+  const MW_TECH = [['solar', 'Solar', '--tb2'], ['wind_on', 'Wind onshore', '--tb1'], ['wind_off', 'Wind offshore', '--tb4'], ['hydro', 'Hydro (run-of-river)', '--tb3']];
+  function setupMw(d) {
+    const techs = MW_TECH.map(([k]) => k), keys = ['base', ...techs];
+    const off = d.official?.DE_LU || {};
+    // monthly rows per market: official German values where published, else calculated
+    const monthly = {}, srcOf = {};
+    for (const m of MARKETS) {
+      const calc = d.calc?.[m.key]?.monthly || {};
+      const months = [...new Set([...Object.keys(calc), ...(m.key === 'DE_LU' ? Object.keys(off.months || {}) : [])])].sort();
+      monthly[m.key] = months.map((mo) => {
+        const o = m.key === 'DE_LU' ? off.months?.[mo] : null, c = calc[mo] || {};
+        const r = { key: mo, src: o ? 'official' : 'calc', neg_h: c.neg_h };
+        for (const k of keys) r[k] = o && o[k] != null ? o[k] : (c[k] ?? null);
+        for (const k of techs) r[k + '_gwh'] = c[k + '_gwh'];
+        return r;
+      });
+      srcOf[m.key] = Object.fromEntries(monthly[m.key].map((r) => [r.key, r.src]));
+    }
+    // yearly: official German JW where published, else generation-weighted months
+    const yearly = {};
+    for (const m of MARKETS) {
+      const by = d3.group(monthly[m.key], (r) => r.key.slice(0, 4));
+      yearly[m.key] = [...by].sort().map(([y, rs]) => {
+        const o = m.key === 'DE_LU' ? off.years?.[y] : null, r = { key: y, src: o ? 'official' : 'calc' };
+        r.base = o?.base ?? d3.mean(rs, (x) => x.base);
+        for (const k of techs) {
+          const w = rs.filter((x) => x[k] != null && x[k + '_gwh']);
+          r[k] = o?.[k] ?? (w.length ? d3.sum(w, (x) => x[k] * x[k + '_gwh']) / d3.sum(w, (x) => x[k + '_gwh']) : null);
+        }
+        r.neg_h = d3.sum(rs, (x) => x.neg_h || 0);
+        return r;
+      });
+    }
+    const daily = {}, weekly = {};
+    for (const m of MARKETS) {
+      const rows = Object.entries(d.calc?.[m.key]?.daily || {}).map(([date, v]) => ({ date, ...v }));
+      daily[m.key] = rows.map((r) => ({ ...r, key: r.date }));
+      weekly[m.key] = aggregate(rows, keys, 'weekly');
+    }
+    const grouped = Object.fromEntries(MARKETS.map((m) => [m.key, { daily: daily[m.key], weekly: weekly[m.key], monthly: monthly[m.key], yearly: yearly[m.key] }]));
+    const rate = Object.fromEntries(MARKETS.map((m) => [m.key, Object.fromEntries(Object.entries(grouped[m.key]).map(([g, rows]) =>
+      [g, rows.map((r) => ({ key: r.key, ...Object.fromEntries(techs.map((k) => [k, r[k] != null && r.base > 0 ? r[k] / r.base * 100 : null])) }))]))]));
+    drawMw = chartBlock(document.querySelector('[data-chart=mw]'), { grouped, unit: '€/MWh', title: 'market values', gran: 'monthly', range: '1095',
+      series: [...MW_TECH, ['base', 'Average price (base)', '--ink-2']] });
+    drawMwRate = chartBlock(document.querySelector('[data-chart=mwrate]'), { grouped: rate, unit: '% of base', title: 'capture rates', gran: 'monthly', range: '1095',
+      series: MW_TECH });
+    // tables (ct/kWh)
+    const ct = (v) => (v == null ? '—' : fmt(v / 10, 2));
+    const COLS = { DE_LU: [['base', 'Base'], ['solar', 'Solar'], ['wind_on', 'Wind on.'], ['wind_off', 'Wind off.'], ['neg_h', 'Neg. h']],
+                   AT: [['base', 'Base'], ['solar', 'PV'], ['wind_on', 'Wind'], ['hydro', 'Hydro'], ['neg_h', 'Neg. h']] };
+    function mwTable(id, rowsBy, labelFn) {
+      const t = document.getElementById(id); t.replaceChildren();
+      const thead = t.createTHead(), r1 = thead.insertRow(), r2 = thead.insertRow();
+      const th = (row, text, cls, span) => { const c = document.createElement('th'); c.textContent = text; if (cls) c.className = cls; if (span) c.colSpan = span; row.append(c); };
+      const order = ['DE_LU', 'AT'], name = { DE_LU: 'Germany', AT: 'Austria' };
+      th(r1, ''); order.forEach((k) => th(r1, name[k], 'grp sep', COLS[k].length + (k === 'DE_LU' ? 1 : 0)));
+      th(r2, id === 'mw-yearly' ? 'Year' : 'Month');
+      order.forEach((k) => { COLS[k].forEach(([, l], i) => th(r2, l, i === 0 ? 'sep' : null)); if (k === 'DE_LU') th(r2, 'Source'); });
+      const periods = [...new Set(order.flatMap((k) => rowsBy[k].map((r) => r.key)))].sort().reverse();
+      const tb = t.createTBody();
+      for (const p of periods) {
+        const tr = tb.insertRow(); tr.insertCell().textContent = labelFn(p);
+        for (const k of order) {
+          const r = rowsBy[k].find((x) => x.key === p) || {};
+          COLS[k].forEach(([c], i) => { const td = tr.insertCell(); if (i === 0) td.className = 'sep'; td.textContent = c === 'neg_h' ? (r.neg_h == null ? '—' : fmt(r.neg_h, r.neg_h % 1 ? 1 : 0)) : ct(r[c]); });
+          if (k === 'DE_LU') tr.insertCell().textContent = r.src === 'official' ? 'official' : r.src ? 'calc.' : '—';
+        }
+      }
+    }
+    mwTable('mw-monthly', monthly, monthLabel);
+    mwTable('mw-yearly', yearly, (y) => y);
+    // lede
+    const L = document.getElementById('mw-lede'); L.replaceChildren();
+    const lastOff = monthly.DE_LU.filter((r) => r.src === 'official').at(-1), at = monthly.AT.filter((r) => r.solar != null).at(-1);
+    const parts = [];
+    if (lastOff) {
+      L.append(`Official German market values for ${monthLabel(lastOff.key)}: solar `, b(`${ct(lastOff.solar)} ct/kWh`), ', wind onshore ', b(`${ct(lastOff.wind_on)}`),
+        ', offshore ', b(`${ct(lastOff.wind_off)}`), ` (average price ${ct(lastOff.base)}; solar capture rate ${fmt(lastOff.solar / lastOff.base * 100, 0)}%). `);
+    }
+    if (at) {
+      const atm = monthly.AT.filter((r) => r.key < new Date().toISOString().slice(0, 7) && r.solar != null).at(-1) || at;
+      L.append(`Austria, ${monthLabel(atm.key)}: PV `, b(`${ct(atm.solar)} ct/kWh`), ', wind ', b(ct(atm.wind_on)), ', hydro ', b(ct(atm.hydro)), '.');
+    }
+    if (!lastOff && !at) L.textContent = 'No market values yet - they appear after the next update.';
+  }
+
   function redraw(key) {
     if (key === 'da') { drawRecent && drawRecent(); drawDA && drawDA(); drawPeriod && drawPeriod(); }
     if (key === 'tb') { window.tbDrawChart && window.tbDrawChart(); drawLadder && drawLadder(); }
     if (key === 'bal') { drawCap && drawCap(); drawEn && drawEn(); }
+    if (key === 'mw') { drawMw && drawMw(); drawMwRate && drawMwRate(); }
     if (key === 'bess') { window.bessDrawChart && window.bessDrawChart(); }
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); }, 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw('tb'); redraw('da'); redraw('bal'); });
 
   const get = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); });
@@ -1345,6 +1471,8 @@ td.tot, th.tot { font-weight: 600; }
     redraw('da'); redraw('tb');
   })
     .catch((e) => { document.getElementById('da-lede').textContent = `The day-ahead data could not be loaded (${e.message}).`; });
+  get('marktwerte.json').then((d) => { setupMw(d); redraw('mw'); })
+    .catch((e) => { document.getElementById('mw-lede').textContent = `The market values could not be loaded (${e.message}).`; });
   get('balancing_daily.json').then((d) => { setupBal(d); redraw('bal'); })
     .catch((e) => { document.getElementById('bal-lede').textContent = `The balancing data could not be loaded (${e.message}).`; });
 
