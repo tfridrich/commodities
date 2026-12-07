@@ -119,6 +119,8 @@ footer a { color: inherit; }
         <a href="../economics/#inflation" data-sec="inflation">Inflation</a>
         <a href="../economics/#construction" data-sec="construction">Construction</a>
         <a href="../economics/#labour" data-sec="labour">Labour costs</a>
+        <a href="../economics/#freight" data-sec="freight">Freight</a>
+        <a href="../economics/#drilling" data-sec="drilling">Drilling</a>
       </div>
     </div>
   </nav>
@@ -130,6 +132,8 @@ footer a { color: inherit; }
       <button type="button" role="tab" id="tab-inflation" aria-controls="panel-inflation" aria-selected="false" tabindex="-1">Inflation</button>
       <button type="button" role="tab" id="tab-construction" aria-controls="panel-construction" aria-selected="false" tabindex="-1">Construction prices</button>
       <button type="button" role="tab" id="tab-labour" aria-controls="panel-labour" aria-selected="false" tabindex="-1">Labour costs</button>
+      <button type="button" role="tab" id="tab-freight" aria-controls="panel-freight" aria-selected="false" tabindex="-1">Container freight</button>
+      <button type="button" role="tab" id="tab-drilling" aria-controls="panel-drilling" aria-selected="false" tabindex="-1">Drilling activity</button>
     </nav>
   </header>
 
@@ -170,7 +174,24 @@ footer a { color: inherit; }
     <section><h2>Labour cost indices</h2><div data-index="labour"></div></section>
   </div>
 
+  <div class="panel" id="panel-freight" role="tabpanel" aria-labelledby="tab-freight" hidden>
+    <p class="lede" data-freight-lede>Container freight from China to Europe: the futures on the Shanghai Containerized Freight Index (Europe service), traded on the Shanghai International Energy Exchange.</p>
+    <section><h2>Container freight futures, Shanghai to Europe</h2><div data-index="freight"></div></section>
+    <section>
+      <h2>Forward curve</h2>
+      <p class="sub" data-freight-curve-sub>Settlement price of each contract month, index points.</p>
+      <div class="table-wrap"><table data-freight-curve></table></div>
+    </section>
+  </div>
+
+  <div class="panel" id="panel-drilling" role="tabpanel" aria-labelledby="tab-drilling" hidden>
+    <p class="lede">Drilling rigs in operation, the Baker Hughes rig count: how many rigs are drilling for oil and gas, a leading indicator of oil and gas supply and of activity in the oilfield services industry.</p>
+    <section><h2>Rigs in operation, United States</h2><div data-index="rigs"></div></section>
+  </div>
+
   <ul class="notes full">
+    <li>Container freight: the Shanghai International Energy Exchange (INE) trades futures on the Shanghai Containerized Freight Index (Europe service, SCFIS), which the Shanghai Shipping Exchange calculates each Monday from the freight actually paid for containers shipped from Shanghai to Northwest European ports. The futures are quoted in index points (1 point is roughly 1 US dollar per 20-ft container) and settled in yuan. The line is the daily settlement price of the most traded contract, usually two to six months ahead, so it reflects expected rather than current freight rates. The widely quoted Drewry World Container Index and the Freightos Baltic Index are free to read on their websites but licensed, so they are not shown here.</li>
+    <li>Rig counts: monthly averages of Baker Hughes' weekly North America Rig Count for the United States, as republished by the US Energy Information Administration with Baker Hughes' permission. Onshore and offshore add up to the total; oil and gas do not quite, because a few rigs drill for other targets (miscellaneous). Canada and the international rig count by region are published by Baker Hughes on rigcount.bakerhughes.com.</li>
     <li>Exchange rates are the euro foreign exchange reference rates of the European Central Bank, published for information on every TARGET working day at about 16:00 CET. USD/CNY and GBP/USD are cross rates calculated from them, so they can differ slightly from market quotes at the same moment.</li>
     <li>Inflation for the euro area, Germany and Austria is the harmonised index of consumer prices (HICP), which the ECB targets at 2%; the national consumer price index of Germany (VPI) can differ by a few tenths. The latest month is often a flash estimate that is revised once. US inflation is calculated here from the CPI for all urban consumers (CPI-U, not seasonally adjusted); UK inflation is the ONS consumer prices index (CPI). Chinese inflation is not shown because there is no free source for it that is kept up to date and can be read automatically.</li>
     <li>Construction prices and costs are the German indices for new residential buildings (Destatis, published by Eurostat). Germany's indices for office and industrial buildings move closely with them but are published by Destatis only.</li>
@@ -266,7 +287,7 @@ footer a { color: inherit; }
 
   // ---------- tabs ----------
   const tabs = [...document.querySelectorAll('[role=tab]')];
-  const TITLES = { fx: 'Exchange rates', inflation: 'Inflation', construction: 'Construction prices', labour: 'Labour costs' };
+  const TITLES = { fx: 'Exchange rates', inflation: 'Inflation', construction: 'Construction prices', labour: 'Labour costs', freight: 'Container freight', drilling: 'Drilling activity' };
   // the Economics links in the navigation bar point to #fx, #inflation, ... on this page
   window.addEventListener('hashchange', () => { const t = tabs.find((x) => x.id === 'tab-' + location.hash.slice(1)); if (t) selectTab(t); });
   function selectTab(tab, focus) {
@@ -298,6 +319,31 @@ footer a { color: inherit; }
       const drawConstr = draws.construction;
       draws.construction = () => { drawConstr(); drawCement(); };
       draws.labour = IndexPanel.render(document.querySelector('[data-index="labour"]'), idx('labour'), { range: 'all' });
+      const rigs = Object.entries(data.counts || {}).filter(([, s]) => s.group === 'rigs').map(([key, s]) => ({ key, ...s, dash: null }));
+      draws.drilling = IndexPanel.render(document.querySelector('[data-index="rigs"]'), rigs,
+        { raw: true, zero: true, range: '10y', valueLabel: 'Rigs', unitNote: 'Rigs in operation, monthly average.', ranges: [['5y', '5 years'], ['10y', '10 years'], ['all', 'Since 1990']], allFrom: '1990-01-01T00:00:00Z' });
+      // container freight futures come with the metals data (scripts/update_metals.py)
+      Promise.all([fetch('../data/metals.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('../data/metals_curves.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null)])
+        .then(([m, mc]) => {
+          const fs = Object.entries(m.series || {}).filter(([, s]) => s.group === 'freight').map(([key, s]) => ({ key, ...s, freq: 'D', dash: null, link: 'https://www.ine.cn/en/' }));
+          draws.freight = IndexPanel.render(document.querySelector('[data-index="freight"]'), fs,
+            { raw: true, range: '3y', valueLabel: 'Index points', unitNote: 'Daily settlement price, index points.', ranges: [['1y', '1 year'], ['3y', '3 years'], ['all', 'All']], allFrom: '2023-08-01T00:00:00Z' });
+          const c = Object.values(mc?.curves || {}).find((x) => x.group === 'freight');
+          const t = document.querySelector('[data-freight-curve]');
+          const snaps = c ? Object.keys(c.snapshots || {}).sort() : [];
+          if (!snaps.length) { t.innerHTML = '<tbody><tr><td>No forward curve yet.</td></tr></tbody>'; }
+          else {
+            const d = snaps.at(-1), prev = snaps.filter((x) => x <= d3.utcFormat('%Y-%m-%d')(new Date(new Date(d + 'T00:00:00Z').getTime() - 7 * 86400000))).at(-1);
+            const rows = Object.entries(c.snapshots[d]).sort().map(([ym, v]) => {
+              const p = prev ? c.snapshots[prev][ym] : null, ch = p ? (v / p - 1) * 100 : null;
+              return `<tr><td>${d3.utcFormat('%b %Y')(new Date(ym + '-01T00:00:00Z'))}</td><td class="num">${d3.format(',.1f')(v)}</td><td class="num">${ch == null ? '–' : (ch > 0 ? '+' : ch < 0 ? '−' : '') + Math.abs(ch).toFixed(1) + '%'}</td></tr>`;
+            }).join('');
+            t.innerHTML = `<thead><tr><th>Contract month</th><th class="num">Settlement</th><th class="num">1 week</th></tr></thead><tbody>${rows}</tbody>`;
+            document.querySelector('[data-freight-curve-sub]').textContent = `Settlement price of each contract month on ${d3.utcFormat('%-d %b %Y')(new Date(d + 'T00:00:00Z'))}, index points; change against a week earlier.`;
+          }
+          if (document.getElementById('panel-freight').hidden === false) draws.freight();
+        })
+        .catch(() => { document.querySelector('[data-index="freight"]').textContent = 'The freight data could not be loaded.'; });
       document.getElementById('updated').textContent = `Data last updated ${d3.utcFormat('%-d %b %Y, %H:%M UTC')(new Date(data.updated))}.`;
       const want = params.get('tab') || location.hash.slice(1);
       selectTab(tabs.find((t) => t.id === 'tab-' + want) || tabs[0]);

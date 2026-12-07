@@ -117,6 +117,8 @@ footer a { color: inherit; }
         <a href="../economics/#inflation" data-sec="inflation">Inflation</a>
         <a href="../economics/#construction" data-sec="construction">Construction</a>
         <a href="../economics/#labour" data-sec="labour">Labour costs</a>
+        <a href="../economics/#freight" data-sec="freight">Freight</a>
+        <a href="../economics/#drilling" data-sec="drilling">Drilling</a>
       </div>
     </div>
   </nav>
@@ -602,7 +604,7 @@ footer a { color: inherit; }
   function setupCurves(panel, cdata, fxRate, data) {
     const q = (sel) => panel.querySelector(sel);
     const conv = converter(fxRate);
-    const list = Object.entries((cdata && cdata.curves) || {}).filter(([, c]) => c.group !== 'coal' && Object.keys(c.snapshots || {}).length)
+    const list = Object.entries((cdata && cdata.curves) || {}).filter(([, c]) => c.group !== 'coal' && c.group !== 'freight' && Object.keys(c.snapshots || {}).length)
       .map(([key, c]) => ({ key, ...c, dates: Object.keys(c.snapshots).sort() }));
     if (!list.length) { q('[data-lede]').textContent = 'No forward curves yet - they appear after the next update.'; return () => {}; }
     const want = params.get('curve');

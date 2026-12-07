@@ -69,6 +69,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .tip-grid { display: grid; grid-template-columns: auto auto auto; gap: 1px 14px; }
 .tip-grid .h { color: var(--ink-2); text-align: right; }
 .tip-grid .v { text-align: right; }
+.tip-grid.cols2 { grid-template-columns: auto auto; }
 .sw.band { height: 10px !important; opacity: .35; }
 .sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 .latest { display: grid; grid-template-columns: minmax(150px, 1.2fr) repeat(4, minmax(80px, 1fr)); border-top: 2px solid var(--ink); }
@@ -187,6 +188,8 @@ td.tot, th.tot { font-weight: 600; }
         <a href="economics/#inflation" data-sec="inflation">Inflation</a>
         <a href="economics/#construction" data-sec="construction">Construction</a>
         <a href="economics/#labour" data-sec="labour">Labour costs</a>
+        <a href="economics/#freight" data-sec="freight">Freight</a>
+        <a href="economics/#drilling" data-sec="drilling">Drilling</a>
       </div>
     </div>
   </nav>
@@ -196,6 +199,7 @@ td.tot, th.tot { font-weight: 600; }
       <button type="button" role="tab" id="tab-da" aria-controls="panel-da" aria-selected="true">Day-ahead prices</button>
       <button type="button" role="tab" id="tab-tb" aria-controls="panel-tb" aria-selected="false" tabindex="-1">TB spreads</button>
       <button type="button" role="tab" id="tab-bal" aria-controls="panel-bal" aria-selected="false" tabindex="-1">FCR and aFRR</button>
+      <button type="button" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1">Generation</button>
       <button type="button" role="tab" id="tab-mw" aria-controls="panel-mw" aria-selected="false" tabindex="-1">Marktwerte</button>
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="false" tabindex="-1">BESS revenues</button>
     </nav>
@@ -276,6 +280,17 @@ td.tot, th.tot { font-weight: 600; }
     <div class="table-wrap" style="margin-top:14px"><table id="tb-ladder-table"></table></div>
   </section>
 
+  <section class="full" id="tb-dur">
+    <h2>What a 1 MW battery would have earned, by storage size</h2>
+    <p class="sub" id="tb-dur-sub">Day-ahead arbitrage with one full cycle a day: charging in the cheapest hours and discharging in the most expensive hours of each day, summed per month.</p>
+    <div class="hero">
+      <div class="controls" id="tb-dur-controls"></div>
+      <div class="chart" id="tb-dur-chart"></div>
+      <div class="legend" id="tb-dur-legend"></div>
+    </div>
+    <div class="table-wrap table-scroll" style="margin-top:14px"><table id="tb-dur-table"></table></div>
+  </section>
+
   <div class="two full">
     <section id="yearly">
       <h2>Yearly averages</h2>
@@ -292,6 +307,7 @@ td.tot, th.tot { font-weight: 600; }
     <li>TBx for a day is the average of the x most expensive hourly day-ahead prices minus the average of the x cheapest, in €/MWh. Multiply by x for €/MW per day, which is one full cycle of an x-hour battery.</li>
     <li>Since the switch to 15-minute products on 1 October 2025, quarter-hours are averaged to hourly prices first, so the series stays comparable with earlier years.</li>
     <li>This is a theoretical ceiling: perfect foresight, no round-trip losses, one cycle per day.</li>
+    <li>Battery earnings by storage size: a 1 MW battery with x MWh (x hours) charges x MWh in the x cheapest hours and discharges in the x most expensive hours of each delivery day, so it earns x × TBx €/MW per day; the monthly figure is the sum over the month's days. "Per MWh" divides by the storage size (= the sum of the daily TBx). With a round-trip efficiency below 100% the battery has to buy more than it sells (x ÷ efficiency MWh). The hours need not be consecutive, the state of charge carries no limits within the day, and there are no fees, grid charges, degradation or intraday and balancing revenues, so real earnings from the day-ahead market alone are lower; batteries above 2–4 hours rarely cycle only once.</li>
   </ul>
   </div>
 
@@ -374,6 +390,29 @@ td.tot, th.tot { font-weight: 600; }
     </ul>
   </div>
 
+  <div class="panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
+    <p class="lede" id="gen-lede">Loading the generation data…</p>
+    <section class="first">
+      <h2>Power generation by source</h2>
+      <p class="sub" id="gen-sub">Actual generation per production type, GWh. Renewables are drawn at the bottom, fossil and other sources above them.</p>
+      <div class="hero">
+        <div class="controls" id="gen-controls"></div>
+        <div class="chart" id="gen-chart"></div>
+        <div class="legend" id="gen-legend"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Generation and renewable share</h2>
+      <p class="sub" id="gen-table-sub">TWh per period, newest first.</p>
+      <div class="table-wrap table-scroll"><table id="gen-table"></table></div>
+    </section>
+    <ul class="notes">
+      <li>Actual generation per production type as reported to the ENTSO-E Transparency Platform by the transmission system operators (Germany: the DE-LU bidding zone, which includes Luxembourg's small generation). It covers the public grid; part of industrial and rooftop self-generation and consumption is not included, so totals are below national statistics, and the most recent months are revised for about three months.</li>
+      <li>Renewables: wind onshore and offshore, solar, hydro (run-of-river and reservoir, i.e. natural inflow), biomass and other renewables (geothermal, other renewable). Pumped storage is shown separately and not counted in the totals or the renewable share, because it only shifts power that was generated before. Waste is counted as non-renewable here, although about half of it is biogenic.</li>
+      <li>Renewable share = renewable generation ÷ total generation without pumped storage.</li>
+    </ul>
+  </div>
+
   <div class="panel" id="panel-mw" role="tabpanel" aria-labelledby="tab-mw" hidden>
     <p class="lede" id="mw-lede">Loading the market values…</p>
     <section class="first">
@@ -406,7 +445,7 @@ td.tot, th.tot { font-weight: 600; }
     </section>
     <ul class="notes">
       <li>Germany: the official monthly market values (Monatsmarktwerte "MW Solar", "MW Wind an Land", "MW Wind auf See") are published by the four transmission system operators on Netztransparenz.de by the tenth working day of the following month; they set the market premium under the EEG. The average spot price is "MW-EPEX". Since October 2025 they are calculated per quarter-hour. Months not yet published, the running month and all daily and weekly values are calculated here (marked "calc."): the ENTSO-E generation data used for this differ from the TSOs' own feed-in extrapolation, so the calculated German values are typically a few percent off the official ones.</li>
-      <li>Austria: the Referenzmarktwert (§ 13 EAG) is the generation-weighted average of the Austrian day-ahead prices of each technology; E-Control publishes it at the start of every month for photovoltaics, wind and hydro power and uses it for the EAG market premium. The values here are calculated the same way from ENTSO-E generation data (hydro = run-of-river) and match E-Control's published figures. The Referenzmarktpreis used for biomass and biogas is the plain average price (base).</li>
+      <li>Austria: the Referenzmarktwert (§ 13 EAG) is the generation-weighted average of the Austrian day-ahead prices of each technology; E-Control publishes it at the start of every month for photovoltaics, wind and hydro power and uses it for the EAG market premium. The values here are calculated the same way from ENTSO-E generation data (hydro = run-of-river) and come within about 1% of E-Control's published figures (E-Control uses hourly averages, the calculation here the quarter-hour prices). The Referenzmarktpreis used for biomass and biogas is the plain average price (base).</li>
       <li>Negative hours count every hour, or quarter-hour as a quarter, with a negative day-ahead price. Under § 51 EEG the market premium is not paid for negative-price periods (the rules depend on when the plant was built).</li>
     </ul>
   </div>
@@ -1367,6 +1406,244 @@ td.tot, th.tot { font-weight: 600; }
       ' in Germany; aFRR up capacity averaged ', b(`€${fmt(ua.afrr_cap_up, 2)}`), ' and ', b(`€${fmt(ud.afrr_cap_up, 2)}/MW/h`), '.');
   }
 
+  // ---------- generation mix ----------
+  let drawGen;
+  // classes, bottom to top; codes are ENTSO-E production types
+  const GEN_CLASSES = [
+    { key: 'wind_on', label: 'Wind onshore', psr: ['B19'], color: '#2F7FB5', ren: true },
+    { key: 'wind_off', label: 'Wind offshore', psr: ['B18'], color: '#1B4F8A', ren: true },
+    { key: 'solar', label: 'Solar', psr: ['B16'], color: '#E8B630', ren: true },
+    { key: 'hydro', label: 'Hydro', psr: ['B11', 'B12', 'B13'], color: '#4BA3A8', ren: true },
+    { key: 'biomass', label: 'Biomass', psr: ['B01'], color: '#5E9E45', ren: true },
+    { key: 'other_ren', label: 'Other renewables', psr: ['B09', 'B15'], color: '#9BC07A', ren: true },
+    { key: 'nuclear', label: 'Nuclear', psr: ['B14'], color: '#B05AA0', ren: false },
+    { key: 'lignite', label: 'Lignite', psr: ['B02'], color: '#7A5230', ren: false },
+    { key: 'coal', label: 'Hard coal', psr: ['B05'], color: '#4A4A4A', ren: false },
+    { key: 'gas', label: 'Gas', psr: ['B04', 'B03'], color: '#D9822B', ren: false },
+    { key: 'oil', label: 'Oil', psr: ['B06', 'B07', 'B08'], color: '#A33B3B', ren: false },
+    { key: 'waste', label: 'Waste', psr: ['B17'], color: '#8C8C6E', ren: false },
+    { key: 'other', label: 'Other', psr: ['B20', 'B25'], color: '#A8A8A8', ren: false },
+    { key: 'pumped', label: 'Pumped storage', psr: ['B10'], color: '#8FB3D9', ren: null },
+  ];
+  function setupGen(d) {
+    const st = { zone: 'DE_LU', gran: 'monthly', range: '1095', view: 'abs', on: Object.fromEntries(GEN_CLASSES.map((c) => [c.key, true])) };
+    // rows per market and resolution: {key, days, values per class (GWh)}
+    const toClasses = (types, arr) => Object.fromEntries(GEN_CLASSES.map((c) => [c.key, d3.sum(c.psr, (p) => { const i = types.indexOf(p); return i < 0 ? 0 : arr[i] || 0; })]));
+    const data = {};
+    for (const m of MARKETS) {
+      const g = d.markets?.[m.key]; if (!g) continue;
+      const daily = Object.entries(g.daily || {}).map(([k, a]) => ({ key: k, days: 1, ...toClasses(g.types, a) }));
+      const monthly = Object.entries(g.monthly || {}).map(([k, a]) => ({ key: k, days: a.at(-1), ...toClasses(g.types, a) }));
+      const sumBy = (rows, fn) => [...d3.group(rows, (r) => fn(r.key))].map(([k, rs]) => ({ key: k, days: d3.sum(rs, (r) => r.days), ...Object.fromEntries(GEN_CLASSES.map((c) => [c.key, d3.sum(rs, (r) => r[c.key])])) })).sort((a, b2) => d3.ascending(a.key, b2.key));
+      const weekOfKey = (k) => { const t = toDate(k); return new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10); };
+      data[m.key] = { daily, weekly: sumBy(daily, weekOfKey), monthly, yearly: sumBy(monthly, (k) => k.slice(0, 4)) };
+    }
+    const total = (r) => d3.sum(GEN_CLASSES.filter((c) => c.ren !== null), (c) => r[c.key]);
+    const renew = (r) => d3.sum(GEN_CLASSES.filter((c) => c.ren), (c) => r[c.key]);
+    const keyDate = (k) => toDate(k.length === 4 ? k + '-01-01' : k.length === 7 ? k + '-01' : k);
+    const keyLabel = (k) => (k.length === 4 ? k : k.length === 7 ? monthLabel(k) : (st.gran === 'weekly' ? 'Week of ' : '') + dayFmt(toDate(k)));
+    const ctr = document.getElementById('gen-controls');
+    const rangeSeg = seg('Time range', [['30', '30 days'], ['90', '90 days'], ['365', '1 year'], ['1095', '3 years'], ['all', 'All']], st.range, (v) => { st.range = v; drawGen(); });
+    ctr.append(
+      seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; drawGen(); }),
+      seg('Resolution', [['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly']], st.gran, (v) => { st.gran = v; drawGen(); }),
+      seg('View', [['abs', 'GWh'], ['share', 'Share %']], st.view, (v) => { st.view = v; drawGen(); }),
+      rangeSeg);
+    const lg = document.getElementById('gen-legend');
+    function legend(present) {
+      lg.replaceChildren(...GEN_CLASSES.filter((c) => present.has(c.key)).map((c) => {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'toggle'; bt.setAttribute('aria-pressed', String(st.on[c.key]));
+        const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = c.color;
+        bt.append(sw, c.label); bt.addEventListener('click', () => { st.on[c.key] = !st.on[c.key]; drawGen(); }); return bt;
+      }));
+    }
+    function table(rows, present) {
+      const t = document.getElementById('gen-table'); t.replaceChildren();
+      const cls = GEN_CLASSES.filter((c) => present.has(c.key));
+      const tr0 = t.createTHead().insertRow();
+      [st.gran === 'yearly' ? 'Year' : st.gran === 'monthly' ? 'Month' : st.gran === 'weekly' ? 'Week' : 'Day', 'Total', 'Renewable', ...cls.map((c) => c.label)].forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      const f = (v) => d3.format(st.gran === 'daily' || st.gran === 'weekly' ? ',.2f' : ',.1f')(v / 1000);
+      for (const r of rows.slice().reverse().slice(0, st.gran === 'daily' ? 120 : 400)) {
+        const tr = tb.insertRow(); const tot = total(r);
+        [keyLabel(r.key), f(tot), tot ? d3.format('.1%')(renew(r) / tot) : '—', ...cls.map((c) => f(r[c.key]))].forEach((v) => { tr.insertCell().textContent = v; });
+      }
+      document.getElementById('gen-table-sub').textContent = `TWh per ${st.gran === 'daily' ? 'day' : st.gran.replace('ly', '')}, newest first${st.gran === 'daily' ? ' (last 120 days)' : ''}. Renewable: share of total generation without pumped storage.`;
+    }
+    drawGen = () => {
+      const el = document.getElementById('gen-chart');
+      if (!el || el.closest('.panel').hidden) return;
+      const all = data[st.zone]?.[st.gran] || [];
+      const present = new Set(GEN_CLASSES.filter((c) => all.some((r) => r[c.key] > 0)).map((c) => c.key));
+      legend(present); table(all, present);
+      let rows = all;
+      rangeSeg.hidden = st.gran === 'yearly';
+      if (st.gran !== 'yearly' && st.range !== 'all' && rows.length) {
+        const last = keyDate(rows.at(-1).key), cut = new Date(last.getTime() - Number(st.range) * 86400000);
+        rows = rows.filter((r) => keyDate(r.key) >= cut);
+      }
+      el.replaceChildren();
+      if (!rows.length) { el.textContent = 'No data yet - it appears after the next update.'; return; }
+      const cls = GEN_CLASSES.filter((c) => present.has(c.key) && st.on[c.key] && (st.view === 'abs' || c.ren !== null));
+      const vals = rows.map((r) => { const tot = total(r); const o = { key: r.key }; for (const c of cls) o[c.key] = st.view === 'share' ? (tot ? r[c.key] / tot * 100 : 0) : r[c.key]; return o; });
+      const stack = d3.stack().keys(cls.map((c) => c.key))(vals);
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 290 : 380, ml = 56, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Generation by source, ${st.zone === 'AT' ? 'Austria' : 'Germany'}`);
+      const bars = st.gran === 'monthly' || st.gran === 'yearly';
+      let x, xpos, bw = 0;
+      if (bars) {
+        x = d3.scaleBand().domain(vals.map((r) => r.key)).range([ml + 4, W - 10]).padding(0.15);
+        xpos = (k) => x(k) + x.bandwidth() / 2; bw = x.bandwidth();
+      } else {
+        x = d3.scaleUtc().domain(d3.extent(vals, (r) => keyDate(r.key))).range([ml + 4, W - 10]);
+        xpos = (k) => x(keyDate(k));
+      }
+      const ymax = st.view === 'share' ? 100 : d3.max(stack.at(-1) || [[0, 1]], (p) => p[1]) || 1;
+      const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(d3.format(st.view === 'share' ? '.0f' : '~s')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      if (bars) {
+        const n = vals.length, every = Math.max(1, Math.ceil(n / Math.floor(W / 70)));
+        svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(vals.map((r) => r.key).filter((_, i) => (n - 1 - i) % every === 0))
+          .tickFormat((k) => (k.length === 4 ? k : d3.utcFormat(n > 18 ? '%b %y' : '%b %Y')(keyDate(k)))).tickSizeOuter(0));
+        for (const [i, layer] of stack.entries()) {
+          svg.append('g').attr('fill', cls[i].color).selectAll('rect').data(layer).join('rect')
+            .attr('x', (p) => x(p.data.key)).attr('width', bw).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])));
+        }
+      } else {
+        svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickSizeOuter(0));
+        for (const [i, layer] of stack.entries()) {
+          svg.append('path').datum(layer).attr('fill', cls[i].color).attr('fill-opacity', 0.9)
+            .attr('d', d3.area().x((p) => xpos(p.data.key)).y0((p) => y(p[0])).y1((p) => y(p[1])));
+        }
+      }
+      // hover
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const xs = vals.map((r) => xpos(r.key));
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const j = Math.max(0, Math.min(vals.length - 1, d3.bisectCenter(xs, mx))), r = rows[j];
+        guide.attr('x1', xs[j]).attr('x2', xs[j]).attr('opacity', 1);
+        tip.replaceChildren();
+        const tot = total(r);
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = `${keyLabel(r.key)} · ${st.view === 'share' ? '% of total' : 'GWh'}`; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        const add = (a, v) => { const x1 = document.createElement('div'); x1.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v; g.append(x1, x2); };
+        for (const c of cls.slice().reverse()) add(c.label, st.view === 'share' ? d3.format('.1f')(tot ? r[c.key] / tot * 100 : 0) : d3.format(',.0f')(r[c.key]));
+        add('Renewable share', tot ? d3.format('.1%')(renew(r) / tot) : '—');
+        tip.append(g); tip.hidden = false;
+        const px = xs[j], tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    };
+    // lede: last complete month per market
+    const L = document.getElementById('gen-lede'); L.replaceChildren();
+    const nowM = new Date().toISOString().slice(0, 7);
+    const parts = MARKETS.map((m) => { const rs = (data[m.key]?.monthly || []).filter((r) => r.key < nowM && r.days >= 28); return [m, rs.at(-1)]; }).filter(([, r]) => r);
+    if (!parts.length) { L.textContent = 'No generation data yet - it appears after the next update.'; return; }
+    parts.forEach(([m, r], i) => {
+      const tot = total(r), top = GEN_CLASSES.filter((c) => c.ren).sort((a, b2) => r[b2.key] - r[a.key])[0];
+      L.append(i ? ' In ' : 'In ', `${m.key === 'AT' ? 'Austria' : 'Germany'}, renewables produced `, b(d3.format('.0%')(renew(r) / tot)), ` of the ${d3.format(',.1f')(tot / 1000)} TWh generated in ${monthLabel(r.key)}; the largest source was ${top.label.toLowerCase()} (${d3.format('.0%')(r[top.key] / tot)}).`);
+    });
+  }
+
+  // ---------- battery earnings by storage size (one cycle a day) ----------
+  let drawDur;
+  function setupDur(d) {
+    const N = d.durations || [1, 2, 3, 4, 5, 6, 7, 8];
+    const st = { zone: 'DE_LU', per: 'mw', eff: 1, gran: 'monthly', range: '1095', on: Object.fromEntries(N.map((n) => [n, true])) };
+    const ctr = document.getElementById('tb-dur-controls');
+    const rows = () => {
+      const m = d.markets?.[st.zone] || {};
+      const months = Object.keys(m).sort();
+      const val = (rec, i, n) => (st.per === 'mw' ? n : 1) * (rec.top[i] - rec.bottom[i] / st.eff);
+      const monthly = months.map((k) => ({ key: k, days: m[k].days, v: N.map((n, i) => val(m[k], i, n)) }));
+      if (st.gran === 'monthly') return monthly;
+      const by = d3.group(monthly, (r) => r.key.slice(0, 4));
+      return [...by].map(([y, rs]) => ({ key: y, days: d3.sum(rs, (r) => r.days), v: N.map((_, i) => d3.sum(rs, (r) => r.v[i])) })).sort((a, b2) => d3.ascending(a.key, b2.key));
+    };
+    const colors = () => d3.quantize(d3.interpolateRgb(css('--tb2'), css('--tb1')), N.length);
+    const unit = () => (st.per === 'mw' ? '€/MW' : '€/MWh');
+    const rangeSeg = seg('Time range', [['365', '1 year'], ['1095', '3 years'], ['1826', '5 years'], ['all', 'All']], st.range, (v) => { st.range = v; drawDur(); });
+    ctr.append(
+      seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; drawDur(); }),
+      seg('Per', [['mw', '€ per MW'], ['mwh', '€ per MWh of storage']], st.per, (v) => { st.per = v; drawDur(); }),
+      seg('Round-trip efficiency', [[1, '100%'], [0.9, '90%'], [0.85, '85%']], st.eff, (v) => { st.eff = v; drawDur(); }),
+      seg('Resolution', [['monthly', 'Monthly'], ['yearly', 'Yearly']], st.gran, (v) => { st.gran = v; rangeSeg.hidden = v === 'yearly'; drawDur(); }),
+      rangeSeg);
+    const lg = document.getElementById('tb-dur-legend');
+    function legend() {
+      const cs = colors();
+      lg.replaceChildren(...N.map((n, i) => {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'toggle'; bt.setAttribute('aria-pressed', String(st.on[n]));
+        const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cs[i];
+        bt.append(sw, `1 MW / ${n} MWh`);
+        bt.addEventListener('click', () => { st.on[n] = !st.on[n]; drawDur(); });
+        return bt;
+      }));
+    }
+    function table(rs) {
+      const t = document.getElementById('tb-dur-table'); t.replaceChildren();
+      const tr0 = t.createTHead().insertRow();
+      [st.gran === 'monthly' ? 'Month' : 'Year', 'Days', ...N.map((n) => `${n} h`)].forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const r of rs.slice().reverse()) {
+        const tr = tb.insertRow();
+        tr.insertCell().textContent = st.gran === 'monthly' ? monthLabel(r.key) : r.key;
+        tr.insertCell().textContent = r.days;
+        r.v.forEach((v) => { tr.insertCell().textContent = d3.format(',.0f')(v); });
+      }
+      document.getElementById('tb-dur-sub').textContent = `Day-ahead arbitrage with one full cycle a day, ${st.zone === 'AT' ? 'Austria' : 'Germany-Luxembourg'}: charging in the cheapest hours and discharging in the most expensive hours of each day. ${unit()} per ${st.gran === 'monthly' ? 'month' : 'year'}${st.per === 'mwh' ? ' (per MWh of storage capacity)' : ''}, round-trip efficiency ${d3.format('.0%')(st.eff)}; columns are the storage hours (1 h = 1 MW / 1 MWh).`;
+    }
+    drawDur = () => {
+      const el = document.getElementById('tb-dur-chart');
+      if (!el || el.closest('.panel').hidden) return;
+      let rs = rows();
+      table(rs);
+      legend();
+      if (st.gran === 'monthly' && st.range !== 'all' && rs.length) {
+        const last = toDate(rs.at(-1).key + '-01'), cut = new Date(last.getTime() - Number(st.range) * 86400000);
+        rs = rs.filter((r) => toDate(r.key + '-01') >= cut);
+      }
+      el.replaceChildren();
+      if (!rs.length) { el.textContent = 'No data yet.'; return; }
+      const cs = colors();
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 270 : 340, ml = 62, mb = 26;
+      const xk = (r) => toDate(st.gran === 'monthly' ? r.key + '-01' : r.key + '-01-01');
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `Battery earnings by storage size, ${unit()} per ${st.gran === 'monthly' ? 'month' : 'year'}`);
+      const x = d3.scaleUtc().domain(d3.extent(rs, xk)).range([ml + 6, W - 12]);
+      const vis = N.map((n, i) => i).filter((i) => st.on[N[i]]);
+      const y = d3.scaleLinear().domain([Math.min(0, d3.min(rs, (r) => d3.min(vis, (i) => r.v[i])) ?? 0), d3.max(rs, (r) => d3.max(vis, (i) => r.v[i])) || 1]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 12)).tickFormat(d3.format('~s')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickSizeOuter(0));
+      for (const i of vis) {
+        svg.append('path').datum(rs).attr('fill', 'none').attr('stroke', cs[i]).attr('stroke-width', 1.8)
+          .attr('d', d3.line().x((r) => x(xk(r))).y((r) => y(r.v[i])));
+        if (rs.length < 40) svg.append('g').selectAll('circle').data(rs).join('circle').attr('r', 2.5).attr('cx', (r) => x(xk(r))).attr('cy', (r) => y(r.v[i])).attr('fill', cs[i]);
+      }
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const xs = rs.map(xk);
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const j = Math.max(0, Math.min(rs.length - 1, d3.bisectCenter(xs.map(Number), +x.invert(mx)))), r = rs[j];
+        guide.attr('x1', x(xs[j])).attr('x2', x(xs[j])).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = `${st.gran === 'monthly' ? monthLabel(r.key) : r.key} · ${unit()} (${r.days} days)`; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        for (const i of vis.slice().reverse()) { const a = document.createElement('div'); a.textContent = `${N[i]} MWh`; const v = document.createElement('div'); v.className = 'v'; v.textContent = d3.format(',.0f')(r.v[i]); g.append(a, v); }
+        tip.append(g); tip.hidden = false;
+        const px = x(xs[j]), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    };
+  }
+
   // ---------- Marktwerte ----------
   const MW_TECH = [['solar', 'Solar', '--tb2'], ['wind_on', 'Wind onshore', '--tb1'], ['wind_off', 'Wind offshore', '--tb4'], ['hydro', 'Hydro (run-of-river)', '--tb3']];
   function setupMw(d) {
@@ -1456,12 +1733,13 @@ td.tot, th.tot { font-weight: 600; }
 
   function redraw(key) {
     if (key === 'da') { drawRecent && drawRecent(); drawDA && drawDA(); drawPeriod && drawPeriod(); }
-    if (key === 'tb') { window.tbDrawChart && window.tbDrawChart(); drawLadder && drawLadder(); }
+    if (key === 'tb') { window.tbDrawChart && window.tbDrawChart(); drawLadder && drawLadder(); drawDur && drawDur(); }
     if (key === 'bal') { drawCap && drawCap(); drawEn && drawEn(); }
     if (key === 'mw') { drawMw && drawMw(); drawMwRate && drawMwRate(); }
+    if (key === 'gen') { drawGen && drawGen(); }
     if (key === 'bess') { window.bessDrawChart && window.bessDrawChart(); }
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); }, 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw('tb'); redraw('da'); redraw('bal'); });
 
   const get = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); });
@@ -1471,6 +1749,10 @@ td.tot, th.tot { font-weight: 600; }
     redraw('da'); redraw('tb');
   })
     .catch((e) => { document.getElementById('da-lede').textContent = `The day-ahead data could not be loaded (${e.message}).`; });
+  get('generation.json').then((d) => { setupGen(d); redraw('gen'); })
+    .catch((e) => { document.getElementById('gen-lede').textContent = `The generation data could not be loaded (${e.message}).`; });
+  get('tb_durations.json').then((d) => { setupDur(d); redraw('tb'); })
+    .catch((e) => { document.getElementById('tb-dur-chart').textContent = `Not available yet (${e.message}).`; });
   get('marktwerte.json').then((d) => { setupMw(d); redraw('mw'); })
     .catch((e) => { document.getElementById('mw-lede').textContent = `The market values could not be loaded (${e.message}).`; });
   get('balancing_daily.json').then((d) => { setupBal(d); redraw('bal'); })
