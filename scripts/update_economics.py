@@ -28,6 +28,7 @@ Writes docs/data/economics.json. Only the Python standard library is used.
 """
 import datetime as dt
 import json
+import os
 import re
 import sys
 import time
@@ -301,6 +302,76 @@ def plausible(spec, got):
     return {}
 
 
+# Drilling rigs in operation (Baker Hughes rig count), monthly averages, stored in "counts".
+# United States from the EIA, which republishes Baker Hughes' North America Rig Count with
+# permission (needs EIA_API_KEY). Each entry lists alternative EIA series IDs, tried in turn.
+RIGS = [
+    dict(key="rigs_us", group="rigs", country="US", label="United States, total", freq="M",
+         ids=["NG.E_ERTRR0_XR0_NUS_C.M", "PET.E_ERTRR0_XR0_NUS_C.M"], expect=(50, 6000),
+         desc="Rotary rigs in operation, monthly average of the weekly counts"),
+    dict(key="rigs_us_on", group="rigs", country="US", label="United States, onshore", freq="M",
+         ids=["NG.E_ERTRR0_XR0_RUSON_C.M", "PET.E_ERTRR0_XR0_RUSON_C.M"], expect=(50, 6000),
+         desc="Onshore rotary rigs"),
+    dict(key="rigs_us_off", group="rigs", country="US", label="United States, offshore", freq="M",
+         ids=["NG.E_ERTRR0_XR0_RUSOF_C.M", "PET.E_ERTRR0_XR0_RUSOF_C.M"], expect=(0, 400),
+         desc="Offshore rotary rigs (Gulf of America and other waters)"),
+    dict(key="rigs_us_oil", group="rigs", country="US", label="United States, oil", freq="M",
+         ids=["PET.E_ERTRRO_XR0_NUS_C.M", "NG.E_ERTRRO_XR0_NUS_C.M"], expect=(0, 3000),
+         desc="Rigs drilling for crude oil"),
+    dict(key="rigs_us_gas", group="rigs", country="US", label="United States, gas", freq="M",
+         ids=["NG.E_ERTRRG_XR0_NUS_C.M", "PET.E_ERTRRG_XR0_NUS_C.M"], expect=(0, 3000),
+         desc="Rigs drilling for natural gas"),
+]
+EIA_SERIES_URL = "https://api.eia.gov/v2/seriesid/{id}?api_key={key}"
+
+
+def fetch_eia_rigs(spec, key):
+    last = None
+    for sid in spec["ids"]:
+        try:
+            js = json.loads(get(EIA_SERIES_URL.format(id=sid, key=key)))
+            out = {}
+            for r in (js.get("response") or {}).get("data") or []:
+                d, v = str(r.get("period", "")), r.get("value")
+                if v in (None, "") or not re.fullmatch(r"\d{4}-\d{2}", d):
+                    continue
+                out[d + "-01"] = round(float(v), 2)
+            if out:
+                return out, sid
+        except Exception as e:  # noqa: BLE001 - try the next ID
+            last = e
+    raise RuntimeError(f"no EIA series answered ({last or 'empty'})")
+
+
+def update_rigs(old_counts):
+    key = os.environ.get("EIA_API_KEY")
+    counts = {}
+    for s in RIGS:
+        old = old_counts.get(s["key"], {})
+        if not key:
+            if old:
+                counts[s["key"]] = old
+            continue
+        meta = {k: s[k] for k in ("group", "country", "label", "freq", "desc")}
+        meta["source"] = "eia"
+        try:
+            got, sid = fetch_eia_rigs(s, key)
+            vals = sorted(got.values())
+            med = vals[len(vals) // 2]
+            if not s["expect"][0] <= med <= s["expect"][1]:
+                raise RuntimeError(f"typical value {med:g} is not a plausible rig count")
+            meta["id"], meta["link"] = sid, "https://www.eia.gov/dnav/ng/ng_enr_drill_s1_m.htm"
+            counts[s["key"]] = {**meta, "data": dict(sorted(got.items()))}
+            print(f"{s['key']:<20} {len(got):>4} months, latest {max(got)} = {got[max(got)]:g}  (EIA {sid})")
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::{s['key']}: {e} - stored values kept")
+            if old:
+                counts[s["key"]] = old
+    if not key:
+        print("::notice::No EIA_API_KEY - US rig counts not updated.")
+    return counts
+
+
 def main():
     store = json.loads(OUT_FILE.read_text()) if OUT_FILE.exists() else {}
     fx = update_fx(store.get("fx", {}))
@@ -362,7 +433,9 @@ def main():
         elif old:
             rates[s["key"]] = old
 
-    out = {"fx": fx, "indices": indices, "rates": rates}
+    counts = update_rigs(store.get("counts", {}))
+
+    out = {"fx": fx, "indices": indices, "rates": rates, "counts": counts}
     if {k: store.get(k) for k in out} == out:
         print("Nothing new - file left unchanged.")
         return

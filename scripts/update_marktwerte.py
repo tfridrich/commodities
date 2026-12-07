@@ -1,7 +1,8 @@
 """
-Marktwerte (market values) of solar, wind and hydro power in Germany and Austria.
-Writes docs/data/marktwerte.json for the "Marktwerte" tab of the power page, and keeps
-docs/data/marktwerte_calc.json (daily sums used for the calculation).
+Marktwerte (market values) of solar, wind and hydro power, and the power generation mix, in
+Germany and Austria. Writes docs/data/marktwerte.json ("Marktwerte" tab of the power page) and
+docs/data/generation.json ("Generation" tab), and keeps docs/data/marktwerte_calc.json (daily
+sums used for both).
 
 Two kinds of value:
 
@@ -46,6 +47,7 @@ UTC = dt.timezone.utc
 DATA_DIR = tb.DATA_DIR
 OUT_FILE = DATA_DIR / "marktwerte.json"
 CALC_FILE = DATA_DIR / "marktwerte_calc.json"
+GEN_FILE = DATA_DIR / "generation.json"
 
 # ENTSO-E production types per zone (key: name on the page)
 TECH = {
@@ -54,7 +56,6 @@ TECH = {
 }
 FIRST_MONTH = dt.date(2019, 1, 1)   # stored day-ahead prices start here
 REFRESH_MONTHS = 4                  # ENTSO-E revises generation for about three months
-CHUNK_MONTHS = 3                    # months per ENTSO-E request
 DAILY_KEEP_DAYS = 400               # daily values kept in marktwerte.json for the page
 
 NTP_TOKEN_URL = "https://identity.netztransparenz.de/users/connect/token"
@@ -78,24 +79,60 @@ def add_months(d, n):
 
 # ---------------------------------------------------------------- ENTSO-E generation
 
-def fetch_generation(token, zone, psr, first, last):
-    """Actual generation of one production type in MW per UTC quarter-hour {datetime: MW}
-    for the delivery days first..last (inclusive)."""
+def psr_types(xml):
+    """Production types (psrType codes) of the generation series in an ENTSO-E A75 document."""
+    out = set()
+    for root in tb.xml_roots(xml):
+        ns = root.tag.split("}")[0] + "}" if root.tag.startswith("{") else ""
+        for ts in root.iter(f"{ns}TimeSeries"):
+            if ts.find(f"{ns}outBiddingZone_Domain.mRID") is not None:
+                continue
+            el = ts.find(f"{ns}MktPSRType/{ns}psrType")
+            if el is not None and el.text:
+                out.add(el.text.strip())
+    return out
+
+
+def fetch_generation_all(token, zone, first, last):
+    """Actual generation of every production type in MW per UTC quarter-hour:
+    {psrType: {datetime: MW}} for the delivery days first..last (inclusive). One request."""
     eic = tb.BIDDING_ZONE[zone]
-    out = {}
     start, end = tb.day_bounds_utc(first, last)
     xml = tb.fetch_xml(token, {"documentType": "A75", "processType": "A16", "in_Domain": eic,
-                               "psrType": psr, "periodStart": start.strftime("%Y%m%d%H%M"),
+                               "periodStart": start.strftime("%Y%m%d%H%M"),
                                "periodEnd": end.strftime("%Y%m%d%H%M")})
     if xml is None:
-        raise RuntimeError(f"ENTSO-E generation {zone} {psr} {first}..{last}: no answer")
-    # generation series carry inBiddingZone_Domain; consumption (pumping) series carry outBiddingZone_Domain
-    keep = lambda ts, find: find("outBiddingZone_Domain.mRID") is None
-    for series in tb.parse_series(xml, "quantity", keep).values():
-        for t, v in series.items():
-            if v is not None:
-                out[t] = out.get(t, 0.0) + v
+        raise RuntimeError(f"ENTSO-E generation {zone} {first}..{last}: no answer")
+    out = {}
+    for psr in sorted(psr_types(xml)):
+        def keep(ts, find, psr=psr):
+            # generation series carry inBiddingZone_Domain; consumption (pumping) series outBiddingZone_Domain
+            if find("outBiddingZone_Domain.mRID") is not None:
+                return False
+            ns = ts.tag.split("}")[0] + "}" if ts.tag.startswith("{") else ""
+            el = ts.find(f"{ns}MktPSRType/{ns}psrType")
+            return el is not None and (el.text or "").strip() == psr
+        series = {}
+        for part in tb.parse_series(xml, "quantity", keep).values():
+            for t, v in part.items():
+                if v is not None:
+                    series[t] = series.get(t, 0.0) + v
+        if series:
+            out[psr] = series
     return out
+
+
+def daily_energy(gen, first, last):
+    """{date: MWh} per local delivery day from quarter-hour generation (MW)."""
+    out = defaultdict(float)
+    cnt = defaultdict(int)
+    for t, mw in gen.items():
+        d = t.astimezone(tb.MARKET_TZ).date()
+        if first <= d <= last:
+            out[d.isoformat()] += mw * 0.25
+            cnt[d.isoformat()] += 1
+    # keep days with (nearly) complete data: 92-100 quarter-hours
+    return {d: round(v, 1) for d, v in out.items() if cnt[d] >= 88}
 
 
 def price_slots(prices, day):
@@ -135,6 +172,8 @@ def daily_sums(gen, prices, first, last):
 
 
 def update_calc(token, calc, since):
+    """Fetch ENTSO-E generation per production type month by month; keep the daily energy of
+    every type (generation tab) and the daily [MWh, EUR] of the market-value technologies."""
     today = dt.datetime.now(UTC).astimezone(tb.MARKET_TZ).date()
     for zone, techs in TECH.items():
         prices = tb.load_prices(zone)
@@ -142,31 +181,40 @@ def update_calc(token, calc, since):
             print(f"::warning::{zone}: no stored day-ahead prices - run scripts/update_tb.py first")
             continue
         zc = calc.setdefault(zone, {})
-        for name, psr in techs.items():
-            days = zc.setdefault(name, {})
-            if since:
-                first = since
-            elif days:
-                first = min(add_months(month_start(today), -REFRESH_MONTHS),
-                            dt.date.fromisoformat(max(days)) + dt.timedelta(days=1))
-            else:
-                first = FIRST_MONTH
-            m = month_start(first)
-            got_total = 0
-            while m <= today:
-                last = min(add_months(m, CHUNK_MONTHS) - dt.timedelta(days=1), today)
-                a = max(m, first)
-                try:
-                    gen = fetch_generation(token, zone, psr, a, last)
-                    got = daily_sums(gen, prices, a, last)
-                    days.update(got)
-                    got_total += len(got)
-                except Exception as e:  # noqa: BLE001 - keep the other technologies going
-                    print(f"::warning::{zone} {name}: {e}")
-                m = add_months(m, CHUNK_MONTHS)
-                time.sleep(0.3)
-            zc[name] = dict(sorted(days.items()))
-            print(f"{zone:6} {name:9} {got_total:5} days from {first}")
+        gen_days = zc.setdefault("_gen", {})
+        if since:
+            first = since
+        elif gen_days:
+            first = min(add_months(month_start(today), -REFRESH_MONTHS),
+                        dt.date.fromisoformat(max(gen_days)) + dt.timedelta(days=1))
+        else:
+            first = FIRST_MONTH        # first run with the generation mix: rebuild everything
+        m = month_start(first)
+        n_days = 0
+        while m <= today:
+            last = min(add_months(m, 1) - dt.timedelta(days=1), today)
+            a = max(m, first)
+            try:
+                gen = fetch_generation_all(token, zone, a, last)
+            except Exception as e:  # noqa: BLE001 - keep the other months going
+                print(f"::warning::{zone} generation {a:%Y-%m}: {e}")
+                m = add_months(m, 1)
+                continue
+            per_day = defaultdict(dict)
+            for psr, series in gen.items():
+                for d, mwh in daily_energy(series, a, last).items():
+                    per_day[d][psr] = mwh
+            gen_days.update(per_day)
+            n_days += len(per_day)
+            for name, psr in techs.items():
+                if psr in gen:
+                    zc.setdefault(name, {}).update(daily_sums(gen[psr], prices, a, last))
+            m = add_months(m, 1)
+            time.sleep(0.3)
+        zc["_gen"] = dict(sorted(gen_days.items()))
+        for name in techs:
+            zc[name] = dict(sorted(zc.get(name, {}).items()))
+        print(f"{zone:6} generation and market values: {n_days} days from {first}")
     return calc
 
 
@@ -314,6 +362,8 @@ def build_output(calc, official):
         monthly = {m: {"base": round(s / n, 2), "neg_h": round(neg, 2)} for m, (s, n, neg) in sorted(base_m.items()) if n}
         daily = {d: {"base": v[0], "neg_h": v[1]} for d, v in bn.items() if d >= keep_from}
         for name, days in techs.items():
+            if name.startswith("_"):
+                continue
             for m, (val, mwh) in monthly_from_daily(days).items():
                 if m in monthly:
                     monthly[m][name] = val
@@ -322,7 +372,30 @@ def build_output(calc, official):
                 if d >= keep_from and d in daily and mwh > 0:
                     daily[d][name] = round(eur / mwh, 2)
         out["calc"][zone] = {"monthly": monthly, "daily": dict(sorted(daily.items())),
-                             "techs": list(techs)}
+                             "techs": [t for t in techs if not t.startswith("_")]}
+    return out
+
+
+def build_generation(calc):
+    """docs/data/generation.json: generation per production type in GWh, daily for the last
+    DAILY_KEEP_DAYS days and monthly for the whole history."""
+    today = dt.datetime.now(UTC).astimezone(tb.MARKET_TZ).date()
+    keep_from = (today - dt.timedelta(days=DAILY_KEEP_DAYS)).isoformat()
+    out = {"updated": dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "unit": "GWh", "markets": {}}
+    for zone, zc in calc.items():
+        days = zc.get("_gen") or {}
+        types = sorted({p for v in days.values() for p in v})
+        monthly = defaultdict(lambda: defaultdict(float))
+        mdays = defaultdict(int)
+        for d, v in days.items():
+            mdays[d[:7]] += 1
+            for p, mwh in v.items():
+                monthly[d[:7]][p] += mwh
+        out["markets"][zone] = {
+            "types": types,
+            "daily": {d: [round(v.get(p, 0) / 1000, 2) for p in types] for d, v in sorted(days.items()) if d >= keep_from},
+            "monthly": {m: [round(v.get(p, 0) / 1000, 1) for p in types] + [mdays[m]] for m, v in sorted(monthly.items())},
+        }
     return out
 
 
@@ -350,6 +423,9 @@ def main():
     out = build_output(calc, official)
     OUT_FILE.write_text(json.dumps(out, separators=(",", ":")))
     print(f"Wrote {OUT_FILE} ({OUT_FILE.stat().st_size / 1e6:.2f} MB)")
+    gen = build_generation(calc)
+    GEN_FILE.write_text(json.dumps(gen, separators=(",", ":")))
+    print(f"Wrote {GEN_FILE} ({GEN_FILE.stat().st_size / 1e6:.2f} MB)")
 
 
 if __name__ == "__main__":

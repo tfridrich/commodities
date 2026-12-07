@@ -122,6 +122,7 @@ CURVE_KEEP_DAILY_DAYS = 40   # keep every day's curve for 40 days, then one per 
 YAHOO_HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"]
 EIA_URL = "https://api.eia.gov/v2/{route}/data/"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+FRED_UA = "commodities-site-updater (github.com/tfridrich/commodities)"
 
 
 # ---------------------------------------------------------------- download helpers
@@ -251,8 +252,10 @@ def fetch_eia_series(series_id, key, scale=1.0):
 
 def fetch_fred(series_id):
     """A whole FRED series as CSV (no key needed) -> {"YYYY-MM-DD": value}."""
+    # FRED refuses requests from cloud servers that pretend to be a web browser (HTTP 403);
+    # an honest program name is let through (as in update_economics.py)
     req = urllib.request.Request(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
-                                 headers={"User-Agent": UA})
+                                 headers={"User-Agent": FRED_UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         text = r.read().decode("utf-8", errors="replace")
     lines = text.strip().splitlines()

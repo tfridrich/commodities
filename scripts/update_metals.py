@@ -104,6 +104,11 @@ SERIES = [
     dict(key="gfex_li", group="lithium", label="GFEX lithium hydroxide", unit="CNY/t", source="sina", id="LI0", vat=CN_VAT,
          expect=(10000, 1000000),
          desc="Guangzhou Futures Exchange battery-grade lithium hydroxide, main contract, settlement price incl. 13% VAT"),
+    # Container freight (economics page, which reads group "freight" from metals.json)
+    dict(key="ine_ec", group="freight", label="Container freight Shanghai-Europe (INE)", unit="pts", source="sina",
+         id="EC0", expect=(100, 20000),
+         desc="Shanghai International Energy Exchange container freight index (Europe service) futures, main contract, "
+              "settlement in index points of the SCFIS Europe (Shanghai Shipping Exchange)"),
     # Coal is shown on the Fuels page (docs/oil-gas/), which reads group "coal" from metals.json
     dict(key="coal_au", group="coal", label="Thermal coal Australia (IMF monthly)", unit="USD/t", source="fred",
          id="PCOALAUUSDM", freq="monthly", expect=(20, 1000),
@@ -147,6 +152,9 @@ CURVES = [
     dict(key="gfex_li", group="lithium", label="GFEX lithium hydroxide", unit="CNY/t", source="sina", root="LI", vat=CN_VAT,
          expect=(10000, 1000000), monthly=13, dec_years=0,
          desc="GFEX lithium hydroxide futures (LI), settlement prices incl. 13% VAT"),
+    dict(key="ine_ec", group="freight", label="Container freight Shanghai-Europe (INE)", unit="pts", source="sina",
+         root="EC", expect=(100, 20000), monthly=13, dec_years=0,
+         desc="INE container freight index (Europe service) futures (EC), settlement prices in index points"),
     dict(key="dce_jm", group="coal", label="DCE coking coal", unit="CNY/t", source="sina", root="JM", vat=CN_VAT,
          expect=(300, 6000), monthly=13, dec_years=0, desc="DCE coking coal futures (JM), settlement prices incl. 13% VAT"),
     dict(key="dce_j", group="coal", label="DCE coke", unit="CNY/t", source="sina", root="J", vat=CN_VAT,
@@ -176,11 +184,12 @@ def get_text(url, tries=2, host=SINA_HOST):
     last = None
     for i in range(tries):
         try:
-            headers = {"User-Agent": og.UA}
+            # FRED refuses cloud servers that pretend to be a browser; it accepts an honest name
+            headers = {"User-Agent": og.FRED_UA if host == FRED_HOST else og.UA}
             if host == SINA_HOST:
                 headers["Referer"] = "https://finance.sina.com.cn/"
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=60 if host == FRED_HOST else 30) as r:
                 body = r.read().decode("utf-8", errors="replace")
             og.FAILS_IN_ROW[host] = 0
             return body
