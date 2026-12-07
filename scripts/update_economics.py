@@ -372,6 +372,157 @@ def update_rigs(old_counts):
     return counts
 
 
+# ---------------------------------------------------------------- Baker Hughes rig counts
+
+BH_PAGE = "https://rigcount.bakerhughes.com/intl-rig-count"
+BH_BASE = "https://rigcount.bakerhughes.com"
+BH_UAS = [UA, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"]
+BH_REGIONS = ["Middle East", "Asia-Pacific", "Latin America", "Europe", "Africa"]
+# series built from the Worldwide Rig Count file: key -> (group, label, filter on a row)
+BH_SERIES = [
+    ("bh_world", "rig_regions", "Worldwide", lambda r: True),
+    ("bh_na", "rig_regions", "North America (US and Canada)", lambda r: r["region"] == "North America"),
+    ("bh_intl", "rig_regions", "International (outside North America)", lambda r: r["region"] != "North America"),
+] + [(f"bh_{reg.lower().replace(' ', '_').replace('-', '_')}", "rig_regions", reg, (lambda reg: lambda r: r["region"] == reg)(reg))
+     for reg in BH_REGIONS] + [
+    ("bh_world_land", "rig_location", "Worldwide, onshore", lambda r: r["loc"] == "Land"),
+    ("bh_world_off", "rig_location", "Worldwide, offshore", lambda r: r["loc"] == "Offshore"),
+    ("bh_intl_land", "rig_location", "International, onshore", lambda r: r["region"] != "North America" and r["loc"] == "Land"),
+    ("bh_intl_off", "rig_location", "International, offshore", lambda r: r["region"] != "North America" and r["loc"] == "Offshore"),
+    ("bh_world_oil", "rig_target", "Worldwide, oil", lambda r: r["for"] == "Oil"),
+    ("bh_world_gas", "rig_target", "Worldwide, gas", lambda r: r["for"] == "Gas"),
+    ("bh_us", "rig_na", "United States", lambda r: r["country"] == "UNITED STATES"),
+    ("bh_us_off", "rig_na", "United States, offshore", lambda r: r["country"] == "UNITED STATES" and r["loc"] == "Offshore"),
+    ("bh_ca", "rig_na", "Canada", lambda r: r["country"] == "CANADA"),
+]
+
+
+def get_bytes(url, timeout=120):
+    last = None
+    for ua in BH_UAS:
+        for i in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": ua})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return r.read()
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code == 404:
+                    raise
+                if e.code == 403:
+                    break           # try the other User-Agent
+            except (urllib.error.URLError, TimeoutError) as e:
+                last = e
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"{urllib.parse.urlsplit(url).netloc}: {last}")
+
+
+def bh_links():
+    """Static file links on the international rig count page, with their link text."""
+    html = get_bytes(BH_PAGE).decode("utf-8", errors="replace")
+    out = []
+    for m in re.finditer(r'<a\b[^>]*href="([^"]*static-files/[0-9a-fA-F-]{36})"[^>]*>(.*?)</a>', html, re.S):
+        href, text = m.group(1), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
+        url = href if href.startswith("http") else BH_BASE + href
+        if url not in [u for u, _ in out]:
+            out.append((url, text))
+    return out
+
+
+def parse_bh(xlsx_bytes):
+    """Baker Hughes Worldwide Rig Count report ("new format", since 2024): the long table on sheet
+    'WW Monthly' with Region, Country, DrillFor, Location, Rig Status, Year, Month, Rig Count Value.
+    -> list of row dicts with month "YYYY-MM-01"."""
+    import io
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), read_only=True, data_only=True)
+    if "WW Monthly" not in wb.sheetnames:
+        raise ValueError("no sheet 'WW Monthly'")
+    rows, head = [], None
+    for row in wb["WW Monthly"].iter_rows(values_only=True):
+        if head is None:
+            if row and row[0] == "Region":
+                head = [str(c or "").strip() for c in row]
+                ix = {n: head.index(n) for n in ("Region", "Country", "DrillFor", "Location", "Year", "Month", "Rig Count Value")}
+            continue
+        if not row or not row[ix["Region"]]:
+            continue
+        try:
+            y, mo, v = int(row[ix["Year"]]), int(row[ix["Month"]]), float(row[ix["Rig Count Value"]] or 0)
+        except (TypeError, ValueError):
+            continue
+        loc = str(row[ix["Location"]] or "").strip().lower()
+        rows.append({"region": str(row[ix["Region"]]).strip(), "country": str(row[ix["Country"]] or "").strip().upper(),
+                     "for": str(row[ix["DrillFor"]] or "").strip().title(),
+                     # inland waters are counted with land, as in Baker Hughes' own summaries
+                     "loc": "Offshore" if loc == "offshore" else "Land",
+                     "month": f"{y:04d}-{mo:02d}-01", "v": v})
+    if head is None or not rows:
+        raise ValueError("table header 'Region ... Rig Count Value' not found")
+    return rows
+
+
+def update_bh(old_counts, old_countries, full=False):
+    """Baker Hughes international (and North America) rig counts per month, by region, location,
+    target and for the US and Canada, plus the latest month by country."""
+    have_old_history = any(d < "2024-01-01" for k, s in old_counts.items() if k.startswith("bh_") for d in s.get("data", {}))
+    try:
+        links = bh_links()
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Baker Hughes page: {e} - rig counts kept")
+        return {k: v for k, v in old_counts.items() if k.startswith("bh_")}, old_countries
+    # the current report first; the archive (2013 - mid 2025, same format) when history is missing
+    is_archive = lambda text: bool(re.search(r"\b(19|20)\d\d\s*-", text))
+    new = [l for l in links if "new report" in l[1].lower()]
+    # current report first, then the archive; if the link texts change, try every file
+    ranked = sorted(new, key=lambda l: is_archive(l[1])) if new else links
+    rows_by_file = []
+    for url, text in ranked:
+        if is_archive(text) and have_old_history and not full:
+            continue
+        try:
+            rows = parse_bh(get_bytes(url))
+        except Exception as e:  # noqa: BLE001 - other formats (PDF, old Excel layout)
+            print(f"  Baker Hughes file '{text[:60]}': not used ({e})")
+            continue
+        months = sorted({r["month"] for r in rows})
+        print(f"  Baker Hughes file '{text[:60]}': {len(rows)} rows, {months[0][:7]} to {months[-1][:7]}")
+        rows_by_file.append(rows)
+        if have_old_history and not full:
+            break               # the current report is enough
+    if not rows_by_file:
+        print("::warning::Baker Hughes: no usable Worldwide Rig Count file found - rig counts kept")
+        return {k: v for k, v in old_counts.items() if k.startswith("bh_")}, old_countries
+    # newer files override older ones month by month
+    by_month = {}
+    for rows in sorted(rows_by_file, key=lambda rs: max(r["month"] for r in rs)):
+        for m in {r["month"] for r in rows}:
+            by_month[m] = [r for r in rows if r["month"] == m]
+    counts = {}
+    for key, group, label, flt in BH_SERIES:
+        data = dict(old_counts.get(key, {}).get("data", {}))
+        for m, rows in by_month.items():
+            data[m] = round(sum(r["v"] for r in rows if flt(r)), 2)
+        counts[key] = {"group": group, "country": "", "label": label, "freq": "M", "source": "bakerhughes",
+                       "desc": "Baker Hughes rig count, monthly average", "link": BH_PAGE, "data": dict(sorted(data.items()))}
+    latest = max(by_month)
+    ya = f"{int(latest[:4]) - 1}{latest[4:]}"
+    rows_ya = by_month.get(ya, [])
+    countries = {}
+    for r in by_month[latest]:
+        c = countries.setdefault(r["country"], {"region": r["region"], "total": 0.0, "land": 0.0, "offshore": 0.0, "oil": 0.0, "gas": 0.0})
+        c["total"] += r["v"]
+        c["land" if r["loc"] == "Land" else "offshore"] += r["v"]
+        if r["for"] in ("Oil", "Gas"):
+            c[r["for"].lower()] += r["v"]
+    for name, c in countries.items():
+        c["year_ago"] = round(sum(r["v"] for r in rows_ya if r["country"] == name), 2) if rows_ya else None
+        for k in ("total", "land", "offshore", "oil", "gas"):
+            c[k] = round(c[k], 2)
+    print(f"rig counts (Baker Hughes)  {len(by_month)} months, latest {latest[:7]}: worldwide {counts['bh_world']['data'][latest]:g}")
+    return counts, {"month": latest, "countries": dict(sorted(countries.items(), key=lambda kv: -kv[1]["total"]))}
+
+
 def main():
     store = json.loads(OUT_FILE.read_text()) if OUT_FILE.exists() else {}
     fx = update_fx(store.get("fx", {}))
@@ -434,8 +585,10 @@ def main():
             rates[s["key"]] = old
 
     counts = update_rigs(store.get("counts", {}))
+    bh, rig_countries = update_bh(store.get("counts", {}), store.get("rig_countries", {}), full="--full" in sys.argv)
+    counts.update(bh)
 
-    out = {"fx": fx, "indices": indices, "rates": rates, "counts": counts}
+    out = {"fx": fx, "indices": indices, "rates": rates, "counts": counts, "rig_countries": rig_countries}
     if {k: store.get(k) for k in out} == out:
         print("Nothing new - file left unchanged.")
         return
