@@ -66,6 +66,7 @@ jobs:
       - name: Fetch exchange rates and price indices (economics page)
         continue-on-error: true    # never hold back the metals update
         env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}   # US rig counts (Baker Hughes via EIA)
           PYTHONUNBUFFERED: "1"
         run: python scripts/update_economics.py
 

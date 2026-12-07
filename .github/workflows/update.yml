@@ -68,7 +68,12 @@ jobs:
             python scripts/update_bess.py
           fi
 
-      - name: Calculate and fetch Marktwerte (market values of solar, wind and hydro)
+      - name: Battery earnings by storage size (TB1 to TB8, one cycle a day)
+        if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        continue-on-error: true
+        run: python scripts/update_tb_durations.py
+
+      - name: Calculate and fetch Marktwerte and the generation mix
         if: github.event_name != 'push' && env.HAS_KEY == 'true'
         continue-on-error: true    # never hold back the price update
         env:
