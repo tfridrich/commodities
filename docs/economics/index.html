@@ -185,13 +185,22 @@ footer a { color: inherit; }
   </div>
 
   <div class="panel" id="panel-drilling" role="tabpanel" aria-labelledby="tab-drilling" hidden>
-    <p class="lede">Drilling rigs in operation, the Baker Hughes rig count: how many rigs are drilling for oil and gas, a leading indicator of oil and gas supply and of activity in the oilfield services industry.</p>
-    <section><h2>Rigs in operation, United States</h2><div data-index="rigs"></div></section>
+    <p class="lede" data-rig-lede>Drilling rigs in operation, the Baker Hughes rig count: how many rigs are drilling for oil and gas, a leading indicator of oil and gas supply and of activity in the oilfield services industry.</p>
+    <section><h2>Rigs by region</h2><div data-index="rig_regions"></div></section>
+    <section><h2>Onshore and offshore</h2><div data-index="rig_location"></div></section>
+    <section><h2>Drilling for oil and for gas</h2><div data-index="rig_target"></div></section>
+    <section><h2>United States and Canada</h2><div data-index="rig_na"></div></section>
+    <section class="full">
+      <h2>Rigs by country</h2>
+      <p class="sub" data-rig-countries-sub>Latest month, monthly average.</p>
+      <div class="table-wrap table-scroll"><table data-rig-countries></table></div>
+    </section>
+    <section><h2>United States, long history</h2><p class="sub">Monthly averages since 1987 as republished by the US Energy Information Administration.</p><div data-index="rigs"></div></section>
   </div>
 
   <ul class="notes full">
     <li>Container freight: the Shanghai International Energy Exchange (INE) trades futures on the Shanghai Containerized Freight Index (Europe service, SCFIS), which the Shanghai Shipping Exchange calculates each Monday from the freight actually paid for containers shipped from Shanghai to Northwest European ports. The futures are quoted in index points (1 point is roughly 1 US dollar per 20-ft container) and settled in yuan. The line is the daily settlement price of the most traded contract, usually two to six months ahead, so it reflects expected rather than current freight rates. The widely quoted Drewry World Container Index and the Freightos Baltic Index are free to read on their websites but licensed, so they are not shown here.</li>
-    <li>Rig counts: monthly averages of Baker Hughes' weekly North America Rig Count for the United States, as republished by the US Energy Information Administration with Baker Hughes' permission. Onshore and offshore add up to the total; oil and gas do not quite, because a few rigs drill for other targets (miscellaneous). Canada and the international rig count by region are published by Baker Hughes on rigcount.bakerhughes.com.</li>
+    <li>Rig counts: the Baker Hughes rig count, a census of active drilling rigs exploring for or developing oil and gas (and geothermal energy), published since 1944 for North America (weekly) and since 1975 internationally (monthly averages of weekly counts). The international count excludes Russia, the Caspian region, Iran, Sudan, Cuba, North Korea and onshore China; for Saudi Arabia Baker Hughes reports operating rigs, as in its own totals. Onshore includes inland waters. Oil and gas do not add up to the total, because some rigs drill for other targets (geothermal, miscellaneous). The United States long history is the monthly average of the weekly US count, republished by the US Energy Information Administration with Baker Hughes' permission. Source: Baker Hughes Rig Count, rigcount.bakerhughes.com.</li>
     <li>Exchange rates are the euro foreign exchange reference rates of the European Central Bank, published for information on every TARGET working day at about 16:00 CET. USD/CNY and GBP/USD are cross rates calculated from them, so they can differ slightly from market quotes at the same moment.</li>
     <li>Inflation for the euro area, Germany and Austria is the harmonised index of consumer prices (HICP), which the ECB targets at 2%; the national consumer price index of Germany (VPI) can differ by a few tenths. The latest month is often a flash estimate that is revised once. US inflation is calculated here from the CPI for all urban consumers (CPI-U, not seasonally adjusted); UK inflation is the ONS consumer prices index (CPI). Chinese inflation is not shown because there is no free source for it that is kept up to date and can be read automatically.</li>
     <li>Construction prices and costs are the German indices for new residential buildings (Destatis, published by Eurostat). Germany's indices for office and industrial buildings move closely with them but are published by Destatis only.</li>
@@ -320,8 +329,31 @@ footer a { color: inherit; }
       draws.construction = () => { drawConstr(); drawCement(); };
       draws.labour = IndexPanel.render(document.querySelector('[data-index="labour"]'), idx('labour'), { range: 'all' });
       const rigs = Object.entries(data.counts || {}).filter(([, s]) => s.group === 'rigs').map(([key, s]) => ({ key, ...s, dash: null }));
-      draws.drilling = IndexPanel.render(document.querySelector('[data-index="rigs"]'), rigs,
-        { raw: true, zero: true, range: '10y', valueLabel: 'Rigs', unitNote: 'Rigs in operation, monthly average.', ranges: [['5y', '5 years'], ['10y', '10 years'], ['all', 'Since 1990']], allFrom: '1990-01-01T00:00:00Z' });
+      const rigOpts = { raw: true, zero: true, range: '10y', valueLabel: 'Rigs', unitNote: 'Rigs in operation, monthly average.', ranges: [['5y', '5 years'], ['10y', '10 years'], ['all', 'All']], allFrom: '1987-01-01T00:00:00Z' };
+      const cnt = (group) => Object.entries(data.counts || {}).filter(([, s]) => s.group === group).map(([key, s]) => ({ key, ...s, dash: null }));
+      const rigDraws = ['rig_regions', 'rig_location', 'rig_target', 'rig_na'].map((g) => IndexPanel.render(document.querySelector(`[data-index="${g}"]`), cnt(g), rigOpts));
+      rigDraws.push(IndexPanel.render(document.querySelector('[data-index="rigs"]'), rigs, rigOpts));
+      draws.drilling = () => rigDraws.forEach((f) => f());
+      // countries table and lede
+      {
+        const rc = data.rig_countries || {}, cs = Object.entries(rc.countries || {});
+        const t = document.querySelector('[data-rig-countries]');
+        const name = (c) => c.toLowerCase().replace(/(^|[\s(-])\S/g, (x) => x.toUpperCase()).replace(/\bUae\b/, 'UAE').replace(/\bUk\b/, 'UK');
+        const n0 = d3.format(',.0f'), sg = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + n0(Math.abs(v));
+        if (!cs.length) t.innerHTML = '<tbody><tr><td>No country data yet - they appear after the next update.</td></tr></tbody>';
+        else {
+          t.innerHTML = `<thead><tr><th>Country</th><th>Region</th><th class="num">Rigs</th><th class="num">Onshore</th><th class="num">Offshore</th><th class="num">Oil</th><th class="num">Gas</th><th class="num">A year earlier</th><th class="num">Change</th></tr></thead><tbody>${
+            cs.filter(([, c]) => c.total >= 0.5).map(([k, c]) => `<tr><td>${name(k)}</td><td>${c.region}</td><td class="num big">${n0(c.total)}</td><td class="num">${n0(c.land)}</td><td class="num">${n0(c.offshore)}</td><td class="num">${n0(c.oil)}</td><td class="num">${n0(c.gas)}</td><td class="num">${c.year_ago == null ? '–' : n0(c.year_ago)}</td><td class="num ${c.year_ago == null ? '' : c.total > c.year_ago ? 'up' : c.total < c.year_ago ? 'down' : ''}">${c.year_ago == null ? '–' : sg(c.total - c.year_ago)}</td></tr>`).join('')}</tbody>`;
+          const mo = d3.utcFormat('%B %Y')(new Date(rc.month + 'T00:00:00Z'));
+          document.querySelector('[data-rig-countries-sub]').textContent = `${mo}, monthly average of the weekly counts, countries with at least one rig, largest first.`;
+          const w = (k) => data.counts?.[k]?.data?.[rc.month];
+          if (w('bh_world') != null) {
+            const L = document.querySelector('[data-rig-lede]'), b = (x) => Object.assign(document.createElement('b'), { textContent: x });
+            const ya = data.counts.bh_world.data[`${+rc.month.slice(0, 4) - 1}${rc.month.slice(4)}`];
+            L.replaceChildren(`In ${mo}, `, b(`${n0(w('bh_world'))} rigs`), ` were drilling worldwide${ya ? ` (${sg(w('bh_world') - ya)} on a year earlier)` : ''}: ${n0(w('bh_na'))} in North America (United States ${n0(w('bh_us'))}, Canada ${n0(w('bh_ca'))}) and ${n0(w('bh_intl'))} elsewhere, ${n0(w('bh_world_off'))} of them offshore. The Middle East is the largest international region with ${n0(w('bh_middle_east'))} rigs.`);
+          }
+        }
+      }
       // container freight futures come with the metals data (scripts/update_metals.py)
       Promise.all([fetch('../data/metals.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('../data/metals_curves.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null)])
         .then(([m, mc]) => {
