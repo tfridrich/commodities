@@ -70,6 +70,11 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .tip-grid .h { color: var(--ink-2); text-align: right; }
 .tip-grid .v { text-align: right; }
 .tip-grid.cols2 { grid-template-columns: auto auto; }
+.cmp-select { font: inherit; font-size: 13px; padding: 5px 8px; border: 0; background: transparent; color: var(--ink); max-width: 260px; }
+.cmp-years { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
+.cmp-label { font-size: 12px; color: var(--ink-2); margin-right: 4px; }
+.cmp-unit { font-size: 12px; color: var(--ink-2); margin-left: auto; }
+table tr.sel td:first-child { font-weight: 600; }
 .sw.band { height: 10px !important; opacity: .35; }
 .sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 .latest { display: grid; grid-template-columns: minmax(150px, 1.2fr) repeat(4, minmax(80px, 1fr)); border-top: 2px solid var(--ink); }
@@ -291,6 +296,17 @@ td.tot, th.tot { font-weight: 600; }
     <div class="table-wrap table-scroll" style="margin-top:14px"><table id="tb-dur-table"></table></div>
   </section>
 
+    <section class="full cmp" data-compare="tb">
+      <h2>Compare years</h2>
+      <p class="sub">TB spreads of one year against another, €/MW per day (one full cycle of a 1, 2, 3 or 4-hour battery), and the monthly earnings by storage size. Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
+    </section>
+
   <div class="two full">
     <section id="yearly">
       <h2>Yearly averages</h2>
@@ -356,6 +372,16 @@ td.tot, th.tot { font-weight: 600; }
         <div class="legend" id="da-hist-legend"></div>
       </div>
     </section>
+    <section class="full cmp" data-compare="da">
+      <h2>Compare years</h2>
+      <p class="sub">Day-ahead prices of one year against another: daily average, lowest and highest price, volatility and hours with negative prices. Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
+    </section>
   </div>
 
   <div class="panel" id="panel-bal" role="tabpanel" aria-labelledby="tab-bal" hidden>
@@ -383,6 +409,16 @@ td.tot, th.tot { font-weight: 600; }
       <p class="sub">Capacity in €/MW/h, energy in €/MWh, newest first.</p>
       <div class="table-wrap table-scroll"><table id="bal-monthly"></table></div>
     </section>
+    <section class="full cmp" data-compare="bal">
+      <h2>Compare years</h2>
+      <p class="sub">Balancing prices of one year against another: FCR and aFRR capacity (€/MW per hour) and aFRR energy (€/MWh). Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
+    </section>
     <ul class="notes">
       <li>FCR is paid for capacity only; it has no separate energy price.</li>
       <li>FCR and aFRR capacity are auctioned daily in six 4-hour blocks. For Germany the price of the four German control areas is used (they are normally identical; where they differ, the highest).</li>
@@ -405,6 +441,16 @@ td.tot, th.tot { font-weight: 600; }
       <h2>Generation and renewable share</h2>
       <p class="sub" id="gen-table-sub">TWh per period, newest first.</p>
       <div class="table-wrap table-scroll"><table id="gen-table"></table></div>
+    </section>
+    <section class="full cmp" data-compare="gen">
+      <h2>Compare years</h2>
+      <p class="sub">Monthly generation of one year against another, GWh, and the renewable share. Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
     </section>
     <ul class="notes">
       <li>Actual generation per production type as reported to the ENTSO-E Transparency Platform by the transmission system operators (Germany: the DE-LU bidding zone, which includes Luxembourg's small generation). It covers the public grid; part of industrial and rooftop self-generation and consumption is not included, so totals are below national statistics, and the most recent months are revised for about three months.</li>
@@ -442,6 +488,16 @@ td.tot, th.tot { font-weight: 600; }
       <h2>Annual market values</h2>
       <p class="sub">ct/kWh. Germany: the official Jahresmarktwerte (JW) where published; the running year is calculated so far.</p>
       <div class="table-wrap"><table id="mw-yearly"></table></div>
+    </section>
+    <section class="full cmp" data-compare="mw">
+      <h2>Compare years</h2>
+      <p class="sub">Monthly market values of one year against another, €/MWh (Germany: official values where published). Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
     </section>
     <ul class="notes">
       <li>Germany: the official monthly market values (Monatsmarktwerte "MW Solar", "MW Wind an Land", "MW Wind auf See") are published by the four transmission system operators on Netztransparenz.de by the tenth working day of the following month; they set the market premium under the EEG. The average spot price is "MW-EPEX". Since October 2025 they are calculated per quarter-hour. Months not yet published, the running month and all daily and weekly values are calculated here (marked "calc."): the ENTSO-E generation data used for this differ from the TSOs' own feed-in extrapolation, so the calculated German values are typically a few percent off the official ones.</li>
@@ -1549,6 +1605,187 @@ td.tot, th.tot { font-weight: 600; }
     });
   }
 
+  // ---------- compare years (one line per year, January to December) ----------
+  const cmpData = {};
+  const cmpLoad = (f) => (cmpData[f] ||= get(f));
+  const PRICE_MARKETS = [['DE_LU', 'Germany'], ['AT', 'Austria']];
+  const rowsFrom = (arr, i, scale = 1) => arr.filter((r) => r[i] != null).map((r) => ({ d: r[0], v: r[i] * scale }));
+  const COMPARE = {
+    da: [
+      { key: 'mean', label: 'Daily average (base)', unit: '€/MWh', file: 'da_stats.json', get: (d, z) => rowsFrom(d.markets[z]?.daily || [], 2) },
+      { key: 'max', label: 'Highest price of the day', unit: '€/MWh', file: 'da_stats.json', get: (d, z) => rowsFrom(d.markets[z]?.daily || [], 5) },
+      { key: 'min', label: 'Lowest price of the day', unit: '€/MWh', file: 'da_stats.json', get: (d, z) => rowsFrom(d.markets[z]?.daily || [], 4) },
+      { key: 'std', label: 'Volatility (standard deviation)', unit: '€/MWh', file: 'da_stats.json', get: (d, z) => rowsFrom(d.markets[z]?.daily || [], 6) },
+      { key: 'neg', label: 'Hours with negative prices', unit: 'hours', agg: 'sum', file: 'da_stats.json', get: (d, z) => rowsFrom(d.markets[z]?.daily || [], 7) },
+    ],
+    tb: [
+      ...[[1, 1], [2, 2], [3, 5], [4, 3]].map(([n, i]) => ({ key: 'tb' + n, label: `TB${n}`, unit: '€/MW per day', file: 'tb_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], i) })),
+      ...[1, 2, 4, 6, 8].map((n) => ({ key: 'dur' + n, label: `Earnings 1 MW / ${n} MWh (monthly)`, unit: '€/MW per month', freq: 'M', agg: 'sum', file: 'tb_durations.json',
+        get: (d, z) => Object.entries(d.markets?.[z] || {}).map(([m, r]) => ({ d: m + '-01', v: n * (r.top[n - 1] - r.bottom[n - 1]) })) })),
+    ],
+    bal: [
+      { key: 'fcr', label: 'FCR capacity', unit: '€/MW per hour', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 1) },
+      { key: 'up', label: 'aFRR capacity, up', unit: '€/MW per hour', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 2) },
+      { key: 'down', label: 'aFRR capacity, down', unit: '€/MW per hour', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 3) },
+      { key: 'eup', label: 'aFRR energy, up', unit: '€/MWh', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 4) },
+      { key: 'edown', label: 'aFRR energy, down', unit: '€/MWh', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 5) },
+    ],
+    gen: [
+      { key: 'share', label: 'Renewable share', unit: '%', freq: 'M', file: 'generation.json', get: (d, z) => genMonthly(d, z, 'share') },
+      { key: 'total', label: 'Total generation', unit: 'GWh', freq: 'M', agg: 'sum', file: 'generation.json', get: (d, z) => genMonthly(d, z, 'total') },
+      { key: 'ren', label: 'Renewable generation', unit: 'GWh', freq: 'M', agg: 'sum', file: 'generation.json', get: (d, z) => genMonthly(d, z, 'ren') },
+      ...GEN_CLASSES.filter((c) => ['solar', 'wind_on', 'wind_off', 'hydro', 'biomass', 'lignite', 'coal', 'gas'].includes(c.key))
+        .map((c) => ({ key: c.key, label: c.label, unit: 'GWh', freq: 'M', agg: 'sum', file: 'generation.json', get: (d, z) => genMonthly(d, z, c.key) })),
+    ],
+    mw: ['solar', 'wind_on', 'wind_off', 'hydro', 'base'].map((k) => ({ key: k, label: { solar: 'Solar', wind_on: 'Wind onshore', wind_off: 'Wind offshore', hydro: 'Hydro (run-of-river)', base: 'Average price (base)' }[k],
+      unit: '€/MWh', freq: 'M', file: 'marktwerte.json', get: (d, z) => {
+        const calc = d.calc?.[z]?.monthly || {}, off = z === 'DE_LU' ? d.official?.DE_LU?.months || {} : {};
+        return [...new Set([...Object.keys(calc), ...Object.keys(off)])].sort().map((m) => ({ d: m + '-01', v: off[m]?.[k] ?? calc[m]?.[k] ?? null })).filter((r) => r.v != null);
+      } })),
+  };
+  function genMonthly(d, z, what) {
+    const g = d.markets?.[z]; if (!g) return [];
+    return Object.entries(g.monthly || {}).filter(([, a]) => a.at(-1) >= 26).map(([m, a]) => {
+      const cls = Object.fromEntries(GEN_CLASSES.map((c) => [c.key, d3.sum(c.psr, (p) => { const i = g.types.indexOf(p); return i < 0 ? 0 : a[i] || 0; })]));
+      const tot = d3.sum(GEN_CLASSES.filter((c) => c.ren !== null), (c) => cls[c.key]), ren = d3.sum(GEN_CLASSES.filter((c) => c.ren), (c) => cls[c.key]);
+      return { d: m + '-01', v: what === 'share' ? (tot ? ren / tot * 100 : null) : what === 'total' ? tot : what === 'ren' ? ren : cls[what] };
+    }).filter((r) => r.v != null && (what !== 'share' || r.v > 0));
+  }
+  const cmpDraws = {};
+  function setupCompare(sec) {
+    const metrics = COMPARE[sec.dataset.compare];
+    const st = { zone: 'DE_LU', metric: metrics[0].key, gran: metrics[0].freq === 'M' ? 'monthly' : 'weekly', years: null, rows: [] };
+    const q = (x) => sec.querySelector(x);
+    const ctr = q('[data-cmp-controls]');
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Series');
+    sel.className = 'cmp-select';
+    for (const m of metrics) sel.append(Object.assign(document.createElement('option'), { value: m.key, textContent: m.label }));
+    const selWrap = document.createElement('div'); selWrap.className = 'seg'; selWrap.append(sel);
+    const granSlot = document.createElement('span'), yearSlot = document.createElement('div'); yearSlot.className = 'cmp-years';
+    ctr.append(seg('Market', PRICE_MARKETS, st.zone, (v) => { st.zone = v; load(); }), selWrap, granSlot);
+    q('[data-cmp-controls]').after(yearSlot);
+    sel.addEventListener('change', () => { st.metric = sel.value; const m = cur(); if (m.freq === 'M') st.gran = 'monthly'; else if (st.gran === 'monthly' && !m.agg) st.gran = 'weekly'; load(); });
+    const cur = () => metrics.find((m) => m.key === st.metric);
+    function grans() {
+      const m = cur();
+      granSlot.replaceChildren(m.freq === 'M' ? '' : seg('Resolution', [['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']], st.gran, (v) => { st.gran = v; draw(); }));
+    }
+    function yearsUi(avail) {
+      if (!st.years || !st.years.some((y) => avail.includes(y))) st.years = avail.slice(-3);
+      const cs = colorsFor(avail);
+      yearSlot.replaceChildren(Object.assign(document.createElement('span'), { className: 'cmp-label', textContent: 'Years' }), ...avail.map((y) => {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'toggle'; bt.setAttribute('aria-pressed', String(st.years.includes(y)));
+        const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cs[y];
+        bt.append(sw, y);
+        bt.addEventListener('click', () => { st.years = st.years.includes(y) ? st.years.filter((x) => x !== y) : [...st.years, y].sort(); yearsUi(avail); draw(); });
+        return bt;
+      }));
+    }
+    function colorsFor(avail) {
+      // newest year darkest and strongest; older years lighter
+      const pal = ['--tb1', '--tb2', '--tb4', '--tb3', '--tb6'];
+      const out = {}; avail.slice().reverse().forEach((y, i) => { out[y] = i < pal.length ? css(pal[i]) : d3.interpolateGreys(0.35 + 0.08 * (i % 5)); });
+      return out;
+    }
+    async function load() {
+      grans();
+      sel.value = st.metric;
+      const m = cur();
+      try { const d = await cmpLoad(m.file); st.rows = m.get(d, st.zone).filter((r) => r.v != null && Number.isFinite(r.v)); }
+      catch (e) { st.rows = []; q('[data-cmp-chart]').textContent = `Not available yet (${e.message}).`; return; }
+      draw();
+    }
+    // x position in a reference leap year, so that every day of every year has a place
+    const ref = (d) => toDate('2000' + d.slice(4));
+    function series() {
+      const m = cur(), agg = m.agg === 'sum' ? d3.sum : d3.mean;
+      const byYear = d3.group(st.rows, (r) => r.d.slice(0, 4));
+      const out = {};
+      for (const [y, rs] of byYear) {
+        let pts;
+        if (st.gran === 'daily' || m.freq === 'M') pts = rs.map((r) => ({ x: m.freq === 'M' ? toDate('2000' + r.d.slice(4, 8) + '15') : ref(r.d), v: r.v, d: r.d }));
+        else if (st.gran === 'weekly') {
+          pts = [...d3.group(rs, (r) => Math.min(51, Math.floor(d3.utcDay.count(d3.utcYear(toDate(r.d)), toDate(r.d)) / 7)))].map(([w, g]) =>
+            ({ x: new Date(Date.UTC(2000, 0, 1 + w * 7 + 3)), v: agg(g, (r) => r.v), d: g[0].d, n: g.length }));
+        } else {
+          pts = [...d3.group(rs, (r) => r.d.slice(5, 7))].map(([mm, g]) => ({ x: toDate(`2000-${mm}-15`), v: agg(g, (r) => r.v), d: g[0].d, n: g.length }));
+        }
+        out[y] = pts.sort((a, b2) => a.x - b2.x);
+      }
+      return out;
+    }
+    function table(byYear) {
+      const m = cur(), t = q('[data-cmp-table]'); t.replaceChildren();
+      const years = Object.keys(byYear).sort();
+      if (!years.length) return;
+      const last = st.rows.at(-1)?.d, lastMD = last ? last.slice(5) : '12-31';
+      const f = d3.format(m.unit === '%' || m.unit === 'hours' ? ',.1f' : Math.abs(d3.mean(st.rows, (r) => r.v)) < 20 ? ',.2f' : ',.0f');
+      const agg = m.agg === 'sum' ? d3.sum : d3.mean, lbl = m.agg === 'sum' ? 'Total' : 'Average';
+      const head = ['Year', `${lbl} ${m.freq === 'M' ? 'Jan–' + d3.utcFormat('%b')(toDate(last)) : 'Jan 1 – ' + d3.utcFormat('%-d %b')(toDate(last))}`, `${lbl}, full year`, 'Lowest', 'Highest', 'Data until'];
+      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const y of years.slice().reverse()) {
+        const rs = st.rows.filter((r) => r.d.startsWith(y)), same = rs.filter((r) => r.d.slice(5) <= lastMD);
+        const tr = tb.insertRow();
+        if (st.years.includes(y)) tr.className = 'sel';
+        [y, same.length ? f(agg(same, (r) => r.v)) : '—', f(agg(rs, (r) => r.v)), f(d3.min(rs, (r) => r.v)), f(d3.max(rs, (r) => r.v)), m.freq === 'M' ? monthLabel(rs.at(-1).d.slice(0, 7)) : dayFmt(toDate(rs.at(-1).d))].forEach((v) => { tr.insertCell().textContent = v; });
+      }
+    }
+    function draw() {
+      const el = q('[data-cmp-chart]');
+      if (sec.closest('.panel').hidden) return;
+      const m = cur(), byYear = series(), avail = Object.keys(byYear).sort();
+      yearsUi(avail); table(byYear);
+      el.replaceChildren();
+      const ys = st.years.filter((y) => byYear[y]);
+      if (!ys.length) { el.textContent = avail.length ? 'Pick at least one year.' : 'No data yet.'; q('[data-cmp-legend]').replaceChildren(); return; }
+      const cs = colorsFor(avail), newest = avail.at(-1);
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 270 : 340, ml = 52, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `${m.label} by year`);
+      const x = d3.scaleUtc().domain([toDate('2000-01-01'), toDate('2000-12-31')]).range([ml + 4, W - 10]);
+      const vals = ys.flatMap((y) => byYear[y].map((p) => p.v));
+      const lo = d3.min(vals), hi = d3.max(vals);
+      const y = d3.scaleLinear().domain([Math.min(0, lo), hi > lo ? hi : lo + 1]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(d3.format('~s')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(d3.utcMonth.every(W < 560 ? 2 : 1)).tickFormat(d3.utcFormat('%b')).tickSizeOuter(0));
+      if (lo < 0) svg.append('line').attr('x1', ml).attr('x2', W - 10).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2')).attr('stroke-opacity', 0.5);
+      const dots = st.gran === 'monthly' || m.freq === 'M';
+      for (const yr of ys.slice().sort((a, b2) => (a === newest) - (b2 === newest))) {
+        const pts = byYear[yr];
+        svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', cs[yr]).attr('stroke-width', yr === newest ? 2.4 : st.gran === 'daily' ? 1.1 : 1.6)
+          .attr('stroke-opacity', st.gran === 'daily' && yr !== newest ? 0.85 : 1).attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.v)));
+        if (dots) svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', 2.6).attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.v)).attr('fill', cs[yr]);
+      }
+      q('[data-cmp-legend]').replaceChildren(...ys.map((yr) => { const sp = document.createElement('span'); sp.className = 'toggle'; sp.style.cursor = 'default'; const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cs[yr]; sp.append(sw, yr); return sp; }),
+        Object.assign(document.createElement('span'), { className: 'cmp-unit', textContent: `${m.unit}${m.freq === 'M' ? (m.agg === 'sum' ? ' per month' : ', monthly') : st.gran === 'daily' ? ', daily' : st.gran === 'weekly' ? (m.agg === 'sum' ? ' per week' : ', weekly average') : (m.agg === 'sum' ? ' per month' : ', monthly average')}` }));
+      // hover
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const xsAll = [...new Set(ys.flatMap((yr) => byYear[yr].map((p) => +p.x)))].sort((a, b2) => a - b2);
+      const maps = Object.fromEntries(ys.map((yr) => [yr, new Map(byYear[yr].map((p) => [+p.x, p]))]));
+      const f = d3.format(Math.abs(d3.mean(vals)) < 20 ? ',.2f' : ',.0f');
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const tx = xsAll[Math.max(0, Math.min(xsAll.length - 1, d3.bisectCenter(xsAll, +x.invert(mx))))];
+        guide.attr('x1', x(tx)).attr('x2', x(tx)).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date';
+        hd.textContent = `${dots ? d3.utcFormat('%B')(new Date(tx)) : st.gran === 'weekly' ? 'Week of ' + d3.utcFormat('%-d %b')(new Date(tx - 3 * 86400000)) : d3.utcFormat('%-d %B')(new Date(tx))} · ${m.unit}`;
+        tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        for (const yr of ys.slice().reverse()) { const p = maps[yr].get(tx); if (!p) continue; const a = document.createElement('div'); a.textContent = yr; a.style.color = cs[yr]; const v = document.createElement('div'); v.className = 'v'; v.textContent = f(p.v); g.append(a, v); }
+        tip.append(g); tip.hidden = false;
+        const px = x(tx), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    }
+    let loaded = false;
+    return () => { if (sec.closest('.panel').hidden) return; if (!loaded) { loaded = true; load(); } else draw(); };
+  }
+  for (const sec of document.querySelectorAll('[data-compare]')) cmpDraws[sec.dataset.compare] = setupCompare(sec);
+
   // ---------- battery earnings by storage size (one cycle a day) ----------
   let drawDur;
   function setupDur(d) {
@@ -1732,6 +1969,7 @@ td.tot, th.tot { font-weight: 600; }
   }
 
   function redraw(key) {
+    cmpDraws[key] && cmpDraws[key]();
     if (key === 'da') { drawRecent && drawRecent(); drawDA && drawDA(); drawPeriod && drawPeriod(); }
     if (key === 'tb') { window.tbDrawChart && window.tbDrawChart(); drawLadder && drawLadder(); drawDur && drawDur(); }
     if (key === 'bal') { drawCap && drawCap(); drawEn && drawEn(); }
