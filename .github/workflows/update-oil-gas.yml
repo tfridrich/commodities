@@ -64,12 +64,21 @@ jobs:
             python scripts/update_gas_storage.py
           fi
 
+      - name: Fetch pump prices (EU Weekly Oil Bulletin)
+        continue-on-error: true    # weekly data; never hold back the price update
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install --quiet openpyxl
+          python scripts/update_oil_bulletin.py
+
       - name: Save updated data to the repository
         run: |
           git config user.name "tb-spread-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/oil_gas.json docs/data/oil_gas_curves.json
           git add docs/data/gas_storage.json 2>/dev/null || true
+          git add docs/data/oil_bulletin.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new data."
           else
