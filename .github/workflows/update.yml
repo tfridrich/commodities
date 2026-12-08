@@ -76,6 +76,14 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python scripts/update_imbalance.py
 
+      - name: Residual load (load minus wind and solar, Germany, Austria)
+        if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        continue-on-error: true    # never hold back the price update
+        env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/update_residual_load.py
+
       - name: Battery earnings by storage size (TB1 to TB8, one cycle a day)
         if: github.event_name != 'push' && env.HAS_KEY == 'true'
         continue-on-error: true
