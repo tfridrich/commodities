@@ -68,7 +68,9 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}   # US rig counts (Baker Hughes via EIA)
           PYTHONUNBUFFERED: "1"
-        run: python scripts/update_economics.py
+        run: |
+          pip install --quiet openpyxl   # reads the Baker Hughes rig count file
+          python scripts/update_economics.py
 
       - name: Save updated data to the repository
         run: |
