@@ -127,6 +127,7 @@ footer a { color: inherit; }
       <button type="button" role="tab" id="tab-oil" aria-controls="panel-oil" aria-selected="true">Crude oil</button>
       <button type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="false" tabindex="-1">Natural gas</button>
       <button type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1">Diesel, gasoline, jet fuel</button>
+      <button type="button" role="tab" id="tab-pump" aria-controls="panel-pump" aria-selected="false" tabindex="-1">Pump prices DE/AT</button>
       <button type="button" role="tab" id="tab-coal" aria-controls="panel-coal" aria-selected="false" tabindex="-1">Coal</button>
       <button type="button" role="tab" id="tab-storage" aria-controls="panel-storage" aria-selected="false" tabindex="-1">Gas storage</button>
       <button type="button" role="tab" id="tab-curves" aria-controls="panel-curves" aria-selected="false" tabindex="-1">Forward curves</button>
@@ -136,6 +137,24 @@ footer a { color: inherit; }
   <div class="panel" id="panel-oil" role="tabpanel" aria-labelledby="tab-oil" data-group="oil"></div>
   <div class="panel" id="panel-gas" role="tabpanel" aria-labelledby="tab-gas" data-group="gas" hidden></div>
   <div class="panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products" data-group="products" hidden></div>
+  <div class="panel" id="panel-pump" role="tabpanel" aria-labelledby="tab-pump" hidden>
+    <p class="lede" data-lede>Loading the pump prices…</p>
+    <div class="hero">
+      <div class="controls" data-controls></div>
+      <div class="chart" data-chart></div>
+      <div class="legend" data-legend></div>
+    </div>
+    <section>
+      <h2>Latest week</h2>
+      <p class="sub" data-latest-sub></p>
+      <div class="table-wrap"><table data-latest></table></div>
+    </section>
+    <section class="full">
+      <h2>Yearly averages</h2>
+      <p class="sub" data-yearly-sub></p>
+      <div class="table-wrap table-scroll"><table data-yearly></table></div>
+    </section>
+  </div>
   <div class="panel" id="panel-coal" role="tabpanel" aria-labelledby="tab-coal" data-group="coal" hidden></div>
   <div class="panel" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
     <p class="lede" data-lede>Loading the gas storage levels…</p>
@@ -211,6 +230,7 @@ footer a { color: inherit; }
     <li>No forward curve is shown for TTF and NBP: the exchanges that host them (ICE Endex, EEX) license their settlement prices and do not allow automated republication.</li>
     <li>Spot prices marked "EIA" are the US Energy Information Administration's daily spot assessments. They appear once a week, a few days after the trading day.</li>
     <li>Diesel, gasoline and jet fuel: daily wholesale (spot) prices of the US markets in New York Harbor and on the Gulf Coast, as published by the US Energy Information Administration (EIA, from Refinitiv), before taxes and before retail margins. The European benchmarks (ICE Gasoil futures, Argus and Platts assessments for Northwest Europe, Rotterdam) are licensed. US and European wholesale prices move closely together, as the products are traded across the Atlantic. 1 barrel = 42 US gallons = 159 litres; in "€/l" the price is per litre before taxes, which is far below the pump price (in Germany taxes, levies and VAT make up roughly half of it).</li>
+    <li>Pump prices Germany and Austria: the European Commission's <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">Weekly Oil Bulletin</a>. Each member state reports the average consumer prices of the Monday of each week, incl. and excl. taxes; the bulletin appears one or two days later. Euro-super 95 and diesel are the average pump prices; heating oil (Heizöl extra leicht) is the price for household deliveries (in Germany for orders of a few thousand litres). Taxes incl. VAT, excise duty (Energiesteuer in Germany, Mineralölsteuer in Austria), the national CO₂ price (Germany since 2021, Austria since October 2022) and smaller levies. The EU average is weighted by consumption. Data since 2005.</li>
     <li>Coal comes in two kinds. Thermal (steam) coal is burnt in power plants; metallurgical (coking) coal is baked into coke, which reduces iron ore to iron in blast furnaces. The daily European and international thermal coal benchmarks (API2 Rotterdam, API4 Richards Bay, Newcastle globalCOAL) and the seaborne coking coal assessments (Australian premium hard coking coal) are licensed by Argus, McCloskey and Platts, and the Chinese thermal coal futures on the Zhengzhou exchange are no longer actively traded, so thermal coal is shown as the IMF's monthly average of the Australian (Newcastle, 6,000 kcal/kg FOB) export price, drawn as a flat step for each month and published one to two months later.</li>
     <li>Coking coal and coke are the daily settlement prices of the Dalian Commodity Exchange (DCE) main contracts, for delivery in China and incl. 13% VAT; use "excl. VAT" to compare them with the export price. About 1.3–1.4 t of coking coal makes 1 t of coke. Their forward curves are on the Forward curves tab.</li>
     <li>Gas storage: gas in storage and the filling level (gas in storage as a share of the working gas volume, the storage capacity in use) of all underground storage sites, for each gas day (06:00 to 06:00 CET), from GIE AGSI+. They appear at 18:00 CET the following day and are sometimes corrected later. The EU total includes all reporting EU member states. Austria's storage sites hold roughly as much gas as Austria uses in a year and some of them are connected only to the German grid, so Austrian levels partly reflect German and other customers. EU law sets a filling target for the start of each winter; the German and Austrian rules set their own interim targets.</li>
@@ -219,7 +239,7 @@ footer a { color: inherit; }
 
   <footer>
     <p id="updated"></p>
-    <p class="full">Futures prices via Yahoo Finance; when Yahoo is unavailable, WTI and Henry Hub front-month settlements come from the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a>, which also provides the spot prices. Monthly Asian LNG and Australian thermal coal prices from the <a href="https://data.imf.org/">IMF Primary Commodity Prices</a> via FRED (<a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">LNG</a>, <a href="https://fred.stlouisfed.org/series/PCOALAUUSDM">coal</a>). Dalian coking coal and coke futures via Sina Finance. Gas storage data: GIE AGSI+ (<a href="https://agsi.gie.eu/">Gas Infrastructure Europe, Aggregated Gas Storage Inventory</a>). Exchange rates from the <a href="https://data.ecb.europa.eu/">European Central Bank</a>. For information only, no warranty.</p>
+    <p class="full">Futures prices via Yahoo Finance; when Yahoo is unavailable, WTI and Henry Hub front-month settlements come from the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a>, which also provides the spot prices. Monthly Asian LNG and Australian thermal coal prices from the <a href="https://data.imf.org/">IMF Primary Commodity Prices</a> via FRED (<a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">LNG</a>, <a href="https://fred.stlouisfed.org/series/PCOALAUUSDM">coal</a>). Dalian coking coal and coke futures via Sina Finance. Pump prices: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">EU Weekly Oil Bulletin</a> (European Commission, DG ENER). Gas storage data: GIE AGSI+ (<a href="https://agsi.gie.eu/">Gas Infrastructure Europe, Aggregated Gas Storage Inventory</a>). Exchange rates from the <a href="https://data.ecb.europa.eu/">European Central Bank</a>. For information only, no warranty.</p>
   </footer>
 </div>
 
@@ -926,6 +946,168 @@ footer a { color: inherit; }
     return draw;
   }
 
+  // ---------- pump prices (EU Weekly Oil Bulletin) ----------
+  function setupPump(panel, ob) {
+    const q = (sel) => panel.querySelector(sel);
+    const days = ob.dates || [];
+    const CTRS = ['DE', 'AT', 'EU'].filter((c) => ob.countries?.[c]);
+    const PRODS = Object.keys(ob.products || {});
+    if (!days.length || !CTRS.length) { q('[data-lede]').textContent = 'No pump price data yet - they appear after the next update.'; return () => {}; }
+    const C = ob.countries, last = days.length - 1;
+    const COL = { DE: '--s1', AT: '--s2', EU: '--ink-2' };
+    const L = (v) => (v == null ? null : v / 1000); // EUR/1000 l -> EUR/l
+    const vatRate = (c, d, p) => { // VAT rate in % valid on day d for product p (index in the VAT table)
+      const t = C[c].vat; if (!t) return null;
+      let r = null; const j = 1 + PRODS.indexOf(p);
+      for (const row of t) { if (row[0] <= d) r = row[j] ?? r; else break; }
+      return r;
+    };
+    // split of the price incl. taxes into net price, duties & levies and VAT (EUR/l)
+    const split = (c, p, i) => {
+      const w = L(C[c][p].with[i]), n = L(C[c][p].wo[i]);
+      if (w == null || n == null) return null;
+      const r = vatRate(c, days[i], p);
+      const vat = r == null ? null : w * r / (100 + r);
+      const duty = vat == null ? null : Math.max(0, w - n - vat);
+      return { w, n, tax: w - n, vat, duty, share: (w - n) / w };
+    };
+    const back = (i, nDays) => { const t = iso(new Date(toDate(days[i]).getTime() - nDays * 86400000)); let j = d3.bisectRight(days, t) - 1; return j >= 0 ? j : null; };
+    const lastIdx = (c, p) => { for (let i = last; i >= 0; i--) if (C[c][p].with[i] != null) return i; return null; };
+    const st = { prod: 'diesel', view: 'with', ctr: 'DE', range: '1826' };
+    const eur = (v, d = 3) => (v == null ? '—' : fmt(v, d));
+    const pct = (v) => (v == null ? '—' : fmt(v * 100, 0) + '%');
+    const sign = (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + fmt(Math.abs(v), 3));
+
+    // lede
+    {
+      const el = q('[data-lede]'); el.replaceChildren();
+      const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
+      el.append(`Pump prices in the week of ${dayFmt(toDate(days[last]))}: `);
+      ['DE', 'AT'].filter((c) => C[c]).forEach((c, k) => {
+        const e = split(c, 'euro95', last), dsl = split(c, 'diesel', last);
+        el.append(k ? '; ' : '', `${C[c].name} Euro-super 95 `, b(`€${eur(e?.w, 2)}/l`), ', diesel ', b(`€${eur(dsl?.w, 2)}/l`),
+          ` (taxes ${pct(e?.share)} and ${pct(dsl?.share)} of the price)`);
+      });
+      el.append('.');
+    }
+
+    // controls
+    const ctrSeg = seg('Country', CTRS.map((c) => [c, c === 'EU' ? 'EU' : C[c].name]), st.ctr, (v) => { st.ctr = v; draw(); });
+    q('[data-controls]').append(
+      seg('Product', PRODS.map((p) => [p, ob.products[p]]), st.prod, (v) => { st.prod = v; draw(); yearly(); }),
+      seg('View', [['with', 'Incl. taxes'], ['wo', 'Excl. taxes'], ['share', 'Tax share'], ['split', 'Price build-up']], st.view, (v) => { st.view = v; ctrSeg.hidden = v !== 'split'; draw(); }),
+      ctrSeg,
+      seg('Time range', [['365', '1 year'], ['1095', '3 years'], ['1826', '5 years'], ['3652', '10 years'], ['all', 'All']], st.range, (v) => { st.range = v; draw(); }));
+    ctrSeg.hidden = true;
+
+    const el = q('[data-chart]'), lg = q('[data-legend]');
+    function legendItems(items) {
+      lg.replaceChildren(...items.map((it) => {
+        const sp = document.createElement('span'); sp.className = 'toggle'; sp.style.cursor = 'default';
+        const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = css(it.color);
+        if (it.area) { sw.style.height = '10px'; sw.style.opacity = 0.75; }
+        sp.append(sw, it.label); return sp;
+      }));
+    }
+    function draw() {
+      if (panel.hidden) return;
+      el.replaceChildren();
+      const p = st.prod;
+      const i0 = st.range === 'all' ? 0 : (back(last, Number(st.range)) ?? 0);
+      const idx = d3.range(i0, last + 1);
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 270 : 340, ml = 50, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img');
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const x = d3.scaleUtc().domain([toDate(days[i0]), toDate(days[last])]).range([ml + 4, W - 10]);
+      let y, rowsAt, unit;
+      if (st.view === 'split') {
+        const c = st.ctr, hasVat = !!C[c].vat;
+        const parts = hasVat ? [['n', 'Price excl. taxes', '--s1'], ['duty', 'Excise duty, CO₂ price and other levies', '--s2'], ['vat', 'VAT', '--s4']]
+          : [['n', 'Price excl. taxes', '--s1'], ['tax', 'Taxes and levies', '--s2']];
+        const rows = idx.map((i) => ({ i, s: split(c, p, i) })).filter((r) => r.s && (!hasVat || r.s.vat != null));
+        const stack = d3.stack().keys(parts.map((x) => x[0])).value((r, k) => r.s[k] ?? 0)(rows);
+        unit = '€/l';
+        y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.s.w) * 1.05]).nice().range([H - mb, 8]);
+        stack.forEach((layer, k) => svg.append('path').datum(layer).attr('fill', css(parts[k][2])).attr('fill-opacity', 0.75)
+          .attr('d', d3.area().x((d) => x(toDate(days[d.data.i]))).y0((d) => y(d[0])).y1((d) => y(d[1]))));
+        legendItems(parts.slice().reverse().map(([, label, color]) => ({ label, color, area: true })));
+        svg.attr('aria-label', `${ob.products[p]} price build-up, ${C[c].name}`);
+        const byI = new Map(rows.map((r) => [r.i, r.s]));
+        rowsAt = (i) => { const s = byI.get(i); if (!s) return []; return [...parts.slice().reverse().map(([k, label]) => [label, eur(s[k])]), ['Price incl. taxes', eur(s.w)], ['Tax share', pct(s.share)]]; };
+      } else {
+        const val = (c, i) => { const s = split(c, p, i); if (!s) return st.view === 'with' ? L(C[c][p].with[i]) : st.view === 'wo' ? L(C[c][p].wo[i]) : null; return st.view === 'with' ? s.w : st.view === 'wo' ? s.n : s.share * 100; };
+        unit = st.view === 'share' ? '% of the price incl. taxes' : '€/l';
+        const lines = CTRS.map((c) => ({ c, rows: idx.map((i) => ({ i, v: val(c, i) })).filter((r) => r.v != null) }));
+        const vals = lines.flatMap((l) => l.rows.map((r) => r.v));
+        y = d3.scaleLinear().domain(st.view === 'share' ? [0, Math.max(80, d3.max(vals))] : [0, d3.max(vals) * 1.05]).nice().range([H - mb, 8]);
+        for (const l of lines.slice().reverse()) svg.append('path').datum(l.rows).attr('fill', 'none').attr('stroke', css(COL[l.c]))
+          .attr('stroke-width', l.c === 'EU' ? 1.3 : 2).attr('stroke-dasharray', l.c === 'EU' ? '4 3' : null)
+          .attr('d', d3.line().x((r) => x(toDate(days[r.i]))).y((r) => y(r.v)));
+        legendItems(lines.map((l) => ({ label: C[l.c].name, color: COL[l.c] })));
+        svg.attr('aria-label', `${ob.products[p]}, ${unit}, Germany, Austria and EU average`);
+        const maps = lines.map((l) => new Map(l.rows.map((r) => [r.i, r.v])));
+        rowsAt = (i) => lines.map((l, k) => [C[l.c].name, maps[k].has(i) ? (st.view === 'share' ? fmt(maps[k].get(i), 1) + '%' : eur(maps[k].get(i))) : '—']);
+      }
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(st.view === 'share' ? d3.format('.0f') : d3.format('.2f')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid'))).lower();
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickSizeOuter(0));
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const xs = idx.map((i) => toDate(days[i]).getTime());
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const k = Math.max(0, Math.min(xs.length - 1, d3.bisectCenter(xs, x.invert(mx).getTime()))), i = idx[k];
+        guide.attr('x1', x(xs[k])).attr('x2', x(xs[k])).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = `Week of ${dayFmt(toDate(days[i]))} · ${ob.products[p]} · ${unit}`; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid';
+        for (const [a, v] of rowsAt(i)) { const d1 = document.createElement('div'); d1.textContent = a; const d2 = document.createElement('div'); d2.className = 'v'; d2.textContent = v; g.append(d1, d2); }
+        tip.append(g); tip.hidden = false;
+        const px = x(xs[k]), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    }
+
+    // latest table
+    {
+      const t = q('[data-latest]'); t.replaceChildren();
+      const head = ['', 'Incl. taxes', 'Excl. taxes', 'Taxes', 'of which VAT', 'Duties & levies', 'Tax share', '1 week', '1 year'];
+      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const c of CTRS) for (const p of PRODS) {
+        const i = lastIdx(c, p); if (i == null) continue;
+        const s = split(c, p, i), w1 = back(i, 7), y1 = back(i, 364);
+        const ch = (j) => (j == null || C[c][p].with[j] == null ? '—' : sign(s.w - L(C[c][p].with[j])));
+        const tr = tb.insertRow();
+        const td = tr.insertCell(); td.className = 'mkt'; td.textContent = `${C[c].name} · ${ob.products[p]}`;
+        [eur(s?.w), eur(s?.n), eur(s?.tax), eur(s?.vat), eur(s?.duty), pct(s?.share), ch(w1), ch(y1)].forEach((v) => { tr.insertCell().textContent = v; });
+      }
+      q('[data-latest-sub]').textContent = `€ per litre, week of ${dayFmt(toDate(days[last]))}. VAT is worked out from the VAT rate in force (Germany ${vatRate('DE', days[last], 'diesel') ?? '—'}%, Austria ${vatRate('AT', days[last], 'diesel') ?? '—'}%); duties & levies are the rest of the taxes: excise duty (Energiesteuer / Mineralölsteuer), the CO₂ price and smaller levies. "1 week" and "1 year": change of the price incl. taxes.`;
+    }
+    // yearly averages for the selected product
+    function yearly() {
+      const t = q('[data-yearly]'); t.replaceChildren();
+      const p = st.prod;
+      const tr0 = t.createTHead().insertRow();
+      ['Year', ...CTRS.flatMap((c) => [`${c} incl.`, `${c} excl.`, `${c} tax share`])].forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      const years = [...new Set(days.map((d) => d.slice(0, 4)))].reverse();
+      for (const yr of years) {
+        const ii = days.map((d, i) => (d.startsWith(yr) ? i : -1)).filter((i) => i >= 0);
+        const cells = CTRS.flatMap((c) => {
+          const ss = ii.map((i) => split(c, p, i)).filter(Boolean);
+          if (!ss.length) return ['—', '—', '—'];
+          const w = d3.mean(ss, (s) => s.w), n = d3.mean(ss, (s) => s.n);
+          return [eur(w), eur(n), pct((w - n) / w)];
+        });
+        const tr = tb.insertRow(); [yr + (yr === days[last].slice(0, 4) ? ' (to date)' : ''), ...cells].forEach((v) => { tr.insertCell().textContent = v; });
+      }
+      q('[data-yearly-sub]').textContent = `${ob.products[p]}, € per litre, average of the weekly prices (change the product above the chart).`;
+    }
+    yearly();
+    return draw;
+  }
+
   // ---------- tabs and loading ----------
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const draws = {};
@@ -961,6 +1143,9 @@ footer a { color: inherit; }
       const fxRate = makeFx(data.fx);
       for (const p of document.querySelectorAll('.panel[data-group]')) draws[p.dataset.group] = setupPanel(p, data, fxRate);
       draws.curves = setupCurves(document.getElementById('panel-curves'), curves, fxRate, data);
+      getJson('../data/oil_bulletin.json')
+        .then((ob) => { draws.pump = setupPump(document.getElementById('panel-pump'), ob); draws.pump(); })
+        .catch(() => { document.querySelector('#panel-pump [data-lede]').textContent = 'No pump price data yet - they appear after the next weekly update.'; });
       getJson('../data/gas_storage.json')
         .then((gs) => { draws.storage = setupStorage(document.getElementById('panel-storage'), gs); draws.storage(); })
         .catch(() => { document.querySelector('#panel-storage [data-lede]').textContent = 'No gas storage data yet - they appear after the first update with a GIE API key.'; });
