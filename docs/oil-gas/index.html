@@ -126,6 +126,7 @@ footer a { color: inherit; }
     <nav class="tabs" role="tablist" aria-label="Commodities">
       <button type="button" role="tab" id="tab-oil" aria-controls="panel-oil" aria-selected="true">Crude oil</button>
       <button type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="false" tabindex="-1">Natural gas</button>
+      <button type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1">Diesel, gasoline, jet fuel</button>
       <button type="button" role="tab" id="tab-coal" aria-controls="panel-coal" aria-selected="false" tabindex="-1">Coal</button>
       <button type="button" role="tab" id="tab-storage" aria-controls="panel-storage" aria-selected="false" tabindex="-1">Gas storage</button>
       <button type="button" role="tab" id="tab-curves" aria-controls="panel-curves" aria-selected="false" tabindex="-1">Forward curves</button>
@@ -134,6 +135,7 @@ footer a { color: inherit; }
 
   <div class="panel" id="panel-oil" role="tabpanel" aria-labelledby="tab-oil" data-group="oil"></div>
   <div class="panel" id="panel-gas" role="tabpanel" aria-labelledby="tab-gas" data-group="gas" hidden></div>
+  <div class="panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products" data-group="products" hidden></div>
   <div class="panel" id="panel-coal" role="tabpanel" aria-labelledby="tab-coal" data-group="coal" hidden></div>
   <div class="panel" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
     <p class="lede" data-lede>Loading the gas storage levels…</p>
@@ -208,6 +210,7 @@ footer a { color: inherit; }
     <li>Forward curves are the daily settlement prices of each NYMEX contract month (DCE for coking coal and coke). Yahoo Finance lists only some of the later months (Brent in particular), and contracts that have expired drop out, so older curves start later. Gaps in a curve are bridged with a straight line; strips are shown only when every month in them has a price. The dotted history line is the monthly average of the front-month price from the Crude oil and Natural gas tabs; the flat bars are the actual yearly averages for past years and the Cal strips for the years ahead.</li>
     <li>No forward curve is shown for TTF and NBP: the exchanges that host them (ICE Endex, EEX) license their settlement prices and do not allow automated republication.</li>
     <li>Spot prices marked "EIA" are the US Energy Information Administration's daily spot assessments. They appear once a week, a few days after the trading day.</li>
+    <li>Diesel, gasoline and jet fuel: daily wholesale (spot) prices of the US markets in New York Harbor and on the Gulf Coast, as published by the US Energy Information Administration (EIA, from Refinitiv), before taxes and before retail margins. The European benchmarks (ICE Gasoil futures, Argus and Platts assessments for Northwest Europe, Rotterdam) are licensed. US and European wholesale prices move closely together, as the products are traded across the Atlantic. 1 barrel = 42 US gallons = 159 litres; in "€/l" the price is per litre before taxes, which is far below the pump price (in Germany taxes, levies and VAT make up roughly half of it).</li>
     <li>Coal comes in two kinds. Thermal (steam) coal is burnt in power plants; metallurgical (coking) coal is baked into coke, which reduces iron ore to iron in blast furnaces. The daily European and international thermal coal benchmarks (API2 Rotterdam, API4 Richards Bay, Newcastle globalCOAL) and the seaborne coking coal assessments (Australian premium hard coking coal) are licensed by Argus, McCloskey and Platts, and the Chinese thermal coal futures on the Zhengzhou exchange are no longer actively traded, so thermal coal is shown as the IMF's monthly average of the Australian (Newcastle, 6,000 kcal/kg FOB) export price, drawn as a flat step for each month and published one to two months later.</li>
     <li>Coking coal and coke are the daily settlement prices of the Dalian Commodity Exchange (DCE) main contracts, for delivery in China and incl. 13% VAT; use "excl. VAT" to compare them with the export price. About 1.3–1.4 t of coking coal makes 1 t of coke. Their forward curves are on the Forward curves tab.</li>
     <li>Gas storage: gas in storage and the filling level (gas in storage as a share of the working gas volume, the storage capacity in use) of all underground storage sites, for each gas day (06:00 to 06:00 CET), from GIE AGSI+. They appear at 18:00 CET the following day and are sometimes corrected later. The EU total includes all reporting EU member states. Austria's storage sites hold roughly as much gas as Austria uses in a year and some of them are connected only to the German grid, so Austrian levels partly reflect German and other customers. EU law sets a filling target for the start of each winter; the German and Austrian rules set their own interim targets.</li>
@@ -235,6 +238,8 @@ footer a { color: inherit; }
     ttf: { color: '--s1' }, nbp: { color: '--s3' }, hh: { color: '--s2' },
     hh_spot: { color: '--s2', dash: '5 3', off: true },
     lng_asia: { color: '--s4', dash: '6 3' }, lng_us: { color: '--s5', dash: '6 3' },
+    ulsd_nyh: { color: '--s1' }, ulsd_usgc: { color: '--s1', dash: '6 3' }, gasoline_nyh: { color: '--s2' }, gasoline_usgc: { color: '--s2', dash: '6 3' },
+    jet_usgc: { color: '--s3' }, heating_nyh: { color: '--s4' },
     coal_au: { color: '--s1', dash: '6 3' }, dce_jm: { color: '--s2' }, dce_j: { color: '--s3' },
   };
   const SPREADS = {
@@ -250,11 +255,14 @@ footer a { color: inherit; }
     'USD/MMBtu': { ccy: 'USD', q: 0.29307107, pre: '$', post: '/MMBtu', d: 3 },
     'GBp/therm': { ccy: 'GBp', q: 0.029307107, pre: '', post: 'p/therm', d: 2 },
     'USD/MWh': { ccy: 'USD', q: 1, pre: '$', post: '/MWh', d: 2 },
+    'USD/gal': { ccy: 'USD', q: 1 / 42, pre: '$', post: '/gal', d: 3 },
+    'EUR/l': { ccy: 'EUR', q: 1 / 158.987295, pre: '€', post: '/l', d: 3 },
     'USD/t': { ccy: 'USD', q: 1, pre: '$', post: '/t', d: 2 },
     'EUR/t': { ccy: 'EUR', q: 1, pre: '€', post: '/t', d: 2 },
     'CNY/t': { ccy: 'CNY', q: 1, pre: '¥', post: '/t', d: 0 },
   };
-  const UNITS = { oil: ['USD/bbl', 'EUR/bbl'], gas: ['EUR/MWh', 'USD/MMBtu', 'GBp/therm'], coal: ['USD/t', 'EUR/t', 'CNY/t'] };
+  const UNITS = { oil: ['USD/bbl', 'EUR/bbl'], gas: ['EUR/MWh', 'USD/MMBtu', 'GBp/therm'], coal: ['USD/t', 'EUR/t', 'CNY/t'],
+    products: ['USD/gal', 'USD/bbl', 'EUR/l', 'EUR/bbl'] };
   // Chinese futures (coal) include VAT (series field `vat`, e.g. 0.13); shared across all tabs
   const VAT = { ex: params.get('vat') === 'ex' };
   const vatAdj = (s, v) => (v == null || !s.vat || !VAT.ex ? v : v / (1 + s.vat));
@@ -515,7 +523,8 @@ footer a { color: inherit; }
     function lede() {
       const L = q('[data-lede]'); L.replaceChildren();
       const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
-      const main = series.filter((s) => s.source !== 'eia' && !isM(s));
+      let main = series.filter((s) => s.source !== 'eia' && !isM(s));
+      if (!main.length) main = series.filter((s) => !isM(s));   // e.g. refined products: EIA spot prices only
       if (!main.length) return;
       const d = main.map((s) => s.dates.at(-1)).sort().at(-1);
       L.append(`Closing prices on ${dayFmt(toDate(d))}: `);

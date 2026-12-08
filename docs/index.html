@@ -204,6 +204,7 @@ td.tot, th.tot { font-weight: 600; }
       <button type="button" role="tab" id="tab-da" aria-controls="panel-da" aria-selected="true">Day-ahead prices</button>
       <button type="button" role="tab" id="tab-tb" aria-controls="panel-tb" aria-selected="false" tabindex="-1">TB spreads</button>
       <button type="button" role="tab" id="tab-bal" aria-controls="panel-bal" aria-selected="false" tabindex="-1">FCR and aFRR</button>
+      <button type="button" role="tab" id="tab-imb" aria-controls="panel-imb" aria-selected="false" tabindex="-1">Imbalance</button>
       <button type="button" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1">Generation</button>
       <button type="button" role="tab" id="tab-mw" aria-controls="panel-mw" aria-selected="false" tabindex="-1">Marktwerte</button>
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="false" tabindex="-1">BESS revenues</button>
@@ -423,6 +424,65 @@ td.tot, th.tot { font-weight: 600; }
       <li>FCR is paid for capacity only; it has no separate energy price.</li>
       <li>FCR and aFRR capacity are auctioned daily in six 4-hour blocks. For Germany the price of the four German control areas is used (they are normally identical; where they differ, the highest).</li>
       <li>German aFRR energy is the cross-border PICASSO price published for the TenneT control area. Austrian aFRR energy is APG's "local selection" price, which ENTSO-E publishes from July 2026 only.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="panel-imb" role="tabpanel" aria-labelledby="tab-imb" hidden>
+    <p class="lede" id="imb-lede">Loading the imbalance prices…</p>
+    <section class="first">
+      <h2>Imbalance prices</h2>
+      <p class="sub">The price at which balance responsible parties settle the difference between their schedule and what they actually fed in or took out, per quarter-hour: Germany's reBAP and Austria's imbalance price (Ausgleichsenergiepreis). Daily average, lowest and highest quarter-hour, €/MWh.</p>
+      <div class="hero" data-chart="imb">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Imbalance price against the day-ahead price</h2>
+      <p class="sub">Average difference between the imbalance price and the day-ahead price of the same quarter-hour (positive: imbalance above day-ahead), and the average size of that difference regardless of sign, €/MWh.</p>
+      <div class="hero" data-chart="imbdiff">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Extreme prices</h2>
+      <p class="sub">Hours per day with an imbalance price below zero or above €500/MWh (quarter-hours count as a quarter).</p>
+      <div class="hero" data-chart="imbext">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section class="full">
+      <h2>Last 14 days, quarter-hours</h2>
+      <p class="sub" id="imb-recent-sub">Imbalance price and day-ahead price of each quarter-hour, €/MWh, Central European time.</p>
+      <div class="hero">
+        <div class="controls" id="imb-recent-controls"></div>
+        <div class="chart" id="imb-recent"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Monthly overview</h2>
+      <p class="sub">Monthly averages of the daily values, €/MWh; hours per month with negative prices and prices above €500/MWh.</p>
+      <div class="table-wrap table-scroll"><table id="imb-monthly"></table></div>
+    </section>
+    <section class="full cmp" data-compare="imb">
+      <h2>Compare years</h2>
+      <p class="sub">Imbalance prices of one year against another. Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
+    </section>
+    <ul class="notes">
+      <li>Germany: the reBAP (regelzonenübergreifender einheitlicher Bilanzausgleichsenergiepreis) is one price for all four control areas and for both directions, calculated by the transmission system operators from the cost of the balancing energy activated, with surcharges when the system imbalance is large. On 22 June 2022 the German TSOs joined the European aFRR platform PICASSO and the calculation changed (BNetzA BK6-21-192), so prices before and after are not fully comparable. Since then ENTSO-E publishes it for the Germany control area.</li>
+      <li>Austria: APG's imbalance price, also one price for both directions, published per quarter-hour; APG revises the prices for up to about two and a half months, so recent values can still change.</li>
+      <li>Data: ENTSO-E Transparency Platform (imbalance prices, article 17.1.g). The difference to the day-ahead price shows what it would have cost or earned to stay out of balance instead of trading on the day-ahead market; batteries and other flexible units that react to the system imbalance earn from it.</li>
     </ul>
   </div>
 
@@ -1462,6 +1522,98 @@ td.tot, th.tot { font-weight: 600; }
       ' in Germany; aFRR up capacity averaged ', b(`€${fmt(ua.afrr_cap_up, 2)}`), ' and ', b(`€${fmt(ud.afrr_cap_up, 2)}/MW/h`), '.');
   }
 
+  // ---------- imbalance prices ----------
+  let drawImb = [];
+  function setupImb(d) {
+    const cols = d.columns || ['date', 'mean', 'min', 'max', 'std', 'neg_h', 'over500_h', 'diff_mean', 'diff_abs', 'slots'];
+    const data = {};
+    for (const m of MARKETS) data[m.key] = (d.markets?.[m.key] || []).map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i]])));
+    drawImb = [
+      chartBlock(document.querySelector('[data-chart=imb]'), { data, unit: '€/MWh', title: 'imbalance prices', range: '365', gran: 'weekly',
+        series: [['mean', 'Average', '--tb1'], ['max', 'Highest quarter-hour', '--tb2'], ['min', 'Lowest quarter-hour', '--tb4']], off: ['max', 'min'] }),
+      chartBlock(document.querySelector('[data-chart=imbdiff]'), { data, unit: '€/MWh', title: 'imbalance minus day-ahead', range: '365', gran: 'weekly',
+        series: [['diff_abs', 'Average size of the difference', '--tb2'], ['diff_mean', 'Average difference', '--tb1']] }),
+      chartBlock(document.querySelector('[data-chart=imbext]'), { data, unit: 'hours per day', title: 'hours with extreme imbalance prices', range: '365', gran: 'monthly',
+        series: [['neg_h', 'Below €0/MWh', '--tb4'], ['over500_h', 'Above €500/MWh', '--tb2']] }),
+    ];
+    // monthly table
+    const months = {};
+    for (const m of MARKETS) for (const r of data[m.key]) {
+      const k = r.date.slice(0, 7); months[k] ||= {}; const g = (months[k][m.key] ||= { n: 0, nd: 0, mean: 0, diff_abs: 0, neg_h: 0, over500_h: 0, max: -Infinity });
+      g.n++; g.mean += r.mean; if (r.diff_abs != null) { g.diff_abs += r.diff_abs; g.nd++; } g.neg_h += r.neg_h; g.over500_h += r.over500_h; g.max = Math.max(g.max, r.max);
+    }
+    const t = document.getElementById('imb-monthly'); t.replaceChildren();
+    const thead = t.createTHead(), r1 = thead.insertRow(), r2 = thead.insertRow();
+    const th = (row, text, cls, span) => { const c = document.createElement('th'); c.textContent = text; if (cls) c.className = cls; if (span) c.colSpan = span; row.append(c); };
+    const C = [['mean', 'Average'], ['diff_abs', '|Imb − DA|'], ['max', 'Highest'], ['neg_h', 'Hours < 0'], ['over500_h', 'Hours > 500']];
+    th(r1, ''); MARKETS.forEach((m) => th(r1, m.name, 'grp sep', C.length));
+    th(r2, 'Month'); MARKETS.forEach(() => C.forEach(([, l], i) => th(r2, l, i === 0 ? 'sep' : null)));
+    const tb = t.createTBody();
+    for (const k of Object.keys(months).sort().reverse()) {
+      const tr = tb.insertRow(); tr.insertCell().textContent = monthLabel(k);
+      for (const m of MARKETS) {
+        const g = months[k][m.key];
+        C.forEach(([c], i) => { const td = tr.insertCell(); if (i === 0) td.className = 'sep';
+          td.textContent = !g ? '—' : c === 'mean' ? fmt(g.mean / g.n, 1) : c === 'diff_abs' ? (g.nd ? fmt(g.diff_abs / g.nd, 1) : '—') : c === 'max' ? fmt(g.max, 0) : fmt(g[c], g[c] % 1 ? 2 : 0); });
+      }
+    }
+    // lede
+    const L = document.getElementById('imb-lede'); L.replaceChildren();
+    const last = Object.fromEntries(MARKETS.map((m) => [m.key, data[m.key].at(-1)]));
+    if (!last.DE_LU && !last.AT) { L.textContent = 'No imbalance prices yet - they appear after the next update.'; }
+    else {
+      const name = { DE_LU: 'the German reBAP', AT: "Austria's imbalance price" };
+      ['DE_LU', 'AT'].filter((k) => last[k]).forEach((k, i) => {
+        const r = last[k];
+        L.append(i ? ' On the same day ' : `On ${dayFmt(toDate(r.date))}, `, `${name[k]} averaged `, b(`€${fmt(r.mean, 0)}/MWh`),
+          ` (quarter-hours from €${fmt(r.min, 0)} to €${fmt(r.max, 0)})${r.diff_abs != null ? `, on average €${fmt(r.diff_abs, 0)}/MWh away from the day-ahead price` : ''}.`);
+      });
+    }
+    // last 14 days, quarter-hours
+    const st = { zone: 'DE_LU' };
+    const ctr = document.getElementById('imb-recent-controls');
+    ctr.append(seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; drawRecent14(); }));
+    function drawRecent14() {
+      const el = document.getElementById('imb-recent');
+      if (el.closest('.panel').hidden) return;
+      el.replaceChildren();
+      const rc = d.recent?.[st.zone];
+      if (!rc) { el.textContent = 'No quarter-hour data yet.'; return; }
+      const t0 = new Date(rc.start.replace('Z', ':00Z')), step = rc.minutes * 60000;
+      const pts = rc.imbalance.map((v, i) => ({ x: new Date(t0.getTime() + i * step), imb: v, da: rc.day_ahead?.[i] ?? null }));
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 260 : 320, ml = 52, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Imbalance and day-ahead prices of the last 14 days');
+      const x = d3.scaleTime().domain(d3.extent(pts, (p) => p.x)).range([ml + 4, W - 10]);
+      const vals = pts.flatMap((p) => [p.imb, p.da]).filter((v) => v != null);
+      const y = d3.scaleLinear().domain([Math.min(0, d3.quantile(vals.slice().sort(d3.ascending), 0.002)), d3.quantile(vals.slice().sort(d3.ascending), 0.998)]).nice().range([H - mb, 8]).clamp(true);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(d3.timeDay.every(W < 560 ? 3 : 1)).tickFormat(d3.timeFormat('%-d %b')).tickSizeOuter(0));
+      svg.append('line').attr('x1', ml).attr('x2', W - 10).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2')).attr('stroke-opacity', 0.5);
+      svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', css('--tb4')).attr('stroke-width', 1.4).attr('d', d3.line().defined((p) => p.da != null).x((p) => x(p.x)).y((p) => y(p.da)));
+      svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', css('--tb2')).attr('stroke-width', 1).attr('d', d3.line().defined((p) => p.imb != null).x((p) => x(p.x)).y((p) => y(p.imb)));
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const i = Math.max(0, Math.min(pts.length - 1, Math.round((x.invert(mx) - t0) / step))), p = pts[i];
+        guide.attr('x1', x(p.x)).attr('x2', x(p.x)).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = d3.timeFormat('%a %-d %b, %H:%M')(p.x) + ' · €/MWh'; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        [['Imbalance', p.imb], ['Day-ahead', p.da], ['Difference', p.imb != null && p.da != null ? p.imb - p.da : null]].forEach(([a, v]) => { const x1 = document.createElement('div'); x1.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v == null ? '—' : fmt(v, 1); g.append(x1, x2); });
+        tip.append(g); tip.hidden = false;
+        const px = x(p.x), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+      const lg = document.createElement('div'); lg.className = 'legend';
+      [['--tb2', 'Imbalance price'], ['--tb4', 'Day-ahead price']].forEach(([c, l]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = `var(${c})`; sp.append(i, l); lg.append(sp); });
+      el.append(lg);
+    }
+    drawImb.push(drawRecent14);
+  }
+
   // ---------- generation mix ----------
   let drawGen;
   // classes, bottom to top; codes are ENTSO-E production types
@@ -1630,6 +1782,11 @@ td.tot, th.tot { font-weight: 600; }
       { key: 'eup', label: 'aFRR energy, up', unit: '€/MWh', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 4) },
       { key: 'edown', label: 'aFRR energy, down', unit: '€/MWh', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 5) },
     ],
+    imb: [
+      ['mean', 'Daily average', 1], ['max', 'Highest quarter-hour', 3], ['min', 'Lowest quarter-hour', 2], ['std', 'Volatility (standard deviation)', 4],
+      ['diff_abs', 'Average size of the difference to day-ahead', 8], ['diff_mean', 'Average difference to day-ahead', 7],
+    ].map(([key, label, i]) => ({ key, label, unit: '€/MWh', file: 'imbalance.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], i) }))
+      .concat([['neg_h', 'Hours below €0/MWh', 5], ['over500_h', 'Hours above €500/MWh', 6]].map(([key, label, i]) => ({ key, label, unit: 'hours', agg: 'sum', file: 'imbalance.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], i) }))),
     gen: [
       { key: 'share', label: 'Renewable share', unit: '%', freq: 'M', file: 'generation.json', get: (d, z) => genMonthly(d, z, 'share') },
       { key: 'total', label: 'Total generation', unit: 'GWh', freq: 'M', agg: 'sum', file: 'generation.json', get: (d, z) => genMonthly(d, z, 'total') },
@@ -1975,9 +2132,10 @@ td.tot, th.tot { font-weight: 600; }
     if (key === 'bal') { drawCap && drawCap(); drawEn && drawEn(); }
     if (key === 'mw') { drawMw && drawMw(); drawMwRate && drawMwRate(); }
     if (key === 'gen') { drawGen && drawGen(); }
+    if (key === 'imb') drawImb.forEach((f) => f());
     if (key === 'bess') { window.bessDrawChart && window.bessDrawChart(); }
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); }, 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw('tb'); redraw('da'); redraw('bal'); });
 
   const get = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); });
@@ -1987,6 +2145,8 @@ td.tot, th.tot { font-weight: 600; }
     redraw('da'); redraw('tb');
   })
     .catch((e) => { document.getElementById('da-lede').textContent = `The day-ahead data could not be loaded (${e.message}).`; });
+  get('imbalance.json').then((d) => { setupImb(d); redraw('imb'); })
+    .catch((e) => { document.getElementById('imb-lede').textContent = `The imbalance prices could not be loaded (${e.message}).`; });
   get('generation.json').then((d) => { setupGen(d); redraw('gen'); })
     .catch((e) => { document.getElementById('gen-lede').textContent = `The generation data could not be loaded (${e.message}).`; });
   get('tb_durations.json').then((d) => { setupDur(d); redraw('tb'); })
