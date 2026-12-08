@@ -206,6 +206,7 @@ td.tot, th.tot { font-weight: 600; }
       <button type="button" role="tab" id="tab-bal" aria-controls="panel-bal" aria-selected="false" tabindex="-1">FCR and aFRR</button>
       <button type="button" role="tab" id="tab-imb" aria-controls="panel-imb" aria-selected="false" tabindex="-1">Imbalance</button>
       <button type="button" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1">Generation</button>
+      <button type="button" role="tab" id="tab-rl" aria-controls="panel-rl" aria-selected="false" tabindex="-1">Residual load</button>
       <button type="button" role="tab" id="tab-mw" aria-controls="panel-mw" aria-selected="false" tabindex="-1">Marktwerte</button>
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="false" tabindex="-1">BESS revenues</button>
     </nav>
@@ -516,6 +517,83 @@ td.tot, th.tot { font-weight: 600; }
       <li>Actual generation per production type as reported to the ENTSO-E Transparency Platform by the transmission system operators (Germany: the DE-LU bidding zone, which includes Luxembourg's small generation). It covers the public grid; part of industrial and rooftop self-generation and consumption is not included, so totals are below national statistics, and the most recent months are revised for about three months.</li>
       <li>Renewables: wind onshore and offshore, solar, hydro (run-of-river and reservoir, i.e. natural inflow), biomass and other renewables (geothermal, other renewable). Pumped storage is shown separately and not counted in the totals or the renewable share, because it only shifts power that was generated before. Waste is counted as non-renewable here, although about half of it is biogenic.</li>
       <li>Renewable share = renewable generation ÷ total generation without pumped storage.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="panel-rl" role="tabpanel" aria-labelledby="tab-rl" hidden>
+    <p class="lede" id="rl-lede">Loading the residual load…</p>
+    <section class="first">
+      <h2>Load, wind, solar and residual load</h2>
+      <p class="sub">Residual load (Residuallast) = load minus wind and solar generation: the part of the demand that other power plants, storage and imports have to cover. Average over each day, week, month or year, GW.</p>
+      <div class="hero" data-chart="rl">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Lowest and highest hour</h2>
+      <p class="sub">Residual load of the lowest and highest hour of each day, GW; for weeks, months and years the average of the daily values. The gap between them is what flexible plants and storage have to follow within a day.</p>
+      <div class="hero" data-chart="rlext">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Wind and solar share of the load</h2>
+      <p class="sub">Wind and solar generation as a share of the load, %, and hours per day in which wind and solar alone covered the whole load (negative residual load).</p>
+      <div class="hero" data-chart="rlshare">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Average day</h2>
+      <p class="sub" id="rl-prof-sub">Average of each hour of the day over a month or a year, GW, Central European time.</p>
+      <div class="hero">
+        <div class="controls" id="rl-prof-controls"></div>
+        <div class="chart" id="rl-prof"></div>
+        <div class="legend" id="rl-prof-legend"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Duration curve</h2>
+      <p class="sub">All hours of a year sorted from the highest to the lowest residual load, GW; the x-axis is the share of the hours of that year (for the current year: of the hours so far).</p>
+      <div class="hero">
+        <div class="controls" id="rl-dur-controls"></div>
+        <div class="chart" id="rl-dur"></div>
+        <div class="legend" id="rl-dur-legend"></div>
+      </div>
+    </section>
+    <section class="full">
+      <h2>Last 14 days, hours</h2>
+      <p class="sub">Wind and solar generation (areas), load and residual load of each hour, GW, Central European time.</p>
+      <div class="hero">
+        <div class="controls" id="rl-recent-controls"></div>
+        <div class="chart" id="rl-recent"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Monthly overview</h2>
+      <p class="sub">Monthly averages, GW; lowest and highest hour of the month; wind and solar share of the load; hours with negative residual load.</p>
+      <div class="table-wrap table-scroll"><table id="rl-monthly"></table></div>
+    </section>
+    <section class="full cmp" data-compare="rl">
+      <h2>Compare years</h2>
+      <p class="sub">Residual load, load, wind and solar of one year against another. Pick the years to overlay; each line is one year, drawn from January to December. The table compares the averages over the same part of each year.</p>
+      <div class="hero">
+        <div class="controls" data-cmp-controls></div>
+        <div class="chart" data-cmp-chart></div>
+        <div class="legend" data-cmp-legend></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table data-cmp-table></table></div>
+    </section>
+    <ul class="notes">
+      <li>Residual load = total load − wind (onshore and offshore) − solar generation, per hour, the definition used by SMARD (Bundesnetzagentur). Hydro, biomass and other renewables are not deducted. Hourly values are the averages of the quarter-hours.</li>
+      <li>Data: ENTSO-E Transparency Platform, actual total load (article 6.1.a) and actual generation per production type (article 16.1.b/c). Germany is the DE-LU bidding zone, which includes Luxembourg (about 0.6 GW of load). The load is the load on the public grid including grid losses; self-consumption of rooftop solar is not part of the load and not part of the solar generation, so it cancels out. The transmission system operators revise the values for a few months.</li>
+      <li>A negative residual load means wind and solar produced more than the whole load: the surplus is exported, stored (pumped storage, batteries) or curtailed, and day-ahead prices are then usually at or below zero.</li>
     </ul>
   </div>
 
@@ -1082,8 +1160,8 @@ td.tot, th.tot { font-weight: 600; }
     }
     return g;
   }
-  function chartBlock(block, { data, grouped, series, unit, title, gran = 'weekly', range = '1095', off = [], band = null }) {
-    const st = { gran, range, zone: 'both', on: Object.fromEntries(series.map(([k]) => [k, !off.includes(k)])), band: !!band };
+  function chartBlock(block, { data, grouped, series, unit, title, gran = 'weekly', range = '1095', off = [], band = null, zone = 'both' }) {
+    const st = { gran, range, zone, on: Object.fromEntries(series.map(([k]) => [k, !off.includes(k)])), band: !!band };
     const ctr = block.querySelector('[data-controls]');
     const rangeSeg = seg('Time range', [['10', '10 days'], ['30', '30 days'], ['90', '90 days'], ['365', '1 year'], ['1095', '3 years'], ['all', 'All']], st.range, (v) => { st.range = v; draw(); });
     ctr.replaceChildren(
@@ -1614,6 +1692,235 @@ td.tot, th.tot { font-weight: 600; }
     drawImb.push(drawRecent14);
   }
 
+  // ---------- residual load ----------
+  let drawRl = [];
+  const MK_NAME = { DE_LU: 'Germany', AT: 'Austria' };
+  function setupRl(d) {
+    const cols = d.columns || ['date', 'load', 'wind', 'solar', 'res', 'res_min', 'res_max', 'load_min', 'load_max', 'neg_h', 'share'];
+    const data = {};
+    for (const m of MARKETS) data[m.key] = (d.markets?.[m.key] || []).map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i]])));
+    drawRl = [
+      chartBlock(document.querySelector('[data-chart=rl]'), { data, unit: 'GW', title: 'load and residual load', range: '365', gran: 'weekly', zone: 'DE_LU',
+        series: [['load', 'Load', '--tb4'], ['res', 'Residual load', '--tb1'], ['wind', 'Wind', '--tb3'], ['solar', 'Solar', '--tb2']] }),
+      chartBlock(document.querySelector('[data-chart=rlext]'), { data, unit: 'GW', title: 'lowest and highest hour of residual load', range: '365', gran: 'weekly', zone: 'DE_LU',
+        series: [['res_max', 'Highest hour', '--tb2'], ['res', 'Average', '--tb1'], ['res_min', 'Lowest hour', '--tb4']] }),
+      chartBlock(document.querySelector('[data-chart=rlshare]'), { data, unit: '% · hours per day', title: 'wind and solar share of the load', range: '1095', gran: 'monthly',
+        series: [['share', 'Wind and solar share of the load (%)', '--tb3'], ['neg_h', 'Hours with negative residual load', '--tb4']], off: ['neg_h'] }),
+    ];
+    // lede: latest complete week
+    {
+      const L = document.getElementById('rl-lede'); L.replaceChildren();
+      const ok = MARKETS.filter((m) => data[m.key].length);
+      if (!ok.length) L.textContent = 'No residual load data yet - they appear after the next update.';
+      ['DE_LU', 'AT'].filter((k) => data[k].length).forEach((k, i) => {
+        const rows = data[k].slice(-7), last = rows.at(-1);
+        const avg = (f) => d3.mean(rows, (r) => r[f]);
+        const pre = i ? ` In ${MK_NAME[k]} it averaged ` : `In the 7 days to ${dayFmt(toDate(last.date))}, ${MK_NAME[k]}'s residual load averaged `;
+        L.append(pre, b(`${fmt(avg('res'), 1)} GW`),
+          ` (hours from ${fmt(d3.min(rows, (r) => r.res_min), 1)} to ${fmt(d3.max(rows, (r) => r.res_max), 1)} GW) with a load of ${fmt(avg('load'), 1)} GW; wind and solar covered `,
+          b(`${fmt(d3.sum(rows, (r) => r.wind + r.solar) / d3.sum(rows, (r) => r.load) * 100, 0)}%`), ' of the load.');
+      });
+    }
+    // monthly table
+    {
+      const t = document.getElementById('rl-monthly'); t.replaceChildren();
+      const C = [['load', 'Load'], ['res', 'Residual'], ['res_min', 'Lowest h'], ['res_max', 'Highest h'], ['share', 'W+S share'], ['neg_h', 'Hours < 0']];
+      const months = {};
+      for (const m of MARKETS) for (const r of data[m.key]) {
+        const k = r.date.slice(0, 7); months[k] ||= {};
+        const g = (months[k][m.key] ||= { n: 0, load: 0, res: 0, ws: 0, res_min: Infinity, res_max: -Infinity, neg_h: 0 });
+        g.n++; g.load += r.load; g.res += r.res; g.ws += r.wind + r.solar; g.res_min = Math.min(g.res_min, r.res_min); g.res_max = Math.max(g.res_max, r.res_max); g.neg_h += r.neg_h;
+      }
+      const thead = t.createTHead(), r1 = thead.insertRow(), r2 = thead.insertRow();
+      const th = (row, text, cls, span) => { const c = document.createElement('th'); c.textContent = text; if (cls) c.className = cls; if (span) c.colSpan = span; row.append(c); };
+      th(r1, ''); MARKETS.forEach((m) => th(r1, m.name, 'grp sep', C.length));
+      th(r2, 'Month'); MARKETS.forEach(() => C.forEach(([, l], i) => th(r2, l, i === 0 ? 'sep' : null)));
+      const tb = t.createTBody();
+      for (const k of Object.keys(months).sort().reverse()) {
+        const tr = tb.insertRow(); tr.insertCell().textContent = monthLabel(k);
+        for (const m of MARKETS) {
+          const g = months[k][m.key];
+          C.forEach(([c], i) => {
+            const td = tr.insertCell(); if (i === 0) td.className = 'sep';
+            td.textContent = !g ? '—' : c === 'load' || c === 'res' ? fmt(g[c] / g.n, 1) : c === 'share' ? fmt(g.ws / g.load * 100, 0) + '%' : c === 'neg_h' ? String(g.neg_h) : fmt(g[c], 1);
+          });
+        }
+      }
+    }
+    // small line chart helper for the profile and duration charts
+    function simpleChart(el, { lines, x, xTicks, xFmt, label, tipHead, area }) {
+      el.replaceChildren();
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 260 : 320, ml = 46, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+      x.range([ml + 4, W - 10]);
+      const vals = lines.flatMap((l) => l.pts.map((p) => p.y)).filter((v) => v != null);
+      const y = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), d3.max(vals)]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(xTicks).tickFormat(xFmt).tickSizeOuter(0));
+      if (y.domain()[0] < 0) svg.append('line').attr('x1', ml).attr('x2', W - 10).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2')).attr('stroke-opacity', 0.6);
+      for (const l of lines) svg.append('path').datum(l.pts).attr('fill', 'none').attr('stroke', l.color).attr('stroke-width', l.width || 2)
+        .attr('stroke-dasharray', l.dash || null).attr('d', d3.line().defined((p) => p.y != null).curve(l.step ? d3.curveStepAfter : d3.curveLinear).x((p) => x(p.x)).y((p) => y(p.y)));
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node()), xv = x.invert(mx);
+        guide.attr('x1', x(xv)).attr('x2', x(xv)).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = tipHead(xv); tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        for (const l of lines) {
+          const i = Math.max(0, Math.min(l.pts.length - 1, (l.step ? d3.bisectRight(l.pts.map((p) => p.x), xv) - 1 : d3.bisectCenter(l.pts.map((p) => p.x), xv))));
+          const p = l.pts[i]; if (!p) continue;
+          const a = document.createElement('div'); a.textContent = l.name; const v = document.createElement('div'); v.className = 'v'; v.textContent = p.y == null ? '—' : fmt(p.y, 1) + ' GW'; g.append(a, v);
+        }
+        tip.append(g); tip.hidden = false;
+        const px = x(xv), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    }
+    const swLegend = (el, items) => { el.replaceChildren(...items.map(([label, color, dash]) => {
+      const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw';
+      i.style.background = dash ? `repeating-linear-gradient(90deg, ${color} 0 5px, transparent 5px 8px)` : color; sp.append(i, label); return sp; })); };
+
+    // average day
+    {
+      const st = { zone: 'DE_LU', period: null };
+      const ctr = document.getElementById('rl-prof-controls');
+      const sel = document.createElement('select'); sel.className = 'cmp-select'; sel.setAttribute('aria-label', 'Period');
+      const selWrap = document.createElement('div'); selWrap.className = 'seg'; selWrap.append(sel);
+      const periods = (z) => {
+        const ms = Object.keys(d.profiles?.[z] || {}).sort().reverse();
+        const ys = [...new Set(ms.map((m) => m.slice(0, 4)))];
+        return [...ys.map((y) => ['Y' + y, `Year ${y}${ms.filter((m) => m.startsWith(y)).length < 12 ? ' (so far)' : ''}`]), ...ms.map((m) => [m, monthLabel(m)])];
+      };
+      const fill = () => { const ps = periods(st.zone); sel.replaceChildren(...ps.map(([v, t]) => Object.assign(document.createElement('option'), { value: v, textContent: t })));
+        if (!ps.some(([v]) => v === st.period)) st.period = ps.find(([v]) => !v.startsWith('Y'))?.[0] || ps[0]?.[0]; sel.value = st.period; };
+      sel.addEventListener('change', () => { st.period = sel.value; drawProf(); });
+      ctr.append(seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; fill(); drawProf(); }), selWrap);
+      fill();
+      const prof = (z, p) => {
+        const P = d.profiles?.[z] || {};
+        if (!p) return null;
+        if (!p.startsWith('Y')) return P[p] || null;
+        const ms = Object.keys(P).filter((m) => m.startsWith(p.slice(1)));
+        if (!ms.length) return null;
+        const o = {}; for (const k of ['load', 'wind', 'solar', 'res']) o[k] = d3.range(24).map((h) => d3.mean(ms, (m) => P[m][k][h]));
+        return o;
+      };
+      const prevOf = (p) => (p.startsWith('Y') ? 'Y' + (Number(p.slice(1)) - 1) : String(Number(p.slice(0, 4)) - 1) + p.slice(4));
+      function drawProf() {
+        const el = document.getElementById('rl-prof');
+        if (el.closest('.panel').hidden) return;
+        const cur = prof(st.zone, st.period), prev = prof(st.zone, prevOf(st.period || ''));
+        if (!cur) { el.textContent = 'No data yet.'; return; }
+        const mk = (o, k) => d3.range(25).map((h) => ({ x: h, y: o[k][Math.min(h, 23)] }));
+        const prevLabel = st.period.startsWith('Y') ? `Year ${Number(st.period.slice(1)) - 1}` : monthLabel(prevOf(st.period));
+        const lines = [
+          { name: 'Load', pts: mk(cur, 'load'), color: css('--tb4'), step: true },
+          { name: 'Wind', pts: mk(cur, 'wind'), color: css('--tb3'), step: true, width: 1.5 },
+          { name: 'Solar', pts: mk(cur, 'solar'), color: css('--tb2'), step: true, width: 1.5 },
+          { name: 'Residual load', pts: mk(cur, 'res'), color: css('--tb1'), step: true, width: 2.6 },
+          ...(prev ? [{ name: `Residual load, ${prevLabel}`, pts: mk(prev, 'res'), color: css('--tb1'), step: true, width: 1.4, dash: '4 3' }] : []),
+        ];
+        simpleChart(el, { lines, x: d3.scaleLinear().domain([0, 24]), xTicks: 12, xFmt: (h) => `${String(h).padStart(2, '0')}:00`,
+          label: `Average day ${MK_NAME[st.zone]}`, tipHead: (xv) => { const h = Math.max(0, Math.min(23, Math.floor(xv))); return `${String(h).padStart(2, '0')}:00–${String(h + 1).padStart(2, '0')}:00 · ${sel.selectedOptions[0]?.textContent || ''}`; } });
+        swLegend(document.getElementById('rl-prof-legend'), lines.map((l) => [l.name, l.color, l.dash]));
+      }
+      drawRl.push(drawProf);
+    }
+
+    // duration curve
+    {
+      const st = { zone: 'DE_LU', years: null };
+      const ctr = document.getElementById('rl-dur-controls');
+      const yearsBox = document.createElement('div'); yearsBox.className = 'legend'; yearsBox.style.padding = '0';
+      ctr.append(seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; drawDurRl(); }), yearsBox);
+      const pal = ['--tb1', '--tb2', '--tb4', '--tb3'];
+      const yearCurve = (z, y) => {
+        const H = d.hist?.[z] || {}, w = d.bin_mw?.[z] || 1000;
+        const cnt = new Map();
+        for (const [m, bins] of Object.entries(H)) if (m.startsWith(y)) for (const [lo, c] of bins) cnt.set(lo, (cnt.get(lo) || 0) + c);
+        const total = d3.sum([...cnt.values()]); if (!total) return null;
+        const pts = []; let acc = 0;
+        for (const lo of [...cnt.keys()].sort((a, c) => c - a)) { pts.push({ x: acc / total * 100, y: (lo + w / 2) / 1000 }); acc += cnt.get(lo); }
+        pts.push({ x: 100, y: pts.at(-1).y });
+        return { pts, total };
+      };
+      function drawDurRl() {
+        const el = document.getElementById('rl-dur');
+        if (el.closest('.panel').hidden) return;
+        const ys = [...new Set(Object.keys(d.hist?.[st.zone] || {}).map((m) => m.slice(0, 4)))].sort();
+        if (!st.years || !st.years.some((y) => ys.includes(y))) st.years = ys.slice(-3);
+        const color = (y) => { const i = ys.length - 1 - ys.indexOf(y); return i < pal.length ? css(pal[i]) : d3.interpolateGreys(0.35 + 0.08 * (i % 5)); };
+        yearsBox.replaceChildren(...ys.map((y) => {
+          const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'toggle'; bt.setAttribute('aria-pressed', String(st.years.includes(y)));
+          const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = color(y); bt.append(sw, y);
+          bt.addEventListener('click', () => { st.years = st.years.includes(y) ? st.years.filter((x) => x !== y) : [...st.years, y].sort(); if (!st.years.length) st.years = [y]; drawDurRl(); });
+          return bt;
+        }));
+        const lines = st.years.map((y) => { const c = yearCurve(st.zone, y); return c && { name: `${y} (${d3.format(',')(c.total)} h)`, pts: c.pts, color: color(y), step: true, width: y === ys.at(-1) ? 2.4 : 1.6 }; }).filter(Boolean);
+        if (!lines.length) { el.textContent = 'No data yet.'; return; }
+        simpleChart(el, { lines, x: d3.scaleLinear().domain([0, 100]), xTicks: 10, xFmt: (v) => v + '%', label: `Residual load duration curve ${MK_NAME[st.zone]}`,
+          tipHead: (xv) => { const v = Math.max(0, Math.min(100, xv)); return `Residual load exceeded in ${fmt(v, 0)}% of the hours (≈ ${d3.format(',')(Math.round(v / 100 * 8760))} h of a full year)`; }, area: false });
+        document.getElementById('rl-dur-legend').replaceChildren();
+      }
+      drawRl.push(drawDurRl);
+    }
+
+    // last 14 days, hours
+    {
+      const st = { zone: 'DE_LU' };
+      document.getElementById('rl-recent-controls').append(seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; drawRec(); }));
+      function drawRec() {
+        const el = document.getElementById('rl-recent');
+        if (el.closest('.panel').hidden) return;
+        el.replaceChildren();
+        const rc = d.recent?.[st.zone];
+        if (!rc) { el.textContent = 'No hourly data yet.'; return; }
+        const t0 = new Date(rc.start.replace('Z', ':00Z')), step = rc.minutes * 60000;
+        const pts = rc.load.map((v, i) => ({ x: new Date(t0.getTime() + i * step), load: v, wind: rc.wind[i], solar: rc.solar[i] }))
+          .map((p) => ({ ...p, res: p.load != null && p.wind != null && p.solar != null ? p.load - p.wind - p.solar : null }));
+        const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 260 : 320, ml = 46, mb = 26;
+        const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Load, wind, solar and residual load of the last 14 days, ${MK_NAME[st.zone]}`);
+        const x = d3.scaleTime().domain(d3.extent(pts, (p) => p.x)).range([ml + 4, W - 10]);
+        const vals = pts.flatMap((p) => [p.load, p.res, (p.wind || 0) + (p.solar || 0)]).filter((v) => v != null);
+        const y = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), d3.max(vals)]).nice().range([H - mb, 8]);
+        svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)))
+          .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+        svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(d3.timeDay.every(W < 560 ? 3 : 1)).tickFormat(d3.timeFormat('%-d %b')).tickSizeOuter(0));
+        const ok = (p) => p.wind != null && p.solar != null;
+        svg.append('path').datum(pts).attr('fill', css('--tb2')).attr('fill-opacity', 0.45)
+          .attr('d', d3.area().defined(ok).curve(d3.curveStepAfter).x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.solar)));
+        svg.append('path').datum(pts).attr('fill', css('--tb3')).attr('fill-opacity', 0.45)
+          .attr('d', d3.area().defined(ok).curve(d3.curveStepAfter).x((p) => x(p.x)).y0((p) => y(p.solar)).y1((p) => y(p.solar + p.wind)));
+        if (y.domain()[0] < 0) svg.append('line').attr('x1', ml).attr('x2', W - 10).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2')).attr('stroke-opacity', 0.6);
+        svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', css('--tb4')).attr('stroke-width', 1.6).attr('d', d3.line().defined((p) => p.load != null).curve(d3.curveStepAfter).x((p) => x(p.x)).y((p) => y(p.load)));
+        svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', css('--tb1')).attr('stroke-width', 2.2).attr('d', d3.line().defined((p) => p.res != null).curve(d3.curveStepAfter).x((p) => x(p.x)).y((p) => y(p.res)));
+        const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+        const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+        const show = (ev) => {
+          const [mx] = d3.pointer(ev, svg.node());
+          const i = Math.max(0, Math.min(pts.length - 1, Math.floor((x.invert(mx) - t0) / step))), p = pts[i];
+          guide.attr('x1', x(p.x)).attr('x2', x(p.x)).attr('opacity', 1);
+          tip.replaceChildren();
+          const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = d3.timeFormat('%a %-d %b, %H:00')(p.x) + ' · GW'; tip.append(hd);
+          const g = document.createElement('div'); g.className = 'tip-grid cols2';
+          [['Load', p.load], ['Wind', p.wind], ['Solar', p.solar], ['Residual load', p.res]].forEach(([a, v]) => { const x1 = document.createElement('div'); x1.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v == null ? '—' : fmt(v, 1); g.append(x1, x2); });
+          tip.append(g); tip.hidden = false;
+          const px = x(p.x), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+        };
+        svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+          .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+        const lg = document.createElement('div'); lg.className = 'legend';
+        swLegend(lg, [['Residual load', css('--tb1')], ['Load', css('--tb4')], ['Wind', css('--tb3')], ['Solar', css('--tb2')]]);
+        el.append(lg);
+      }
+      drawRl.push(drawRec);
+    }
+  }
+
   // ---------- generation mix ----------
   let drawGen;
   // classes, bottom to top; codes are ENTSO-E production types
@@ -1794,6 +2101,10 @@ td.tot, th.tot { font-weight: 600; }
       ...GEN_CLASSES.filter((c) => ['solar', 'wind_on', 'wind_off', 'hydro', 'biomass', 'lignite', 'coal', 'gas'].includes(c.key))
         .map((c) => ({ key: c.key, label: c.label, unit: 'GWh', freq: 'M', agg: 'sum', file: 'generation.json', get: (d, z) => genMonthly(d, z, c.key) })),
     ],
+    rl: [['res', 'Residual load (average)', 4], ['res_max', 'Residual load, highest hour', 6], ['res_min', 'Residual load, lowest hour', 5], ['load', 'Load (average)', 1],
+      ['wind', 'Wind (average)', 2], ['solar', 'Solar (average)', 3], ['share', 'Wind and solar share of the load', 10, '%']]
+      .map(([key, label, i, unit]) => ({ key, label, unit: unit || 'GW', file: 'residual_load.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], i) }))
+      .concat([{ key: 'neg_h', label: 'Hours with negative residual load', unit: 'hours', agg: 'sum', file: 'residual_load.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], 9) }]),
     mw: ['solar', 'wind_on', 'wind_off', 'hydro', 'base'].map((k) => ({ key: k, label: { solar: 'Solar', wind_on: 'Wind onshore', wind_off: 'Wind offshore', hydro: 'Hydro (run-of-river)', base: 'Average price (base)' }[k],
       unit: '€/MWh', freq: 'M', file: 'marktwerte.json', get: (d, z) => {
         const calc = d.calc?.[z]?.monthly || {}, off = z === 'DE_LU' ? d.official?.DE_LU?.months || {} : {};
@@ -2133,9 +2444,10 @@ td.tot, th.tot { font-weight: 600; }
     if (key === 'mw') { drawMw && drawMw(); drawMwRate && drawMwRate(); }
     if (key === 'gen') { drawGen && drawGen(); }
     if (key === 'imb') drawImb.forEach((f) => f());
+    if (key === 'rl') drawRl.forEach((f) => f());
     if (key === 'bess') { window.bessDrawChart && window.bessDrawChart(); }
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); }, 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); redraw('rl'); }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw('tb'); redraw('da'); redraw('bal'); });
 
   const get = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); });
@@ -2147,6 +2459,8 @@ td.tot, th.tot { font-weight: 600; }
     .catch((e) => { document.getElementById('da-lede').textContent = `The day-ahead data could not be loaded (${e.message}).`; });
   get('imbalance.json').then((d) => { setupImb(d); redraw('imb'); })
     .catch((e) => { document.getElementById('imb-lede').textContent = `The imbalance prices could not be loaded (${e.message}).`; });
+  get('residual_load.json').then((d) => { setupRl(d); redraw('rl'); })
+    .catch((e) => { document.getElementById('rl-lede').textContent = `The residual load could not be loaded (${e.message}).`; });
   get('generation.json').then((d) => { setupGen(d); redraw('gen'); })
     .catch((e) => { document.getElementById('gen-lede').textContent = `The generation data could not be loaded (${e.message}).`; });
   get('tb_durations.json').then((d) => { setupDur(d); redraw('tb'); })
