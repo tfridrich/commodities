@@ -114,7 +114,8 @@
    "category": "Developer",
    "priority": "High",
    "aliases": [
-    "Kyon"
+    "Kyon",
+    "KYON"
    ],
    "strict": false,
    "query": "\"Kyon Energy\""
@@ -355,6 +356,7 @@
    "priority": "High",
    "aliases": [
     "LEAG",
+    "Leag",
     "GigaBattery"
    ],
    "strict": true,
@@ -745,7 +747,7 @@
   {
    "name": "Germany BESS (English)",
    "category": "Market",
-   "query": "Germany \"battery storage\" OR BESS MW",
+   "query": "Germany (\"battery storage\" OR BESS OR \"battery energy storage\")",
    "strict": true,
    "lang": "en"
   }

@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KEEP_DAYS = 180           # items older than this are dropped
 MAX_ITEMS = 1500
 GOOGLE_WINDOW = "30d"     # each Google News search looks this far back
-PAUSE = 1.2               # seconds between Google requests, to stay polite
+PAUSE = 2.0               # seconds between Google requests, to stay polite (Google answers 429 if faster)
 UA = "Mozilla/5.0 (compatible; commodities-news-bot/1.0; +https://tfridrich.github.io/commodities/)"
 
 STORAGE = re.compile(
@@ -43,6 +43,14 @@ GERMANY = re.compile(
     r"german|germany|deutschland|deutsch|bavaria|bayern|saxony|sachsen|brandenburg|"
     r"lower saxony|niedersachsen|schleswig|nrw|north rhine|baden|hesse|hessen|thuringia|"
     r"thüringen|mecklenburg|tennet|50hertz|amprion|transnetbw|bundesnetzagentur", re.I)
+FOREIGN = re.compile(
+    r"australia|australian|britain|british|\buk\b|england|scotland|ireland|texas|california|\busa?\b|"
+    r"america|canada|chile|india|japan|china|chinese|philippines|liberia|macedonia|italy|italian|spain|"
+    r"spanish|poland|polish|netherlands|dutch|belgium|france|french|finland|sweden|norway|romania|"
+    r"bulgaria|hungary|greece|portugal|saudi|emirates|uae|south africa|new caledonia|"
+    r"australien|großbritannien|grossbritannien|italien|spanien|polen|niederlande|frankreich|"
+    r"schweden|finnland|rumänien|indien|cuba|kuba|mexico|mexiko|brazil|brasilien|korea|vietnam|thailand|"
+    r"indonesia|malaysia|kazakhstan|kasachstan|ukraine|turkey|türkei|egypt|ägypten|morocco|israel|taiwan", re.I)
 REGULATORY = re.compile(
     r"speicher|batterie|netzanschluss|baukostenzuschuss|\bbkz\b|agnes|netzentgelt|"
     r"mispel|flexib|regelenergie|regelleistung|redispatch|kapazitätsmarkt|langzeitkapazit|"
@@ -76,21 +84,36 @@ def parse_date(s):
     return dt
 
 
+def date_from_url(url):
+    """BNetzA and many press pages put the date in the address (.../2026/20261001_Mispel.html)."""
+    m = re.search(r"(?<!\d)(20[12]\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)", url or "")
+    if m:
+        return datetime(int(m[1]), int(m[2]), int(m[3]), 12, tzinfo=timezone.utc)
+    m = re.search(r"/(20[012]\d)/", url or "")
+    if m and int(m[1]) < now().year:
+        return datetime(int(m[1]), 1, 1, tzinfo=timezone.utc)   # an older year: old enough to drop
+    return None
+
+
 def clean(text):
     text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fetch(url, tries=2):
+def fetch(url, tries=3):
     for attempt in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        except urllib.error.HTTPError as e:
+            if attempt + 1 == tries or e.code not in (429, 500, 502, 503):
+                raise
+            time.sleep(30 if e.code == 429 else 5)
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt + 1 == tries:
                 raise
-            time.sleep(4)
+            time.sleep(5)
 
 
 def local(tag):
@@ -109,7 +132,7 @@ def parse_feed(data):
         for c in el:
             n = local(c.tag)
             if n == "title":
-                d["title"] = clean(c.text)
+                d["title"] = re.sub(r"^[-–\s]+", "", clean(c.text))
             elif n == "link":
                 href = c.get("href")
                 if href and c.get("rel", "alternate") == "alternate":
@@ -180,7 +203,17 @@ def main(out_path):
     except (FileNotFoundError, json.JSONDecodeError):
         store = {"items": []}
     items = {it["id"]: it for it in store.get("items", [])}
+    first_run = not items
     cutoff = now() - timedelta(days=KEEP_DAYS)
+    for it in items.values():                      # repair items from older versions of this script
+        if "ttags" not in it:
+            it["ttags"] = tag_entities(it["title"], pats)
+            it["qtags"] = [t for t in it.get("tags", []) if t not in it["ttags"]]
+            it["cats0"] = [c for c in it.get("categories", []) if c in ("Regulator", "Trade press", "Market", "Stadtwerke", "Manual")] or it.get("categories", [])[:1]
+        ud = date_from_url(it["url"])
+        if ud and abs((ud - parse_date(it["date"])).days) > 2:
+            it["date"] = iso(ud)
+        it["title"] = re.sub(r"^[-–\s]+", "", it["title"])
     status = []
     added = 0
 
@@ -192,29 +225,25 @@ def main(out_path):
             title = title[: -len(source) - 3].strip()
         if not title:
             return
-        date = raw["date"] or now()
+        date = raw["date"] or date_from_url(raw["url"])
+        if date is None:
+            if first_run:          # undated items on the first run may be years old: skip them
+                return
+            date = now()
         if date < cutoff:
             return
-        tags = tag_entities(title, pats)
-        if entity and entity not in tags:
-            tags.insert(0, entity)
-        cats = []
-        for t in tags:
-            c = ent_by_name[t]["category"]
-            if c not in cats:
-                cats.append(c)
-        if category not in cats:
-            cats.insert(0, category)
         iid = item_id(title)
         if iid in items:
             it = items[iid]
-            it["tags"] = list(dict.fromkeys(it["tags"] + tags))
-            it["categories"] = list(dict.fromkeys(it["categories"] + cats))
+            if entity and entity not in it["qtags"]:
+                it["qtags"].append(entity)
+            if category not in it["cats0"]:
+                it["cats0"].append(category)
             it["via"] = list(dict.fromkeys(it["via"] + [via]))
             return
         items[iid] = {"id": iid, "title": title, "url": raw["url"], "source": source,
-                      "date": iso(date), "first_seen": iso(now()), "categories": cats,
-                      "tags": tags, "via": [via]}
+                      "date": iso(date), "first_seen": iso(now()), "ttags": tag_entities(title, pats),
+                      "qtags": [entity] if entity else [], "cats0": [category], "via": [via]}
         added += 1
 
     jobs = []
@@ -243,6 +272,8 @@ def main(out_path):
                 head = r["title"]
                 if EXCLUDE.search(head):
                     continue
+                if FOREIGN.search(head) and not GERMANY.search(head):
+                    continue
                 if kind == "feed":
                     flt = src.get("filter", "storage")
                     if flt == "regulatory" and not REGULATORY.search(text):
@@ -255,6 +286,8 @@ def main(out_path):
                     add(r, src["category"], src["id"])
                 else:
                     if src.get("strict") and not STORAGE.search(head):
+                        continue
+                    if src.get("lang") == "en" and not GERMANY.search(head):
                         continue
                     if kind == "entity":
                         add(r, src["category"], "google", entity=src["name"])
@@ -285,7 +318,19 @@ def main(out_path):
         add(r, m.get("category", "Manual"), "manual", entity=m.get("company") if m.get("company") in ent_by_name else None)
 
     # drop old items, group near-duplicate headlines (same story from several outlets)
-    keep = [it for it in items.values() if parse_date(it["date"]) >= cutoff]
+    for it in items.values():
+        # a company found only by its search (not named in the headline) is tagged, unless the
+        # same article turned up in 3+ company searches: then it's a general article
+        q = [t for t in it["qtags"] if t not in it["ttags"]]
+        it["tags"] = it["ttags"] + (q if len(q) <= 2 else [])
+        cats = list(it["cats0"])
+        for t in it["tags"]:
+            c = ent_by_name[t]["category"] if t in ent_by_name else None
+            if c and c not in cats:
+                cats.append(c)
+        it["categories"] = cats
+    keep = [it for it in items.values() if parse_date(it["date"]) >= cutoff
+            and not (FOREIGN.search(it["title"]) and not GERMANY.search(it["title"]))]
     keep.sort(key=lambda it: it["date"], reverse=True)
     for it in keep:
         it.pop("dupe_of", None)
