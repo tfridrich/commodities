@@ -1,0 +1,5 @@
+{
+ "_about": "Hand-added news for Batteries > News, e.g. LinkedIn posts the feed can't read. Add one block per item (copy the example, keep the commas between blocks). 'company' should be a name from news_sources.json; 'date' is YYYY-MM-DD. The next news run (every 3 hours) picks it up.",
+ "_example": {"date": "2026-12-09", "title": "Terra One announces ...", "url": "https://www.linkedin.com/posts/...", "source": "LinkedIn", "company": "Terra One", "category": "Developer"},
+ "items": []
+}

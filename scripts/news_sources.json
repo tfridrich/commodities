@@ -1,0 +1,753 @@
+{
+ "_about": "Sources of the BESS news feed (Batteries > News). Edit freely: add a company to 'entities', a search to 'topics' or an RSS feed to 'feeds'. 'aliases' are the names looked for in headlines; 'strict': true keeps only headlines that also mention storage (use it for big companies whose news is mostly about other things).",
+ "feeds": [
+  {
+   "id": "bnetza-pm",
+   "name": "Bundesnetzagentur",
+   "category": "Regulator",
+   "filter": "regulatory",
+   "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926"
+  },
+  {
+   "id": "bnetza-aktuelles",
+   "name": "Bundesnetzagentur",
+   "category": "Regulator",
+   "filter": "regulatory",
+   "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Aktuelles_neu.xml?nn=693926"
+  },
+  {
+   "id": "bnetza-gbk",
+   "name": "BNetzA Große Beschlusskammer Energie",
+   "category": "Regulator",
+   "filter": "regulatory",
+   "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_GrosseBeschlusskammer.xml?nn=654666"
+  },
+  {
+   "id": "bnetza-bk6",
+   "name": "BNetzA Beschlusskammer 6",
+   "category": "Regulator",
+   "filter": "regulatory",
+   "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_BK6_neu.xml?nn=654666"
+  },
+  {
+   "id": "bnetza-bk8",
+   "name": "BNetzA Beschlusskammer 8",
+   "category": "Regulator",
+   "filter": "regulatory",
+   "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Beschlusskammer8.xml?nn=654666"
+  },
+  {
+   "id": "pv-magazine",
+   "name": "pv magazine",
+   "category": "Trade press",
+   "filter": "storage",
+   "url": "https://www.pv-magazine.de/feed/"
+  },
+  {
+   "id": "esn",
+   "name": "Energy-Storage.news",
+   "category": "Trade press",
+   "filter": "storage+germany",
+   "url": "https://www.energy-storage.news/feed/"
+  },
+  {
+   "id": "solarserver",
+   "name": "Solarserver",
+   "category": "Trade press",
+   "filter": "storage",
+   "url": "https://www.solarserver.de/feed/"
+  },
+  {
+   "id": "ee",
+   "name": "ERNEUERBARE ENERGIEN",
+   "category": "Trade press",
+   "filter": "storage",
+   "url": "https://www.erneuerbareenergien.de/rss_feed/ere-rss-feed-meldungen"
+  }
+ ],
+ "entities": [
+  {
+   "name": "Mirai Power",
+   "category": "Developer",
+   "priority": "High",
+   "aliases": [
+    "Mirai Power"
+   ],
+   "strict": false,
+   "query": "\"Mirai Power\""
+  },
+  {
+   "name": "ABO Energy",
+   "category": "Developer",
+   "priority": "High",
+   "aliases": [
+    "ABO Energy",
+    "ABO Wind"
+   ],
+   "strict": true,
+   "query": "\"ABO Energy\""
+  },
+  {
+   "name": "Terra One",
+   "category": "Developer",
+   "priority": "High",
+   "aliases": [
+    "Terra One"
+   ],
+   "strict": false,
+   "query": "\"Terra One\""
+  },
+  {
+   "name": "Eco Stor",
+   "category": "Developer",
+   "priority": "High",
+   "aliases": [
+    "Eco Stor",
+    "ECO STOR",
+    "EcoStor"
+   ],
+   "strict": false,
+   "query": "\"Eco Stor\""
+  },
+  {
+   "name": "Kyon Energy",
+   "category": "Developer",
+   "priority": "High",
+   "aliases": [
+    "Kyon"
+   ],
+   "strict": false,
+   "query": "\"Kyon Energy\""
+  },
+  {
+   "name": "Green Flexibility",
+   "category": "Developer",
+   "priority": "High",
+   "aliases": [
+    "Green Flexibility"
+   ],
+   "strict": false,
+   "query": "\"Green Flexibility\""
+  },
+  {
+   "name": "Noveria Energy",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "Noveria"
+   ],
+   "strict": false,
+   "query": "\"Noveria Energy\""
+  },
+  {
+   "name": "Elements Green",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "Elements Green"
+   ],
+   "strict": false,
+   "query": "\"Elements Green\""
+  },
+  {
+   "name": "BW ESS",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "BW ESS",
+    "Zelos"
+   ],
+   "strict": false,
+   "query": "\"BW ESS\""
+  },
+  {
+   "name": "Giga Storage",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "Giga Storage"
+   ],
+   "strict": false,
+   "query": "\"Giga Storage\""
+  },
+  {
+   "name": "ju:niz Energy",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "ju:niz",
+    "Juniz",
+    "jun:iz"
+   ],
+   "strict": false,
+   "query": "juniz"
+  },
+  {
+   "name": "SUNOTEC",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "SUNOTEC",
+    "SECURSUN"
+   ],
+   "strict": false,
+   "query": "\"SUNOTEC\""
+  },
+  {
+   "name": "NGEN",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "NGEN"
+   ],
+   "strict": false,
+   "query": "\"NGEN\""
+  },
+  {
+   "name": "Obton",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Obton"
+   ],
+   "strict": false,
+   "query": "\"Obton\""
+  },
+  {
+   "name": "WBS Power",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "WBS Power"
+   ],
+   "strict": false,
+   "query": "\"WBS Power\""
+  },
+  {
+   "name": "Prime Capital",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Prime Capital"
+   ],
+   "strict": true,
+   "query": "\"Prime Capital\""
+  },
+  {
+   "name": "Alpiq",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Alpiq",
+    "SPP Development"
+   ],
+   "strict": true,
+   "query": "\"Alpiq\""
+  },
+  {
+   "name": "Akaysha",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Akaysha",
+    "Copenhagen Energy"
+   ],
+   "strict": true,
+   "query": "\"Akaysha\""
+  },
+  {
+   "name": "Dispatch",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Dispatch Energy"
+   ],
+   "strict": true,
+   "query": "Dispatch Energy"
+  },
+  {
+   "name": "Harmony Energy",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Harmony Energy"
+   ],
+   "strict": true,
+   "query": "\"Harmony Energy\""
+  },
+  {
+   "name": "Suncatcher",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Suncatcher"
+   ],
+   "strict": false,
+   "query": "\"Suncatcher\""
+  },
+  {
+   "name": "Be.storaged",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Be.storaged",
+    "be.storaged"
+   ],
+   "strict": false,
+   "query": "\"Be.storaged\""
+  },
+  {
+   "name": "Enertrag",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Enertrag",
+    "ENERTRAG"
+   ],
+   "strict": true,
+   "query": "\"Enertrag\""
+  },
+  {
+   "name": "ADS-TEC Energy",
+   "category": "Developer",
+   "priority": "Medium",
+   "aliases": [
+    "ADS-TEC",
+    "ADS-Tec",
+    "adstec"
+   ],
+   "strict": false,
+   "query": "\"ADS-TEC Energy\""
+  },
+  {
+   "name": "Voltworks",
+   "category": "Developer",
+   "priority": "Low",
+   "aliases": [
+    "Voltworks"
+   ],
+   "strict": false,
+   "query": "\"Voltworks\""
+  },
+  {
+   "name": "RWE",
+   "category": "Utility",
+   "priority": "High",
+   "aliases": [
+    "RWE"
+   ],
+   "strict": true,
+   "query": "\"RWE\""
+  },
+  {
+   "name": "EnBW",
+   "category": "Utility",
+   "priority": "High",
+   "aliases": [
+    "EnBW"
+   ],
+   "strict": true,
+   "query": "\"EnBW\""
+  },
+  {
+   "name": "LEAG",
+   "category": "Utility",
+   "priority": "High",
+   "aliases": [
+    "LEAG",
+    "GigaBattery"
+   ],
+   "strict": true,
+   "query": "\"LEAG\""
+  },
+  {
+   "name": "Trianel",
+   "category": "Utility",
+   "priority": "High",
+   "aliases": [
+    "Trianel"
+   ],
+   "strict": true,
+   "query": "\"Trianel\""
+  },
+  {
+   "name": "E.ON",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "E.ON",
+    "Eon"
+   ],
+   "strict": true,
+   "query": "E.ON"
+  },
+  {
+   "name": "Vattenfall",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "Vattenfall"
+   ],
+   "strict": true,
+   "query": "\"Vattenfall\""
+  },
+  {
+   "name": "Uniper",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "Uniper"
+   ],
+   "strict": true,
+   "query": "\"Uniper\""
+  },
+  {
+   "name": "Statkraft",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "Statkraft"
+   ],
+   "strict": true,
+   "query": "\"Statkraft\""
+  },
+  {
+   "name": "EWE",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "EWE"
+   ],
+   "strict": true,
+   "query": "\"EWE\""
+  },
+  {
+   "name": "SWB Bremen",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "swb",
+    "SWB"
+   ],
+   "strict": true,
+   "query": "swb Bremen"
+  },
+  {
+   "name": "STEAG / Iqony",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "STEAG",
+    "Steag",
+    "Iqony"
+   ],
+   "strict": true,
+   "query": "STEAG OR Iqony"
+  },
+  {
+   "name": "MVV Energie",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "MVV"
+   ],
+   "strict": true,
+   "query": "MVV Energie"
+  },
+  {
+   "name": "Thüga",
+   "category": "Utility",
+   "priority": "Medium",
+   "aliases": [
+    "Thüga"
+   ],
+   "strict": true,
+   "query": "\"Thüga\""
+  },
+  {
+   "name": "enercity",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "enercity"
+   ],
+   "strict": true,
+   "query": "\"enercity\""
+  },
+  {
+   "name": "N-ERGIE",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "N-ERGIE",
+    "N-Ergie"
+   ],
+   "strict": true,
+   "query": "\"N-ERGIE\""
+  },
+  {
+   "name": "Stadtwerke München",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "Stadtwerke München",
+    "SWM"
+   ],
+   "strict": true,
+   "query": "\"Stadtwerke München\""
+  },
+  {
+   "name": "Mainova",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "Mainova"
+   ],
+   "strict": true,
+   "query": "\"Mainova\""
+  },
+  {
+   "name": "RheinEnergie",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "RheinEnergie"
+   ],
+   "strict": true,
+   "query": "\"RheinEnergie\""
+  },
+  {
+   "name": "enviaM",
+   "category": "Utility",
+   "priority": "Low",
+   "aliases": [
+    "enviaM",
+    "envia"
+   ],
+   "strict": true,
+   "query": "\"enviaM\""
+  },
+  {
+   "name": "Suena",
+   "category": "Optimiser",
+   "priority": "High",
+   "aliases": [
+    "Suena"
+   ],
+   "strict": false,
+   "query": "Suena Energy"
+  },
+  {
+   "name": "Entrix",
+   "category": "Optimiser",
+   "priority": "High",
+   "aliases": [
+    "Entrix"
+   ],
+   "strict": false,
+   "query": "\"Entrix\""
+  },
+  {
+   "name": "enspired",
+   "category": "Optimiser",
+   "priority": "High",
+   "aliases": [
+    "enspired"
+   ],
+   "strict": false,
+   "query": "\"enspired\""
+  },
+  {
+   "name": "FlexPower",
+   "category": "Optimiser",
+   "priority": "Medium",
+   "aliases": [
+    "FlexPower",
+    "Flexpower"
+   ],
+   "strict": false,
+   "query": "\"FlexPower\""
+  },
+  {
+   "name": "energy2market",
+   "category": "Optimiser",
+   "priority": "Medium",
+   "aliases": [
+    "energy2market",
+    "e2m"
+   ],
+   "strict": false,
+   "query": "\"energy2market\""
+  },
+  {
+   "name": "Next Kraftwerke",
+   "category": "Optimiser",
+   "priority": "Low",
+   "aliases": [
+    "Next Kraftwerke"
+   ],
+   "strict": true,
+   "query": "\"Next Kraftwerke\""
+  },
+  {
+   "name": "Flower",
+   "category": "Optimiser",
+   "priority": "Low",
+   "aliases": [
+    "Flower"
+   ],
+   "strict": true,
+   "query": "Flower Batteriespeicher"
+  },
+  {
+   "name": "Elli",
+   "category": "Optimiser",
+   "priority": "Low",
+   "aliases": [
+    "Elli"
+   ],
+   "strict": true,
+   "query": "Elli Volkswagen"
+  },
+  {
+   "name": "NORD/LB",
+   "category": "Bank",
+   "priority": "Medium",
+   "aliases": [
+    "NORD/LB",
+    "Nord/LB",
+    "NordLB"
+   ],
+   "strict": true,
+   "query": "\"NORD/LB\""
+  },
+  {
+   "name": "Santander",
+   "category": "Bank",
+   "priority": "Medium",
+   "aliases": [
+    "Santander"
+   ],
+   "strict": true,
+   "query": "\"Santander\""
+  },
+  {
+   "name": "KfW",
+   "category": "Bank",
+   "priority": "Medium",
+   "aliases": [
+    "KfW"
+   ],
+   "strict": true,
+   "query": "\"KfW\""
+  },
+  {
+   "name": "DKB",
+   "category": "Bank",
+   "priority": "Medium",
+   "aliases": [
+    "DKB",
+    "Deutsche Kreditbank"
+   ],
+   "strict": true,
+   "query": "\"DKB\""
+  },
+  {
+   "name": "BayernLB",
+   "category": "Bank",
+   "priority": "Low",
+   "aliases": [
+    "BayernLB"
+   ],
+   "strict": true,
+   "query": "\"BayernLB\""
+  },
+  {
+   "name": "Helaba",
+   "category": "Bank",
+   "priority": "Low",
+   "aliases": [
+    "Helaba"
+   ],
+   "strict": true,
+   "query": "\"Helaba\""
+  },
+  {
+   "name": "LBBW",
+   "category": "Bank",
+   "priority": "Low",
+   "aliases": [
+    "LBBW"
+   ],
+   "strict": true,
+   "query": "\"LBBW\""
+  },
+  {
+   "name": "Commerzbank",
+   "category": "Bank",
+   "priority": "Low",
+   "aliases": [
+    "Commerzbank"
+   ],
+   "strict": true,
+   "query": "\"Commerzbank\""
+  },
+  {
+   "name": "UniCredit",
+   "category": "Bank",
+   "priority": "Low",
+   "aliases": [
+    "UniCredit",
+    "HypoVereinsbank",
+    "HVB"
+   ],
+   "strict": true,
+   "query": "\"UniCredit\""
+  },
+  {
+   "name": "Triodos / UmweltBank / GLS",
+   "category": "Bank",
+   "priority": "Low",
+   "aliases": [
+    "Triodos",
+    "UmweltBank",
+    "GLS Bank"
+   ],
+   "strict": true,
+   "query": "Triodos OR UmweltBank OR \"GLS Bank\""
+  }
+ ],
+ "topics": [
+  {
+   "name": "Stadtwerke",
+   "category": "Stadtwerke",
+   "query": "Stadtwerke Batteriespeicher OR Großbatteriespeicher OR Großspeicher",
+   "strict": true
+  },
+  {
+   "name": "Großbatteriespeicher",
+   "category": "Market",
+   "query": "Großbatteriespeicher Genehmigung OR Baustart OR Spatenstich OR Inbetriebnahme OR Netzanschluss",
+   "strict": true
+  },
+  {
+   "name": "Großbatteriespeicher",
+   "category": "Market",
+   "query": "Großbatteriespeicher OR Batteriegroßspeicher",
+   "strict": true
+  },
+  {
+   "name": "Finance",
+   "category": "Bank",
+   "query": "Batteriespeicher Finanzierung OR \"Financial Close\" OR Kreditvertrag",
+   "strict": true
+  },
+  {
+   "name": "Germany BESS (English)",
+   "category": "Market",
+   "query": "Germany \"battery storage\" OR BESS MW",
+   "strict": true,
+   "lang": "en"
+  }
+ ]
+}
