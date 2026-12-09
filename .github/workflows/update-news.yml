@@ -1,0 +1,58 @@
+name: Collect BESS news
+
+# Every 3 hours, collects German BESS news (BNetzA, trade press, Google News searches for the
+# companies in scripts/news_sources.json) for the Batteries > News tab.
+# Like the podcasts log, the file lives on its own branch (news-data), so these commits never
+# clash with the price workflows on main and never trigger a site rebuild. The site reads the
+# file straight from that branch.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/news_sources.json", "scripts/news_manual.json", "scripts/update_news.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open the news-data branch
+        run: |
+          git config user.name "tb-spread-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin news-data > /dev/null; then
+            git fetch --depth 1 origin news-data:news-data
+            git worktree add newsdata news-data
+          else
+            echo "First run: creating the news-data branch."
+            git worktree add --detach newsdata HEAD
+            cd newsdata && git checkout --orphan news-data && git rm -rfq . && cd ..
+          fi
+
+      - name: Collect the news
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 scripts/update_news.py newsdata/news.json
+
+      - name: Save
+        run: |
+          cd newsdata
+          git add news.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -q -m "BESS news $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push -q origin news-data
+          fi
