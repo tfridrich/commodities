@@ -28,6 +28,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 150          # a stuck run stops after 2.5 hours instead of GitHub's 6
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -70,6 +71,7 @@ jobs:
 
       - name: Imbalance prices (reBAP Germany, Austria)
         if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        timeout-minutes: 20
         continue-on-error: true    # never hold back the price update
         env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
@@ -78,6 +80,7 @@ jobs:
 
       - name: Residual load (load minus wind and solar, Germany, Austria)
         if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        timeout-minutes: 25
         continue-on-error: true    # never hold back the price update
         env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
@@ -86,9 +89,12 @@ jobs:
 
       - name: Contracted and activated FCR and aFRR (Germany, Austria)
         if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        timeout-minutes: 30
         continue-on-error: true    # never hold back the price update
         env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          NTP_CLIENT_ID: ${{ secrets.NTP_CLIENT_ID }}          # activated aFRR and FCR Germany (Netztransparenz)
+          NTP_CLIENT_SECRET: ${{ secrets.NTP_CLIENT_SECRET }}
           PYTHONUNBUFFERED: "1"
         run: python scripts/update_activation.py
 
@@ -99,6 +105,7 @@ jobs:
 
       - name: Calculate and fetch Marktwerte and the generation mix
         if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        timeout-minutes: 30
         continue-on-error: true    # never hold back the price update
         env:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
