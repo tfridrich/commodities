@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-09T12:33:07Z",
-"sources_ok":74,
+"updated":"2026-12-09T12:35:06Z",
+"sources_ok":76,
 "sources_total":76,
 "status":[
 {
@@ -182,8 +182,8 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"Akaysha",
@@ -209,8 +209,9 @@
 {
 "source":"Suncatcher",
 "kind":"entity",
-"ok":false,
-"error":"HTTP Error 429: Too Many Requests"
+"ok":true,
+"found":0,
+"kept":0
 },
 {
 "source":"Be.storaged",
@@ -292,8 +293,9 @@
 {
 "source":"Statkraft",
 "kind":"entity",
-"ok":false,
-"error":"HTTP Error 429: Too Many Requests"
+"ok":true,
+"found":0,
+"kept":0
 },
 {
 "source":"EWE",
@@ -376,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Entrix",
@@ -516,8 +518,8 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":23
+"found":26,
+"kept":24
 },
 {
 "source":"Finance",
@@ -673,6 +675,23 @@
 ],
 "tags":[
 "Trianel"
+],
+"via":[
+"google"
+]
+},
+{
+"id":"cd4ef3edcdb9",
+"title":"Suena Energy-Studie: Batteriespeicher an Solarparks fast auf Standalone-Niveau",
+"url":"https://news.google.com/rss/articles/CBMivgFBVV95cUxNVnlGbVNYZUl3R1l4bDlVb2poQjRxVGtqT3E5RVZLb1Vzd19LMjRUQzM0OWJTaExRMU5HV2UyVWJfSFZ3UzZjVHZkQjlrYUx1eGk1ZE0tdlFyQ3lla2ltM2NxV1VSeFlVOWJkN3lVSzVfWk14eHZsT1VDdy1YRG00dXRTLWttT2pXdWJvWWpibEJsN29qY3ZLYWxZMmZxeXh1MlpaaG1BUFdwLXRqelJrWWk3dm9fT1JCLUNrdTRB?oc=5",
+"source":"VISION mobility",
+"date":"2026-12-09T09:17:00Z",
+"first_seen":"2026-12-09T12:34:32Z",
+"categories":[
+"Optimiser"
+],
+"tags":[
+"Suena"
 ],
 "via":[
 "google"
@@ -2892,7 +2911,8 @@
 "Developer"
 ],
 "tags":[
-"Giga Storage"
+"Giga Storage",
+"Green Flexibility"
 ],
 "via":[
 "google"
@@ -2910,6 +2930,23 @@
 ],
 "tags":[
 "N-ERGIE"
+],
+"via":[
+"google"
+]
+},
+{
+"id":"7008271b8465",
+"title":"Veranstaltung: Kapazitätsmarkt soll Versorgungslücken schließen",
+"url":"https://news.google.com/rss/articles/CBMitgFBVV95cUxNOUp2djlxcmVySmlpdWV0UTdiWkhoVnJ0bmZqek02emw0a1hyLS01czNUY051Sm5sNkJnX1RMcjR2ZDBrMkdwYUdtcHNTNlhwNzFHQ082NUxJTlpCajZLNXVMZWI5SFRpUk9XeVFicHg1a2ZUZTVFZ0M1c0NjTGxlOWN2U3VpOUFuNUV1WG9ZVVRUWFVrb3pmRHQ2bG92RzZiRVpGM2lLZF94NXkxeWJEalNvWWNWQQ?oc=5",
+"source":"Energie & Management",
+"date":"2026-11-18T08:00:00Z",
+"first_seen":"2026-12-09T12:33:34Z",
+"categories":[
+"Developer"
+],
+"tags":[
+"Kyon Energy"
 ],
 "via":[
 "google"
