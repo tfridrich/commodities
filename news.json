@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-09T12:47:03Z",
+"updated":"2026-12-09T12:49:50Z",
 "sources_ok":76,
 "sources_total":76,
 "status":[
@@ -224,7 +224,7 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -273,7 +273,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":13,
+"found":12,
 "kept":3
 },
 {
@@ -350,7 +350,7 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":2
 },
 {
@@ -378,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Entrix",
@@ -511,29 +511,29 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":8,
-"kept":7
+"found":9,
+"kept":8
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":22
+"found":27,
+"kept":23
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":40,
+"found":41,
 "kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":65,
-"kept":43
+"found":63,
+"kept":42
 }
 ],
 "items":[
@@ -636,7 +636,9 @@
 "ttags":[
 "Suena"
 ],
-"qtags":[],
+"qtags":[
+"Suena"
+],
 "cats0":[
 "Optimiser"
 ]
@@ -3634,6 +3636,26 @@
 ]
 },
 {
+"id":"076ad612d0f8",
+"title":"Zink statt Lithium: Neuer Großspeicher mischt die Batteriewelt auf",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOM3RQNW1neHQycDVoeTZmZzF0b01MOExZbDlSY0YxVnZ1eGctUXg1d0NaNzFYUkI2eVhpRUljSFVkNkJzclBCZDJVZkt6YUFpUnRtTWlYd3d2VHJPeTNRX3lXazlEbWQtMHE3S1RwYm1oQ1NKVGo4ZW4tZ0x3TTdvcVkwc3FLODUxOGVnckxTY3BDd2w2MElnUVUtSlIzZTRfZzBQNGQyeDA?oc=5",
+"source":"Edison",
+"date":"2026-11-19T08:00:00Z",
+"first_seen":"2026-12-09T12:49:43Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"a7c3e8d65609",
 "title":"Den FCA-Standard wird es nicht geben",
 "url":"https://news.google.com/rss/articles/CBMigAFBVV95cUxQMWt6U0d6YnBKckY5am82MzdOUFYwRG5yYlVBQUtlVk1MWlBMYUgyTlpHaEltNS1XR2FDR2lmeUk3bE85c0JQSUx6UVR3TmZoMnF3LWJLTEE2MGk3SUxYajc1MjM4WjdKUXhTR3VrM3FLaEdHWjZCc2lITDlMTzk1SA?oc=5",
@@ -4450,6 +4472,30 @@
 "qtags":[],
 "cats0":[
 "Market"
+]
+},
+{
+"id":"4fe9df0de1de",
+"title":"Baustart für Batteriespeicher in Bad Bederkesa",
+"url":"https://news.google.com/rss/articles/CBMipAFBVV95cUxQLWh6RVVSMFlwSTA2SG0za2xnY2xzWTVuS1AtaE5uUmpycFcxSEJyZVFUVWhwakNLTlJUWmYzWVZRSmhuS0wtMHN4VUl5Q2tpZWdla2lVUUVxNEZ5dEFBWjhNd1FWZ2JHc0ZVWkdGWWNsYjl0M3F3eG4wYkFudktXSE94cU5aX2JQN2FSOWxWdUVHTjNNT1VVSUhwLVNXR25yWEltMA?oc=5",
+"source":"NDR.de",
+"date":"2026-11-16T08:00:00Z",
+"first_seen":"2026-12-09T12:47:33Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
 ]
 },
 {
