@@ -470,8 +470,8 @@ td.tot, th.tot { font-weight: 600; }
     </section>
     <ul class="notes">
       <li>FCR is paid for capacity only; it has no separate energy price.</li>
-      <li>Activated energy is published for aFRR only. FCR responds automatically and in proportion to the grid frequency (full output at ±200 mHz), and the German and Austrian operators publish no activated FCR energy; most of the time FCR units deliver only a small part of their capacity. The site checks ENTSO-E for it and would show it if it appeared.</li>
-      <li>Contracted capacity and activated aFRR energy: ENTSO-E Transparency Platform (articles 17.1.b and 17.1.e). Germany is the sum of the four control areas (50Hertz, Amprion, TenneT, TransnetBW), Austria the APG control area. Activated aFRR includes energy activated for other countries through the European PICASSO platform and the German-Austrian netting; netting between control areas (IGCC) is not activation and is not included.</li>
+      <li>FCR responds automatically and in proportion to the grid frequency deviation (full output at ±200 mHz). For Germany the TSOs publish the activated FCR as "k × Δf" (contracted FCR times the measured frequency deviation) on Netztransparenz; up and down are added up here. Austria publishes no activated FCR.</li>
+      <li>Contracted capacity: ENTSO-E Transparency Platform (article 17.1.b); Germany is the sum of the four control areas (50Hertz, Amprion, TenneT, TransnetBW), Austria the APG control area. Activated aFRR and FCR in Germany: <a href="https://www.netztransparenz.de/de-de/Regelenergie/Daten-Regelreserve/Aktivierte-Regelleistung">Netztransparenz</a> (quality-checked values, operational values for the most recent weeks). Activated aFRR in Austria: ENTSO-E (article 17.1.e). Activated aFRR includes energy activated for other countries through the European PICASSO platform and the German-Austrian netting; netting between control areas (IGCC) is not activation and is not included.</li>
       <li>FCR and aFRR capacity are auctioned daily in six 4-hour blocks. For Germany the price of the four German control areas is used (they are normally identical; where they differ, the highest).</li>
       <li>German aFRR energy is the cross-border PICASSO price published for the TenneT control area. Austrian aFRR energy is APG's "local selection" price, which ENTSO-E publishes from July 2026 only.</li>
     </ul>
@@ -1654,6 +1654,8 @@ td.tot, th.tot { font-weight: 600; }
       const o = Object.fromEntries(cols.map((c, i) => [c, r[i]]));
       o.act_avg_up = o.afrr_act_up == null ? null : o.afrr_act_up / 24;
       o.act_avg_down = o.afrr_act_down == null ? null : o.afrr_act_down / 24;
+      o.fcr_avg = o.fcr_act == null ? null : o.fcr_act / 24;
+      o.fcr_util = o.fcr_act != null && o.fcr_cap ? o.fcr_act / (o.fcr_cap * 24) * 100 : null;
       o.util_up = o.afrr_act_up != null && o.afrr_cap_up ? o.afrr_act_up / (o.afrr_cap_up * 24) * 100 : null;
       o.util_down = o.afrr_act_down != null && o.afrr_cap_down ? o.afrr_act_down / (o.afrr_cap_down * 24) * 100 : null;
       return o;
@@ -1661,9 +1663,10 @@ td.tot, th.tot { font-weight: 600; }
     drawAct = [
       chartBlock(document.querySelector('[data-chart=actmw]'), { data, unit: 'MW', title: 'contracted and activated reserves', gran: 'weekly', range: '365', zone: 'DE_LU',
         series: [['afrr_cap_up', 'aFRR contracted, up', '--tb2'], ['afrr_cap_down', 'aFRR contracted, down', '--tb4'], ['fcr_cap', 'FCR contracted', '--tb3'],
-          ['act_avg_up', 'aFRR activated, up (average)', '--tb1'], ['act_avg_down', 'aFRR activated, down (average)', '--ink-2']] }),
+          ['act_avg_up', 'aFRR activated, up (average)', '--tb1'], ['act_avg_down', 'aFRR activated, down (average)', '--ink-2'],
+          ['fcr_avg', 'FCR activated, up and down (average, Germany)', '--tb3']], off: ['fcr_avg'] }),
       chartBlock(document.querySelector('[data-chart=actutil]'), { data, unit: '%', title: 'share of the contracted aFRR used', gran: 'weekly', range: '365',
-        series: [['util_up', 'aFRR up', '--tb1'], ['util_down', 'aFRR down', '--tb4']] }),
+        series: [['util_up', 'aFRR up', '--tb1'], ['util_down', 'aFRR down', '--tb4'], ['fcr_util', 'FCR, up and down (Germany)', '--tb3']] }),
       chartBlock(document.querySelector('[data-chart=actmwh]'), { data, unit: 'MWh per day · MW', title: 'activated aFRR energy', gran: 'weekly', range: '365', zone: 'DE_LU',
         series: [['afrr_act_up', 'Activated up, MWh per day', '--tb1'], ['afrr_act_down', 'Activated down, MWh per day', '--tb4'],
           ['afrr_max_up', 'Highest quarter-hour up, MW', '--tb2'], ['afrr_max_down', 'Highest quarter-hour down, MW', '--tb3']], off: ['afrr_max_up', 'afrr_max_down'] }),
