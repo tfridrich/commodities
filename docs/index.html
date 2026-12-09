@@ -409,6 +409,47 @@ td.tot, th.tot { font-weight: 600; }
       </div>
     </section>
     <section>
+      <h2>Contracted and activated reserves</h2>
+      <p class="sub" id="act-lede"></p>
+      <p class="sub">Contracted FCR and aFRR capacity and the average activated aFRR power, MW. aFRR is activated in both directions, often within the same hour; the activated values are averages over each day, week or month.</p>
+      <div class="hero" data-chart="actmw">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Share of the contracted aFRR that is used</h2>
+      <p class="sub">Activated aFRR energy divided by contracted capacity × hours, %. 10% means that 1 MW of contracted aFRR delivered on average 0.1 MW, or 2.4 MWh per day.</p>
+      <div class="hero" data-chart="actutil">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Activated aFRR energy</h2>
+      <p class="sub">Activated aFRR energy, MWh per day, and the highest quarter-hour of activated power, MW (for weeks and months the average of the daily values).</p>
+      <div class="hero" data-chart="actmwh">
+        <div class="controls" data-controls></div>
+        <div class="chart"></div>
+        <div class="legend" data-legend="series"></div>
+      </div>
+    </section>
+    <section class="full">
+      <h2>Last 14 days, quarter-hours</h2>
+      <p class="sub">Activated aFRR up (above zero) and down (below zero) against the contracted capacity (dashed), MW, Central European time.</p>
+      <div class="hero">
+        <div class="controls" id="act-recent-controls"></div>
+        <div class="chart" id="act-recent"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Monthly use of the contracted aFRR</h2>
+      <p class="sub" id="act-monthly-sub">Contracted capacity (MW), activated energy (MWh per day), share used (%) and activated energy per contracted MW (MWh per MW per day), up / down.</p>
+      <div class="table-wrap table-scroll"><table id="act-monthly"></table></div>
+    </section>
+    <section>
       <h2>Monthly averages</h2>
       <p class="sub">Capacity in €/MW/h, energy in €/MWh, newest first.</p>
       <div class="table-wrap table-scroll"><table id="bal-monthly"></table></div>
@@ -425,6 +466,8 @@ td.tot, th.tot { font-weight: 600; }
     </section>
     <ul class="notes">
       <li>FCR is paid for capacity only; it has no separate energy price.</li>
+      <li>Activated energy is published for aFRR only. FCR responds automatically and in proportion to the grid frequency (full output at ±200 mHz), and the German and Austrian operators publish no activated FCR energy; most of the time FCR units deliver only a small part of their capacity. The site checks ENTSO-E for it and would show it if it appeared.</li>
+      <li>Contracted capacity and activated aFRR energy: ENTSO-E Transparency Platform (articles 17.1.b and 17.1.e). Germany is the sum of the four control areas (50Hertz, Amprion, TenneT, TransnetBW), Austria the APG control area. Activated aFRR includes energy activated for other countries through the European PICASSO platform and the German-Austrian netting; netting between control areas (IGCC) is not activation and is not included.</li>
       <li>FCR and aFRR capacity are auctioned daily in six 4-hour blocks. For Germany the price of the four German control areas is used (they are normally identical; where they differ, the highest).</li>
       <li>German aFRR energy is the cross-border PICASSO price published for the TenneT control area. Austrian aFRR energy is APG's "local selection" price, which ENTSO-E publishes from July 2026 only.</li>
     </ul>
@@ -1738,6 +1781,121 @@ td.tot, th.tot { font-weight: 600; }
     drawImb.push(drawRecent14);
   }
 
+  // ---------- contracted vs activated reserves ----------
+  let drawAct = [];
+  function setupAct(d) {
+    const cols = d.columns;
+    const data = {};
+    for (const m of MARKETS) data[m.key] = (d.markets?.[m.key] || []).map((r) => {
+      const o = Object.fromEntries(cols.map((c, i) => [c, r[i]]));
+      o.act_avg_up = o.afrr_act_up == null ? null : o.afrr_act_up / 24;
+      o.act_avg_down = o.afrr_act_down == null ? null : o.afrr_act_down / 24;
+      o.util_up = o.afrr_act_up != null && o.afrr_cap_up ? o.afrr_act_up / (o.afrr_cap_up * 24) * 100 : null;
+      o.util_down = o.afrr_act_down != null && o.afrr_cap_down ? o.afrr_act_down / (o.afrr_cap_down * 24) * 100 : null;
+      return o;
+    });
+    drawAct = [
+      chartBlock(document.querySelector('[data-chart=actmw]'), { data, unit: 'MW', title: 'contracted and activated reserves', gran: 'weekly', range: '365', zone: 'DE_LU',
+        series: [['afrr_cap_up', 'aFRR contracted, up', '--tb2'], ['afrr_cap_down', 'aFRR contracted, down', '--tb4'], ['fcr_cap', 'FCR contracted', '--tb3'],
+          ['act_avg_up', 'aFRR activated, up (average)', '--tb1'], ['act_avg_down', 'aFRR activated, down (average)', '--ink-2']] }),
+      chartBlock(document.querySelector('[data-chart=actutil]'), { data, unit: '%', title: 'share of the contracted aFRR used', gran: 'weekly', range: '365',
+        series: [['util_up', 'aFRR up', '--tb1'], ['util_down', 'aFRR down', '--tb4']] }),
+      chartBlock(document.querySelector('[data-chart=actmwh]'), { data, unit: 'MWh per day · MW', title: 'activated aFRR energy', gran: 'weekly', range: '365', zone: 'DE_LU',
+        series: [['afrr_act_up', 'Activated up, MWh per day', '--tb1'], ['afrr_act_down', 'Activated down, MWh per day', '--tb4'],
+          ['afrr_max_up', 'Highest quarter-hour up, MW', '--tb2'], ['afrr_max_down', 'Highest quarter-hour down, MW', '--tb3']], off: ['afrr_max_up', 'afrr_max_down'] }),
+    ];
+    // monthly table
+    {
+      const t = document.getElementById('act-monthly'); t.replaceChildren();
+      const C = [['cap', 'Contracted MW'], ['mwh', 'MWh/day'], ['util', 'Used'], ['per', 'MWh/MW/day']];
+      const months = {};
+      for (const m of MARKETS) for (const r of data[m.key]) {
+        if (r.afrr_act_up == null && r.afrr_cap_up == null) continue;
+        const k = r.date.slice(0, 7); months[k] ||= {};
+        const g = (months[k][m.key] ||= { n: 0, cu: 0, cd: 0, au: 0, ad: 0, na: 0 });
+        g.n++; g.cu += r.afrr_cap_up || 0; g.cd += r.afrr_cap_down || 0;
+        if (r.afrr_act_up != null) { g.au += r.afrr_act_up; g.ad += r.afrr_act_down || 0; g.na++; }
+      }
+      const thead = t.createTHead(), r1 = thead.insertRow(), r2 = thead.insertRow();
+      const th = (row, text, cls, span) => { const c = document.createElement('th'); c.textContent = text; if (cls) c.className = cls; if (span) c.colSpan = span; row.append(c); };
+      th(r1, ''); MARKETS.forEach((m) => th(r1, m.name, 'grp sep', C.length));
+      th(r2, 'Month'); MARKETS.forEach(() => C.forEach(([, l], i) => th(r2, l, i === 0 ? 'sep' : null)));
+      const tb = t.createTBody();
+      const pair = (a, b, dg) => `${fmt(a, dg)} / ${fmt(b, dg)}`;
+      for (const k of Object.keys(months).sort().reverse()) {
+        const tr = tb.insertRow(); tr.insertCell().textContent = monthLabel(k);
+        for (const m of MARKETS) {
+          const g = months[k][m.key];
+          const cu = g ? g.cu / g.n : null, cd = g ? g.cd / g.n : null, au = g?.na ? g.au / g.na : null, ad = g?.na ? g.ad / g.na : null;
+          const vals = { cap: g ? pair(cu, cd, 0) : '—', mwh: au == null ? '—' : pair(au, ad, 0),
+            util: au == null || !cu ? '—' : `${fmt(au / cu / 24 * 100, 1)}% / ${fmt(ad / cd / 24 * 100, 1)}%`,
+            per: au == null || !cu ? '—' : pair(au / cu, ad / cd, 2) };
+          C.forEach(([c], i) => { const td = tr.insertCell(); if (i === 0) td.className = 'sep'; td.textContent = vals[c]; });
+        }
+      }
+    }
+    // lede addition: last 30 days
+    {
+      const L = document.getElementById('act-lede');
+      const parts = [];
+      for (const k of ['DE_LU', 'AT']) {
+        const rows = data[k].filter((r) => r.afrr_act_up != null).slice(-30);
+        if (rows.length < 7) continue;
+        const cu = d3.mean(rows, (r) => r.afrr_cap_up), cd = d3.mean(rows, (r) => r.afrr_cap_down);
+        const au = d3.mean(rows, (r) => r.afrr_act_up), ad = d3.mean(rows, (r) => r.afrr_act_down);
+        parts.push(`${MK_NAME[k]} used ${fmt(au / cu / 24 * 100, 0)}% of its ${fmt(cu, 0)} MW of contracted aFRR up and ${fmt(ad / cd / 24 * 100, 0)}% of its ${fmt(cd, 0)} MW down`);
+      }
+      if (parts.length) { L.textContent = `In the last 30 days ${parts.join('; ')}.`; L.style.fontWeight = 600; }
+    }
+    // last 14 days
+    {
+      const st = { zone: 'DE_LU' };
+      document.getElementById('act-recent-controls').append(seg('Market', [['DE_LU', 'Germany'], ['AT', 'Austria']], st.zone, (v) => { st.zone = v; drawRecAct(); }));
+      function drawRecAct() {
+        const el = document.getElementById('act-recent');
+        if (el.closest('.panel').hidden) return;
+        el.replaceChildren();
+        const rc = d.recent?.[st.zone];
+        if (!rc) { el.textContent = 'No quarter-hour data yet.'; return; }
+        const t0 = new Date(rc.start.replace('Z', ':00Z')), step = rc.minutes * 60000;
+        const pts = rc.act_up.map((v, i) => ({ x: new Date(t0.getTime() + i * step), up: v, down: rc.act_down[i] == null ? null : -rc.act_down[i], cu: rc.cap_up[i], cd: rc.cap_down[i] == null ? null : -rc.cap_down[i] }));
+        const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 260 : 330, ml = 52, mb = 26;
+        const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Activated and contracted aFRR, last 14 days, ${MK_NAME[st.zone]}`);
+        const x = d3.scaleTime().domain(d3.extent(pts, (p) => p.x)).range([ml + 4, W - 10]);
+        const ext = d3.max(pts, (p) => Math.max(p.cu || 0, -(p.cd || 0), p.up || 0, -(p.down || 0))) || 1;
+        const y = d3.scaleLinear().domain([-ext * 1.05, ext * 1.05]).nice().range([H - mb, 8]);
+        svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(8).tickSize(-(W - ml - 10)))
+          .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+        svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(d3.timeDay.every(W < 560 ? 3 : 1)).tickFormat(d3.timeFormat('%-d %b')).tickSizeOuter(0));
+        svg.append('path').datum(pts).attr('fill', css('--tb1')).attr('fill-opacity', 0.6).attr('d', d3.area().defined((p) => p.up != null).curve(d3.curveStepAfter).x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.up)));
+        svg.append('path').datum(pts).attr('fill', css('--tb4')).attr('fill-opacity', 0.6).attr('d', d3.area().defined((p) => p.down != null).curve(d3.curveStepAfter).x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.down)));
+        for (const [k, c] of [['cu', '--tb2'], ['cd', '--tb4']]) svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', css(c)).attr('stroke-width', 1.4).attr('stroke-dasharray', '5 3')
+          .attr('d', d3.line().defined((p) => p[k] != null).curve(d3.curveStepAfter).x((p) => x(p.x)).y((p) => y(p[k])));
+        svg.append('line').attr('x1', ml).attr('x2', W - 10).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2')).attr('stroke-opacity', 0.6);
+        const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+        const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+        const show = (ev) => {
+          const [mx] = d3.pointer(ev, svg.node());
+          const i = Math.max(0, Math.min(pts.length - 1, Math.floor((x.invert(mx) - t0) / step))), p = pts[i];
+          guide.attr('x1', x(p.x)).attr('x2', x(p.x)).attr('opacity', 1);
+          tip.replaceChildren();
+          const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = d3.timeFormat('%a %-d %b, %H:%M')(p.x) + ' · MW'; tip.append(hd);
+          const g = document.createElement('div'); g.className = 'tip-grid cols2';
+          [['Activated up', p.up], ['Contracted up', p.cu], ['Activated down', p.down == null ? null : -p.down], ['Contracted down', p.cd == null ? null : -p.cd]]
+            .forEach(([a, v]) => { const x1 = document.createElement('div'); x1.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v == null ? '—' : fmt(v, 0); g.append(x1, x2); });
+          tip.append(g); tip.hidden = false;
+          const px = x(p.x), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+        };
+        svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+          .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+        const lg = document.createElement('div'); lg.className = 'legend';
+        lg.append(...[['Activated up', css('--tb1')], ['Activated down', css('--tb4')], ['Contracted (dashed)', css('--tb2')]].map(([l, c]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = c; sp.append(i, l); return sp; }));
+        el.append(lg);
+      }
+      drawAct.push(drawRecAct);
+    }
+  }
+
   // ---------- real asset: Cremzow (Gore Street) ----------
   let drawCrz = [];
   function setupCrz(d) {
@@ -2276,6 +2434,9 @@ td.tot, th.tot { font-weight: 600; }
       { key: 'down', label: 'aFRR capacity, down', unit: '€/MW per hour', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 3) },
       { key: 'eup', label: 'aFRR energy, up', unit: '€/MWh', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 4) },
       { key: 'edown', label: 'aFRR energy, down', unit: '€/MWh', file: 'balancing_daily.json', get: (d, z) => rowsFrom(d.markets[z] || [], 5) },
+      { key: 'actup', label: 'aFRR activated up, MWh per day', unit: 'MWh per day', file: 'activation.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], 4) },
+      { key: 'actdown', label: 'aFRR activated down, MWh per day', unit: 'MWh per day', file: 'activation.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], 5) },
+      { key: 'capup', label: 'aFRR contracted up, MW', unit: 'MW', file: 'activation.json', get: (d, z) => rowsFrom(d.markets?.[z] || [], 2) },
     ],
     imb: [
       ['mean', 'Daily average', 1], ['max', 'Highest quarter-hour', 3], ['min', 'Lowest quarter-hour', 2], ['std', 'Volatility (standard deviation)', 4],
@@ -2628,7 +2789,7 @@ td.tot, th.tot { font-weight: 600; }
     cmpDraws[key] && cmpDraws[key]();
     if (key === 'da') { drawRecent && drawRecent(); drawDA && drawDA(); drawPeriod && drawPeriod(); }
     if (key === 'tb') { window.tbDrawChart && window.tbDrawChart(); drawLadder && drawLadder(); drawDur && drawDur(); }
-    if (key === 'bal') { drawCap && drawCap(); drawEn && drawEn(); }
+    if (key === 'bal') { drawCap && drawCap(); drawEn && drawEn(); drawAct.forEach((f) => f()); }
     if (key === 'mw') { drawMw && drawMw(); drawMwRate && drawMwRate(); }
     if (key === 'gen') { drawGen && drawGen(); }
     if (key === 'imb') drawImb.forEach((f) => f());
@@ -2648,6 +2809,8 @@ td.tot, th.tot { font-weight: 600; }
     .catch((e) => { document.getElementById('da-lede').textContent = `The day-ahead data could not be loaded (${e.message}).`; });
   get('imbalance.json').then((d) => { setupImb(d); redraw('imb'); })
     .catch((e) => { document.getElementById('imb-lede').textContent = `The imbalance prices could not be loaded (${e.message}).`; });
+  get('activation.json').then((d) => { setupAct(d); redraw('bal'); })
+    .catch(() => { const el = document.getElementById('act-recent'); if (el) el.textContent = 'No activation data yet - they appear after the next update.'; });
   get('cremzow.json').then((d) => { setupCrz(d); redraw('crz'); })
     .catch((e) => { document.getElementById('crz-lede').textContent = `The Cremzow data could not be loaded (${e.message}).`; });
   get('residual_load.json').then((d) => { setupRl(d); redraw('rl'); })
