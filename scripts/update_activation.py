@@ -4,11 +4,16 @@ Transparency Platform:
 
   - contracted FCR and aFRR capacity, MW (article 17.1.b, documentType A81, businessType B95,
     processType A52 FCR / A51 aFRR)
-  - activated aFRR energy, up and down (article 17.1.e "activated balancing energy",
+  - Austria: activated aFRR energy, up and down (article 17.1.e "activated balancing energy",
     documentType A83, businessType A96)
 
-Germany publishes both per TSO control area (50Hertz, Amprion, TenneT, TransnetBW); the four
-areas are added up. Austria is the APG control area.
+and from Netztransparenz (WebAPI of the four German TSOs, needs NTP_CLIENT_ID / NTP_CLIENT_SECRET):
+
+  - Germany: activated aFRR, positive and negative, per quarter-hour (NrvSaldo/AktivierteSRL)
+  - Germany: activated FCR, k x delta f (NrvSaldo/PRL)
+
+Germany publishes the contracted capacity per TSO control area (50Hertz, Amprion, TenneT,
+TransnetBW); the four areas are added up. Austria is the APG control area.
 
 Writes docs/data/activation.json for the "FCR and aFRR" tab of the power page:
   - per delivery day: contracted FCR (MW), contracted aFRR up/down (MW), activated aFRR up/down
@@ -29,6 +34,9 @@ import json
 import os
 import sys
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -39,12 +47,18 @@ UTC = dt.timezone.utc
 OUT_FILE = tb.DATA_DIR / "activation.json"
 FIRST_MONTH = dt.date(2022, 7, 1)
 REFRESH_MONTHS = 2
-MAX_NEW_MONTHS = 18
+MAX_NEW_MONTHS = 12
 RECENT_DAYS = 14
 AREAS = {"DE_LU": tb.CONTROL_AREAS["DE_LU"], "AT": tb.CONTROL_AREAS["AT"]}
+NTP_TOKEN_URL = "https://identity.netztransparenz.de/users/connect/token"
+NTP_API = "https://ds.netztransparenz.de/api/v1/data"
+A83_VARIANTS = [{"businessType": "A96"}, {"businessType": "A96", "processType": "A16"}]
 COLUMNS = ["date", "fcr_cap", "afrr_cap_up", "afrr_cap_down", "afrr_act_up", "afrr_act_down",
            "afrr_max_up", "afrr_max_down", "fcr_act"]
 T0 = time.time()
+# stop fetching older history after this many minutes (the newest months always come first),
+# so a slow ENTSO-E day never holds up the whole site update; the rest follows in the next runs
+TIME_BUDGET_MIN = float(os.environ.get("TIME_BUDGET_MIN", "20"))
 
 
 def log(msg):
@@ -54,6 +68,29 @@ def log(msg):
 def add_months(d, n):
     y, m = divmod(d.year * 12 + d.month - 1 + n, 12)
     return dt.date(y, m + 1, 1)
+
+
+def fetch(token, params):
+    """One ENTSO-E request. A rejected request (HTTP 400) is not retried; its reason is returned."""
+    url = tb.API_URL + "?" + urllib.parse.urlencode({"securityToken": token, **params})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read(), None
+        except urllib.error.HTTPError as e:
+            body = e.read()
+            if e.code == 401:
+                sys.exit("ENTSO-E rejected the API key (HTTP 401).")
+            if e.code == 400:
+                reason = body.decode("utf-8", "replace")
+                if "<text>" in reason:
+                    reason = reason.split("<text>", 1)[1].split("</text>", 1)[0]
+                return (body if "No matching data" in reason else None), reason.strip()[:300]
+            err = f"HTTP {e.code}"
+        except Exception as e:  # noqa: BLE001
+            err = str(e)
+        time.sleep(4)
+    return None, err
 
 
 def summed(xml, value_tag="quantity", keep=lambda find: True):
@@ -81,17 +118,28 @@ def summed(xml, value_tag="quantity", keep=lambda find: True):
             unit = (find("quantity_Measure_Unit.name") or "MAW").upper()
             for period in ts.iter(f"{ns}Period"):
                 start = tb.iso_to_utc(period.find(f"{ns}timeInterval/{ns}start").text)
+                end_el = period.find(f"{ns}timeInterval/{ns}end")
                 step = tb.RESOLUTION_MIN.get(period.find(f"{ns}resolution").text.strip())
-                if not step:
+                if not step or end_el is None:
                     continue
+                n = int((tb.iso_to_utc(end_el.text) - start).total_seconds() // (step * 60))
+                pts = {}
                 for pt in period.iter(f"{ns}Point"):
                     v = pt.find(f"{ns}{value_tag}")
-                    if v is None or not v.text:
+                    if v is not None and v.text:
+                        pts[int(pt.find(f"{ns}position").text)] = float(v.text)
+                if not pts:
+                    continue
+                last = None
+                for pos in range(1, n + 1):
+                    # curve type A03: a position that is not listed repeats the previous value
+                    val = pts.get(pos, last)
+                    last = val
+                    if val is None:
                         continue
-                    val = float(v.text)
                     if unit == "MWH":
                         val = val * 60 / step
-                    t0 = start + dt.timedelta(minutes=step * (int(pt.find(f"{ns}position").text) - 1))
+                    t0 = start + dt.timedelta(minutes=step * (pos - 1))
                     for q in range(max(1, step // 15)):
                         out[direction][t0 + dt.timedelta(minutes=15 * q)] += val
     return out
@@ -102,38 +150,154 @@ def window(first, last):
     return {"periodStart": s.strftime("%Y%m%d%H%M"), "periodEnd": e.strftime("%Y%m%d%H%M")}
 
 
-def fetch_month(token, zone, first, last):
+def ntp_token():
+    cid, secret = os.environ.get("NTP_CLIENT_ID"), os.environ.get("NTP_CLIENT_SECRET")
+    if not (cid and secret):
+        print("::notice::No NTP_CLIENT_ID / NTP_CLIENT_SECRET - activated aFRR and FCR for Germany not updated.")
+        return None
+    data = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": cid, "client_secret": secret}).encode()
+    try:
+        with urllib.request.urlopen(NTP_TOKEN_URL, data, timeout=60) as r:
+            return json.loads(r.read())["access_token"]
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Netztransparenz login failed: {e}")
+        return None
+
+
+def de_number(x):
+    x = (x or "").strip()
+    if not x:
+        return None
+    if "," in x:
+        x = x.replace(".", "").replace(",", ".")
+    try:
+        return float(x)
+    except ValueError:
+        return None
+
+
+def ntp_series(ntp, product, first, last):
+    """Netztransparenz NrvSaldo/{product}: {"pos": {utc quarter-hour: MW}, "neg": {...}} for Germany.
+
+    Tries the quality-checked values first and the operational ones for recent days."""
+    s, e = tb.day_bounds_utc(first, last)
+    out = {"pos": {}, "neg": {}}
+    for kind in ("Qualitaetsgesichert", "Betrieblich"):
+        url = f"{NTP_API}/NrvSaldo/{product}/{kind}/{s:%Y-%m-%dT%H:%M:%S}/{e:%Y-%m-%dT%H:%M:%S}"
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {ntp}"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                text = r.read().decode("utf-8-sig", "replace")
+        except Exception as ex:  # noqa: BLE001
+            log(f"    Netztransparenz {product}/{kind}: {ex}")
+            continue
+        lines = [l for l in text.splitlines() if l.strip()]
+        if len(lines) < 2:
+            continue
+        head = [h.strip() for h in lines[0].split(";")]
+        low = [h.lower() for h in head]
+        def col(*words):
+            for i, h in enumerate(low):
+                if "deutschland" in h and all(w in h for w in words):
+                    return i
+            return None
+        ip, ineg, itot = col("positiv"), col("negativ"), col()
+        try:
+            idate, ifrom, itz = low.index("datum"), low.index("von"), low.index("zeitzone")
+        except ValueError:
+            log(f"    Netztransparenz {product}/{kind}: unexpected columns {head[:12]}")
+            continue
+        n = 0
+        for l in lines[1:]:
+            c = l.split(";")
+            try:
+                t = dt.datetime.strptime(f"{c[idate].strip()} {c[ifrom].strip()}", "%d.%m.%Y %H:%M")
+            except (ValueError, IndexError):
+                continue
+            tz = c[itz].strip().upper() if itz < len(c) else "UTC"
+            t = t.replace(tzinfo=UTC) if tz == "UTC" else t.replace(tzinfo=tb.MARKET_TZ).astimezone(UTC)
+            if ip is not None and ineg is not None:
+                vp, vn = de_number(c[ip]), de_number(c[ineg])
+            else:
+                v = de_number(c[itot]) if itot is not None else None
+                vp, vn = (max(v, 0), max(-v, 0)) if v is not None else (None, None)
+            if vp is not None and t not in out["pos"]:
+                out["pos"][t] = abs(vp)
+                n += 1
+            if vn is not None and t not in out["neg"]:
+                out["neg"][t] = abs(vn)
+        if n == 0:
+            log(f"    Netztransparenz {product}/{kind}: no values (columns {head[:12]})")
+    return out
+
+
+A83_OK = {}   # zone -> working parameter variant (or False)
+
+
+def a83(token, zone, w):
+    """Activated aFRR from ENTSO-E (A83), summed over the zone's control areas."""
+    res = {"act_up": defaultdict(float), "act_down": defaultdict(float)}
+    if A83_OK.get(zone) is False:
+        return res, 0
+    variants = [A83_OK[zone]] if A83_OK.get(zone) else A83_VARIANTS
+    found = 0
+    for var in variants:
+        reasons = []
+        for area in AREAS[zone]:
+            xml, why = fetch(token, {"documentType": "A83", "controlArea_Domain": area, **var, **w})
+            if why and xml is None:
+                reasons.append(why)
+                continue
+            for d, slots in summed(xml, keep=lambda find: find("businessType") in (None, "A96")).items():
+                k = {"A01": "act_up", "A02": "act_down"}.get(d)
+                if k:
+                    for t, v in slots.items():
+                        res[k][t] += abs(v)
+                    found += 1
+        if found or not reasons:
+            A83_OK[zone] = var
+            return res, found
+        log(f"    ENTSO-E A83 {var} rejected for {zone}: {reasons[0]}")
+    A83_OK[zone] = False
+    log(f"    activated aFRR from ENTSO-E is not available for {zone}; skipped for this run")
+    return res, 0
+
+
+def fetch_month(token, ntp, zone, first, last):
     """Quarter-hour MW: contracted FCR, contracted aFRR up/down, activated aFRR up/down, activated FCR."""
     res = {k: defaultdict(float) for k in ("fcr_cap", "cap_up", "cap_down", "act_up", "act_down", "fcr_act")}
     got = defaultdict(int)
+    w = window(first, last)
     for area in AREAS[zone]:
-        w = window(first, last)
         # contracted capacity: FCR is symmetric (A03), aFRR up (A01) / down (A02)
         for proc, keys in (("A52", {"A03": "fcr_cap", "A01": "fcr_cap"}), ("A51", {"A01": "cap_up", "A02": "cap_down"})):
-            xml = tb.fetch_xml(token, {"documentType": "A81", "businessType": "B95", "processType": proc,
-                                       "type_MarketAgreement.Type": "A01", "controlArea_Domain": area, **w})
+            xml, why = fetch(token, {"documentType": "A81", "businessType": "B95", "processType": proc,
+                                     "type_MarketAgreement.Type": "A01", "controlArea_Domain": area, **w})
+            if xml is None and why:
+                log(f"    A81 {proc} {area}: {why}")
             for d, slots in summed(xml).items():
                 if d in keys:
                     for t, v in slots.items():
                         res[keys[d]][t] += v
                     got[keys[d]] += 1
             time.sleep(0.2)
-        # activated aFRR energy
-        xml = tb.fetch_xml(token, {"documentType": "A83", "businessType": "A96", "controlArea_Domain": area, **w})
-        for d, slots in summed(xml, keep=lambda find: find("businessType") in (None, "A96")).items():
-            k = {"A01": "act_up", "A02": "act_down"}.get(d)
-            if k:
-                for t, v in slots.items():
-                    res[k][t] += abs(v)
+    if zone == "DE_LU" and ntp:
+        srl = ntp_series(ntp, "AktivierteSRL", first, last)
+        for k, src in (("act_up", "pos"), ("act_down", "neg")):
+            res[k].update(srl[src])
+            if srl[src]:
                 got[k] += 1
-        time.sleep(0.2)
-        # activated FCR: most operators publish none; kept if they ever do
-        xml = tb.fetch_xml(token, {"documentType": "A83", "businessType": "A95", "controlArea_Domain": area, **w})
-        for d, slots in summed(xml, keep=lambda find: find("businessType") in (None, "A95")).items():
-            for t, v in slots.items():
-                res["fcr_act"][t] += abs(v)
+        prl = ntp_series(ntp, "PRL", first, last)
+        for t in set(prl["pos"]) | set(prl["neg"]):
+            res["fcr_act"][t] = prl["pos"].get(t, 0) + prl["neg"].get(t, 0)
+        if prl["pos"] or prl["neg"]:
             got["fcr_act"] += 1
-        time.sleep(0.2)
+    elif zone == "AT":
+        act, n = a83(token, zone, w)
+        for k in act:
+            res[k].update(act[k])
+            if n and act[k]:
+                got[k] += 1
     return res, got
 
 
@@ -165,6 +329,7 @@ def main():
         print("::warning::No ENTSOE_API_KEY - activation data not updated.")
         return
     old = json.loads(OUT_FILE.read_text()) if OUT_FILE.exists() else {}
+    ntp = ntp_token()
     today = dt.datetime.now(UTC).astimezone(tb.MARKET_TZ).date()
     this_month = today.replace(day=1)
     out = {"updated": dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "columns": COLUMNS,
@@ -188,9 +353,12 @@ def main():
         todo = sorted(set(todo), reverse=True)
         recent, recent_from = {}, today - dt.timedelta(days=RECENT_DAYS)
         for i, m in enumerate(todo, 1):
+            if m < add_months(this_month, -REFRESH_MONTHS) and time.time() - T0 > TIME_BUDGET_MIN * 60 * (1 if zone == "AT" else 0.8):
+                log(f"{zone}: time budget of {TIME_BUDGET_MIN:.0f} min reached - older months follow in the next runs")
+                break
             last = min(add_months(m, 1) - dt.timedelta(days=1), today)
             try:
-                res, got = fetch_month(token, zone, m, last)
+                res, got = fetch_month(token, ntp, zone, m, last)
             except Exception as e:  # noqa: BLE001 - keep the other months going
                 print(f"::warning::{zone} {m:%Y-%m}: {e}")
                 continue

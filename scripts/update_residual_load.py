@@ -43,6 +43,9 @@ PSR = {"solar": "B16", "wind_off": "B18", "wind_on": "B19"}
 BIN_MW = {"DE_LU": 1000, "AT": 250}   # histogram bin width of the hourly residual load
 COLUMNS = ["date", "load", "wind", "solar", "res", "res_min", "res_max", "load_min", "load_max", "neg_h", "share"]
 T0 = time.time()
+# stop fetching older history after this many minutes (the newest months always come first),
+# so a slow ENTSO-E day never holds up the whole site update; the rest follows in the next runs
+TIME_BUDGET_MIN = float(os.environ.get("TIME_BUDGET_MIN", "15"))
 
 
 def log(msg):
@@ -193,6 +196,9 @@ def main():
         todo = sorted(set(todo), reverse=True)
         recent, recent_from = {}, today - dt.timedelta(days=RECENT_DAYS)
         for k, m in enumerate(todo, 1):
+            if not args.since and m < add_months(this_month, -REFRESH_MONTHS) and time.time() - T0 > TIME_BUDGET_MIN * 60 * (1 if zone == "AT" else 0.7):
+                log(f"{zone}: time budget of {TIME_BUDGET_MIN:.0f} min reached - older months follow in the next runs")
+                break
             last = min(add_months(m, 1) - dt.timedelta(days=1), today)
             try:
                 hours = fetch_hours(token, zone, m, last)
