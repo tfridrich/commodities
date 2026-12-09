@@ -1,0 +1,57 @@
+name: Log Spotify podcasts
+
+# Checks every 10 minutes what is playing on Spotify and logs podcast episodes.
+# The log is kept on its own branch (podcasts-data), so these frequent commits never clash
+# with the price workflows on main and never trigger a site rebuild. The site reads the file
+# straight from that branch.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcasts           # its own group, so it never displaces a queued price update
+  cancel-in-progress: true
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open the podcasts-data branch
+        run: |
+          git config user.name "tb-spread-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin podcasts-data > /dev/null; then
+            git fetch --depth 1 origin podcasts-data:podcasts-data
+            git worktree add pod podcasts-data
+          else
+            echo "First run: creating the podcasts-data branch."
+            git worktree add --detach pod HEAD
+            cd pod && git checkout --orphan podcasts-data && git rm -rfq . && cd ..
+          fi
+
+      - name: Ask Spotify what is playing
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: python3 scripts/update_podcasts.py pod/podcasts.json
+
+      - name: Save the log
+        run: |
+          cd pod
+          git add podcasts.json 2>/dev/null || exit 0
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -q -m "Podcast log $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push -q origin podcasts-data
+          fi
