@@ -70,6 +70,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .tip-grid .h { color: var(--ink-2); text-align: right; }
 .tip-grid .v { text-align: right; }
 .tip-grid.cols2 { grid-template-columns: auto auto; }
+.crz-facts { padding-left: 18px; max-width: 90ch; } .crz-facts li { margin: 6px 0; }
 .cmp-select { font: inherit; font-size: 13px; padding: 5px 8px; border: 0; background: transparent; color: var(--ink); max-width: 260px; }
 .cmp-years { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
 .cmp-label { font-size: 12px; color: var(--ink-2); margin-right: 4px; }
@@ -209,6 +210,7 @@ td.tot, th.tot { font-weight: 600; }
       <button type="button" role="tab" id="tab-rl" aria-controls="panel-rl" aria-selected="false" tabindex="-1">Residual load</button>
       <button type="button" role="tab" id="tab-mw" aria-controls="panel-mw" aria-selected="false" tabindex="-1">Marktwerte</button>
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="false" tabindex="-1">BESS revenues</button>
+      <button type="button" role="tab" id="tab-crz" aria-controls="panel-crz" aria-selected="false" tabindex="-1">Real asset: Cremzow</button>
     </nav>
   </header>
 
@@ -594,6 +596,50 @@ td.tot, th.tot { font-weight: 600; }
       <li>Residual load = total load − wind (onshore and offshore) − solar generation, per hour, the definition used by SMARD (Bundesnetzagentur). Hydro, biomass and other renewables are not deducted. Hourly values are the averages of the quarter-hours.</li>
       <li>Data: ENTSO-E Transparency Platform, actual total load (article 6.1.a) and actual generation per production type (article 16.1.b/c). Germany is the DE-LU bidding zone, which includes Luxembourg (about 0.6 GW of load). The load is the load on the public grid including grid losses; self-consumption of rooftop solar is not part of the load and not part of the solar generation, so it cancels out. The transmission system operators revise the values for a few months.</li>
       <li>A negative residual load means wind and solar produced more than the whole load: the surplus is exported, stored (pumped storage, batteries) or curtailed, and day-ahead prices are then usually at or below zero.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="panel-crz" role="tabpanel" aria-labelledby="tab-crz" hidden>
+    <p class="lede" id="crz-lede">Loading the Cremzow revenues…</p>
+    <section class="first">
+      <h2>Reported revenues of the Cremzow battery</h2>
+      <p class="sub" id="crz-sub">Revenue of the whole asset (100%), as reported by Gore Street Energy Storage Fund.</p>
+      <div class="hero">
+        <div class="controls" id="crz-controls"></div>
+        <div class="chart" id="crz-chart"></div>
+        <div class="legend" id="crz-legend"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Ancillary services and trading</h2>
+      <p class="sub">Share of the revenue from ancillary services (FCR and, since May 2024, aFRR capacity and energy) and from wholesale trading (day-ahead and intraday arbitrage), per reporting period. Gore Street reports this split only for half-years and full fiscal years.</p>
+      <div class="hero">
+        <div class="chart" id="crz-split" style="min-height:0"></div>
+        <div class="legend" id="crz-split-legend"></div>
+      </div>
+    </section>
+    <section class="full">
+      <h2>All reported periods</h2>
+      <p class="sub" id="crz-table-sub"></p>
+      <div class="table-wrap table-scroll"><table id="crz-table"></table></div>
+    </section>
+    <section>
+      <h2>About the asset</h2>
+      <ul class="crz-facts" id="crz-facts">
+        <li><b>Location and grid:</b> Cremzow in the Uckermark, Brandenburg, in the 50Hertz control area.</li>
+        <li><b>Size:</b> 22 MW / 29 MWh (about 1.3 hours), built in two phases: a 2 MW trial system and a 20 MW expansion, with LG Chem lithium-ion cells. Developed by Enel Green Power, Enertrag and Leclanché; fully operational since 2019.</li>
+        <li><b>Owners:</b> Gore Street Energy Storage Fund (London-listed) bought 90% from Enel X Germany in March 2022, its first asset in continental Europe. Enertrag kept 10% and runs the technical management.</li>
+        <li><b>Revenue strategy:</b> almost only FCR until 2023 (98% of revenue in FY22/23). Wholesale trading was added in 2023, and from May 2024 aFRR capacity and energy, which became the largest source: about 32% of revenue in the June quarter 2024, 58% in the September quarter 2024 and 62% in April–September 2025.</li>
+        <li><b>Availability:</b> 95.7% in FY22/23, 91% in FY24/25, 93.0% in FY25/26. Most outages come from the older 2 MW trial system.</li>
+        <li><b>For sale:</b> Gore Street appointed Alexa Capital in 2025 to sell Cremzow. In September 2026 the preferred bidder was dropped after it tried to lower its offer, and the process continues with other parties. The fund expects a price well below its earlier valuation.</li>
+      </ul>
+    </section>
+    <ul class="notes">
+      <li>Source: Gore Street Energy Storage Fund plc annual reports FY22/23 to FY25/26, interim reports and quarterly NAV updates (<a href="https://www.gsenergystoragefund.com/content/news/corporate-news.asp">RNS announcements</a>). Gore Street's fiscal year runs from April to March; "Jun 2024" means the quarter April–June 2024.</li>
+      <li>100% basis: up to FY24/25 Gore Street reported the revenue of the whole asset (22 MW). From the interim report of September 2025 it reports its 90% share (19.8 MW / 26.1 MWh), and it restated the prior-year comparatives the same way. The figures here are scaled back to 100% (divided by 0.9). Per MW the values are the same on both bases.</li>
+      <li>Currency: Gore Street reports in pounds sterling. The battery earns in euros; the euro values here are converted back with the ECB average EUR/GBP rate of each quarter, so they can differ slightly from the euros actually earned. FY24/25 quarters are rounded to £10k in the report.</li>
+      <li>The March 2026 quarter is the full-year FY25/26 revenue less the three earlier quarters. The split for H2 FY24/25 and H2 FY25/26 is the full year less the first half. Revenue is before costs (optimiser fees, grid fees, O&amp;M, insurance).</li>
+      <li>Not yet published: the September 2026 quarter (interim results due in December 2026).</li>
     </ul>
   </div>
 
@@ -1692,6 +1738,148 @@ td.tot, th.tot { font-weight: 600; }
     drawImb.push(drawRecent14);
   }
 
+  // ---------- real asset: Cremzow (Gore Street) ----------
+  let drawCrz = [];
+  function setupCrz(d) {
+    const MW = d.asset?.mw || 22;
+    const Q = (d.quarters || []).map((x) => {
+      const [y, m] = x.q.split('-').map(Number);
+      const end = Date.UTC(y, m, 1), start = Date.UTC(y, m - 3, 1);
+      const gbp = x.rev_gbp_k * 1000 / (x.basis || 1);
+      return { ...x, y, m, hours: (end - start) / 3600000, gbp, eur: x.gbp_per_eur ? gbp / x.gbp_per_eur : null,
+        fyStart: m <= 3 ? y - 1 : y };
+    }).sort((a, b) => a.q.localeCompare(b.q));
+    if (!Q.length) { document.getElementById('crz-lede').textContent = 'No data.'; return; }
+    const qLabel = (x) => d3.utcFormat('%b %Y')(new Date(Date.UTC(x.y, x.m - 1, 1)));
+    const qRange = (x) => `${d3.utcFormat('%b')(new Date(Date.UTC(x.y, x.m - 3, 1)))}–${d3.utcFormat('%b %Y')(new Date(Date.UTC(x.y, x.m - 1, 1)))}`;
+    const fyName = (y) => `FY${String(y).slice(2)}/${String(y + 1).slice(2)}`;
+    const group = (gran) => {
+      const key = (x) => (gran === 'q' ? x.q : gran === 'h' ? `${x.fyStart}-${x.m === 6 || x.m === 9 ? 'H1' : 'H2'}` : gran === 'fy' ? String(x.fyStart) : String(x.y));
+      const m = new Map();
+      for (const x of Q) { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
+      const need = { q: 1, h: 2, fy: 4, cy: 4 }[gran];
+      return [...m.entries()].map(([k, xs]) => {
+        const f = xs[0], l = xs.at(-1);
+        let label;
+        if (gran === 'q') label = qLabel(f);
+        else if (gran === 'h') label = `${k.endsWith('H1') ? 'H1' : 'H2'} ${fyName(f.fyStart)}`;
+        else if (gran === 'fy') label = fyName(f.fyStart);
+        else label = k;
+        const sub = gran === 'q' ? qRange(f) : `${qRange(f).split('–')[0]} ${d3.utcFormat('%Y')(new Date(Date.UTC(f.y, f.m - 3, 1)))} – ${d3.utcFormat('%b %Y')(new Date(Date.UTC(l.y, l.m - 1, 1)))}`;
+        return { key: k, label, sub, partial: xs.length < need, n: xs.length, hours: d3.sum(xs, (x) => x.hours), gbp: d3.sum(xs, (x) => x.gbp),
+          eur: xs.every((x) => x.eur != null) ? d3.sum(xs, (x) => x.eur) : null, basis: [...new Set(xs.map((x) => x.basis))] };
+      });
+    };
+    const st = { gran: 'q', unit: 'mwh', ccy: 'EUR' };
+    const sym = () => (st.ccy === 'EUR' ? '€' : '£');
+    const val = (r) => {
+      const v = st.ccy === 'EUR' ? r.eur : r.gbp;
+      if (v == null) return null;
+      return st.unit === 'tot' ? v / 1000 : st.unit === 'yr' ? v / MW / r.hours * 8760 / 1000 : v / MW / r.hours;
+    };
+    const unitLabel = () => st.unit === 'tot' ? `k${sym()} per period (100% of the asset)` : st.unit === 'yr' ? `k${sym()}/MW/year (annualised)` : `${sym()}/MW/h`;
+    const dig = () => (st.unit === 'mwh' ? 2 : st.unit === 'yr' ? 1 : 0);
+    const ctr = document.getElementById('crz-controls');
+    ctr.append(
+      seg('Period', [['q', 'Quarter'], ['h', 'Half-year'], ['fy', 'Fiscal year (Apr–Mar)'], ['cy', 'Calendar year']], st.gran, (v) => { st.gran = v; draw(); }),
+      seg('Unit', [['mwh', 'per MW per hour'], ['yr', 'per MW per year'], ['tot', 'Total']], st.unit, (v) => { st.unit = v; draw(); }),
+      seg('Currency', [['EUR', 'EUR'], ['GBP', 'GBP']], st.ccy, (v) => { st.ccy = v; draw(); drawTable(); }));
+
+    function draw() {
+      const el = document.getElementById('crz-chart');
+      if (el.closest('.panel').hidden) return;
+      el.replaceChildren();
+      const rows = group(st.gran).map((r) => ({ ...r, v: val(r) }));
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 270 : 330, ml = 50, mb = 30;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Cremzow revenue, ${unitLabel()}`);
+      const x = d3.scaleBand().domain(rows.map((r) => r.key)).range([ml + 4, W - 10]).padding(0.22);
+      const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) * 1.1 || 1]).nice().range([H - mb, 10]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      const every = Math.ceil(rows.length / Math.max(1, Math.floor(W / 70)));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickSizeOuter(0)
+        .tickFormat((k) => { const i = rows.findIndex((r) => r.key === k); return i % every ? '' : rows[i].label; }));
+      svg.selectAll('rect.bar').data(rows).join('rect').attr('class', 'bar').attr('x', (r) => x(r.key)).attr('width', x.bandwidth())
+        .attr('y', (r) => y(r.v ?? 0)).attr('height', (r) => y(0) - y(r.v ?? 0)).attr('rx', 2)
+        .attr('fill', (r) => css('--tb1')).attr('fill-opacity', (r) => (r.partial ? 0.4 : 0.9));
+      if (rows.length <= 12) svg.selectAll('text.vl').data(rows).join('text').attr('class', 'vl').attr('x', (r) => x(r.key) + x.bandwidth() / 2).attr('y', (r) => y(r.v ?? 0) - 4)
+        .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', css('--ink-2')).text((r) => fmt(r.v, dig()));
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      const show = (ev, r) => {
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = `${r.label} (${r.sub})${r.partial ? ' · incomplete' : ''}`; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        const add = (a, v) => { const x1 = document.createElement('div'); x1.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v; g.append(x1, x2); };
+        add('Revenue (100%)', `${fmt(r.eur / 1000, 0)} k€ · ${fmt(r.gbp / 1000, 0)} k£`);
+        add('Per MW per hour', `€${fmt(r.eur / MW / r.hours, 2)} · £${fmt(r.gbp / MW / r.hours, 2)}`);
+        add('Per MW per year', `${fmt(r.eur / MW / r.hours * 8.76, 1)} k€ · ${fmt(r.gbp / MW / r.hours * 8.76, 1)} k£`);
+        add('Reported basis', r.basis.map((b) => (b === 1 ? '100% of the asset' : `GSF share ${b * 100}%, scaled to 100%`)).join(', '));
+        tip.append(g); tip.hidden = false;
+        const px = x(r.key) + x.bandwidth() / 2, tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit').attr('x', (r) => x(r.key) - x.step() * x.paddingInner() / 2).attr('width', x.step())
+        .attr('y', 0).attr('height', H - mb).attr('fill', 'transparent').on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; });
+      document.getElementById('crz-sub').textContent = `${unitLabel()}. Revenue of the whole asset (100%, 22 MW), as reported by Gore Street Energy Storage Fund; pale bars: period not complete yet.`;
+      const lg = document.getElementById('crz-legend'); lg.replaceChildren();
+    }
+
+    function drawSplit() {
+      const el = document.getElementById('crz-split');
+      if (el.closest('.panel').hidden) return;
+      el.replaceChildren();
+      const rows = (d.splits || []).map((s) => { const t = s.ancillary + s.trading + (s.other || 0); return { ...s, t, a: s.ancillary / t, tr: s.trading / t, o: (s.other || 0) / t }; });
+      const W = Math.max(300, el.clientWidth), rowH = 30, H = rows.length * rowH + 30, ml = 100;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Revenue split of Cremzow');
+      const x = d3.scaleLinear().domain([0, 1]).range([ml, W - 10]);
+      const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([4, H - 24]).padding(0.25);
+      svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('.0%')).tickSizeOuter(0));
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+      const parts = [['a', 'Ancillary services', '--tb1'], ['tr', 'Wholesale trading', '--tb2'], ['o', 'Other', '--tb4']];
+      for (const r of rows) {
+        let acc = 0;
+        for (const [k, , c] of parts) {
+          if (!r[k]) continue;
+          svg.append('rect').attr('x', x(acc)).attr('width', x(acc + r[k]) - x(acc)).attr('y', y(r.label)).attr('height', y.bandwidth()).attr('fill', css(c)).attr('fill-opacity', 0.85);
+          if (r[k] > 0.08) svg.append('text').attr('x', x(acc) + 5).attr('y', y(r.label) + y.bandwidth() / 2 + 4).attr('font-size', 11).attr('fill', '#fff').text(d3.format('.0%')(r[k]));
+          acc += r[k];
+        }
+      }
+      const lg = document.getElementById('crz-split-legend');
+      lg.replaceChildren(...parts.slice(0, 2).map(([, l, c]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = css(c); i.style.height = '10px'; sp.append(i, l); return sp; }));
+    }
+
+    function drawTable() {
+      const t = document.getElementById('crz-table'); t.replaceChildren();
+      const s = sym();
+      const head = ['Quarter', 'Fiscal year', `Revenue k${s} (100%)`, `${s}/MW/h`, `k${s}/MW/year`, 'As reported', 'Source'];
+      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const x of Q.slice().reverse()) {
+        const v = st.ccy === 'EUR' ? x.eur : x.gbp;
+        const tr = tb.insertRow();
+        [qRange(x), x.fy, fmt(v / 1000, 0), fmt(v / MW / x.hours, 2), fmt(v / MW / x.hours * 8.76, 1),
+          `£${fmt(x.rev_gbp_k, 1)}k${x.basis === 1 ? ' (100%)' : ` (${x.basis * 100}% share)`}`, x.source].forEach((c, i) => { const td = tr.insertCell(); td.textContent = c; if (i === 6) { td.style.textAlign = 'left'; td.style.whiteSpace = 'normal'; td.style.minWidth = '220px'; } });
+      }
+      document.getElementById('crz-table-sub').textContent = st.ccy === 'EUR'
+        ? 'Euros converted from the reported pounds with the ECB average rate of each quarter. Switch the currency above the chart for pounds.'
+        : 'Pounds as reported (scaled to 100% where Gore Street reported its 90% share).';
+    }
+
+    // lede
+    {
+      const L = document.getElementById('crz-lede'); L.replaceChildren();
+      const last = Q.at(-1);
+      const fy = group('fy').filter((r) => !r.partial);
+      const lf = fy.at(-1), pf = fy.at(-2);
+      L.append('Cremzow (22 MW / 29 MWh, Brandenburg) is one of the few German batteries with published revenues. In the quarter ',
+        `${qRange(last)} it earned `, b(`€${fmt(last.eur / MW / last.hours, 2)}/MW/h`), ` (£${fmt(last.gbp / MW / last.hours, 2)}), or `,
+        b(`${fmt(last.eur / MW / last.hours * 8.76, 0)} k€/MW/year`), ' annualised.');
+      if (lf) L.append(` In ${lf.label} the whole asset earned ${fmt(lf.eur / 1e6, 2)} M€ (${fmt(lf.eur / MW / lf.hours * 8.76, 0)} k€/MW)${pf ? `, after ${fmt(pf.eur / MW / pf.hours * 8.76, 0)} k€/MW in ${pf.label}` : ''}.`);
+    }
+    drawTable();
+    drawCrz = [draw, drawSplit];
+  }
+
   // ---------- residual load ----------
   let drawRl = [];
   const MK_NAME = { DE_LU: 'Germany', AT: 'Austria' };
@@ -2445,9 +2633,10 @@ td.tot, th.tot { font-weight: 600; }
     if (key === 'gen') { drawGen && drawGen(); }
     if (key === 'imb') drawImb.forEach((f) => f());
     if (key === 'rl') drawRl.forEach((f) => f());
+    if (key === 'crz') drawCrz.forEach((f) => f());
     if (key === 'bess') { window.bessDrawChart && window.bessDrawChart(); }
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); redraw('rl'); }, 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); redraw('rl'); redraw('crz'); }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw('tb'); redraw('da'); redraw('bal'); });
 
   const get = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); });
@@ -2459,6 +2648,8 @@ td.tot, th.tot { font-weight: 600; }
     .catch((e) => { document.getElementById('da-lede').textContent = `The day-ahead data could not be loaded (${e.message}).`; });
   get('imbalance.json').then((d) => { setupImb(d); redraw('imb'); })
     .catch((e) => { document.getElementById('imb-lede').textContent = `The imbalance prices could not be loaded (${e.message}).`; });
+  get('cremzow.json').then((d) => { setupCrz(d); redraw('crz'); })
+    .catch((e) => { document.getElementById('crz-lede').textContent = `The Cremzow data could not be loaded (${e.message}).`; });
   get('residual_load.json').then((d) => { setupRl(d); redraw('rl'); })
     .catch((e) => { document.getElementById('rl-lede').textContent = `The residual load could not be loaded (${e.message}).`; });
   get('generation.json').then((d) => { setupGen(d); redraw('gen'); })
