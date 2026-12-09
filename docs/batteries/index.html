@@ -192,6 +192,7 @@ td.tot, th.tot { font-weight: 600; }
       <div class="cnav-links">
         <a href="#bess" data-sec="bess">BESS revenues</a>
         <a href="#cremzow" data-sec="cremzow">Real asset: Cremzow</a>
+        <a href="#news" data-sec="news">News</a>
       </div>
     </div>
     <div class="cnav-row">
@@ -211,6 +212,7 @@ td.tot, th.tot { font-weight: 600; }
     <nav class="tabs" role="tablist" aria-label="Batteries">
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="true">BESS revenues</button>
       <button type="button" role="tab" id="tab-cremzow" aria-controls="panel-crz" aria-selected="false" tabindex="-1">Real asset: Cremzow</button>
+      <button type="button" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
     </nav>
   </header>
 
@@ -357,6 +359,38 @@ td.tot, th.tot { font-weight: 600; }
     </ul>
   </div>
 
+
+  <div class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+    <p class="lede" id="news-lede">Loading the latest news…</p>
+    <div class="news-controls">
+      <div class="seg" role="group" aria-label="Who" id="news-seg-cat">
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="Regulator" aria-pressed="false">Regulator</button>
+        <button type="button" data-v="Trade press" aria-pressed="false">Trade press</button>
+        <button type="button" data-v="Developer" aria-pressed="false">Developers</button>
+        <button type="button" data-v="Utility" aria-pressed="false">Utilities &amp; Stadtwerke</button>
+        <button type="button" data-v="Optimiser" aria-pressed="false">Optimisers</button>
+        <button type="button" data-v="Bank" aria-pressed="false">Banks &amp; finance</button>
+      </div>
+      <div class="seg" role="group" aria-label="Period" id="news-seg-days">
+        <button type="button" data-v="7" aria-pressed="false">7 days</button>
+        <button type="button" data-v="30" aria-pressed="true">30 days</button>
+        <button type="button" data-v="90" aria-pressed="false">90 days</button>
+        <button type="button" data-v="all" aria-pressed="false">All</button>
+      </div>
+      <div class="news-find">
+        <select id="news-company" aria-label="Company"><option value="">All companies</option></select>
+        <input type="search" id="news-q" placeholder="Search headlines" aria-label="Search headlines">
+      </div>
+    </div>
+    <div id="news-list" class="news-list" aria-live="polite"></div>
+    <button type="button" class="news-more" id="news-more" hidden>Show more</button>
+    <ul class="notes">
+      <li>Headlines from the Bundesnetzagentur (press releases, Große Beschlusskammer Energie, Beschlusskammern 6 and 8), pv magazine, Energy-Storage.news (German stories only), Solarserver and ERNEUERBARE ENERGIEN, plus Google News searches for about 60 developers, utilities, optimisers and banks and for Stadtwerke, large-battery and financing news. Each headline links to the original article; some are behind a paywall.</li>
+      <li>Collected automatically every 3 hours and filtered by keywords, so some unrelated items get through and a few relevant ones are missed. The same story from several outlets is shown once, with the other outlets under it.</li>
+      <li>Company tags come from the names in the headline. News that companies post only on LinkedIn is added by hand.</li>
+    </ul>
+  </div>
 </div>
 
 <script>
@@ -876,6 +910,7 @@ td.tot, th.tot { font-weight: 600; }
   bar.addEventListener('click', show); addEventListener('load', show); setTimeout(show, 0);
 })();
 </script>
+<script src="../assets/news.js" defer></script>
 <script src="../assets/podcasts.js" defer></script>
 </body>
 </html>
