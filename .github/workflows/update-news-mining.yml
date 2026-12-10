@@ -1,0 +1,69 @@
+name: Collect mining news
+
+# Every 3 hours (offset from the BESS run), collects global mining news (policy and regulators, majors, juniors and explorers, services,
+# analysts, royalty and finance companies) for Mining > News.
+# Same script and branch as the BESS news (see update-news.yml); they share the branch
+# and each run only writes its own file.
+
+on:
+  schedule:
+    - cron: "38 2-23/3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/news_sources_mining.json", "scripts/news_manual_mining.json", "scripts/update_news.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-mining
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open the news-data branch
+        run: |
+          git config user.name "tb-spread-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin news-data > /dev/null; then
+            git fetch --depth 1 origin news-data:news-data
+            git worktree add newsdata news-data
+          else
+            echo "First run: creating the news-data branch."
+            git worktree add --detach newsdata HEAD
+            cd newsdata && git checkout --orphan news-data && git rm -rfq . && cd ..
+          fi
+
+      - name: Collect the news
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 scripts/update_news.py scripts/news_sources_mining.json newsdata/news-mining.json
+
+      - name: Save
+        run: |
+          cd newsdata
+          git add news-mining.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -q -m "mining news $(date -u +%Y-%m-%dT%H:%MZ)"
+            # the other news runs write to the same branch: if one pushed meanwhile, redo the
+            # commit on top of theirs (each run only touches its own file)
+            for i in 1 2 3 4 5; do
+              if git push -q origin news-data; then exit 0; fi
+              cp news-mining.json "$RUNNER_TEMP/"
+              git fetch -q --depth 1 origin news-data
+              git reset -q --hard FETCH_HEAD
+              cp "$RUNNER_TEMP/news-mining.json" .
+              git add news-mining.json
+              git commit -q -m "mining news $(date -u +%Y-%m-%dT%H:%MZ)"
+              sleep $((i * 5))
+            done
+            exit 1
+          fi

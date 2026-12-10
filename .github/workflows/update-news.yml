@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: news
+  group: news-bess
   cancel-in-progress: false
 
 jobs:
@@ -54,5 +54,17 @@ jobs:
             echo "Nothing new."
           else
             git commit -q -m "BESS news $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push -q origin news-data
+            # the other news runs write to the same branch: if one pushed meanwhile, redo the
+            # commit on top of theirs (each run only touches its own file)
+            for i in 1 2 3 4 5; do
+              if git push -q origin news-data; then exit 0; fi
+              cp news.json "$RUNNER_TEMP/"
+              git fetch -q --depth 1 origin news-data
+              git reset -q --hard FETCH_HEAD
+              cp "$RUNNER_TEMP/news.json" .
+              git add news.json
+              git commit -q -m "bess news $(date -u +%Y-%m-%dT%H:%MZ)"
+              sleep $((i * 5))
+            done
+            exit 1
           fi
