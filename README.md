@@ -104,6 +104,35 @@ double-click `setup.bat`, paste the token (and the EIA key if you have one). It 
 and creates the scheduled task. `run_now.bat` runs it on demand, `update_log.txt` shows what happened,
 `uninstall.bat` removes the task. When the token expires, run `setup.bat` again with a new one.
 
+## 7. News feeds (Batteries > News, Oil & Gas > Upstream News, Mining > News)
+
+Three news pages share one script, `scripts/update_news.py`, each with its own sources file,
+manual file and workflow:
+
+| Page | Sources | Hand-added items | Workflow | Output on `news-data` |
+| --- | --- | --- | --- | --- |
+| Batteries > News (German BESS) | `scripts/news_sources.json` | `scripts/news_manual.json` | *Collect BESS news* | `news.json` |
+| Oil & Gas > Upstream News (global) | `scripts/news_sources_oilgas.json` | `scripts/news_manual_oilgas.json` | *Collect upstream oil & gas news* | `news-oilgas.json` |
+| Mining > News (global) | `scripts/news_sources_mining.json` | `scripts/news_manual_mining.json` | *Collect mining news* | `news-mining.json` |
+
+Each workflow runs every 3 hours, at different times so Google News isn't asked everything at
+once. It reads the trade-press and regulator RSS feeds and searches Google News for each
+company and topic in its sources file. Only the headline, source, date and link are kept. The
+files live on the `news-data` branch (like the podcasts log), so the runs never trigger a site
+rebuild; no secrets are needed.
+
+- **Add or remove a company:** edit the sources file on GitHub. Each company has `aliases`
+  (names looked for in headlines) and `strict` (`true` keeps only headlines that also match the
+  feed's keyword filter: use it for big companies whose news is mostly about other things).
+  `settings` in the oil & gas and mining files holds the language and the keyword filters.
+  Saving the file starts a run.
+- **Add a LinkedIn post by hand:** add a block to `items` in the manual file (each file shows an
+  example). Saving the file starts a run.
+- **Check what happened:** Actions tab → the workflow → latest run lists every source with how
+  many headlines it kept, and which ones failed.
+- **Test on your PC:** `python scripts/update_news.py scripts/news_sources_oilgas.json news-oilgas.json`
+  (or the BESS or mining file) shows the progress per source and writes the file locally.
+
 ## Notes
 
 - **TBx** = average of the x most expensive hourly prices minus the average of the x cheapest,
