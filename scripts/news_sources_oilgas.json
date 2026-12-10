@@ -1,0 +1,1317 @@
+{
+ "_about": "Sources of the global upstream oil & gas news feed (Oil & Gas > Upstream News). Same format as news_sources.json; 'settings' sets language and keyword filters.",
+ "settings": {
+  "lang": "en-US",
+  "country": null,
+  "pause": 2.5,
+  "manual": "news_manual_oilgas.json",
+  "entity_query": "(exploration OR discovery OR well OR drilling OR block OR licence OR license OR field OR upstream OR FID OR \"first oil\" OR \"farm-in\" OR offshore OR production)",
+  "relevance": "discover|explor|\\bwells?\\b|drill|spud|\\bblocks?\\b|licen[cs]|bid(ding)? round|licensing round|acreage|farm[- ]?(in|out)|farmout|\\bfields?\\b|reservoir|apprais|\\bfid\\b|final investment|first (oil|gas)|production|output|barrels|\\bbpd\\b|\\bboe|offshore|onshore|upstream|\\bpsc\\b|production sharing|concession|seismic|\\brigs?\\b|fpso|subsea|e&p|reserves|shale|basin|deepwater|oil|gas\\b|lng|petroleum|hydrocarbon|tie-?back|platform",
+  "exclude": "\\bwind\\b|solar|hydrogen|batter|\\bev\\b|electric vehicle|charging|petrol price|gasoline price|pump price|fuel price|diesel price|refiner|retail|oil prices?\\b|crude prices?\\b|oil futures|stocks? to (buy|watch)|price target|shares (rise|fall|jump|drop|slip|gain)|\\btranscript\\b|dividend|\\betf\\b|football|soccer",
+  "regulatory": "licen[cs]|round|block|award|acreage|exploration|production|petroleum|oil|gas|offshore|permit|lease|well"
+ },
+ "feeds": [
+  {
+   "id": "offshore-energy",
+   "name": "Offshore Energy",
+   "category": "Trade press",
+   "filter": "relevance",
+   "url": "https://www.offshore-energy.biz/feed/"
+  },
+  {
+   "id": "offshore-technology",
+   "name": "Offshore Technology",
+   "category": "Trade press",
+   "filter": "relevance",
+   "url": "https://www.offshore-technology.com/feed/"
+  },
+  {
+   "id": "rigzone",
+   "name": "Rigzone",
+   "category": "Trade press",
+   "filter": "relevance",
+   "url": "https://www.rigzone.com/news/rss/rigzone_latest.aspx"
+  },
+  {
+   "id": "energy-voice",
+   "name": "Energy Voice",
+   "category": "Trade press",
+   "filter": "relevance",
+   "url": "https://www.energyvoice.com/feed/"
+  }
+ ],
+ "entities": [
+  {
+   "name": "ExxonMobil",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "ExxonMobil",
+    "Exxon"
+   ],
+   "strict": true,
+   "query": "\"ExxonMobil\""
+  },
+  {
+   "name": "Chevron",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Chevron"
+   ],
+   "strict": true,
+   "query": "\"Chevron\""
+  },
+  {
+   "name": "Shell",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Shell"
+   ],
+   "strict": true,
+   "query": "\"Shell\" oil"
+  },
+  {
+   "name": "BP",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "BP"
+   ],
+   "strict": true,
+   "query": "\"BP\" oil"
+  },
+  {
+   "name": "TotalEnergies",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "TotalEnergies"
+   ],
+   "strict": true,
+   "query": "\"TotalEnergies\""
+  },
+  {
+   "name": "Eni",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Eni"
+   ],
+   "strict": true,
+   "query": "\"Eni\" oil"
+  },
+  {
+   "name": "Equinor",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Equinor"
+   ],
+   "strict": true,
+   "query": "\"Equinor\""
+  },
+  {
+   "name": "ConocoPhillips",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "ConocoPhillips"
+   ],
+   "strict": true,
+   "query": "\"ConocoPhillips\""
+  },
+  {
+   "name": "Petrobras",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Petrobras"
+   ],
+   "strict": true,
+   "query": "\"Petrobras\""
+  },
+  {
+   "name": "Saudi Aramco",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Aramco"
+   ],
+   "strict": true,
+   "query": "\"Saudi Aramco\""
+  },
+  {
+   "name": "ADNOC",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "ADNOC"
+   ],
+   "strict": true,
+   "query": "\"ADNOC\""
+  },
+  {
+   "name": "QatarEnergy",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "QatarEnergy"
+   ],
+   "strict": true,
+   "query": "\"QatarEnergy\""
+  },
+  {
+   "name": "Petronas",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Petronas",
+    "PETRONAS"
+   ],
+   "strict": true,
+   "query": "\"Petronas\""
+  },
+  {
+   "name": "CNOOC",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "CNOOC"
+   ],
+   "strict": true,
+   "query": "\"CNOOC\""
+  },
+  {
+   "name": "PetroChina",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "PetroChina",
+    "CNPC"
+   ],
+   "strict": true,
+   "query": "\"PetroChina\""
+  },
+  {
+   "name": "Sinopec",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Sinopec"
+   ],
+   "strict": true,
+   "query": "\"Sinopec\""
+  },
+  {
+   "name": "Woodside",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Woodside"
+   ],
+   "strict": true,
+   "query": "\"Woodside\""
+  },
+  {
+   "name": "Santos",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Santos"
+   ],
+   "strict": true,
+   "query": "\"Santos\" oil"
+  },
+  {
+   "name": "Repsol",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Repsol"
+   ],
+   "strict": true,
+   "query": "\"Repsol\""
+  },
+  {
+   "name": "OMV",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "OMV"
+   ],
+   "strict": true,
+   "query": "\"OMV\""
+  },
+  {
+   "name": "Harbour Energy",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Harbour Energy"
+   ],
+   "strict": true,
+   "query": "\"Harbour Energy\""
+  },
+  {
+   "name": "Aker BP",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Aker BP"
+   ],
+   "strict": true,
+   "query": "\"Aker BP\""
+  },
+  {
+   "name": "Vår Energi",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Vår Energi",
+    "Var Energi"
+   ],
+   "strict": true,
+   "query": "\"Vår Energi\""
+  },
+  {
+   "name": "Occidental",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Occidental",
+    "Oxy"
+   ],
+   "strict": true,
+   "query": "\"Occidental\""
+  },
+  {
+   "name": "EOG Resources",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "EOG"
+   ],
+   "strict": true,
+   "query": "\"EOG Resources\""
+  },
+  {
+   "name": "APA Corp",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "APA"
+   ],
+   "strict": true,
+   "query": "\"APA Corp\""
+  },
+  {
+   "name": "Inpex",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "INPEX",
+    "Inpex"
+   ],
+   "strict": true,
+   "query": "\"Inpex\""
+  },
+  {
+   "name": "Pemex",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Pemex"
+   ],
+   "strict": true,
+   "query": "\"Pemex\""
+  },
+  {
+   "name": "YPF",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "YPF"
+   ],
+   "strict": true,
+   "query": "\"YPF\""
+  },
+  {
+   "name": "Ecopetrol",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Ecopetrol"
+   ],
+   "strict": true,
+   "query": "\"Ecopetrol\""
+  },
+  {
+   "name": "Sonatrach",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Sonatrach"
+   ],
+   "strict": true,
+   "query": "\"Sonatrach\""
+  },
+  {
+   "name": "NNPC",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "NNPC"
+   ],
+   "strict": true,
+   "query": "\"NNPC\""
+  },
+  {
+   "name": "ONGC",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "ONGC"
+   ],
+   "strict": true,
+   "query": "\"ONGC\""
+  },
+  {
+   "name": "PTTEP",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "PTTEP"
+   ],
+   "strict": true,
+   "query": "\"PTTEP\""
+  },
+  {
+   "name": "Galp",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Galp"
+   ],
+   "strict": true,
+   "query": "\"Galp\" oil"
+  },
+  {
+   "name": "Mubadala Energy",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Mubadala Energy"
+   ],
+   "strict": true,
+   "query": "\"Mubadala Energy\""
+  },
+  {
+   "name": "Kosmos Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Kosmos"
+   ],
+   "strict": false,
+   "query": "\"Kosmos Energy\""
+  },
+  {
+   "name": "Tullow Oil",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Tullow"
+   ],
+   "strict": false,
+   "query": "\"Tullow Oil\""
+  },
+  {
+   "name": "Africa Oil",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Africa Oil"
+   ],
+   "strict": false,
+   "query": "\"Africa Oil\""
+  },
+  {
+   "name": "ReconAfrica",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "ReconAfrica",
+    "Reconnaissance Africa"
+   ],
+   "strict": false,
+   "query": "\"ReconAfrica\""
+  },
+  {
+   "name": "Eco Atlantic",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Eco Atlantic"
+   ],
+   "strict": false,
+   "query": "\"Eco Atlantic\""
+  },
+  {
+   "name": "Pantheon Resources",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Pantheon Resources",
+    "Pantheon"
+   ],
+   "strict": false,
+   "query": "\"Pantheon Resources\""
+  },
+  {
+   "name": "88 Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "88 Energy"
+   ],
+   "strict": false,
+   "query": "\"88 Energy\""
+  },
+  {
+   "name": "Invictus Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Invictus"
+   ],
+   "strict": true,
+   "query": "\"Invictus Energy\""
+  },
+  {
+   "name": "Sintana Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Sintana"
+   ],
+   "strict": false,
+   "query": "\"Sintana Energy\""
+  },
+  {
+   "name": "Chariot",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Chariot"
+   ],
+   "strict": true,
+   "query": "\"Chariot\" oil"
+  },
+  {
+   "name": "Pharos Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Pharos"
+   ],
+   "strict": true,
+   "query": "\"Pharos Energy\""
+  },
+  {
+   "name": "Jadestone Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Jadestone"
+   ],
+   "strict": false,
+   "query": "\"Jadestone Energy\""
+  },
+  {
+   "name": "Serica Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Serica"
+   ],
+   "strict": false,
+   "query": "\"Serica Energy\""
+  },
+  {
+   "name": "Hibiscus Petroleum",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Hibiscus"
+   ],
+   "strict": false,
+   "query": "\"Hibiscus Petroleum\""
+  },
+  {
+   "name": "Vaalco",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "VAALCO",
+    "Vaalco"
+   ],
+   "strict": false,
+   "query": "\"Vaalco\""
+  },
+  {
+   "name": "Talos Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Talos"
+   ],
+   "strict": true,
+   "query": "\"Talos Energy\""
+  },
+  {
+   "name": "Energean",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Energean"
+   ],
+   "strict": false,
+   "query": "\"Energean\""
+  },
+  {
+   "name": "Kistos",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Kistos"
+   ],
+   "strict": false,
+   "query": "\"Kistos\""
+  },
+  {
+   "name": "Amplitude Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Amplitude Energy"
+   ],
+   "strict": true,
+   "query": "\"Amplitude Energy\""
+  },
+  {
+   "name": "Medco Energi",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "MedcoEnergi",
+    "Medco"
+   ],
+   "strict": true,
+   "query": "\"Medco Energi\""
+  },
+  {
+   "name": "DNO",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "DNO"
+   ],
+   "strict": true,
+   "query": "\"DNO\" oil"
+  },
+  {
+   "name": "Genel Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Genel"
+   ],
+   "strict": false,
+   "query": "\"Genel Energy\""
+  },
+  {
+   "name": "Gulf Keystone",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Gulf Keystone"
+   ],
+   "strict": false,
+   "query": "\"Gulf Keystone\""
+  },
+  {
+   "name": "Capricorn Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Capricorn Energy"
+   ],
+   "strict": true,
+   "query": "\"Capricorn Energy\""
+  },
+  {
+   "name": "GeoPark",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "GeoPark"
+   ],
+   "strict": false,
+   "query": "\"GeoPark\""
+  },
+  {
+   "name": "Frontera Energy",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Frontera"
+   ],
+   "strict": true,
+   "query": "\"Frontera Energy\""
+  },
+  {
+   "name": "Canacol",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Canacol"
+   ],
+   "strict": false,
+   "query": "\"Canacol\""
+  },
+  {
+   "name": "Arrow Exploration",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Arrow Exploration"
+   ],
+   "strict": false,
+   "query": "\"Arrow Exploration\""
+  },
+  {
+   "name": "Rhino Resources",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "Rhino Resources"
+   ],
+   "strict": true,
+   "query": "\"Rhino Resources\""
+  },
+  {
+   "name": "Petronor",
+   "category": "Independent",
+   "priority": "Medium",
+   "aliases": [
+    "PetroNor",
+    "Petronor"
+   ],
+   "strict": true,
+   "query": "\"Petronor\" oil"
+  },
+  {
+   "name": "SLB",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "SLB",
+    "Schlumberger"
+   ],
+   "strict": true,
+   "query": "\"SLB\""
+  },
+  {
+   "name": "Halliburton",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Halliburton"
+   ],
+   "strict": true,
+   "query": "\"Halliburton\""
+  },
+  {
+   "name": "Baker Hughes",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Baker Hughes"
+   ],
+   "strict": true,
+   "query": "\"Baker Hughes\""
+  },
+  {
+   "name": "Weatherford",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Weatherford"
+   ],
+   "strict": true,
+   "query": "\"Weatherford\""
+  },
+  {
+   "name": "TechnipFMC",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "TechnipFMC"
+   ],
+   "strict": true,
+   "query": "\"TechnipFMC\""
+  },
+  {
+   "name": "Subsea7",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Subsea7",
+    "Subsea 7"
+   ],
+   "strict": true,
+   "query": "\"Subsea7\""
+  },
+  {
+   "name": "Saipem",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Saipem"
+   ],
+   "strict": true,
+   "query": "\"Saipem\""
+  },
+  {
+   "name": "Transocean",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Transocean"
+   ],
+   "strict": true,
+   "query": "\"Transocean\""
+  },
+  {
+   "name": "Valaris",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Valaris"
+   ],
+   "strict": true,
+   "query": "\"Valaris\""
+  },
+  {
+   "name": "Noble Corp",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Noble Corp",
+    "Noble Corporation"
+   ],
+   "strict": true,
+   "query": "\"Noble Corp\""
+  },
+  {
+   "name": "Seadrill",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Seadrill"
+   ],
+   "strict": true,
+   "query": "\"Seadrill\""
+  },
+  {
+   "name": "Borr Drilling",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Borr"
+   ],
+   "strict": true,
+   "query": "\"Borr Drilling\""
+  },
+  {
+   "name": "Shelf Drilling",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Shelf Drilling"
+   ],
+   "strict": true,
+   "query": "\"Shelf Drilling\""
+  },
+  {
+   "name": "TGS",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "TGS"
+   ],
+   "strict": true,
+   "query": "\"TGS\" seismic"
+  },
+  {
+   "name": "Viridien",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Viridien",
+    "CGG"
+   ],
+   "strict": true,
+   "query": "\"Viridien\""
+  },
+  {
+   "name": "Shearwater GeoServices",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Shearwater"
+   ],
+   "strict": true,
+   "query": "\"Shearwater GeoServices\""
+  },
+  {
+   "name": "BGP",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "BGP"
+   ],
+   "strict": true,
+   "query": "\"BGP\" seismic"
+  },
+  {
+   "name": "Expro",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Expro"
+   ],
+   "strict": true,
+   "query": "\"Expro\""
+  },
+  {
+   "name": "Oceaneering",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Oceaneering"
+   ],
+   "strict": true,
+   "query": "\"Oceaneering\""
+  },
+  {
+   "name": "Nabors",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Nabors"
+   ],
+   "strict": true,
+   "query": "\"Nabors\""
+  },
+  {
+   "name": "Helmerich & Payne",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Helmerich & Payne"
+   ],
+   "strict": true,
+   "query": "\"Helmerich & Payne\""
+  },
+  {
+   "name": "Odfjell Drilling",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Odfjell"
+   ],
+   "strict": true,
+   "query": "\"Odfjell Drilling\""
+  },
+  {
+   "name": "SBM Offshore",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "SBM Offshore",
+    "SBM"
+   ],
+   "strict": true,
+   "query": "\"SBM Offshore\""
+  },
+  {
+   "name": "MODEC",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "MODEC"
+   ],
+   "strict": true,
+   "query": "\"MODEC\""
+  },
+  {
+   "name": "Bumi Armada",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Bumi Armada"
+   ],
+   "strict": true,
+   "query": "\"Bumi Armada\""
+  },
+  {
+   "name": "Yinson",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Yinson"
+   ],
+   "strict": true,
+   "query": "\"Yinson\""
+  },
+  {
+   "name": "Petrofac",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Petrofac"
+   ],
+   "strict": true,
+   "query": "\"Petrofac\""
+  },
+  {
+   "name": "Wood Mackenzie",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Wood Mackenzie",
+    "WoodMac"
+   ],
+   "strict": true,
+   "query": "\"Wood Mackenzie\""
+  },
+  {
+   "name": "Rystad Energy",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Rystad"
+   ],
+   "strict": true,
+   "query": "\"Rystad Energy\""
+  },
+  {
+   "name": "S&P Global",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "S&P Global"
+   ],
+   "strict": true,
+   "query": "\"S&P Global\""
+  },
+  {
+   "name": "Enverus",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Enverus"
+   ],
+   "strict": true,
+   "query": "\"Enverus\""
+  },
+  {
+   "name": "Westwood Global Energy",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Westwood"
+   ],
+   "strict": true,
+   "query": "\"Westwood Global Energy\""
+  },
+  {
+   "name": "IEA",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "IEA",
+    "International Energy Agency"
+   ],
+   "strict": true,
+   "query": "\"IEA\""
+  },
+  {
+   "name": "OPEC",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "OPEC"
+   ],
+   "strict": true,
+   "query": "\"OPEC\""
+  },
+  {
+   "name": "EIA",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "EIA"
+   ],
+   "strict": true,
+   "query": "\"EIA\""
+  },
+  {
+   "name": "GlobalData",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "GlobalData"
+   ],
+   "strict": true,
+   "query": "\"GlobalData\""
+  },
+  {
+   "name": "Welligence",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Welligence"
+   ],
+   "strict": true,
+   "query": "\"Welligence\""
+  },
+  {
+   "name": "NSTA",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "NSTA",
+    "North Sea Transition Authority"
+   ],
+   "strict": true,
+   "query": "\"North Sea Transition Authority\" OR NSTA"
+  },
+  {
+   "name": "Norwegian Offshore Directorate",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "Norwegian Offshore Directorate",
+    "Sodir"
+   ],
+   "strict": true,
+   "query": "\"Norwegian Offshore Directorate\""
+  },
+  {
+   "name": "BOEM",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "BOEM"
+   ],
+   "strict": true,
+   "query": "BOEM lease sale OR BOEM offshore"
+  },
+  {
+   "name": "ANP Brazil",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "ANP"
+   ],
+   "strict": true,
+   "query": "\"ANP\" Brazil"
+  },
+  {
+   "name": "NUPRC",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "NUPRC"
+   ],
+   "strict": true,
+   "query": "NUPRC"
+  },
+  {
+   "name": "ANH Colombia",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "ANH"
+   ],
+   "strict": true,
+   "query": "\"ANH\" Colombia"
+  },
+  {
+   "name": "SKK Migas",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "SKK Migas"
+   ],
+   "strict": true,
+   "query": "\"SKK Migas\""
+  },
+  {
+   "name": "NOPTA",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "NOPTA"
+   ],
+   "strict": true,
+   "query": "NOPTA OR \"offshore petroleum exploration acreage\""
+  },
+  {
+   "name": "Malaysia Petroleum Management",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "MPM",
+    "Malaysia Bid Round"
+   ],
+   "strict": true,
+   "query": "\"Malaysia Bid Round\" OR \"Malaysia Petroleum Management\""
+  },
+  {
+   "name": "EGAS / EGPC",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "EGAS",
+    "EGPC"
+   ],
+   "strict": true,
+   "query": "EGAS OR EGPC Egypt bid round"
+  },
+  {
+   "name": "Namibia Ministry of Mines and Energy",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "Ministry of Mines and Energy"
+   ],
+   "strict": true,
+   "query": "Namibia petroleum licence OR \"exploration licence\" OR \"Orange Basin\""
+  },
+  {
+   "name": "Petroleum Commission Ghana",
+   "category": "Regulator",
+   "priority": "Medium",
+   "aliases": [
+    "Petroleum Commission"
+   ],
+   "strict": true,
+   "query": "\"Petroleum Commission\" Ghana"
+  },
+  {
+   "name": "Standard Bank",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Standard Bank"
+   ],
+   "strict": true,
+   "query": "\"Standard Bank\""
+  },
+  {
+   "name": "Afreximbank",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Afreximbank"
+   ],
+   "strict": true,
+   "query": "\"Afreximbank\""
+  }
+ ],
+ "topics": [
+  {
+   "name": "Bidding rounds",
+   "category": "Regulator",
+   "query": "\"licensing round\" OR \"bid round\" OR \"bidding round\" oil gas",
+   "strict": true
+  },
+  {
+   "name": "Block awards",
+   "category": "Regulator",
+   "query": "oil gas blocks awarded OR \"production sharing contract\" signed",
+   "strict": true
+  },
+  {
+   "name": "Fiscal & regulation",
+   "category": "Regulator",
+   "query": "upstream \"fiscal terms\" OR \"petroleum law\" OR \"windfall tax\" oil gas",
+   "strict": true
+  },
+  {
+   "name": "Discoveries",
+   "category": "Market",
+   "query": "\"oil discovery\" OR \"gas discovery\" OR \"discovery well\"",
+   "strict": true
+  },
+  {
+   "name": "Exploration wells",
+   "category": "Market",
+   "query": "\"exploration well\" spud OR spudded OR drilling",
+   "strict": true
+  },
+  {
+   "name": "FIDs",
+   "category": "Market",
+   "query": "\"final investment decision\" oil OR gas field",
+   "strict": true
+  },
+  {
+   "name": "First oil & gas",
+   "category": "Market",
+   "query": "\"first oil\" OR \"first gas\" field",
+   "strict": true
+  },
+  {
+   "name": "Upstream M&A",
+   "category": "Finance",
+   "query": "upstream acquisition OR merger \"oil and gas\" producer",
+   "strict": true
+  },
+  {
+   "name": "Farm-ins",
+   "category": "Finance",
+   "query": "\"farm-in\" OR \"farm-out\" OR farmout oil gas",
+   "strict": true
+  },
+  {
+   "name": "Reserve-based lending",
+   "category": "Finance",
+   "query": "\"reserve-based lending\" OR \"RBL facility\" OR \"reserve based lending\"",
+   "strict": true
+  },
+  {
+   "name": "Start-ups",
+   "category": "Independent",
+   "query": "oil gas exploration startup OR start-up raises funding",
+   "strict": true
+  },
+  {
+   "name": "Seismic",
+   "category": "Service",
+   "query": "seismic survey contract OR \"multi-client\" offshore",
+   "strict": true
+  },
+  {
+   "name": "Rig contracts",
+   "category": "Service",
+   "query": "drilling rig contract awarded offshore OR jackup OR drillship",
+   "strict": true
+  }
+ ]
+}

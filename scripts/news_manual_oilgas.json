@@ -1,0 +1,12 @@
+{
+ "_about": "Hand-added news for Oil & Gas > Upstream News, e.g. LinkedIn posts the feed can't read. Add one block per item (copy the example, keep the commas between blocks). 'company' should be a name from the sources file; 'date' is YYYY-MM-DD. The next run (every 3 hours) picks it up.",
+ "_example": {
+  "date": "2026-12-10",
+  "title": "Company X spuds exploration well on Block Y",
+  "url": "https://www.linkedin.com/posts/...",
+  "source": "LinkedIn",
+  "company": "Eco Atlantic",
+  "category": "Independent"
+ },
+ "items": []
+}

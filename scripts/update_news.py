@@ -1,15 +1,22 @@
-"""Collect German BESS news for the Batteries > News tab.
+"""Collect news headlines for the site's news pages.
 
-Reads the sources in scripts/news_sources.json:
-  * feeds     - RSS feeds (BNetzA, pv magazine, Energy-Storage.news, ...), filtered for storage news
-  * entities  - developers, utilities, optimisers and banks, each searched on Google News
-  * topics    - broad Google News searches (Stadtwerke, Großbatteriespeicher, financing)
-plus hand-added items in scripts/news_manual.json (e.g. LinkedIn posts).
+One script, several feeds, each described by a sources file:
+  scripts/news_sources.json         German BESS news      (Batteries > News)
+  scripts/news_sources_oilgas.json  global upstream news  (Oil & Gas > Upstream News)
+  scripts/news_sources_mining.json  global mining news    (Mining > News)
+Each sources file has
+  * settings  - language, keyword filters and the manual-items file (the BESS file may leave
+                them out: the defaults below are the BESS ones)
+  * feeds     - RSS feeds (regulators, trade press), filtered by keywords
+  * entities  - companies, regulators, banks, ... each searched on Google News
+  * topics    - broad Google News searches (bidding rounds, discoveries, financing, ...)
+plus hand-added items in its manual file (e.g. LinkedIn posts).
 
 Only the headline, source, date and link of each article are kept, never its text.
 Items are merged into the existing file, so nothing disappears when a source is down.
 
-Usage: python scripts/update_news.py <path to news.json>
+Usage: python scripts/update_news.py [sources file] <path to output json>
+(without a sources file it uses scripts/news_sources.json, the BESS feed)
 Only the standard library is used, so the workflow needs no pip install.
 """
 import email.utils
@@ -154,6 +161,8 @@ def google_url(query, lang="de"):
     q = f"{query} when:{GOOGLE_WINDOW}"
     if lang == "en":
         params = {"q": q, "hl": "en-GB", "gl": "GB", "ceid": "GB:en"}
+    elif lang == "en-US":
+        params = {"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"}
     else:
         params = {"q": q, "hl": "de", "gl": "DE", "ceid": "DE:de"}
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode(params)
@@ -192,9 +201,23 @@ def tag_entities(text, pats):
     return found
 
 
-def main(out_path):
-    cfg = json.load(open(os.path.join(HERE, "news_sources.json"), encoding="utf-8"))
+def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
+    cfg = json.load(open(cfg_path, encoding="utf-8"))
     entities, topics, feeds = cfg["entities"], cfg["topics"], cfg["feeds"]
+    st = cfg.get("settings", {})
+    rx = lambda key, default: re.compile(st[key], re.I) if st.get(key) else default
+    relevant = rx("relevance", STORAGE)              # a headline must match this where a source asks
+    exclude = rx("exclude", EXCLUDE)                 # headlines matching this are always dropped
+    regulatory = rx("regulatory", REGULATORY)        # for regulator feeds
+    if "country" in st:                              # null: global feed, no country filter
+        home = re.compile(st["country"], re.I) if st["country"] else None
+        abroad = re.compile(st["foreign"], re.I) if st.get("foreign") else None
+    else:
+        home, abroad = GERMANY, FOREIGN
+    lang = st.get("lang", "de")
+    entity_q = st.get("entity_query", STORAGE_Q)
+    pause = st.get("pause", PAUSE)
+    foreign = lambda t: bool(abroad and abroad.search(t) and not (home and home.search(t)))
     ent_by_name = {e["name"]: e for e in entities}
     pats = compile_aliases(entities)
 
@@ -261,33 +284,31 @@ def main(out_path):
         if kind == "feed":
             url = src["url"]
         elif kind == "entity":
-            url = google_url(f'{src["query"]} {STORAGE_Q}')
+            url = google_url(f'{src["query"]} {entity_q}', src.get("lang", lang))
         else:
-            url = google_url(src["query"], src.get("lang", "de"))
+            url = google_url(src["query"], src.get("lang", lang))
         kept = 0
         try:
             raw_items = parse_feed(fetch(url))
             for r in raw_items:
                 text = f'{r["title"]} {r["summary"]}'
                 head = r["title"]
-                if EXCLUDE.search(head):
-                    continue
-                if FOREIGN.search(head) and not GERMANY.search(head):
+                if exclude.search(head) or foreign(head):
                     continue
                 if kind == "feed":
                     flt = src.get("filter", "storage")
-                    if flt == "regulatory" and not REGULATORY.search(text):
+                    if flt == "regulatory" and not regulatory.search(text):
                         continue
-                    if flt.startswith("storage") and not STORAGE.search(head):
+                    if flt.startswith(("storage", "relevance")) and not relevant.search(head):
                         continue
-                    if flt == "storage+germany" and not GERMANY.search(text):
+                    if flt.endswith("+germany") and home and not home.search(text):
                         continue
                     r["source"] = r["source"] or src["name"]
                     add(r, src["category"], src["id"])
                 else:
-                    if src.get("strict") and not STORAGE.search(head):
+                    if src.get("strict") and not relevant.search(head):
                         continue
-                    if src.get("lang") == "en" and not GERMANY.search(head):
+                    if home and src.get("lang") == "en" and not home.search(head):
                         continue
                     if kind == "entity":
                         add(r, src["category"], "google", entity=src["name"])
@@ -302,10 +323,10 @@ def main(out_path):
         eta = el / n * (total - n)
         print(f"[{n:>3}/{total}] {el:5.0f}s, ~{eta:4.0f}s left  {kind:<6} {label[:40]:<40} kept {kept}", flush=True)
         if kind != "feed":
-            time.sleep(PAUSE)
+            time.sleep(pause)
 
     # hand-added items (LinkedIn posts etc.)
-    manual_path = os.path.join(HERE, "news_manual.json")
+    manual_path = os.path.join(HERE, st.get("manual", "news_manual.json"))
     try:
         manual = json.load(open(manual_path, encoding="utf-8")).get("items", [])
     except (FileNotFoundError, json.JSONDecodeError):
@@ -330,7 +351,7 @@ def main(out_path):
                 cats.append(c)
         it["categories"] = cats
     keep = [it for it in items.values() if parse_date(it["date"]) >= cutoff
-            and not (FOREIGN.search(it["title"]) and not GERMANY.search(it["title"]))]
+            and not foreign(it["title"])]
     keep.sort(key=lambda it: it["date"], reverse=True)
     for it in keep:
         it.pop("dupe_of", None)
@@ -362,6 +383,9 @@ def main(out_path):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        main(sys.argv[2], os.path.join(HERE, os.path.basename(sys.argv[1])) if not os.path.exists(sys.argv[1]) else sys.argv[1])
+        sys.exit(0)
     if len(sys.argv) != 2:
         sys.exit("Usage: python scripts/update_news.py <path to news.json>")
     main(sys.argv[1])

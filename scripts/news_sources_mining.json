@@ -1,0 +1,1164 @@
+{
+ "_about": "Sources of the global mining news feed (Mining > News). Same format as news_sources.json; 'settings' sets language and keyword filters.",
+ "settings": {
+  "lang": "en-US",
+  "country": null,
+  "pause": 2.5,
+  "manual": "news_manual_mining.json",
+  "entity_query": "(exploration OR drilling OR discovery OR deposit OR \"mineral resource\" OR feasibility OR mine OR permit OR acquisition OR production)",
+  "relevance": "explor|drill|discover|deposit|resource|reserve|\\bore\\b|grade|g/t|\\bmines?\\b|mining|miner|feasibility|\\bpfs\\b|\\bdfs\\b|\\bpea\\b|permit|concession|tenement|licen[cs]|claims?\\b|project|production|output|smelter|royalt|stream|acquisition|acquire|merger|takeover|copper|gold|silver|lithium|nickel|cobalt|zinc|uranium|iron ore|rare earth|graphite|platinum|palladium|\\btin\\b|tungsten|antimony|manganese|bauxite|potash|critical mineral|metal",
+  "exclude": "bitcoin|crypto|data mining|text mining|(gold|silver|copper|lithium|metal|nickel) prices?\\b|price target|stocks? to (buy|watch)|shares (rise|fall|jump|drop|slip|gain)|\\btranscript\\b|dividend|\\betf\\b|jewel|football|soccer",
+  "regulatory": "mining|mineral|licen[cs]|permit|royalt|explor|export|critical"
+ },
+ "feeds": [
+  {
+   "id": "northern-miner",
+   "name": "The Northern Miner",
+   "category": "Trade press",
+   "filter": "all",
+   "url": "https://www.northernminer.com/feed/"
+  },
+  {
+   "id": "mining-technology",
+   "name": "Mining Technology",
+   "category": "Trade press",
+   "filter": "all",
+   "url": "https://www.mining-technology.com/feed/"
+  },
+  {
+   "id": "mining-com",
+   "name": "MINING.COM",
+   "category": "Trade press",
+   "filter": "all",
+   "url": "https://www.mining.com/feed/"
+  },
+  {
+   "id": "australian-mining",
+   "name": "Australian Mining",
+   "category": "Trade press",
+   "filter": "all",
+   "url": "https://www.australianmining.com.au/feed/"
+  }
+ ],
+ "entities": [
+  {
+   "name": "BHP",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "BHP"
+   ],
+   "strict": true,
+   "query": "\"BHP\""
+  },
+  {
+   "name": "Rio Tinto",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Rio Tinto"
+   ],
+   "strict": true,
+   "query": "\"Rio Tinto\""
+  },
+  {
+   "name": "Glencore",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Glencore"
+   ],
+   "strict": true,
+   "query": "\"Glencore\""
+  },
+  {
+   "name": "Anglo American",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Anglo American"
+   ],
+   "strict": true,
+   "query": "\"Anglo American\""
+  },
+  {
+   "name": "Vale",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Vale"
+   ],
+   "strict": true,
+   "query": "\"Vale\" mining"
+  },
+  {
+   "name": "Freeport-McMoRan",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Freeport-McMoRan",
+    "Freeport"
+   ],
+   "strict": true,
+   "query": "\"Freeport-McMoRan\""
+  },
+  {
+   "name": "Newmont",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Newmont"
+   ],
+   "strict": true,
+   "query": "\"Newmont\""
+  },
+  {
+   "name": "Barrick",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Barrick"
+   ],
+   "strict": true,
+   "query": "\"Barrick\""
+  },
+  {
+   "name": "Agnico Eagle",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Agnico Eagle"
+   ],
+   "strict": true,
+   "query": "\"Agnico Eagle\""
+  },
+  {
+   "name": "Teck Resources",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Teck"
+   ],
+   "strict": true,
+   "query": "\"Teck Resources\""
+  },
+  {
+   "name": "First Quantum",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "First Quantum"
+   ],
+   "strict": true,
+   "query": "\"First Quantum\""
+  },
+  {
+   "name": "Antofagasta",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Antofagasta"
+   ],
+   "strict": true,
+   "query": "\"Antofagasta\""
+  },
+  {
+   "name": "Codelco",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Codelco"
+   ],
+   "strict": true,
+   "query": "\"Codelco\""
+  },
+  {
+   "name": "Southern Copper",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Southern Copper"
+   ],
+   "strict": true,
+   "query": "\"Southern Copper\""
+  },
+  {
+   "name": "Zijin Mining",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Zijin"
+   ],
+   "strict": true,
+   "query": "\"Zijin Mining\""
+  },
+  {
+   "name": "CMOC",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "CMOC"
+   ],
+   "strict": true,
+   "query": "\"CMOC\""
+  },
+  {
+   "name": "Fortescue",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Fortescue"
+   ],
+   "strict": true,
+   "query": "\"Fortescue\""
+  },
+  {
+   "name": "Ivanhoe Mines",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Ivanhoe Mines"
+   ],
+   "strict": true,
+   "query": "\"Ivanhoe Mines\""
+  },
+  {
+   "name": "Lundin Mining",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Lundin Mining"
+   ],
+   "strict": true,
+   "query": "\"Lundin Mining\""
+  },
+  {
+   "name": "Boliden",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Boliden"
+   ],
+   "strict": true,
+   "query": "\"Boliden\""
+  },
+  {
+   "name": "Albemarle",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Albemarle"
+   ],
+   "strict": true,
+   "query": "\"Albemarle\""
+  },
+  {
+   "name": "SQM",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "SQM"
+   ],
+   "strict": true,
+   "query": "\"SQM\""
+  },
+  {
+   "name": "Pilbara Minerals",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Pilbara Minerals",
+    "PLS"
+   ],
+   "strict": true,
+   "query": "\"Pilbara Minerals\""
+  },
+  {
+   "name": "Northern Star",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Northern Star"
+   ],
+   "strict": true,
+   "query": "\"Northern Star\""
+  },
+  {
+   "name": "Kinross",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Kinross"
+   ],
+   "strict": true,
+   "query": "\"Kinross\""
+  },
+  {
+   "name": "Gold Fields",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Gold Fields"
+   ],
+   "strict": true,
+   "query": "\"Gold Fields\""
+  },
+  {
+   "name": "AngloGold Ashanti",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "AngloGold"
+   ],
+   "strict": true,
+   "query": "\"AngloGold Ashanti\""
+  },
+  {
+   "name": "Sibanye-Stillwater",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Sibanye-Stillwater",
+    "Sibanye"
+   ],
+   "strict": true,
+   "query": "\"Sibanye-Stillwater\""
+  },
+  {
+   "name": "Nornickel",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Nornickel",
+    "Norilsk"
+   ],
+   "strict": true,
+   "query": "\"Nornickel\""
+  },
+  {
+   "name": "South32",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "South32"
+   ],
+   "strict": true,
+   "query": "\"South32\""
+  },
+  {
+   "name": "Hudbay",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Hudbay"
+   ],
+   "strict": true,
+   "query": "\"Hudbay\""
+  },
+  {
+   "name": "MMG",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "MMG"
+   ],
+   "strict": true,
+   "query": "\"MMG\" mining"
+  },
+  {
+   "name": "Ma'aden",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Ma'aden",
+    "Maaden"
+   ],
+   "strict": true,
+   "query": "\"Ma'aden\""
+  },
+  {
+   "name": "Endeavour Mining",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Endeavour Mining"
+   ],
+   "strict": true,
+   "query": "\"Endeavour Mining\""
+  },
+  {
+   "name": "Lundin Gold",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Lundin Gold"
+   ],
+   "strict": true,
+   "query": "\"Lundin Gold\""
+  },
+  {
+   "name": "Lynas",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "Lynas"
+   ],
+   "strict": true,
+   "query": "\"Lynas\""
+  },
+  {
+   "name": "MP Materials",
+   "category": "Major",
+   "priority": "Medium",
+   "aliases": [
+    "MP Materials"
+   ],
+   "strict": true,
+   "query": "\"MP Materials\""
+  },
+  {
+   "name": "KoBold Metals",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "KoBold"
+   ],
+   "strict": false,
+   "query": "\"KoBold Metals\""
+  },
+  {
+   "name": "Ivanhoe Electric",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Ivanhoe Electric"
+   ],
+   "strict": false,
+   "query": "\"Ivanhoe Electric\""
+  },
+  {
+   "name": "Arizona Sonoran",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Arizona Sonoran"
+   ],
+   "strict": false,
+   "query": "\"Arizona Sonoran\""
+  },
+  {
+   "name": "Hot Chili",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Hot Chili"
+   ],
+   "strict": false,
+   "query": "\"Hot Chili\""
+  },
+  {
+   "name": "Patriot Battery Metals",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Patriot Battery Metals"
+   ],
+   "strict": false,
+   "query": "\"Patriot Battery Metals\""
+  },
+  {
+   "name": "Solaris Resources",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Solaris Resources"
+   ],
+   "strict": false,
+   "query": "\"Solaris Resources\""
+  },
+  {
+   "name": "NGEx Minerals",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "NGEx"
+   ],
+   "strict": false,
+   "query": "\"NGEx Minerals\""
+  },
+  {
+   "name": "Los Andes Copper",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Los Andes Copper"
+   ],
+   "strict": false,
+   "query": "\"Los Andes Copper\""
+  },
+  {
+   "name": "Aldebaran Resources",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Aldebaran"
+   ],
+   "strict": false,
+   "query": "\"Aldebaran Resources\""
+  },
+  {
+   "name": "Marimaca Copper",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Marimaca"
+   ],
+   "strict": false,
+   "query": "\"Marimaca Copper\""
+  },
+  {
+   "name": "Chalice Mining",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Chalice"
+   ],
+   "strict": true,
+   "query": "\"Chalice Mining\""
+  },
+  {
+   "name": "ioneer",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "ioneer",
+    "Ioneer"
+   ],
+   "strict": false,
+   "query": "\"ioneer\""
+  },
+  {
+   "name": "Liontown",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Liontown"
+   ],
+   "strict": false,
+   "query": "\"Liontown\""
+  },
+  {
+   "name": "Snowline Gold",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Snowline"
+   ],
+   "strict": false,
+   "query": "\"Snowline Gold\""
+  },
+  {
+   "name": "G Mining Ventures",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "G Mining"
+   ],
+   "strict": true,
+   "query": "\"G Mining Ventures\""
+  },
+  {
+   "name": "Foran Mining",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Foran"
+   ],
+   "strict": false,
+   "query": "\"Foran Mining\""
+  },
+  {
+   "name": "Western Copper",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Western Copper"
+   ],
+   "strict": true,
+   "query": "\"Western Copper\""
+  },
+  {
+   "name": "Trilogy Metals",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Trilogy Metals"
+   ],
+   "strict": false,
+   "query": "\"Trilogy Metals\""
+  },
+  {
+   "name": "Talon Metals",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Talon Metals"
+   ],
+   "strict": false,
+   "query": "\"Talon Metals\""
+  },
+  {
+   "name": "Lithium Americas",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Lithium Americas"
+   ],
+   "strict": false,
+   "query": "\"Lithium Americas\""
+  },
+  {
+   "name": "Standard Lithium",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Standard Lithium"
+   ],
+   "strict": false,
+   "query": "\"Standard Lithium\""
+  },
+  {
+   "name": "Atlas Lithium",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Atlas Lithium"
+   ],
+   "strict": false,
+   "query": "\"Atlas Lithium\""
+  },
+  {
+   "name": "Sigma Lithium",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Sigma Lithium"
+   ],
+   "strict": false,
+   "query": "\"Sigma Lithium\""
+  },
+  {
+   "name": "Arafura",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Arafura"
+   ],
+   "strict": true,
+   "query": "\"Arafura\""
+  },
+  {
+   "name": "Energy Fuels",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Energy Fuels"
+   ],
+   "strict": true,
+   "query": "\"Energy Fuels\""
+  },
+  {
+   "name": "NexGen Energy",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "NexGen"
+   ],
+   "strict": false,
+   "query": "\"NexGen Energy\""
+  },
+  {
+   "name": "Denison Mines",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Denison"
+   ],
+   "strict": true,
+   "query": "\"Denison Mines\""
+  },
+  {
+   "name": "Earth AI",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Earth AI"
+   ],
+   "strict": true,
+   "query": "\"Earth AI\""
+  },
+  {
+   "name": "Ero Copper",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Ero Copper"
+   ],
+   "strict": false,
+   "query": "\"Ero Copper\""
+  },
+  {
+   "name": "Skeena",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Skeena Resources",
+    "Skeena"
+   ],
+   "strict": true,
+   "query": "\"Skeena\""
+  },
+  {
+   "name": "Artemis Gold",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Artemis Gold"
+   ],
+   "strict": false,
+   "query": "\"Artemis Gold\""
+  },
+  {
+   "name": "Perpetua Resources",
+   "category": "Junior",
+   "priority": "Medium",
+   "aliases": [
+    "Perpetua"
+   ],
+   "strict": true,
+   "query": "\"Perpetua Resources\""
+  },
+  {
+   "name": "Epiroc",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Epiroc"
+   ],
+   "strict": false,
+   "query": "\"Epiroc\""
+  },
+  {
+   "name": "Sandvik",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Sandvik"
+   ],
+   "strict": true,
+   "query": "\"Sandvik\" mining"
+  },
+  {
+   "name": "Boart Longyear",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Boart Longyear"
+   ],
+   "strict": false,
+   "query": "\"Boart Longyear\""
+  },
+  {
+   "name": "Major Drilling",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Major Drilling"
+   ],
+   "strict": false,
+   "query": "\"Major Drilling\""
+  },
+  {
+   "name": "Perenti",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Perenti"
+   ],
+   "strict": true,
+   "query": "\"Perenti\""
+  },
+  {
+   "name": "Orica",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Orica"
+   ],
+   "strict": true,
+   "query": "\"Orica\" mining"
+  },
+  {
+   "name": "Metso",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Metso"
+   ],
+   "strict": true,
+   "query": "\"Metso\" mining"
+  },
+  {
+   "name": "FLSmidth",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "FLSmidth"
+   ],
+   "strict": true,
+   "query": "\"FLSmidth\""
+  },
+  {
+   "name": "Weir Group",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Weir"
+   ],
+   "strict": true,
+   "query": "\"Weir Group\""
+  },
+  {
+   "name": "Mineral Resources",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Mineral Resources",
+    "MinRes"
+   ],
+   "strict": true,
+   "query": "\"Mineral Resources\""
+  },
+  {
+   "name": "Imdex",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "IMDEX",
+    "Imdex"
+   ],
+   "strict": false,
+   "query": "\"Imdex\""
+  },
+  {
+   "name": "ALS",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "ALS"
+   ],
+   "strict": true,
+   "query": "\"ALS\" assay OR laboratory mining"
+  },
+  {
+   "name": "Fleet Space",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Fleet Space"
+   ],
+   "strict": false,
+   "query": "\"Fleet Space\""
+  },
+  {
+   "name": "Caterpillar",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Caterpillar"
+   ],
+   "strict": true,
+   "query": "\"Caterpillar\" mining"
+  },
+  {
+   "name": "Komatsu",
+   "category": "Service",
+   "priority": "Medium",
+   "aliases": [
+    "Komatsu"
+   ],
+   "strict": true,
+   "query": "\"Komatsu\" mining"
+  },
+  {
+   "name": "S&P Global",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "S&P Global"
+   ],
+   "strict": true,
+   "query": "\"S&P Global\" mining OR metals"
+  },
+  {
+   "name": "Wood Mackenzie",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Wood Mackenzie",
+    "WoodMac"
+   ],
+   "strict": true,
+   "query": "\"Wood Mackenzie\" mining OR copper OR metals"
+  },
+  {
+   "name": "CRU",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "CRU"
+   ],
+   "strict": true,
+   "query": "\"CRU Group\" OR \"CRU\" copper OR aluminium OR metals"
+  },
+  {
+   "name": "Benchmark Mineral Intelligence",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Benchmark Mineral",
+    "Benchmark Minerals"
+   ],
+   "strict": true,
+   "query": "\"Benchmark Mineral Intelligence\""
+  },
+  {
+   "name": "Fastmarkets",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Fastmarkets"
+   ],
+   "strict": true,
+   "query": "\"Fastmarkets\""
+  },
+  {
+   "name": "BloombergNEF",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "BloombergNEF",
+    "BNEF"
+   ],
+   "strict": true,
+   "query": "BloombergNEF metals OR minerals OR mining"
+  },
+  {
+   "name": "Project Blue",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "Project Blue"
+   ],
+   "strict": true,
+   "query": "\"Project Blue\" minerals"
+  },
+  {
+   "name": "MinEx Consulting",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "MinEx"
+   ],
+   "strict": true,
+   "query": "\"MinEx Consulting\""
+  },
+  {
+   "name": "IEA",
+   "category": "Intelligence",
+   "priority": "Medium",
+   "aliases": [
+    "IEA",
+    "International Energy Agency"
+   ],
+   "strict": true,
+   "query": "IEA \"critical minerals\""
+  },
+  {
+   "name": "Franco-Nevada",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Franco-Nevada"
+   ],
+   "strict": true,
+   "query": "\"Franco-Nevada\""
+  },
+  {
+   "name": "Wheaton Precious Metals",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Wheaton"
+   ],
+   "strict": true,
+   "query": "\"Wheaton Precious Metals\""
+  },
+  {
+   "name": "Royal Gold",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Royal Gold"
+   ],
+   "strict": true,
+   "query": "\"Royal Gold\""
+  },
+  {
+   "name": "Osisko Gold Royalties",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Osisko"
+   ],
+   "strict": true,
+   "query": "\"Osisko Gold Royalties\""
+  },
+  {
+   "name": "Triple Flag",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Triple Flag"
+   ],
+   "strict": true,
+   "query": "\"Triple Flag\""
+  },
+  {
+   "name": "Orion Resource Partners",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Orion Resource Partners",
+    "Orion Mine Finance"
+   ],
+   "strict": true,
+   "query": "\"Orion Resource Partners\""
+  },
+  {
+   "name": "Appian Capital",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Appian"
+   ],
+   "strict": true,
+   "query": "\"Appian Capital\""
+  },
+  {
+   "name": "Sprott",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Sprott"
+   ],
+   "strict": true,
+   "query": "\"Sprott\""
+  },
+  {
+   "name": "DFC",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "DFC",
+    "Development Finance Corporation"
+   ],
+   "strict": true,
+   "query": "\"DFC\" OR \"Development Finance Corporation\" mine OR minerals"
+  },
+  {
+   "name": "Macquarie",
+   "category": "Finance",
+   "priority": "Medium",
+   "aliases": [
+    "Macquarie"
+   ],
+   "strict": true,
+   "query": "\"Macquarie\" mining"
+  }
+ ],
+ "topics": [
+  {
+   "name": "Critical minerals policy",
+   "category": "Regulator",
+   "query": "\"critical minerals\" policy OR strategy OR agreement OR deal",
+   "strict": true
+  },
+  {
+   "name": "Mining codes & licences",
+   "category": "Regulator",
+   "query": "\"mining code\" OR \"mining law\" OR \"mining licence\" OR \"mining license\"",
+   "strict": true
+  },
+  {
+   "name": "Exploration licences",
+   "category": "Regulator",
+   "query": "\"exploration licence\" OR \"exploration license\" OR \"exploration permit\" granted OR awarded",
+   "strict": true
+  },
+  {
+   "name": "Royalties & export bans",
+   "category": "Regulator",
+   "query": "mining royalty OR \"export ban\" nickel OR bauxite OR lithium OR copper",
+   "strict": true
+  },
+  {
+   "name": "Permitting",
+   "category": "Regulator",
+   "query": "mine permit approved OR permitting OR \"environmental approval\" mine",
+   "strict": true
+  },
+  {
+   "name": "Drill results",
+   "category": "Junior",
+   "query": "\"drill results\" OR intercepts \"g/t\" OR \"% Cu\" OR \"% Li2O\"",
+   "strict": true
+  },
+  {
+   "name": "Resource estimates",
+   "category": "Market",
+   "query": "\"mineral resource estimate\" OR \"maiden resource\" OR \"resource update\"",
+   "strict": true
+  },
+  {
+   "name": "Studies",
+   "category": "Market",
+   "query": "\"feasibility study\" OR \"pre-feasibility study\" OR \"preliminary economic assessment\" mine",
+   "strict": true
+  },
+  {
+   "name": "Construction & first production",
+   "category": "Market",
+   "query": "mine \"construction decision\" OR \"first production\" OR \"commercial production\"",
+   "strict": true
+  },
+  {
+   "name": "Mining M&A",
+   "category": "Finance",
+   "query": "mining acquisition OR merger OR takeover bid",
+   "strict": true
+  },
+  {
+   "name": "Streams, royalties & project finance",
+   "category": "Finance",
+   "query": "mining \"stream\" OR \"royalty\" OR \"project finance\" OR \"offtake financing\"",
+   "strict": true
+  },
+  {
+   "name": "Exploration start-ups",
+   "category": "Junior",
+   "query": "mineral exploration startup OR start-up raises OR funding",
+   "strict": true
+  }
+ ]
+}
