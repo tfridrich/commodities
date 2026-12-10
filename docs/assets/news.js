@@ -1,16 +1,18 @@
-/* Batteries > News: German BESS headlines collected by .github/workflows/update-news.yml.
+/* News pages: Batteries > News (German BESS), Oil & Gas > Upstream News and Mining > News.
+   Each page's #panel-news says which file to load (data-feed: news, news-oilgas, news-mining)
+   and how to introduce it (data-lede). The files are written by the update-news*.yml workflows.
    The file lives on the news-data branch and is read straight from GitHub, so new items
    show up without rebuilding the site. Uses the page's CSS variables. */
 (function () {
   const params = new URLSearchParams(location.search);
-  const SOURCE = (() => {
+  const sourceFor = (feed) => {
     const local = params.get('newsSrc');                 // for testing: a relative path only
     if (local && /^[\w./-]+$/.test(local) && !local.includes('//')) return local;
     const gh = location.hostname.endsWith('.github.io');
     const owner = gh ? location.hostname.split('.')[0] : 'tfridrich';
     const repo = gh ? (location.pathname.split('/')[1] || 'commodities') : 'commodities';
-    return `https://raw.githubusercontent.com/${owner}/${repo}/news-data/news.json`;
-  })();
+    return `https://raw.githubusercontent.com/${owner}/${repo}/news-data/${feed}.json`;
+  };
   const PAGE = 60;
   const CATS = { Utility: ['Utility', 'Stadtwerke'], Bank: ['Bank'] };
 
@@ -56,6 +58,9 @@
   function start() {
     const panel = document.getElementById('panel-news');
     if (!panel) return;
+    const feed = /^[\w-]+$/.test(panel.dataset.feed || '') ? panel.dataset.feed : 'news';
+    const SOURCE = sourceFor(feed);
+    const intro = panel.dataset.lede || 'German battery storage news from the regulator, trade press, developers, utilities, optimisers and banks';
     const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
     const lede = document.getElementById('news-lede');
     const list = document.getElementById('news-list');
@@ -86,7 +91,7 @@
 
     function matches(it) {
       if (state.cat !== 'all') {
-        const want = CATS[state.cat] || [state.cat];
+        const want = CATS[state.cat] && feed === 'news' ? CATS[state.cat] : state.cat.split('|');
         if (!it.categories.some((c) => want.includes(c))) return false;
       }
       if (state.days !== 'all' && Date.now() - Date.parse(it.date) > +state.days * 864e5) return false;
@@ -134,7 +139,7 @@
           const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${c})`; sel.appendChild(o);
         });
         const wk = items.filter((it) => Date.now() - Date.parse(it.date) < 7 * 864e5).length;
-        lede.innerHTML = `German battery storage news from the regulator, trade press, developers, utilities, optimisers and banks: <b>${wk} stories</b> in the last 7 days. Updated every 3 hours, last ${esc(ago(d.updated))}` +
+        lede.innerHTML = `${esc(intro)}: <b>${wk} stories</b> in the last 7 days. Updated every 3 hours, last ${esc(ago(d.updated))}` +
           (d.sources_total ? ` (${d.sources_ok} of ${d.sources_total} sources answered).` : '.');
         render();
       })
