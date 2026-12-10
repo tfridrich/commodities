@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-09T12:49:50Z",
+"updated":"2026-12-10T01:27:40Z",
 "sources_ok":76,
 "sources_total":76,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":2
+"kept":1
 },
 {
 "source":"Energy-Storage.news",
@@ -64,7 +64,7 @@
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":0
+"kept":1
 },
 {
 "source":"Mirai Power",
@@ -77,8 +77,8 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":1
+"found":10,
+"kept":2
 },
 {
 "source":"Terra One",
@@ -91,8 +91,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":8,
+"kept":8
 },
 {
 "source":"Kyon Energy",
@@ -182,8 +182,8 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":2
+"found":5,
+"kept":4
 },
 {
 "source":"Akaysha",
@@ -203,8 +203,8 @@
 "source":"Harmony Energy",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"Suncatcher",
@@ -224,7 +224,7 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":2,
 "kept":0
 },
 {
@@ -245,35 +245,35 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":18,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":11,
+"found":10,
 "kept":6
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":11,
-"kept":10
+"found":8,
+"kept":7
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":12,
+"found":13,
 "kept":3
 },
 {
@@ -322,21 +322,21 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":6,
 "kept":0
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":1
 },
 {
@@ -378,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":7,
+"kept":7
 },
 {
 "source":"Entrix",
@@ -420,8 +420,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":7
+"found":7,
+"kept":6
 },
 {
 "source":"Elli",
@@ -476,8 +476,8 @@
 "source":"LBBW",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Commerzbank",
@@ -504,39 +504,115 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":18
+"found":24,
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":9,
-"kept":8
+"kept":7
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":27,
-"kept":23
+"found":25,
+"kept":21
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":41,
+"found":40,
 "kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":63,
+"found":64,
 "kept":42
 }
 ],
 "items":[
+{
+"id":"1fd375457cde",
+"title":"Suena-Studie: Graustrom-Batteriespeicher mit Photovoltaik erzielen fast gleich hohe Erlöse wie Stand-alone",
+"url":"https://www.pv-magazine.de/2026/12/09/suena-studie-graustrom-batteriespeicher-mit-photovoltaik-erzielen-fast-gleich-hohe-erloese-wie-stand-alone/",
+"source":"pv magazine",
+"date":"2026-12-09T16:06:53Z",
+"first_seen":"2026-12-10T01:24:37Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Trade press",
+"Optimiser",
+"Bank"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Trade press",
+"Optimiser",
+"Bank"
+]
+},
+{
+"id":"e240a2035cd4",
+"title":"Terra One, Mirai Power, Greentech, and Aukera secure major slices of Germany’s 12.4 GW battery grid allocation",
+"url":"https://news.google.com/rss/articles/CBMizgFBVV95cUxQUkd5R0JST0N4NE11NHdFRThnU25IUm5tWUUwVUlUT09PNUxSYzU5bjFsZnMwelFJQl9YdGZYbGZEZWRZWmlHTWJlTG1hdGg1LThWTXZTc01BRkllVWQxWERGUms0LTlrczZBSF9MZFFBbEltWkp1LTZuNlUzRHpsTktBek5RX21GYlZZT3E5a20zOE13WXBfM0JyZkVueXZyd05hRVE3OFBfYjRhdGdNZm93SUZhbnZxczUxODVGdDNmajRuRVV0SThOMEt4Zw?oc=5",
+"source":"ESS News",
+"date":"2026-12-09T15:20:44Z",
+"first_seen":"2026-12-10T01:27:38Z",
+"ttags":[
+"Mirai Power",
+"Terra One"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Mirai Power",
+"Terra One"
+],
+"categories":[
+"Market",
+"Developer"
+]
+},
+{
+"id":"e18e2dd89f25",
+"title":"Bayernwerk Netz nimmt ausgeschriebenen Speicher zur Stützung des Verteilnetzes in Betrieb",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/bayernwerk-netz-nimmt-ausgeschriebenen-speicher-zur-stuetzung-des-verteilnetzes-betrieb",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-09T12:30:06Z",
+"first_seen":"2026-12-10T01:24:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
 {
 "id":"8c3fe60f71db",
 "title":"Riedenheim-Stalldorf plant Speicherparks, Rat sagt mehrheitlich Ja",
@@ -640,6 +716,32 @@
 "Suena"
 ],
 "cats0":[
+"Optimiser"
+]
+},
+{
+"id":"182a2a29c20c",
+"title":"Suena Energy study: Battery storage at solar parks almost at standalone level.",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUUEwQmpjajJSWW55Z040ZUhMdlUwRnROMGNnaUU5SXpEUnluZm1KNXN3YXBpT0JJVkgwZ0JRMXJ6dFI3YXZnTmhXQnpySExpMlpaLTVQeVgza1FIdThtVnJMbzhqTHY5aGllQjY1UDZ5VUdwWkdSbUlqZThrelhaVnA2WC12b1ZTcDZfV2xtZUlqLUtxMjRNbVkwQm1LenpqdFBpVklmb0NMZXJFcnhpd0pHZU9HQU5ZU3NlMndKUzU?oc=5",
+"source":"VISION mobility",
+"date":"2026-12-09T09:17:00Z",
+"first_seen":"2026-12-10T01:26:49Z",
+"ttags":[
+"Suena"
+],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
 "Optimiser"
 ]
 },
@@ -1803,7 +1905,8 @@
 "Alpiq"
 ],
 "qtags":[
-"ABO Energy"
+"ABO Energy",
+"Alpiq"
 ],
 "cats0":[
 "Developer"
@@ -2330,6 +2433,30 @@
 ]
 },
 {
+"id":"1d3751fdcfe0",
+"title":"\"Blick auf Gesamtsystem zeigt den Wert von Flexibilität\"",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxQa2MxeHVjd2ZDeUJoX1JZYjJ4NlEwUzFMZXlXQkZUbktWV1R5S2NUN0V5MWpSaVI4ZmFudDExS3N3dV9scW5PTUlYb3ZiR3ZlYVFpbTU3NWoyQndTQ3J3Ynl5ZzdnUU96RkVPMnJ1RWdlNm1Sbk94WHJIeld2em1nUzNOMlFqYnoxazQ4MnAyenJhTVRQNlcySzlicGVfUHpZc3Vz?oc=5",
+"source":"energate messenger",
+"date":"2026-12-02T08:38:00Z",
+"first_seen":"2026-12-10T01:26:49Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Optimiser"
+]
+},
+{
 "id":"afdcb855a5ee",
 "title":"Re-Twin holt 4,5 Mio. Euro für einen KI-Zwilling von Batteriespeichern",
 "url":"https://news.google.com/rss/articles/CBMieEFVX3lxTE5KMHUyeEljUS1lZ09OaFpheU1DNkhDLVA1Nlp4R1dXaXhVcjFBbHl2RGZGWi01cjFzVkNYQ2cwME5jX1RJSi1ZMWdEQldoVmZvU0FuYXpnU0ZjOElKQnJUOVVRRjA4YjNJc05hZnBCN1M0M0VIUmRWaQ?oc=5",
@@ -2648,6 +2775,32 @@
 ]
 },
 {
+"id":"27afaa1f383a",
+"title":"Batteriespeicher: Stadtwerke Menden setzen auf Partner",
+"url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxONlBpNTAxOURiZ0ZWcnkyRFUzcUp6dndMQ3R2TDVBMHo2LU1xWXJJZ2x5SzJtcHd6eWcxZUlXbnlaZm9weUJVRHNEdVNLZFQ0VV9JVDAzblV4VGJJeHFkQ3AtVTA3RjhmTjFrTDU1amE3S0tOV2dUTkcxUVBHVDlpNWRkQ0k5UnNHdmhnOUtwSWthQQ?oc=5",
+"source":"ZFK – Zeitung für kommunale Wirtschaft",
+"date":"2026-11-30T05:13:00Z",
+"first_seen":"2026-12-10T01:24:52Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer",
+"Stadtwerke"
+]
+},
+{
 "id":"de760ecd705d",
 "title":"ADS-TEC Energy Aktie: 7 Millionen Euro Halbjahresumsatz, 730 Millionen Börsenwert – die schwäbische Wette auf einen der größten Batteriespeicher Europas",
 "url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxQUnlKMmt5OGFpMWFxOHRzYk9DTXZlUjJwZllOTHJvdFdUeU1KZUhNLVd5MElyMTNHejNNUDJJVjBCX1hMX2NyWXpGa0wtelI3TEJxeVliS0hFbWlFN0xsblNTbzM0Z2xnR2l6WE9DZ2NWbXQ2T013dTJtYlFUQUFobkZBb0ZOejMtZ1NzMHBucnVMRjBiamIzdUdabkoxbHZ4SFpmZHJ3LWNQSGNZUnA4Sw?oc=5",
@@ -2713,6 +2866,36 @@
 "qtags":[],
 "cats0":[
 "Trade press"
+]
+},
+{
+"id":"7efbf5b1104c",
+"title":"Batteriespeicher: Wie Erlösrisiken die Finanzierung prägen",
+"url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxQX1hmZWlsSXppVVNaS0tkQ2ptbWl2alNzX3N6UGpkSFFIUmJsanhrbXNMY1dnd0o3Q2I3cXdzYm5fUEczWE95QWdFZXEzdl9KTlN2alFDdWtsOHQtR3VnZk9vbUxSa0RMdzI4NVhoUmRKdHNCcTN1cmg0UDFEeXAyRWRBaFVGUjlKZHIyVEVGUXpMUEJjZzV1ZjhlTmhSV0Q2WlcwWmZUSQ?oc=5",
+"source":"ZFK – Zeitung für kommunale Wirtschaft",
+"date":"2026-11-27T08:00:00Z",
+"first_seen":"2026-12-10T01:26:49Z",
+"ttags":[],
+"qtags":[
+"Suena",
+"LBBW"
+],
+"cats0":[
+"Optimiser",
+"Bank",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena",
+"LBBW"
+],
+"categories":[
+"Optimiser",
+"Bank",
+"Stadtwerke"
 ]
 },
 {
@@ -2986,6 +3169,30 @@
 ]
 },
 {
+"id":"bc2481c02961",
+"title":"Tag: Betriebsportfolio",
+"url":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5udERuWXNmMkFJRzJ4REJjZDF2MU9sQldUNzRVbnJPSVdKbER4d0JzUkFPSlNYd1hFaVNKMXZtUEdJU0F5d2lnMkRLTnl4enU1c3pBNzlRbzRSWnhobS1uUjhUWjc?oc=5",
+"source":"Windkraft-Journal",
+"date":"2026-11-24T08:45:05Z",
+"first_seen":"2026-12-10T01:24:49Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"39ffc48d7b68",
 "title":"Kyon Energy startet technische Inbetriebnahme von 203-Megawattstunden-Batteriespeicher in Nordrhein-Westfalen",
 "url":"https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWUQ3QXhJRjJSc0lsZ2RGUlNsd3NmU1B6ckRKTmZONGdMSERLTVIwMkEyb1RGSXRMXzRVTHpkMDVRSnRDTlp4MGZBT2hnbzdXYzdUWUROdFVjclg0enhMbi12eFpzNVFEY0hiNnBGZTBYRk56czY3em12ZHJYUFRBTVI5VXd4NXIybkZ0SDlLUWhJUWtNQ0R0djVxbHNnX1RHQkhQbzM5VS00dEx0eFd3VkdQVUpOZTNseUo0TVYtdVEtTWF6RDZUaFJEcXkzd2lMNlR1ejZRR1lPb2p1WlpLVzRn?oc=5",
@@ -3111,6 +3318,30 @@
 ],
 "categories":[
 "Market",
+"Developer"
+]
+},
+{
+"id":"20e47792946a",
+"title":"Vom Kurz-PPA bis zum Full Tolling",
+"url":"https://news.google.com/rss/articles/CBMiigFBVV95cUxOSElYWm8yYTNOTlZoMzBJSkhpVmtxdDczZXN2NU42eDNkb3RsQ0F0eENtTkx5UGxtZHd3S0ZEbTBwZ0xMNFJ4M0NTWGQ0bUJySzFQQ1ZlX1k4elJ4bkk3RzdxVFhNbzZjU3BnenRLOVRHeVZ0d293aHBmek53dE1ubUZnaU5KTXNQWWc?oc=5",
+"source":"ZFK – Zeitung für kommunale Wirtschaft",
+"date":"2026-11-23T08:00:00Z",
+"first_seen":"2026-12-10T01:24:49Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
 "Developer"
 ]
 },
