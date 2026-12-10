@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-10T01:27:40Z",
+"updated":"2026-12-10T05:51:07Z",
 "sources_ok":76,
 "sources_total":76,
 "status":[
@@ -77,8 +77,8 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":2
+"found":9,
+"kept":1
 },
 {
 "source":"Terra One",
@@ -91,8 +91,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":9,
+"kept":9
 },
 {
 "source":"Kyon Energy",
@@ -182,8 +182,8 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"Akaysha",
@@ -253,7 +253,7 @@
 "kind":"entity",
 "ok":true,
 "found":10,
-"kept":6
+"kept":5
 },
 {
 "source":"LEAG",
@@ -280,8 +280,8 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":3
+"found":7,
+"kept":4
 },
 {
 "source":"Uniper",
@@ -294,8 +294,8 @@
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"EWE",
@@ -308,7 +308,7 @@
 "source":"SWB Bremen",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -322,7 +322,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":7,
 "kept":0
 },
 {
@@ -504,7 +504,7 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":24,
+"found":25,
 "kept":17
 },
 {
@@ -518,15 +518,15 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":21
+"found":24,
+"kept":20
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":40,
-"kept":18
+"found":39,
+"kept":16
 },
 {
 "source":"Germany BESS (English)",
@@ -564,6 +564,30 @@
 "Trade press",
 "Optimiser",
 "Bank"
+]
+},
+{
+"id":"9f8050966588",
+"title":"Batteriegroßspeicher in Schuby in Phase vor Betrieb",
+"url":"https://news.google.com/rss/articles/CBMixwFBVV95cUxNNldTUDJwRGlFYThpMzRRLWMtVGFVUXBGaktyMzl0dnpNM2tLRzhKaW92UDJDOFRmVkdIc0dLSGFFLUVUcVZwQkNacFJoZ255U3JmeXlrZEdRMWYzaGhQUzRSUDZ4WWtDamhvV2lTTUlHX1dZRWw1SDMwUElwNUVDMjVZbnIwTldKNzl0OTNuNlAzdF9WdjZlZU5jNEFPeUdfeGJhOTBzb1ZRSVh3eVJBeURwS25JQXVnR0Z1d2lBOXNmQmMtZ1N3?oc=5",
+"source":"WELT",
+"date":"2026-12-09T15:56:31Z",
+"first_seen":"2026-12-10T05:48:14Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -1816,6 +1840,30 @@
 "qtags":[],
 "cats0":[
 "Trade press"
+]
+},
+{
+"id":"0e536567543f",
+"title":"EQT-Aktie: OX2 startet Bau von 1.100 MWh Batteriespeichern",
+"url":"https://news.google.com/rss/articles/CBMivAFBVV95cUxPbnB3dTRtSUJLWmtabTdtOTB0RXkwNWJVYmV2WUVrNllTT2dQb1hKd2JEOEwwM1UtUlVHeWVLeWNod2VFc3JmVE15YVZrR2JIT1pqZXdaSlZFMWlaVExIMjczSy1IdVFydkhMLWdYTlRVdFZYVkppVTZKYWU0LVJ5QmNpZUl0dHAyOXhZbE9lUFRheWwtaGhPR0pyUS0wZG5CVTdoQzViTlBlQjdwM2cydjlkdFFtakhSZnFzSA?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-04T14:40:43Z",
+"first_seen":"2026-12-10T05:49:18Z",
+"ttags":[],
+"qtags":[
+"Statkraft"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Statkraft"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -3267,6 +3315,30 @@
 ],
 "cats0":[
 "Market",
+"Utility"
+]
+},
+{
+"id":"c3f37769aa18",
+"title":"„Speicher sind keine gewöhnlichen Verbraucher“",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxPRW02N0c2aWdGeG00LTc3SS1HSVJ3OVFUcm5OQzNTNzU1TUlJd0l0MkRlTkkzengzVWxYam9sNTZlWERoem42SEUwb0h0RXNOeFRlY1pra210WFFoaENwaFlicWR5VHRmRGphRkZQUy1kUm5Fb0dlRVZqdDAzSlVxSS1tcHN5c0hNT185aVhSaEhIUjZKcy1uYzVtRQ?oc=5",
+"source":"Vattenfall",
+"date":"2026-11-23T14:32:32Z",
+"first_seen":"2026-12-10T05:49:14Z",
+"ttags":[],
+"qtags":[
+"Vattenfall"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Vattenfall"
+],
+"categories":[
 "Utility"
 ]
 },
