@@ -9,7 +9,18 @@ It is downloaded and read with the open-mastr package (Reiner Lemoine Institut),
 register's code numbers into text. Only the tables for storage units, storage plants and market
 actors (for the operator's company name) are read.
 
-A storage plant (MaStR "Stromspeicheranlage", SEE...) can consist of several units (inverter
+Co-location: every unit belongs to a "Lokation", and every Lokation to one or more grid connection
+points (Netzanschlusspunkte). A battery plant counts as co-located when generation units are
+registered at the same Lokation or at a Lokation with the same grid connection point: wind,
+biomass, hydro and conventional units are recognised from their tables; any other generation unit
+is solar (by elimination: the large solar table is not downloaded). A battery at the same grid
+connection as a consumption site (an industrial or commercial customer) is marked as such. A
+DC-coupled battery, or one registered together with a solar unit, is co-located with solar.
+
+Map positions are the coordinates registered for the unit; where none are published, the centre of
+the postcode area (GeoNames postal codes, CC BY 4.0) is used and the position is marked as approximate.
+
+A storage plant (MaStR "Stromspeicheranlage", SSE...) can consist of several units (inverter
 blocks); the units are added up per plant, and the 2 MW threshold applies to the plant. Pumped
 storage and other non-battery technologies are left out.
 
@@ -19,7 +30,10 @@ import datetime as dt
 import json
 import re
 import sys
+import io
 import time
+import urllib.request
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -83,6 +97,102 @@ def table(engine, name, wanted):
     return pd.read_sql(f'SELECT {sel} FROM "{name}"', engine)
 
 
+def colocation(engine, units, storage_ids):
+    """{storage unit number: set of kinds ('pv', 'wind', 'other', 'consumer')} for the given units."""
+    import pandas as pd
+    t0 = time.time()
+    others = {}
+    for table_name, kind in (("wind_extended", "wind"), ("biomass_extended", "other"), ("hydro_extended", "other"),
+                             ("combustion_extended", "other"), ("gsgk_extended", "other"), ("nuclear_extended", "other")):
+        try:
+            for r in pd.read_sql(f'SELECT "EinheitMastrNummer" AS u FROM "{table_name}"', engine).itertuples():
+                others[str(r.u)] = kind
+        except Exception as e:  # noqa: BLE001
+            log(f"  {table_name} not read: {e}")
+    log(f"  {len(others):,} wind, biomass, hydro and conventional units")
+    want_locs = set(units["loc"].dropna().astype(str)) if "loc" in units else set()
+    if not want_locs:
+        log("  no Lokation numbers on the storage units - co-location not determined")
+        return {}
+    try:
+        cols = list(pd.read_sql('SELECT * FROM "locations" LIMIT 1', engine).columns)
+    except Exception as e:  # noqa: BLE001
+        log(f"  locations table not read: {e}")
+        return {}
+    c_id, c_units = pick(cols, "MastrNummer"), pick(cols, "VerknuepfteEinheitenMaStRNummern")
+    c_nap, c_type = pick(cols, "NetzanschlusspunkteMaStRNummern"), pick(cols, "Lokationtyp")
+    split = lambda v: [x.strip() for x in str(v or "").replace(";", ",").split(",") if x.strip() and x.strip() != "None"]
+    q = f'SELECT "{c_id}" AS id, "{c_units}" AS units' + (f', "{c_nap}" AS naps' if c_nap else "") + \
+        (f', "{c_type}" AS typ' if c_type else "") + ' FROM "locations"'
+    # pass 1: the grid connection points of the batteries' locations
+    loc_units, loc_naps, loc_type = {}, {}, {}
+    for chunk in pd.read_sql(q, engine, chunksize=200_000):
+        for r in chunk.itertuples():
+            if str(r.id) in want_locs:
+                loc_units[str(r.id)] = split(r.units)
+                loc_naps[str(r.id)] = split(getattr(r, "naps", ""))
+    naps = {n for ns in loc_naps.values() for n in ns}
+    # pass 2: every location at those grid connection points
+    nap_units = defaultdict(list)
+    if naps:
+        for chunk in pd.read_sql(q, engine, chunksize=200_000):
+            for r in chunk.itertuples():
+                ns = [n for n in split(getattr(r, "naps", "")) if n in naps]
+                if ns:
+                    consumer = "verbrauch" in str(getattr(r, "typ", "")).lower()
+                    for n in ns:
+                        nap_units[n].append(("consumer" if consumer else None, split(r.units)))
+    out = {}
+    for u in units.itertuples():
+        loc = text(u.loc)
+        if not loc or loc not in loc_units:
+            continue
+        kinds = set()
+        groups = [(None, loc_units[loc])] + [g for n in loc_naps.get(loc, []) for g in nap_units.get(n, [])]
+        for tag, us in groups:
+            for x in us:
+                if x in storage_ids:
+                    continue
+                kinds.add(tag or others.get(x, "pv"))
+        out[text(u.unit)] = kinds
+    log(f"  co-location checked for {len(out):,} units at {len(loc_units):,} locations and {len(naps):,} grid connection points "
+        f"({time.time() - t0:.0f} s)")
+    return out
+
+
+def coloc_label(kinds):
+    gen = kinds & {"pv", "wind", "other"}
+    if gen == {"pv"}:
+        return "pv"
+    if gen == {"wind"}:
+        return "wind"
+    if gen == {"pv", "wind"}:
+        return "pv+wind"
+    if gen:
+        return "other"
+    if "consumer" in kinds:
+        return "consumer"
+    return "standalone"
+
+
+def postcode_centres():
+    """{postcode: (lat, lon)} from GeoNames (CC BY 4.0); empty if the download fails."""
+    try:
+        req = urllib.request.Request("https://download.geonames.org/export/zip/DE.zip",
+                                     headers={"User-Agent": "commodities-site (GitHub Actions)"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            z = zipfile.ZipFile(io.BytesIO(r.read()))
+        acc = defaultdict(list)
+        for line in z.read("DE.txt").decode("utf-8").splitlines():
+            c = line.split("\t")
+            if len(c) > 10 and c[9] and c[10]:
+                acc[c[1]].append((float(c[9]), float(c[10])))
+        return {k: (sum(a for a, _ in v) / len(v), sum(b for _, b in v) / len(v)) for k, v in acc.items()}
+    except Exception as e:  # noqa: BLE001
+        log(f"  postcode centres not available: {e}")
+        return {}
+
+
 def main():
     try:
         from open_mastr import Mastr
@@ -94,7 +204,8 @@ def main():
     # early morning (German time), so yesterday's is the fallback
     for d in ("today", (dt.date.today() - dt.timedelta(days=1)).strftime("%Y%m%d")):
         try:
-            db.download(data=["storage", "market"], date=d)
+            db.download(data=["storage", "market", "location", "wind", "biomass", "hydro", "combustion",
+                              "gsgk", "nuclear"], date=d)
             break
         except Exception as e:  # noqa: BLE001
             log(f"  export of {d} not available ({e})")
@@ -110,7 +221,10 @@ def main():
         "registered": ["Registrierungsdatum"], "operator": ["AnlagenbetreiberMastrNummer"],
         "town": ["Ort"], "plz": ["Postleitzahl"], "state": ["Bundesland"], "municipality": ["Gemeinde"],
         "district": ["Landkreis"], "tech": ["Technologie"], "battery": ["Batterietechnologie"],
-        "lat": ["Breitengrad"], "lon": ["Laengengrad"]})
+        "lat": ["Breitengrad"], "lon": ["Laengengrad"], "loc": ["LokationMaStRNummer", "LokationMastrNummer"],
+        "acdc": ["AcDcKoppelung"], "eeg": ["EegMaStRNummer", "EegMastrNummer"],
+        "solar_unit": ["GemeinsamRegistrierteSolareinheitMastrNummer"]})
+    storage_ids = set(units["unit"].dropna().astype(str))
     log(f"  {len(units):,} storage units in the register")
     plants = table(eng, "storage_units", {"plant": ["MastrNummer"], "kwh": ["NutzbareSpeicherkapazitaet"]})
     kwh = {text(r.plant): num(r.kwh) for r in plants.itertuples()}
@@ -128,6 +242,9 @@ def main():
     ops = set(units["operator"].dropna().astype(str))
     market = table(eng, "market_actors", {"id": ["MastrNummer"], "company": ["Firmenname"]})
     company = {text(r.id): text(r.company) for r in market.itertuples() if text(r.id) in ops}
+
+    coloc = colocation(eng, units, storage_ids)
+    coords = postcode_centres()
 
     groups = defaultdict(list)
     for r in units.itertuples():
@@ -147,6 +264,19 @@ def main():
         if len(us) > 1:                      # "Speicher Musterstadt Block 3" -> "Speicher Musterstadt"
             name = re.sub(r"[\s_-]*(Block|Einheit|WR|Wechselrichter|Unit|BESS|Inverter|PCS|Strang|Container)?[\s_-]*\d+$", "", name, flags=re.I).strip() or name
         state = text(first.state)
+        lat = next((num(u.lat) for u in us if num(u.lat)), None) if "lat" in units else None
+        lon = next((num(u.lon) for u in us if num(u.lon)), None) if "lon" in units else None
+        approx = False
+        if not (lat and lon and 47 < lat < 55.2 and 5.5 < lon < 15.5):
+            lat, lon = coords.get(text(first.plz), (None, None))
+            approx = lat is not None
+        kinds = set()
+        for u in us:
+            kinds |= coloc.get(text(u.unit), set())
+            if "acdc" in units and "DC" in str(u.acdc or "").upper():
+                kinds.add("pv")
+            if "solar_unit" in units and text(u.solar_unit):
+                kinds.add("pv")
         out_plants.append({
             "id": pid, "name": name, "company": company.get(text(first.operator)) or None,
             "town": text(first.town), "plz": text(first.plz), "municipality": text(first.municipality),
@@ -154,6 +284,8 @@ def main():
             "mw": mw, "mwh": round(kwh[pid] / 1000, 3) if kwh.get(pid) else None, "units": len(us),
             "status": STATUS_EN.get(status, status), "commissioned": com[0] if com else None,
             "planned": pla[0] if pla else None, "registered": reg[0] if reg else None,
+            "coloc": coloc_label(kinds), "eeg": bool("eeg" in units and any(text(u.eeg) for u in us)),
+            "lat": round(lat, 4) if lat else None, "lon": round(lon, 4) if lon else None, "approx": approx,
         })
     out_plants.sort(key=lambda p: (p["commissioned"] or p["registered"] or "", p["mw"]), reverse=True)
 
@@ -178,6 +310,7 @@ def main():
                    "operating_mwh": round(sum(p["mwh"] or 0 for p in op), 1),
                    "planned_n": len(pl), "planned_mw": round(sum(p["mw"] for p in pl), 1),
                    "planned_mwh": round(sum(p["mwh"] or 0 for p in pl), 1)},
+        "coloc": dict(Counter(p["coloc"] for p in out_plants)),
         "months": months,
         "plants": out_plants,
     }

@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root {
   --bg: #F3F6F7;
@@ -70,6 +72,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .tip-grid .h { color: var(--ink-2); text-align: right; }
 .tip-grid .v { text-align: right; }
 .tip-grid.cols2 { grid-template-columns: auto auto; }
+#mastr-map { height: 600px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); }
+@media (max-width: 560px) { #mastr-map { height: 440px; } }
+.mastr-pop b { display: block; margin-bottom: 2px; } .mastr-pop { font-size: 13px; line-height: 1.4; }
 .crz-facts { padding-left: 18px; max-width: none; } .crz-facts li { margin: 6px 0; }
 .cmp-select { font: inherit; font-size: 13px; padding: 5px 8px; border: 0; background: transparent; color: var(--ink); max-width: 260px; }
 .cmp-years { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
@@ -394,6 +399,13 @@ td.tot, th.tot { font-weight: 600; }
       </div>
     </section>
     <section class="full">
+      <h2>Map</h2>
+      <p class="sub" id="mastr-map-sub">Battery plants of 2 MW or more; circle size by MW. Uses the federal-state and type filters above. Click a circle for details.</p>
+      <div class="controls" id="mastr-map-controls" style="margin-bottom:10px"></div>
+      <div id="mastr-map" role="region" aria-label="Map of battery plants"></div>
+      <div class="legend" id="mastr-map-legend" style="margin-top:8px"></div>
+    </section>
+    <section class="full">
       <h2 id="mastr-month-title">Plants of the month</h2>
       <div class="controls" id="mastr-month-controls" style="margin-bottom:10px"></div>
       <p class="sub" id="mastr-month-sub"></p>
@@ -401,7 +413,9 @@ td.tot, th.tot { font-weight: 600; }
     </section>
     <ul class="notes">
       <li>Source: Bundesnetzagentur, <a href="https://www.marktstammdatenregister.de/MaStR">Marktstammdatenregister</a>, full data export (Gesamtdatenexport), licence <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>; read with <a href="https://github.com/OpenEnergyPlatform/open-MaStR">open-MaStR</a>. Updated weekly.</li>
-      <li>A battery plant ("Stromspeicheranlage", MaStR number SEE…) often consists of several registered units (inverter blocks); their gross power is added up per plant, and only plants with 2 MW or more are counted. MWh is the plant's usable storage capacity as registered. Pumped storage and other non-battery storage are left out.</li>
+      <li>A battery plant ("Stromspeicheranlage", MaStR number SSE…) often consists of several registered units (inverter blocks); their gross power is added up per plant, and only plants with 2 MW or more are counted. MWh is the plant's usable storage capacity as registered. Pumped storage and other non-battery storage are left out.</li>
+      <li>Standalone or co-located: a battery counts as co-located when generation units are registered at the same location (Lokation) or at the same grid connection point (Netzanschlusspunkt). Wind, biomass, hydro and conventional units are recognised from their register tables; other generation units are solar (by elimination). DC-coupled batteries and batteries registered together with a solar unit count as co-located with solar. "Industrial / commercial site" means the battery shares its grid connection with a consumer and no generation. Plants whose operator has not linked them to a grid connection point count as standalone, so the co-located share is a lower bound.</li>
+      <li>Map positions are the coordinates registered for the plant; where none are published, the centre of the postcode area is used (GeoNames, CC BY 4.0) and the popup says so. Map tiles © OpenStreetMap contributors.</li>
       <li>"In operation" counts a plant in the month of its commissioning date (Inbetriebnahmedatum). "Planned" counts plants that are registered as planned today, in the month they were registered, with the planned commissioning date the operator gave. When a planned plant goes into operation it moves from "planned" to the month of its commissioning.</li>
       <li>Operators register late, and many planned plants are entered only shortly before commissioning, so the last months grow for some time after they end. The register is the operators' own data and contains errors; very large or odd entries are shown as registered.</li>
     </ul>
@@ -922,14 +936,19 @@ td.tot, th.tot { font-weight: 600; }
     const P = (d.plants || []).map((p) => ({ ...p, opMonth: p.status !== 'planned' && p.commissioned ? p.commissioned.slice(0, 7) : null,
       planMonth: p.status === 'planned' && p.registered ? p.registered.slice(0, 7) : null }));
     const states = [...new Set(P.map((p) => p.state).filter(Boolean))].sort((a, c) => a.localeCompare(c, 'de'));
-    const st = { unit: 'mw', range: '60', state: '', month: null };
+    const st = { unit: 'mw', range: '60', state: '', type: '', month: null, color: 'status', show: 'all' };
     const mf = d3.utcFormat('%b %Y'), toM = (m) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 1));
     const addM = (m, k) => { const t = toM(m); t.setUTCMonth(t.getUTCMonth() + k); return t.toISOString().slice(0, 7); };
     const nowM = (d.export_date || new Date().toISOString()).slice(0, 7);
     const val = (ps) => (st.unit === 'n' ? ps.length : st.unit === 'mwh' ? d3.sum(ps, (p) => p.mwh || 0) : d3.sum(ps, (p) => p.mw));
     const unitTxt = () => (st.unit === 'n' ? 'plants' : st.unit === 'mwh' ? 'MWh' : 'MW');
-    const sel = () => P.filter((p) => !st.state || p.state === st.state);
-    const where = () => (st.state ? ` in ${st.state}` : ' in Germany');
+    const TYPES = { standalone: 'Standalone', pv: 'Co-located with solar', wind: 'Co-located with wind', 'pv+wind': 'Co-located with solar and wind',
+      other: 'Co-located with other generation', consumer: 'Industrial / commercial site' };
+    const TCOL = { standalone: '--tb1', pv: '--tb2', wind: '--tb3', 'pv+wind': '--tb4', other: '--ink-2', consumer: '--ink-2' };
+    const hasColoc = P.some((p) => p.coloc);
+    const typeOk = (p) => !st.type || (st.type === 'coloc' ? p.coloc && p.coloc !== 'standalone' && p.coloc !== 'consumer' : p.coloc === st.type);
+    const sel = () => P.filter((p) => (!st.state || p.state === st.state) && typeOk(p));
+    const where = () => (st.state ? ` in ${st.state}` : ' in Germany') + (st.type ? ` (${st.type === 'coloc' ? 'co-located' : TYPES[st.type].toLowerCase()})` : '');
 
     // lede
     {
@@ -938,6 +957,9 @@ td.tot, th.tot { font-weight: 600; }
       L.append(`According to the Marktstammdatenregister (export of ${dayFmt(d.export_date)}), `, b(`${d3.format(',')(t.operating_n)} battery plants of 2 MW or more`),
         ` are in operation in Germany, with ${d3.format(',.0f')(t.operating_mw)} MW and ${d3.format(',.0f')(t.operating_mwh)} MWh; `,
         b(`${d3.format(',')(t.planned_n)} more`), ` with ${d3.format(',.0f')(t.planned_mw)} MW and ${d3.format(',.0f')(t.planned_mwh)} MWh are registered as planned. `,
+        hasColoc ? (() => { const o = P.filter((p) => p.status === 'operating'), pl = P.filter((p) => p.status === 'planned');
+          const share = (ps) => { const c = ps.filter((p) => p.coloc && !['standalone', 'consumer'].includes(p.coloc)); return `${c.length} of ${ps.length} plants, ${fmt(d3.sum(c, (p) => p.mw) / (d3.sum(ps, (p) => p.mw) || 1) * 100, 0)}% of the MW`; };
+          return `Co-located with generation: in operation ${share(o)}; planned ${share(pl)}. `; })() : '',
         `${mf(toM(addM(nowM, -1)))}: ${lastM.length} ${lastM.length === 1 ? 'plant' : 'plants'} with ${fmt(d3.sum(lastM, (p) => p.mw), 0)} MW went into operation; so far in ${mf(toM(nowM))}: ${thisM.length} with ${fmt(d3.sum(thisM, (p) => p.mw), 0)} MW.`);
     }
 
@@ -946,6 +968,11 @@ td.tot, th.tot { font-weight: 600; }
     sSel.append(new Option('All of Germany', ''), ...states.map((x) => new Option(x, x)));
     sSel.addEventListener('change', () => { st.state = sSel.value; drawAll(); });
     const sWrap = document.createElement('div'); sWrap.className = 'seg'; sWrap.append(sSel);
+    const tSel = document.createElement('select'); tSel.className = 'cmp-select'; tSel.setAttribute('aria-label', 'Type');
+    tSel.append(new Option('Standalone and co-located', ''), new Option('Standalone only', 'standalone'), new Option('Co-located only (all)', 'coloc'),
+      ...Object.entries(TYPES).filter(([k]) => k !== 'standalone').map(([k, v]) => new Option(v, k)));
+    tSel.addEventListener('change', () => { st.type = tSel.value; drawAll(); });
+    if (hasColoc) sWrap.append(tSel);
     ctr.append(
       seg('Show', [['mw', 'MW'], ['mwh', 'MWh'], ['n', 'Number of plants']], st.unit, (v) => { st.unit = v; drawAll(); }),
       seg('Time range', [['24', '2 years'], ['60', '5 years'], ['all', 'All']], st.range, (v) => { st.range = v; drawAll(); }),
@@ -1054,23 +1081,57 @@ td.tot, th.tot { font-weight: 600; }
       const pl = ps.filter((p) => p.planMonth === st.month).sort((a, c) => c.mw - a.mw);
       document.getElementById('mastr-month-title').textContent = `Plants of ${mf(toM(st.month))}${st.state ? ', ' + st.state : ''}`;
       document.getElementById('mastr-month-sub').textContent = `${op.length} went into operation (${fmt(d3.sum(op, (p) => p.mw), 1)} MW, ${fmt(d3.sum(op, (p) => p.mwh || 0), 0)} MWh); ${pl.length} were newly registered as planned (${fmt(d3.sum(pl, (p) => p.mw), 1)} MW, ${fmt(d3.sum(pl, (p) => p.mwh || 0), 0)} MWh).`;
-      const head = ['Status', 'Name', 'Operator', 'Location', 'Federal state', 'MW', 'MWh', 'Date', 'MaStR number'];
+      const head = ['Status', 'Name', 'Operator', 'Location', 'Federal state', 'Type', 'MW', 'MWh', 'Date', 'MaStR number'];
       const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
       const tb = t.createTBody();
       const row = (p, kind) => {
         const tr = tb.insertRow();
-        const cells = [kind === 'op' ? 'In operation' : 'Planned', p.name || '—', p.company || '—', [p.plz, p.town].filter(Boolean).join(' ') || '—', p.state || '—',
+        const cells = [kind === 'op' ? 'In operation' : 'Planned', p.name || '—', p.company || '—', [p.plz, p.town].filter(Boolean).join(' ') || '—', p.state || '—', TYPES[p.coloc] || '—',
           fmt(p.mw, 1), p.mwh == null ? '—' : fmt(p.mwh, 1),
           kind === 'op' ? `since ${dayFmt(p.commissioned)}` : (p.planned ? `planned for ${dayFmt(p.planned)}` : 'no date'), p.id];
-        cells.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i >= 1 && i <= 4) { td.style.textAlign = 'left'; td.style.whiteSpace = 'normal'; } });
+        cells.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i >= 1 && i <= 5) { td.style.textAlign = 'left'; td.style.whiteSpace = 'normal'; } });
         tr.cells[0].style.color = kind === 'op' ? css('--tb1') : css('--tb2'); tr.cells[0].style.fontWeight = 600;
       };
       op.forEach((p) => row(p, 'op')); pl.forEach((p) => row(p, 'pl'));
       if (!op.length && !pl.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = head.length; td.textContent = 'No plants of 2 MW or more in this month.'; td.style.textAlign = 'left'; }
     }
-    function drawAll() { drawBars(); drawCum(); drawList(); }
+    // map
+    let map = null, layer = null;
+    const mc = document.getElementById('mastr-map-controls');
+    mc.append(seg('Show', [['all', 'All'], ['operating', 'In operation'], ['planned', 'Planned']], st.show, (v) => { st.show = v; drawMap(); }),
+      seg('Colour by', [['status', 'Status'], ['type', 'Standalone / co-located']], st.color, (v) => { st.color = v; drawMap(); }));
+    const SCOL = { operating: '--tb1', planned: '--tb2', 'temporarily shut down': '--ink-2', decommissioned: '--ink-2' };
+    const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    function drawMap() {
+      const el = document.getElementById('mastr-map');
+      if (el.closest('.panel').hidden) return;
+      if (!window.L) { el.textContent = 'The map library could not be loaded.'; return; }
+      if (!map) {
+        map = L.map(el, { scrollWheelZoom: false }).setView([51.2, 10.4], 6);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      }
+      map.invalidateSize();
+      if (layer) layer.remove();
+      layer = L.layerGroup().addTo(map);
+      const ps = sel().filter((p) => p.lat && p.lon && (st.show === 'all' || p.status === st.show) && p.status !== 'decommissioned').sort((a, c) => c.mw - a.mw);
+      for (const p of ps) {
+        const colr = css(st.color === 'type' ? TCOL[p.coloc] || '--ink-2' : SCOL[p.status] || '--ink-2');
+        const r = Math.max(3, Math.min(26, 2.2 * Math.sqrt(p.mw)));
+        L.circleMarker([p.lat, p.lon], { radius: r, color: colr, weight: 1, fillColor: colr, fillOpacity: p.status === 'planned' ? 0.35 : 0.65, dashArray: p.status === 'planned' ? '3 2' : null })
+          .bindPopup(`<div class="mastr-pop"><b>${esc(p.name)}</b>${esc(p.company || '—')}<br>${esc([p.plz, p.town].filter(Boolean).join(' '))}, ${esc(p.state || '')}<br>` +
+            `${fmt(p.mw, 1)} MW · ${p.mwh == null ? '—' : fmt(p.mwh, 1)} MWh<br>${p.status === 'operating' ? 'In operation since ' + dayFmt(p.commissioned) : p.status === 'planned' ? 'Planned' + (p.planned ? ' for ' + dayFmt(p.planned) : '') : esc(p.status)}` +
+            `<br>${esc(TYPES[p.coloc] || '')}${p.approx ? '<br><i>Position: centre of the postcode area</i>' : ''}<br><small>${esc(p.id)}</small></div>`)
+          .addTo(layer);
+      }
+      const missing = sel().filter((p) => !(p.lat && p.lon)).length;
+      document.getElementById('mastr-map-sub').textContent = `${ps.length} battery plants of 2 MW or more${where()}; circle size by MW, dashed circles are planned. ${missing ? missing + ' plants without a position are not shown. ' : ''}Uses the federal-state and type filters above. Click a circle for details.`;
+      const items = st.color === 'type' ? Object.entries(TYPES).filter(([k]) => k !== 'other' || P.some((p) => p.coloc === 'other')).map(([k, v]) => [v, css(TCOL[k])])
+        : [['In operation', css('--tb1')], ['Planned', css('--tb2')]];
+      legend('mastr-map-legend', items);
+    }
+    function drawAll() { drawBars(); drawCum(); drawMap(); drawList(); }
     drawList();
-    drawMastr = [drawBars, drawCum];
+    drawMastr = [drawBars, drawCum, drawMap];
   }
 
   // ---------- tabs ----------
