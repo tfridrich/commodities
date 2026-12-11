@@ -192,6 +192,7 @@ td.tot, th.tot { font-weight: 600; }
       <div class="cnav-links">
         <a href="#bess" data-sec="bess">BESS revenues</a>
         <a href="#cremzow" data-sec="cremzow">Real asset: Cremzow</a>
+        <a href="#mastr" data-sec="mastr">New batteries (MaStR)</a>
         <a href="#news" data-sec="news">News</a>
       </div>
     </div>
@@ -224,6 +225,7 @@ td.tot, th.tot { font-weight: 600; }
     <nav class="tabs" role="tablist" aria-label="Batteries">
       <button type="button" role="tab" id="tab-bess" aria-controls="panel-bess" aria-selected="true">BESS revenues</button>
       <button type="button" role="tab" id="tab-cremzow" aria-controls="panel-crz" aria-selected="false" tabindex="-1">Real asset: Cremzow</button>
+      <button type="button" role="tab" id="tab-mastr" aria-controls="panel-mastr" aria-selected="false" tabindex="-1">New batteries (MaStR)</button>
       <button type="button" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
     </nav>
   </header>
@@ -371,6 +373,39 @@ td.tot, th.tot { font-weight: 600; }
     </ul>
   </div>
 
+
+  <div class="panel" id="panel-mastr" role="tabpanel" aria-labelledby="tab-mastr" hidden>
+    <p class="lede" id="mastr-lede">Loading the Marktstammdatenregister…</p>
+    <section class="first">
+      <h2>New battery storage per month, 2 MW and more</h2>
+      <p class="sub" id="mastr-sub">Plants that went into operation in each month, and plants newly registered as planned in each month. Click a bar to list that month's plants below.</p>
+      <div class="hero">
+        <div class="controls" id="mastr-controls"></div>
+        <div class="chart" id="mastr-chart"></div>
+        <div class="legend" id="mastr-legend"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Battery storage in operation, 2 MW and more</h2>
+      <p class="sub" id="mastr-cum-sub">Cumulative power and usable storage capacity of the plants in operation, by month of commissioning.</p>
+      <div class="hero">
+        <div class="chart" id="mastr-cum"></div>
+        <div class="legend" id="mastr-cum-legend"></div>
+      </div>
+    </section>
+    <section class="full">
+      <h2 id="mastr-month-title">Plants of the month</h2>
+      <div class="controls" id="mastr-month-controls" style="margin-bottom:10px"></div>
+      <p class="sub" id="mastr-month-sub"></p>
+      <div class="table-wrap table-scroll"><table id="mastr-table"></table></div>
+    </section>
+    <ul class="notes">
+      <li>Source: Bundesnetzagentur, <a href="https://www.marktstammdatenregister.de/MaStR">Marktstammdatenregister</a>, full data export (Gesamtdatenexport), licence <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>; read with <a href="https://github.com/OpenEnergyPlatform/open-MaStR">open-MaStR</a>. Updated weekly.</li>
+      <li>A battery plant ("Stromspeicheranlage", MaStR number SEE…) often consists of several registered units (inverter blocks); their gross power is added up per plant, and only plants with 2 MW or more are counted. MWh is the plant's usable storage capacity as registered. Pumped storage and other non-battery storage are left out.</li>
+      <li>"In operation" counts a plant in the month of its commissioning date (Inbetriebnahmedatum). "Planned" counts plants that are registered as planned today, in the month they were registered, with the planned commissioning date the operator gave. When a planned plant goes into operation it moves from "planned" to the month of its commissioning.</li>
+      <li>Operators register late, and many planned plants are entered only shortly before commissioning, so the last months grow for some time after they end. The register is the operators' own data and contains errors; very large or odd entries are shown as registered.</li>
+    </ul>
+  </div>
 
   <div class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
     <p class="lede" id="news-lede">Loading the latest news…</p>
@@ -880,6 +915,164 @@ td.tot, th.tot { font-weight: 600; }
   }
 
 
+  // ---------- new batteries (Marktstammdatenregister) ----------
+  let drawMastr = [];
+  function setupMastr(d) {
+    const dayFmt = (s) => (s ? d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z')) : '—');
+    const P = (d.plants || []).map((p) => ({ ...p, opMonth: p.status !== 'planned' && p.commissioned ? p.commissioned.slice(0, 7) : null,
+      planMonth: p.status === 'planned' && p.registered ? p.registered.slice(0, 7) : null }));
+    const states = [...new Set(P.map((p) => p.state).filter(Boolean))].sort((a, c) => a.localeCompare(c, 'de'));
+    const st = { unit: 'mw', range: '60', state: '', month: null };
+    const mf = d3.utcFormat('%b %Y'), toM = (m) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 1));
+    const addM = (m, k) => { const t = toM(m); t.setUTCMonth(t.getUTCMonth() + k); return t.toISOString().slice(0, 7); };
+    const nowM = (d.export_date || new Date().toISOString()).slice(0, 7);
+    const val = (ps) => (st.unit === 'n' ? ps.length : st.unit === 'mwh' ? d3.sum(ps, (p) => p.mwh || 0) : d3.sum(ps, (p) => p.mw));
+    const unitTxt = () => (st.unit === 'n' ? 'plants' : st.unit === 'mwh' ? 'MWh' : 'MW');
+    const sel = () => P.filter((p) => !st.state || p.state === st.state);
+    const where = () => (st.state ? ` in ${st.state}` : ' in Germany');
+
+    // lede
+    {
+      const t = d.totals || {}, L = document.getElementById('mastr-lede'); L.replaceChildren();
+      const thisM = P.filter((p) => p.opMonth === nowM), lastM = P.filter((p) => p.opMonth === addM(nowM, -1));
+      L.append(`According to the Marktstammdatenregister (export of ${dayFmt(d.export_date)}), `, b(`${d3.format(',')(t.operating_n)} battery plants of 2 MW or more`),
+        ` are in operation in Germany, with ${d3.format(',.0f')(t.operating_mw)} MW and ${d3.format(',.0f')(t.operating_mwh)} MWh; `,
+        b(`${d3.format(',')(t.planned_n)} more`), ` with ${d3.format(',.0f')(t.planned_mw)} MW and ${d3.format(',.0f')(t.planned_mwh)} MWh are registered as planned. `,
+        `${mf(toM(addM(nowM, -1)))}: ${lastM.length} ${lastM.length === 1 ? 'plant' : 'plants'} with ${fmt(d3.sum(lastM, (p) => p.mw), 0)} MW went into operation; so far in ${mf(toM(nowM))}: ${thisM.length} with ${fmt(d3.sum(thisM, (p) => p.mw), 0)} MW.`);
+    }
+
+    const ctr = document.getElementById('mastr-controls');
+    const sSel = document.createElement('select'); sSel.className = 'cmp-select'; sSel.setAttribute('aria-label', 'Federal state');
+    sSel.append(new Option('All of Germany', ''), ...states.map((x) => new Option(x, x)));
+    sSel.addEventListener('change', () => { st.state = sSel.value; drawAll(); });
+    const sWrap = document.createElement('div'); sWrap.className = 'seg'; sWrap.append(sSel);
+    ctr.append(
+      seg('Show', [['mw', 'MW'], ['mwh', 'MWh'], ['n', 'Number of plants']], st.unit, (v) => { st.unit = v; drawAll(); }),
+      seg('Time range', [['24', '2 years'], ['60', '5 years'], ['all', 'All']], st.range, (v) => { st.range = v; drawAll(); }),
+      sWrap);
+
+    const tipEl = (el) => { const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.append(t); return t; };
+    const legend = (id, items) => document.getElementById(id).replaceChildren(...items.map(([l, c]) => {
+      const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = c; i.style.height = '10px'; sp.append(i, l); return sp; }));
+
+    function drawBars() {
+      const el = document.getElementById('mastr-chart');
+      if (el.closest('.panel').hidden) return;
+      el.replaceChildren();
+      const ps = sel();
+      const first = st.range === 'all' ? (d3.min(ps, (p) => p.opMonth || p.planMonth) || nowM) : addM(nowM, -Number(st.range) + 1);
+      const months = []; for (let m = first; m <= nowM; m = addM(m, 1)) months.push(m);
+      const rows = months.map((m) => ({ m, op: ps.filter((p) => p.opMonth === m), pl: ps.filter((p) => p.planMonth === m) }))
+        .map((r) => ({ ...r, vo: val(r.op), vp: val(r.pl) }));
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 260 : 330, ml = 52, mb = 28;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `New battery storage per month${where()}, ${unitTxt()}`);
+      const x0 = d3.scaleBand().domain(months).range([ml + 4, W - 10]).padding(0.15);
+      const x1 = d3.scaleBand().domain(['op', 'pl']).range([0, x0.bandwidth()]).padding(0.05);
+      const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.vo, r.vp)) * 1.08 || 1]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(d3.format(',')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      const every = Math.ceil(months.length / Math.max(1, Math.floor(W / 64)));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x0).tickSizeOuter(0)
+        .tickFormat((m, i) => (months.length > 30 ? (m.endsWith('-01') && (Number(m.slice(0, 4)) % Math.max(1, Math.ceil(months.length / 12 / Math.max(1, Math.floor(W / 60)))) === 0) ? m.slice(0, 4) : '') : (i % every ? '' : d3.utcFormat('%b %y')(toM(m))))));
+      const col = { op: css('--tb1'), pl: css('--tb2') };
+      for (const [k, v] of [['op', 'vo'], ['pl', 'vp']]) svg.selectAll(`rect.b${k}`).data(rows).join('rect').attr('class', `b${k}`)
+        .attr('x', (r) => x0(r.m) + x1(k)).attr('width', x1.bandwidth()).attr('y', (r) => y(r[v])).attr('height', (r) => y(0) - y(r[v]))
+        .attr('fill', col[k]).attr('fill-opacity', (r) => (r.m === st.month ? 1 : 0.8)).attr('stroke', (r) => (r.m === st.month ? css('--ink') : 'none'));
+      const tip = tipEl(el);
+      const show = (ev, r) => {
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = `${mf(toM(r.m))}${where()} · click for the list`; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        const add = (a, v) => { const x1_ = document.createElement('div'); x1_.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v; g.append(x1_, x2); };
+        add('In operation', `${r.op.length} · ${fmt(d3.sum(r.op, (p) => p.mw), 1)} MW · ${fmt(d3.sum(r.op, (p) => p.mwh || 0), 0)} MWh`);
+        add('Registered as planned', `${r.pl.length} · ${fmt(d3.sum(r.pl, (p) => p.mw), 1)} MW · ${fmt(d3.sum(r.pl, (p) => p.mwh || 0), 0)} MWh`);
+        tip.append(g); tip.hidden = false;
+        const px = x0(r.m) + x0.bandwidth() / 2, tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit').attr('x', (r) => x0(r.m) - x0.step() * x0.paddingInner() / 2).attr('width', x0.step())
+        .attr('y', 0).attr('height', H - mb).attr('fill', 'transparent').style('cursor', 'pointer')
+        .on('pointermove', show).on('pointerleave', () => { tip.hidden = true; })
+        .on('click', (ev, r) => { st.month = r.m; mSel.value = r.m; drawBars(); drawList(); document.getElementById('mastr-month-title').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      legend('mastr-legend', [['Went into operation', col.op], ['Newly registered as planned', col.pl]]);
+      document.getElementById('mastr-sub').textContent = `${unitTxt()} per month${where()}. Plants that went into operation in each month, and plants newly registered as planned in each month. Click a bar to list that month's plants below.`;
+    }
+
+    function drawCum() {
+      const el = document.getElementById('mastr-cum');
+      if (el.closest('.panel').hidden) return;
+      el.replaceChildren();
+      const ps = sel().filter((p) => p.status === 'operating' && p.opMonth).sort((a, c) => a.opMonth.localeCompare(c.opMonth));
+      if (!ps.length) { el.textContent = 'No plants in operation.'; return; }
+      const first = st.range === 'all' ? ps[0].opMonth : addM(nowM, -Number(st.range) + 1);
+      const months = []; for (let m = ps[0].opMonth; m <= nowM; m = addM(m, 1)) months.push(m);
+      let mw = 0, mwh = 0, i = 0;
+      const rows = months.map((m) => { while (i < ps.length && ps[i].opMonth <= m) { mw += ps[i].mw; mwh += ps[i].mwh || 0; i++; } return { m, mw, mwh }; }).filter((r) => r.m >= first);
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 240 : 290, ml = 56, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Battery storage in operation${where()}`);
+      const x = d3.scaleUtc().domain([toM(rows[0].m), toM(rows.at(-1).m)]).range([ml + 4, W - 10]);
+      const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.mw, r.mwh)) * 1.05 || 1]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(d3.format(',')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickSizeOuter(0));
+      const lines = [['mw', 'MW', css('--tb1')], ['mwh', 'MWh', css('--tb4')]];
+      for (const [k, , c] of lines) svg.append('path').datum(rows).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2)
+        .attr('d', d3.line().curve(d3.curveStepAfter).x((r) => x(toM(r.m))).y((r) => y(r[k])));
+      const tip = tipEl(el);
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const xs = rows.map((r) => toM(r.m).getTime());
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const k = Math.max(0, Math.min(rows.length - 1, d3.bisectRight(xs, x.invert(mx).getTime()) - 1)), r = rows[k];
+        guide.attr('x1', x(xs[k])).attr('x2', x(xs[k])).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date'; hd.textContent = `End of ${mf(toM(r.m))}${where()}`; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        [['In operation', `${d3.format(',.0f')(r.mw)} MW`], ['Usable capacity', `${d3.format(',.0f')(r.mwh)} MWh`]].forEach(([a, v]) => {
+          const x1_ = document.createElement('div'); x1_.textContent = a; const x2 = document.createElement('div'); x2.className = 'v'; x2.textContent = v; g.append(x1_, x2); });
+        tip.append(g); tip.hidden = false;
+        const px = x(xs[k]), tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+      legend('mastr-cum-legend', lines.map(([, l, c]) => [l, c]));
+      document.getElementById('mastr-cum-sub').textContent = `Cumulative power (MW) and usable storage capacity (MWh) of the battery plants of 2 MW or more in operation${where()}, by month of commissioning. Plants shut down since are not included.`;
+    }
+
+    // month list
+    const mSel = document.createElement('select'); mSel.className = 'cmp-select'; mSel.setAttribute('aria-label', 'Month');
+    const allMonths = [...new Set(P.flatMap((p) => [p.opMonth, p.planMonth]).filter(Boolean))].sort().reverse();
+    mSel.append(...allMonths.map((m) => new Option(mf(toM(m)), m)));
+    st.month = allMonths.find((m) => m <= nowM) || allMonths[0];
+    mSel.value = st.month;
+    mSel.addEventListener('change', () => { st.month = mSel.value; drawBars(); drawList(); });
+    const mWrap = document.createElement('div'); mWrap.className = 'seg'; mWrap.append(mSel);
+    document.getElementById('mastr-month-controls').append(mWrap);
+    function drawList() {
+      const t = document.getElementById('mastr-table'); t.replaceChildren();
+      const ps = sel();
+      const op = ps.filter((p) => p.opMonth === st.month).sort((a, c) => c.mw - a.mw);
+      const pl = ps.filter((p) => p.planMonth === st.month).sort((a, c) => c.mw - a.mw);
+      document.getElementById('mastr-month-title').textContent = `Plants of ${mf(toM(st.month))}${st.state ? ', ' + st.state : ''}`;
+      document.getElementById('mastr-month-sub').textContent = `${op.length} went into operation (${fmt(d3.sum(op, (p) => p.mw), 1)} MW, ${fmt(d3.sum(op, (p) => p.mwh || 0), 0)} MWh); ${pl.length} were newly registered as planned (${fmt(d3.sum(pl, (p) => p.mw), 1)} MW, ${fmt(d3.sum(pl, (p) => p.mwh || 0), 0)} MWh).`;
+      const head = ['Status', 'Name', 'Operator', 'Location', 'Federal state', 'MW', 'MWh', 'Date', 'MaStR number'];
+      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      const row = (p, kind) => {
+        const tr = tb.insertRow();
+        const cells = [kind === 'op' ? 'In operation' : 'Planned', p.name || '—', p.company || '—', [p.plz, p.town].filter(Boolean).join(' ') || '—', p.state || '—',
+          fmt(p.mw, 1), p.mwh == null ? '—' : fmt(p.mwh, 1),
+          kind === 'op' ? `since ${dayFmt(p.commissioned)}` : (p.planned ? `planned for ${dayFmt(p.planned)}` : 'no date'), p.id];
+        cells.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i >= 1 && i <= 4) { td.style.textAlign = 'left'; td.style.whiteSpace = 'normal'; } });
+        tr.cells[0].style.color = kind === 'op' ? css('--tb1') : css('--tb2'); tr.cells[0].style.fontWeight = 600;
+      };
+      op.forEach((p) => row(p, 'op')); pl.forEach((p) => row(p, 'pl'));
+      if (!op.length && !pl.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = head.length; td.textContent = 'No plants of 2 MW or more in this month.'; td.style.textAlign = 'left'; }
+    }
+    function drawAll() { drawBars(); drawCum(); drawList(); }
+    drawList();
+    drawMastr = [drawBars, drawCum];
+  }
+
   // ---------- tabs ----------
   const tabs = [...document.querySelectorAll('[role=tab]')];
   function selectTab(tab, focus) {
@@ -894,6 +1087,7 @@ td.tot, th.tot { font-weight: 600; }
     history.replaceState(null, '', location.pathname + location.search + '#' + key);
     if (key === 'bess') window.bessDrawChart && window.bessDrawChart();
     if (key === 'cremzow') drawCrz.forEach((f) => f());
+    if (key === 'mastr') drawMastr.forEach((f) => f());
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => selectTab(t));
@@ -904,7 +1098,10 @@ td.tot, th.tot { font-weight: 600; }
   document.querySelectorAll('.cnav a[data-sec]').forEach((a) => a.addEventListener('click', (e) => {
     const t = document.getElementById('tab-' + a.dataset.sec); if (t) { e.preventDefault(); selectTab(t); }
   }));
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!document.getElementById('panel-crz').hidden) drawCrz.forEach((f) => f()); }, 150); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!document.getElementById('panel-crz').hidden) drawCrz.forEach((f) => f()); if (!document.getElementById('panel-mastr').hidden) drawMastr.forEach((f) => f()); }, 150); });
+  fetch('../data/mastr_storage.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => { setupMastr(d); if (!document.getElementById('panel-mastr').hidden) drawMastr.forEach((f) => f()); })
+    .catch((e) => { document.getElementById('mastr-lede').textContent = `No register data yet - they appear after the first run of the weekly MaStR update (${e.message}).`; });
   fetch('../data/cremzow.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((d) => { setupCrz(d); if (!document.getElementById('panel-crz').hidden) drawCrz.forEach((f) => f()); })
     .catch((e) => { document.getElementById('crz-lede').textContent = `The Cremzow data could not be loaded (${e.message}).`; });
