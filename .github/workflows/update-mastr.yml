@@ -18,7 +18,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60      # download of the storage and market-actor files and parsing: about 10-25 minutes
+    timeout-minutes: 120     # download and parsing of storage, market actors, locations and the non-solar units
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
