@@ -1,0 +1,61 @@
+name: Update battery storage from the Marktstammdatenregister
+
+on:
+  schedule:
+    # weekly, Monday morning: the Bundesnetzagentur publishes the full export every night
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tb-update          # same group as the other workflows, so they never push at once
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60      # download of the storage and market-actor files and parsing: about 10-25 minutes
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Battery plants of 2 MW and more from the Marktstammdatenregister
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install --quiet open-mastr
+          python scripts/update_mastr.py
+
+      - name: Save updated data to the repository
+        run: |
+          git config user.name "tb-spread-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/mastr_storage.json
+          if git diff --cached --quiet; then
+            echo "No new data."
+          else
+            git commit -m "Update battery storage from the Marktstammdatenregister $(date -u +%Y-%m-%d)"
+            git pull --rebase --quiet
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          ref: ${{ github.ref }}
