@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-10T23:04:48Z",
+"updated":"2026-12-11T15:24:01Z",
 "sources_ok":76,
 "sources_total":76,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":2
+"kept":4
 },
 {
 "source":"Energy-Storage.news",
@@ -57,14 +57,14 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":12
+"kept":15
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":2
+"kept":3
 },
 {
 "source":"Mirai Power",
@@ -77,7 +77,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":7,
 "kept":1
 },
 {
@@ -98,8 +98,8 @@
 "source":"Kyon Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":10,
+"kept":10
 },
 {
 "source":"Green Flexibility",
@@ -119,8 +119,8 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"BW ESS",
@@ -154,8 +154,8 @@
 "source":"NGEN",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"Obton",
@@ -182,8 +182,8 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Akaysha",
@@ -217,21 +217,21 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":5
 },
 {
@@ -245,22 +245,22 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":18,
+"found":16,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":4
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":5,
+"kept":4
 },
 {
 "source":"Trianel",
@@ -273,22 +273,22 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":3
+"found":15,
+"kept":1
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":7,
+"kept":5
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
 "found":8,
-"kept":1
+"kept":4
 },
 {
 "source":"Statkraft",
@@ -301,7 +301,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":2
 },
 {
@@ -322,7 +322,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":0
 },
 {
@@ -336,7 +336,7 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -350,8 +350,8 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":2
+"found":6,
+"kept":1
 },
 {
 "source":"Mainova",
@@ -378,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Entrix",
@@ -406,8 +406,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Next Kraftwerke",
@@ -420,14 +420,14 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":6
+"found":10,
+"kept":8
 },
 {
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":10,
 "kept":1
 },
 {
@@ -448,7 +448,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":3,
 "kept":2
 },
 {
@@ -483,8 +483,8 @@
 "source":"Commerzbank",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"UniCredit",
@@ -504,39 +504,453 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":27,
-"kept":18
+"found":26,
+"kept":16
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":9,
-"kept":7
+"kept":6
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":24,
-"kept":20
+"found":23,
+"kept":19
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":36,
-"kept":17
+"found":35,
+"kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":65,
+"found":62,
 "kept":41
 }
 ],
 "items":[
+{
+"id":"2968887a9130",
+"title":"Nutzung der Birglandhalle künftig nur noch gegen Gebühr",
+"url":"https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTVxcHhXMmpaYThJVTdOYVk2QWsyejhwTXV0d3g1QkRMYXFKQ2NVSDV0b1ZDaVBiYnpURXV3NE0wYU00S1lYSFlWelZBRDdUMURhbWxNOGJHc21XUjE2aDlHMktMZmhpUkJ3N3ZlU29zLXRmYnlaRTR5Nzg0TnJ1MFpSOEJ2X1QwRXg1MVlDaTZHOTdfM0lKUHlHVk0wZHBmOFZBSUtROEptWFFX?oc=5",
+"source":"Onetz",
+"date":"2026-12-11T14:17:24Z",
+"first_seen":"2026-12-11T15:21:34Z",
+"ttags":[],
+"qtags":[
+"Terra One"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Terra One"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"308664a81b18",
+"title":"Walmart-Aktie: Base Power meldet Investment für Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxNaWY2Unh4Q0U3cjl5UDB6cjhPbnFmVWFJX3dNR0I1X2d0b1VoZDkzSHpiX0UydkUzUHoxbDUyRkh3U0gxQWRfbkFOem1tYmpSY08wQUpoUi1OWGw1ajFZLVA5YlM2Ny1qSjR5VEg1ckowUFY2cnhjZW5FUTN4NmdzcG5MWjhBenE3MjhMaWpVQTR5NmwweFNSX05kT2RnaXVEUjd4Nnc4cnBaa2xWVjJYNXJRLUhkZ3BSVkw5NHhCR2tBbGdRbFE?oc=5",
+"source":"ad-hoc-news.de",
+"date":"2026-12-11T12:48:05Z",
+"first_seen":"2026-12-11T15:23:57Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"50b7ec1a60cc",
+"title":"Uniper sichert sich 96 MW Batterieflexibilität von Flower",
+"url":"https://www.solarserver.de/2026/12/11/uniper-sichert-sich-96-mw-batterieflexibilitaet-von-flower/",
+"source":"Solarserver",
+"date":"2026-12-11T12:30:00Z",
+"first_seen":"2026-12-11T15:21:28Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Trade press",
+"Utility",
+"Optimiser"
+]
+},
+{
+"id":"01879c9150a7",
+"title":"Finaler Countdown für Batterie-Investitionen mit Bestandsschutz",
+"url":"https://www.pv-magazine.de/2026/12/11/finaler-countdown-fuer-batterie-investitionen-mit-bestandsschutz/",
+"source":"pv magazine",
+"date":"2026-12-11T12:02:00Z",
+"first_seen":"2026-12-11T15:21:27Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Trade press",
+"Developer"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Trade press",
+"Developer"
+]
+},
+{
+"id":"398574e54ae7",
+"title":"Uniper-Aktie: Uniper unterzeichnet Vertrag über sieben Jahre Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVFdTUzBKRW53SlVTM2hSMXE3R045MHV1dmhCak9BRXBWenpzQ2djNkhULXhCbHppQlNqa2tUYXpYYzY0akxRMGI4N0FQTXh4Zy1XUnlnWl9lNHpmODJMam1XTUJBU1pOVFVDVXFBeTFmbnU0djlIMDU0R3NFbnFNLWQzV2Y5YnIyNzA3RDNSd0pHZ0c2eEw3MWxGRVZadVY2T3hWUjU4TFc0bU9lZkYwelljbVBqSmc1SzB5UTNGZGt1NHF0WE42QlZyMXJtUndsVHVGa2dIUQ?oc=5",
+"source":"ad-hoc-news.de",
+"date":"2026-12-11T11:31:58Z",
+"first_seen":"2026-12-11T15:22:40Z",
+"ttags":[
+"Uniper"
+],
+"qtags":[
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser"
+]
+},
+{
+"id":"e9582c9f147e",
+"title":"Flower International: Flower and Uniper Sign 7-Year Battery Flexibility Agreement in Germany",
+"url":"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeXVid2pTeW9KMHNYeGlsd2lVMXJFYmZnYkVmdmEzSXliblJtREU3SEEyUFd5SlpZSjhEa3NjYk9qRVZHNzVWZmkxWGs5YkoycUxWY3BrOGlkS2xrUHMtSVVzRjRtMEUwUjhLRkpTOTRlUmNzTjh0cXA2cDBZY212b2FMc1dEOHljSlVkaFAtTTdGSFJlc1l0NEs3bEJseWtvRWlReHM3d3lmT2hFWnFLc3NJOEVSdjdJbV9J?oc=5",
+"source":"ASSETPHYSICS",
+"date":"2026-12-11T11:15:29Z",
+"first_seen":"2026-12-11T15:22:40Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser",
+"Market"
+]
+},
+{
+"id":"7fd0813a55b5",
+"title":"BESS-as-a-Service als Finanzierungsmodell für Co-Location und Repowering",
+"url":"https://www.pv-magazine.de/2026/12/11/bess-as-a-service-als-finanzierungsmodell-fuer-co-location-und-repowering/",
+"source":"pv magazine",
+"date":"2026-12-11T11:09:05Z",
+"first_seen":"2026-12-11T15:21:27Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press",
+"Bank"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[],
+"categories":[
+"Trade press",
+"Bank"
+]
+},
+{
+"id":"5df209ca164b",
+"title":"Großspeicher﻿ - Flexible Netzstütze",
+"url":"https://news.google.com/rss/articles/CBMiggFBVV95cUxOQWo3M2VSekRuRm1IeGZIM3E1UXBueUR4NVFpTElSYzF3dS1tT0xxR1BmazlXMlIzVEs4MlVPQ1pha3ZDa1dQaHhkSEJLSXduWndzXzJvTWpPWkNWUy15ZGJvT2wzSWFQS01wcWJXTmJBMEtwTlVwVnJ2SG0zMkp0Wjd3?oc=5",
+"source":"Photovoltaik.eu",
+"date":"2026-12-11T11:00:24Z",
+"first_seen":"2026-12-11T15:22:38Z",
+"ttags":[],
+"qtags":[
+"Vattenfall"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Vattenfall"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"6a3ed3eec0fd",
+"title":"Uniper, Flower ink deal for 96 MW of BESS capacity in Germany",
+"url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxPY2JXTHlQa1lNTEN2R2JWYnM1YjZBVDRHSXBqSDF1MlAwT1pBOWlUU3l1ZllRVldIMmJjaUZCVU0tTzlRXy0wRTJzR0h0LVNYLXVSbWN4S3hFUzRfME8yTGJqb2FVVlE3Y0QwN0dxZmVsRUhubTUybDZpY283OUhxU0p4Q2ZicEZNYjRHV0pYdWlOMG52N2FHc2tRZkd6czV6UVE?oc=5",
+"source":"Renewables Now",
+"date":"2026-12-11T10:58:24Z",
+"first_seen":"2026-12-11T15:23:59Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Market",
+"Utility",
+"Optimiser"
+]
+},
+{
+"id":"ef0cb60989b4",
+"title":"Uniper und Flower unterzeichnen virtuellen FPA für 96 Megawatt Speicherleistung",
+"url":"https://www.pv-magazine.de/2026/12/11/uniper-und-flower-unterzeichnen-virtuellen-fpa-fuer-96-megawatt-speicherleistung/",
+"source":"pv magazine",
+"date":"2026-12-11T10:42:45Z",
+"first_seen":"2026-12-11T15:21:27Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Trade press",
+"Utility",
+"Optimiser",
+"Bank"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Trade press",
+"Utility",
+"Optimiser",
+"Bank"
+]
+},
+{
+"id":"95b1483f6752",
+"title":"Uniper kauft Batterieflexibilität von Flower",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/uniper-kauft-batterieflexibilitaet-von-flower",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-11T10:09:24Z",
+"first_seen":"2026-12-11T15:21:29Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Trade press",
+"Utility",
+"Optimiser"
+]
+},
+{
+"id":"282ff4df3442",
+"title":"EAG-Novelle in Österreich verlagert PV-Förderung auf Speicher",
+"url":"https://www.solarserver.de/2026/12/11/eag-novelle-in-oesterreich-rueckt-speicher-in-den-foerderfokus/",
+"source":"Solarserver",
+"date":"2026-12-11T10:00:49Z",
+"first_seen":"2026-12-11T15:21:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"c6df6277612b",
+"title":"Flower and Uniper Sign 7-Year Battery Flexibility Agreement in Germany",
+"url":"https://news.google.com/rss/articles/CBMi1wFBVV95cUxQR1E4VkhfMVZwY0VGbEliUkJLclZmTks5bmVScFFzNFpkLXh0TWt1VEdwdUxXdjJWc0V1dUMwMkJoWWVTN043VnNpOEp5Wl9FOVQyemJSVkZGWk5IVXpFRUMwd1lQdWFUR0VjLU1ZN3lMblJuek9MN3dIS001NUJMUlVadHBBTFF3LVhuZGFXMzF5LTJQRk1NbEhzdUx4SUtlU3V0UjZrMWZRZTZaODdQYnc1bkNXbjRtU3lBRjF4eERfSTg4X0Y3ZUNTWnNKTk1Gb3E5VGxUSQ?oc=5",
+"source":"Via TT",
+"date":"2026-12-11T10:00:00Z",
+"first_seen":"2026-12-11T15:23:59Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Market",
+"Utility",
+"Optimiser"
+],
+"dupe_of":"e9582c9f147e"
+},
+{
+"id":"994464890d4b",
+"title":"GAIA und Voltfang planen Batteriespeicher für Solarpark",
+"url":"https://www.solarserver.de/2026/12/11/batteriespeicher-fuer-solarpark-mit-5-mw-geplant/",
+"source":"Solarserver",
+"date":"2026-12-11T09:00:00Z",
+"first_seen":"2026-12-11T15:21:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"68715d2b177b",
+"title":"Voltfang und GAIA planen Co-Location-Batteriespeicher für 500 Megawatt Photovoltaik-Leistung",
+"url":"https://www.pv-magazine.de/2026/12/11/voltfang-und-gaia-planen-co-location-batteriespeicher-fuer-500-megawatt-photovoltaik-leistung/",
+"source":"pv magazine",
+"date":"2026-12-11T08:30:00Z",
+"first_seen":"2026-12-11T15:21:27Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"36fb22fd0480",
+"title":"Großer Batteriespeicher soll Stromnetz entlasten und stabilisieren",
+"url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxPdHI2T1FHTzFUWVUwT1QzeXIybmhhRjd0dk5JbW5RemFBSUJtX2NTb3dtWDM2RF9SZk5kbU9oWVFfRnlLbVJ3bEViamxaNVhRQXZGVWtlZ2w1VHJjZllNYV9rWDZXY0U2TjRyQXlFUGE0c3dBU3RLV1l5U3dkdGFCTFh4djFfLU9WMldBZk9BcEJLc2JxMEdQakVqN3d3aDczX3FPNjNGZGVCaFVIWnBlNG81WGp5aWV2bE56YWtSWDRFNzBBZlgwN2c4UQ?oc=5",
+"source":"SWR",
+"date":"2026-12-10T23:00:00Z",
+"first_seen":"2026-12-11T15:21:39Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"25877618f423",
 "title":"Neue EU-Pflicht ab 18. Februar: Was sich bei Batterien und Akkus ändert",
@@ -555,6 +969,30 @@
 "tags":[],
 "categories":[
 "Bank"
+]
+},
+{
+"id":"518e31811cc1",
+"title":"Start-up Beebop sammelt Millionen für Energieflexibilität",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOM2RpOTI5cGNoVnVxSVJRM3plZVEtaE5PZ050MWVsZGlpanJhbXJSazhaU3pSczlYa0ZkRTk5S2dpM0lVcVFhbGhwbXkzeVdNQjlKTlRsdUNJcTNMcjR0VEJPVzdXTW9OT1pqcHhCZmFsUVZKVHZQZWFxTDl4Z1kyb2lPU2cwejc0eVNCb1gwUFRsbUxFUXRJcnZQcjhoMVBfU1RkQTQwYmk?oc=5",
+"source":"energate messenger",
+"date":"2026-12-10T15:11:00Z",
+"first_seen":"2026-12-11T15:23:09Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Optimiser"
 ]
 },
 {
@@ -729,6 +1167,30 @@
 ],
 "categories":[
 "Trade press",
+"Developer"
+]
+},
+{
+"id":"6abe9af65e97",
+"title":"Einspeisesteckdose: Bayern halbiert Anschlusskosten",
+"url":"https://news.google.com/rss/articles/CBMiXEFVX3lxTE1JRG1XQXBhSk5rcl9xRGxWU3NYWV9RVEgzMTlLcmlCTDNNZFJBS1Bac0I0WFR6X2lwZXhkR3RFWW5URVd5ZzVLRDl4dnd6OGZqcC1IOUVGX2RualBM?oc=5",
+"source":"Cleanthinking.de",
+"date":"2026-12-10T08:00:00Z",
+"first_seen":"2026-12-11T15:21:41Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
 "Developer"
 ]
 },
@@ -2796,6 +3258,28 @@
 ]
 },
 {
+"id":"9d996a173e0e",
+"title":"Baustein der Energiewende: Stadtwerke weihen Großbatteriespeicher ein",
+"url":"https://news.google.com/rss/articles/CBMiTkFVX3lxTE9hT2RYZ1VQTUU4X2ZwMzQxa2x3b1Bha3g5V3ZZZ0JHNXppYW9XbkVxOGdyYkFSUHB4U1dIbEFkdzVubHB4NVBDQ1JlaFBTQQ?oc=5",
+"source":"RTF.1 Regionalfernsehen",
+"date":"2026-12-02T08:00:00Z",
+"first_seen":"2026-12-11T15:23:50Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Stadtwerke",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Stadtwerke",
+"Market"
+]
+},
+{
 "id":"afdcb855a5ee",
 "title":"Re-Twin holt 4,5 Mio. Euro für einen KI-Zwilling von Batteriespeichern",
 "url":"https://news.google.com/rss/articles/CBMieEFVX3lxTE5KMHUyeEljUS1lZ09OaFpheU1DNkhDLVA1Nlp4R1dXaXhVcjFBbHl2RGZGWi01cjFzVkNYQ2cwME5jX1RJSi1ZMWdEQldoVmZvU0FuYXpnU0ZjOElKQnJUOVVRRjA4YjNJc05hZnBCN1M0M0VIUmRWaQ?oc=5",
@@ -2907,7 +3391,8 @@
 "cats0":[
 "Stadtwerke",
 "Market"
-]
+],
+"dupe_of":"9d996a173e0e"
 },
 {
 "id":"6e329d943ec7",
@@ -3332,6 +3817,30 @@
 ]
 },
 {
+"id":"dae5c1817f54",
+"title":"Tag: Energy2market-CCO",
+"url":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LM19yWVlPNTBWVmtvRWNTVFRrS1ZsbVRVVjJ6eUU5aGg3UnotUEgteWpFSWs2M2M1Y0JRUEhKQVNEOXdzR25pWHhwZDB5ZXVycnVjLVBLZ2h3V2x4S1djOHM2eXo?oc=5",
+"source":"Windkraft-Journal",
+"date":"2026-11-26T08:41:03Z",
+"first_seen":"2026-12-11T15:23:18Z",
+"ttags":[],
+"qtags":[
+"energy2market"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"energy2market"
+],
+"categories":[
+"Optimiser"
+]
+},
+{
 "id":"14b7d50e11c7",
 "title":"Planbare Erlöse entscheiden über die Finanzierung der Batteriespeicher",
 "url":"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSnR5bTVUdWw0VVlCelhCcklyR282dUk1YWc2eTU3Z19CcTRqYjJfbzRWV3d6RGhKb1Ata0JHc2xUMEtuRlZfOXJKcFZVeUFsbDdZdlpSYjdGWmozWHY4cUdiRjl2MkhnTVlVc0FWNnpPTUFEVk1QNG9sdThFb1Q4V0d5RVZqS3hUZk1rX3lFckl6ZmlpdldZOUlIWk5yMzdFNXBLdk1kNTlFZw?oc=5",
@@ -3733,6 +4242,26 @@
 ]
 },
 {
+"id":"24ee3ac4079c",
+"title":"GEPVOLT Anleihe 2025/2032: 8 Prozent Kupon, Kurs bei 101 Prozent, Zeichnung bis etwa 2. Dezember – was steckt hinter dem Batteriespeicher-Zins?",
+"url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxQM2poUjBkZVR2TGFHUGloUFAtUW16WTNQek9JbGk5N09DLW95cW01UVpYelJJVmNLT1JLYVNQWUZvdlVFNWNlTkZTOUZQcnMwVVhmN096aG5OazBrQmxTUGdQVmhvMzhvc3ZLN0ZJdzBxUzhDSjRCQWFJbXJjeTZLR1VDWHlZN3A3LUJIT0ttdEY4cDZPazE3V2lDdjJIQzlTeXVfeG1fOXhZQ3F0SC1KdA?oc=5",
+"source":"AktienCheck.de",
+"date":"2026-11-23T08:00:00Z",
+"first_seen":"2026-12-11T15:23:57Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"7ef4f2028a2e",
 "title":"Einer der größten Batteriespeicher Schwabens geht im Allgäu in Betrieb",
 "url":"https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVEJHTDZhanJGY0RjbW15eWZTNUQxUlE0VF9hNGl0eTJ4VW9ZYzVpeVRBelFmQk1MSG9xU25VOW9PY2xEVVZSd0dLT3V0dkxybzVFbEliZzZXZlBHLUVLTkhsRHhROEtvTFphWnp4cV9IZ3AxeUV4YThubG9HVk90M3E0ZDBjQTJ0d1Byd2d5eWloR21SMWJCSkE2cDlHUkF4UkRHOVdtUFMwRktJcXVYRHNfeHNXN1pXcnJFMUJLVmpjbTc2NjBlbnVsMkFoRFB0SnVIVVJxWGpMcm5OUW91X0pUU2RLZw?oc=5",
@@ -3822,6 +4351,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"7e5c38b6e555",
+"title":"Voltwise starts construction of first German battery storage system",
+"url":"https://news.google.com/rss/articles/CBMivgFBVV95cUxPNTZOWURwLU9PS1JyY3dya2ZZbW9YSGd2d1BMSC1yNENPaGNlaExnSkd3aW5USFBDUUlsa0VFelhYaHdzb1ZSX28yamRpTW9PRlA5OXZQZU91VW9ZOGtuanpUdzhBakhqeHpld1dULW1pUjdXa2JHSE5SeUZNb2t6ZlJKRF9tWEFIVnJrb3ZBRmIyQ2dZVExBd3JYOHFKbGQ5WUNiOWxRNHhVMkN0Z1k5aTQ1VDBhM2wxeXgyWFp3?oc=5",
+"source":"Energy Global",
+"date":"2026-11-20T15:30:56Z",
+"first_seen":"2026-12-11T15:23:59Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
@@ -3962,7 +4511,8 @@
 "qtags":[],
 "cats0":[
 "Market"
-]
+],
+"dupe_of":"7e5c38b6e555"
 },
 {
 "id":"af38dfbe5750",
@@ -4763,6 +5313,30 @@
 ]
 },
 {
+"id":"c105e19a087d",
+"title":"In Lübbenau soll ein Batterie-Großspeicher gebaut werden",
+"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxPbUhyRlNuUURWdnZSUzNnb0ZrVFNMampZazBVaG44anVrVEY4bG1tYUUxRlZ0NUpkand6Z2pxMVM0Y1hac0ZRZlZKMXM4S3BNdW4tcGNUZXBUVkZaZk9aaHNQNWxxbFg0aUpJZ1FCWURJVXVuVE0zLXNJZGplVjBIVl9kalNIN1NkUVB2a1pKMUo3c296WWNKQ2JSZE1zWFdJNFNYTFcwYU9iSE8tZnFHZzU4TQ?oc=5",
+"source":"Nordkurier",
+"date":"2026-11-16T13:19:00Z",
+"first_seen":"2026-12-11T15:23:23Z",
+"ttags":[],
+"qtags":[
+"Flower"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Flower"
+],
+"categories":[
+"Optimiser"
+]
+},
+{
 "id":"6f7291edc521",
 "title":"Grünes Licht für EnBW-Batteriespeicher in Forbach",
 "url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxPMVNxRm9FMFFuczdYUUVhemJ5LTdXeUQyWmc4RGpTMzhIS3EtNEtYV3FZVGdZNFhWSlZiWEJsTHlpRDZ1QmN4TmF2aDRCNUFHZk1wSGhHMGlDaEljcF9zSFc4ZzRxYXcybTlnTmhMSWRuRlI5UloydzRtUEFuYjR1Y2haaTRjZm9XeFd3bHVkQmY0Z1l0?oc=5",
@@ -4972,7 +5546,8 @@
 ],
 "cats0":[
 "Optimiser"
-]
+],
+"dupe_of":"c105e19a087d"
 },
 {
 "id":"5f1b67baafed",
