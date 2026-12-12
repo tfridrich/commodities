@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-11T15:24:01Z",
+"updated":"2026-12-12T07:48:12Z",
 "sources_ok":76,
 "sources_total":76,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":4
+"kept":5
 },
 {
 "source":"Energy-Storage.news",
@@ -84,8 +84,8 @@
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"Eco Stor",
@@ -98,8 +98,8 @@
 "source":"Kyon Energy",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":8,
+"kept":8
 },
 {
 "source":"Green Flexibility",
@@ -203,8 +203,8 @@
 "source":"Harmony Energy",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"Suncatcher",
@@ -245,7 +245,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":16,
+"found":15,
 "kept":2
 },
 {
@@ -253,14 +253,14 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":4
+"kept":5
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":6,
+"kept":5
 },
 {
 "source":"Trianel",
@@ -273,7 +273,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":15,
+"found":13,
 "kept":1
 },
 {
@@ -287,8 +287,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":4
+"found":9,
+"kept":5
 },
 {
 "source":"Statkraft",
@@ -329,7 +329,7 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":2
 },
 {
@@ -406,8 +406,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Next Kraftwerke",
@@ -427,7 +427,7 @@
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":1
 },
 {
@@ -448,7 +448,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":2
 },
 {
@@ -504,39 +504,140 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":16
+"found":27,
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":6
+"found":10,
+"kept":7
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":23,
-"kept":19
+"found":24,
+"kept":21
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":35,
-"kept":19
+"kept":20
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":62,
-"kept":41
+"found":63,
+"kept":43
 }
 ],
 "items":[
+{
+"id":"5978b8414ca9",
+"title":"Großbatteriespeicher: Wie sie das Stromnetz stabilisieren – und wo ihre Grenzen liegen",
+"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTDkzV3A1eHREUnlldXc4VmFVMlNIQ3NXcWhBLWlfZlRBZ29ueW1JNEJKSE96Z3p4SE9Sb2VjRFJuZ0V4VUl1dUk1UXhmZkNDa0FmWXctdjRva0RhNFBzaTlscHVCcGU4U3dPN1d3OTlpQXktOGRxQTAtUWdZX2ZKb0cyM3RreUZfcVVLNThYVF9LSXFITl9VQTJteGlIaHppNS1BckV3LUd4MVU?oc=5",
+"source":"MDR.de",
+"date":"2026-12-12T04:11:00Z",
+"first_seen":"2026-12-12T07:45:47Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Developer",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Developer",
+"Market"
+]
+},
+{
+"id":"25c695ff17cf",
+"title":"Uniper Aktie: Batterieleistung von Flower gesichert",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNd3JQY0xSQmlFZUVZYWd5QnFtRzZaLS1ldzNDcHBOOFh2ZHVmVllpeGZOZldsWGhmcEtUSThhYWltQXNmaVlxQ1liQ255cFhxQU8xazNkemczUHktN2pLTUpwRG5EY3E5RGZhb3hMV0I0U3o3a1NoaTE5VzVlUWZ3d2dTSUhhVE02?oc=5",
+"source":"AktienCheck.de",
+"date":"2026-12-12T01:43:06Z",
+"first_seen":"2026-12-12T07:46:46Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[
+"E.ON",
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser",
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower",
+"E.ON"
+],
+"categories":[
+"Utility",
+"Optimiser",
+"Bank"
+]
+},
+{
+"id":"0dbc633fac00",
+"title":"Zinc Five will Produktion und Vertrieb von Batteriespeichern in Europa stärken",
+"url":"https://www.pv-magazine.de/2026/12/11/zinc-five-will-produktion-und-vertrieb-von-batteriespeichern-in-europa-staerken/",
+"source":"pv magazine",
+"date":"2026-12-11T16:16:14Z",
+"first_seen":"2026-12-12T07:45:36Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"837f459eb048",
+"title":"GAIA und Voltfang schließen Rahmenvertrag für Großbatteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMioAFBVV95cUxOdDNiOTRndFBSbDhqZDlsRmRRcDEyNFZIWmhPNVlVNlFkZUEtT3NMRHF2d1hGZkFORzdGR2VYYV9iTk1qSlloS09RLWM2c05iSDczR0t2bW4tVk5ZMHNPbG52cE1sbWVNOG54U1JTU3dvR1ZmcVVaUmFlVkZSd0Z6dHhhRzV5UHlVNDNmVV9Pdk93eHNvdUEtR2ZlWmFLZ05z?oc=5",
+"source":"https://www.photon.info/",
+"date":"2026-12-11T15:51:00Z",
+"first_seen":"2026-12-12T07:48:05Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"2968887a9130",
 "title":"Nutzung der Birglandhalle künftig nur noch gegen Gebühr",
@@ -886,6 +987,30 @@
 "Optimiser"
 ],
 "dupe_of":"e9582c9f147e"
+},
+{
+"id":"783fb419b113",
+"title":"\"Erst denken, dann prompten\"",
+"url":"https://news.google.com/rss/articles/CBMie0FVX3lxTE8yNFBNT0wyT1J1UUY3b2M5N01oOFVMZHRhelN4NGJKSWE1andIR3dKT3FyYkNXZFFwQW5mUXpLZlJ3WDhLckRVSGJXX2toWjRrTUlVNWpUR0ltX2ZnZ2luT1d6ekFEWFVJQjhlcGlxZ0M1U3ZvQWhZTGQxZw?oc=5",
+"source":"energate messenger",
+"date":"2026-12-11T10:00:00Z",
+"first_seen":"2026-12-12T07:47:20Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Optimiser"
+]
 },
 {
 "id":"994464890d4b",
@@ -1789,6 +1914,26 @@
 ],
 "cats0":[
 "Developer"
+]
+},
+{
+"id":"e8c7a5fcba05",
+"title":"Wutzldorf: Bundesweit erster netzdienlicher Batteriespeicher in Betrieb genommen",
+"url":"https://news.google.com/rss/articles/CBMivwFBVV95cUxNZ1VQV2ZENjdwbF9sMUJ4TloxcnRHb0FZQzlXenNZdDh3LXFDRWk2WnFOMWRtOFNvM3NmbzN0aDc5QzdTLWhZMTZIU09yaWE1N1k5dmxpRGVfdmc3ZEJtUWZfLW9pNHI3TW12Z0tVSDBQd3A3cWdHQldzM3pybGZEaE85OURLeENVdW5jY2E1ODQ0cEtNazQ3eXNFc2lxMnJ2Zkd1d1NnSTBqU0JUc3FWVjg5dzNwbmVXTEVoY29FNA?oc=5",
+"source":"TV Aktuell",
+"date":"2026-12-08T13:55:00Z",
+"first_seen":"2026-12-12T07:48:03Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
@@ -3633,7 +3778,8 @@
 "first_seen":"2026-12-09T12:31:49Z",
 "categories":[
 "Developer",
-"Bank"
+"Bank",
+"Stadtwerke"
 ],
 "tags":[
 "ADS-TEC Energy"
@@ -3649,7 +3795,8 @@
 ],
 "cats0":[
 "Developer",
-"Bank"
+"Bank",
+"Stadtwerke"
 ]
 },
 {
@@ -3744,6 +3891,30 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"f7a02c77879c",
+"title":"Statistik Des Tages: Pumpspeicherkraftwerke in Deutschland",
+"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxPUFdDNE9GSjJSUkpKNWJXd2xiN0lpeTNRckRHLTJnMGFIakFLaHVrSkxZbm1zTDgwOTBzNm9YbnNCVndFM0dWT29VcmJYQ29ZcWxBbGc5ZTd1NkJLdWVvRkxEMWd3MXh6dV95ZXppZXl5RmlxNDRZbFMtZHRGdTRDWmNsWnlBTE8yZUF5bEdiV3Z0ZkZiVWt6MThObnlDUHdPemhnYTQyZmNCMDJ4TmZuaHlVbFhQMGtMNnc?oc=5",
+"source":"Energie & Management",
+"date":"2026-11-27T07:15:00Z",
+"first_seen":"2026-12-12T07:46:39Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -3926,6 +4097,30 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"6c634142edfc",
+"title":"Personalie: Ehemaliger BP- und RWE-Manager wechselt ins Biogasgeschäft",
+"url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxNUmdOanNLWkk1RjRQdWYtYUNXanlreVNoU3FMMDFuTi1tbVg5Z0ZjaVJnVDkwTHpLWjgyZE95bGhFeUZRaU80bFlMNkxTaVY4WnAtcExoclp1MGs1ZHlwNy1hNDZMTUQ1QU9mQ3J2cjJIb3dMcWlNRXhQZUNIR1ZnWkJ4V2Jza0JoRC1zcjMtSzQtN2h5Zm5UWk5NUDBtbnlENFk2MVJoRTF5Vkw3NWNnNVdWamJUWndINE1vM1l5T29raWUyTlNRR1NhSQ?oc=5",
+"source":"Energie & Management",
+"date":"2026-11-26T08:00:00Z",
+"first_seen":"2026-12-12T07:47:29Z",
+"ttags":[],
+"qtags":[
+"energy2market"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"energy2market"
+],
+"categories":[
+"Optimiser"
 ]
 },
 {
