@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-13T01:19:18Z",
+"updated":"2026-12-13T18:00:47Z",
 "sources_ok":76,
 "sources_total":76,
 "status":[
@@ -70,22 +70,22 @@
 "source":"Mirai Power",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":0
+"found":6,
+"kept":1
 },
 {
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"Eco Stor",
@@ -126,8 +126,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":4,
+"kept":4
 },
 {
 "source":"Giga Storage",
@@ -231,8 +231,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"Voltworks",
@@ -245,7 +245,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":15,
+"found":14,
 "kept":3
 },
 {
@@ -273,22 +273,22 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":13,
-"kept":1
+"found":15,
+"kept":3
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":5
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":5
+"found":9,
+"kept":6
 },
 {
 "source":"Statkraft",
@@ -322,7 +322,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":0
 },
 {
@@ -336,29 +336,29 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":6
+"found":8,
+"kept":5
 },
 {
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":1
+"found":3,
+"kept":0
 },
 {
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":0
+"found":3,
+"kept":1
 },
 {
 "source":"RheinEnergie",
@@ -378,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":6,
+"kept":6
 },
 {
 "source":"Entrix",
@@ -420,8 +420,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":11,
-"kept":9
+"found":10,
+"kept":8
 },
 {
 "source":"Elli",
@@ -497,8 +497,8 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"Stadtwerke",
@@ -511,32 +511,83 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":6
+"found":10,
+"kept":8
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":24,
-"kept":20
+"kept":21
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":36,
-"kept":21
+"kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":67,
-"kept":38
+"found":65,
+"kept":39
 }
 ],
 "items":[
+{
+"id":"ad2c1df8ab53",
+"title":"Voltfang und GAIA bauen Großbatteriespeicher an Solarparks",
+"url":"https://news.google.com/rss/articles/CBMiggFBVV95cUxOYXJWWUJHZXgxdlliUDdDWGRSUWM5OHZfYW9CX1g0eEFPcHdlVE1CeVRuX2k4TnlScVg0c0lNdEptb2hYLXpZTl9uM3I4QUgxMExrQWUycWR1T1NXSFZMZTI0S01RMlhLOVNncjNraG1OdXZYUFJ6eVRiVTB0MFYzV053?oc=5",
+"source":"Cleanthinking",
+"date":"2026-12-13T12:00:00Z",
+"first_seen":"2026-12-13T18:00:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"0bcf857db1f7",
+"title":"Uniper Aktie: Batterie-Deal mit Flower ist durch",
+"url":"https://news.google.com/rss/articles/CBMioAFBVV95cUxNdkR1VEQyTUpoOXRrU0lzblZsWjIwZFdEbkRuZzlpYXhCTVE5c0g2Y0hhYjBDSWNxXzZSSE05YkUwNThUSXQ3QzVsNkNtQ2pkZkVtN3M3d0JPZ1hOLUl5Sm5TNTRpd3gyeUpaOGlsUzJYNk1qcklwY241YkJCWEpGZHdSdTczREJsdzlvaGdEc2RiOFk0UFRRQzlFNU1Bd3Rw?oc=5",
+"source":"Börse Express",
+"date":"2026-12-13T02:41:05Z",
+"first_seen":"2026-12-13T17:59:26Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser"
+]
+},
 {
 "id":"368b3be94068",
 "title":"Scatec erreicht Financial Close und beginnt gemeinsam mit Standard Bank und Kukhula Infrastructure mit dem Bau eines Batteriespeicherprojekts",
@@ -601,6 +652,26 @@
 ],
 "categories":[
 "Utility"
+]
+},
+{
+"id":"7c9f9b51107b",
+"title":"Neue EU-Pflicht ab 18. Februar: Akkus und Batterien müssen eine Änderung einführen",
+"url":"https://news.google.com/rss/articles/CBMi_wFBVV95cUxOUVZ0R2ItV25XYTMySzBCUjVrWmw4aFdOSTJYbFhfRC1EQnpjeDlZbDNtQXgtN1V0ME5ZM2pRV2JJRmtvNElic0YxZUVoNWpmTUxTX3pUNzdfV3piQWhmTDJwSUlBQXBReDRQanlQVENrRUREYmVJM3E1Z0huVEpvM1g5MHhsTWpqV3diRkdYQkdqOXNOMWNLb2JPNElKX2xLa1Bkc2k5MmRvdzdjak5oQWhXR0pkVGZhQVQzLVdJUUV1cnRIczRPVFE0aGFMbVdzMTZ2MlEtX3EzYkg2aEJJTXBuRnBDbEdWeGhmb0FuTHQ5UTJnLVRqaVo5YVREVDA?oc=5",
+"source":"CHIP",
+"date":"2026-12-12T06:35:00Z",
+"first_seen":"2026-12-13T18:00:42Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -1142,6 +1213,26 @@
 ],
 "categories":[
 "Utility"
+]
+},
+{
+"id":"e52584d03a0e",
+"title":"Jederzeit nachhaltigen Strom verfügbar haben: Uniklinik installiert riesigen Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMi3AFBVV95cUxNYmhtdGdNbThJS3RqOW81WThOMTJfNWx4S0F5WXdGMnhPNmhtVU5yRkViSEZKMTh6Q19mQlBOOUZTbTBTbTVFcldxQVdOS3dvR1ZMMWhFeVRNUnpDd0FRakhwaXpBNlNWSzRveHNlUkRBNmU2dHZ1YUVLQnJMcXdnQlZqX1U4T3MzbjNtM01mcmpMUFVJN3BsNS1QeU1DMENHZ2VkcXJ4SEgyRkpXY2FyejVUXzFJYVdUYlhac19iX0lPVzFYZDNfVGg4bGRIODhzOWxjMVpUWmJ4VjVj?oc=5",
+"source":"SWR",
+"date":"2026-12-11T05:00:00Z",
+"first_seen":"2026-12-13T18:00:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
@@ -2351,6 +2442,26 @@
 ]
 },
 {
+"id":"14ea78abf74c",
+"title":"Batteriespeicher-Boom in Deutschland: Daniel Schauer von der ee technik gmbh erklärt, ...",
+"url":"https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ra2dZbVFpTmVBWWhSVmdJQm1WeGxGZ21fMHZUMmhVTDhGcy10Y1E0MTRRRUU1cC1SdTY5RXpKeDd1Q2QzblMwTGJsanJxTUh6bmtiT0IxbXk?oc=5",
+"source":"Presseportal",
+"date":"2026-12-08T08:08:07Z",
+"first_seen":"2026-12-13T18:00:42Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"0f66c3c19d7d",
 "title":"LEAG and Sungrow plan a 1,000 MW battery in Germany",
 "url":"https://news.google.com/rss/articles/CBMiggFBVV95cUxNU2l0Y25hWU9FempLaXNIOE9teVA4MS0wR1UtV0h1QkM4R2VfMk9pRFYzNi03eldsbHdtRHN4VFU3TU9rOWxQekFiS0FQQ0gtcHhWb25VLW0tREhnb0RZekc4TWtITTBaY1J1QzcxeGVJS3IwT1VHVUFEbEJBbVM2a0RB?oc=5",
@@ -3517,6 +3628,32 @@
 ]
 },
 {
+"id":"c321ab9ed08f",
+"title":"Merus Power Oyj schließt Vereinbarung mit Anchor Energy Partners Fund I und Triodos Energy Transition Europe Fund über Batteriespeicherprojekt",
+"url":"https://news.google.com/rss/articles/CBMi-wFBVV95cUxOUUZzeEZDazgxeXZybmdfa1VUeHNaa3BNN0huWXBSU2s3NGJ4X3NwN0Mxd1BZSE85cWdaTHN1YUYyWHdyWGlKWF94RFpacndqbTNFUXZuR01oR3ZqbW1US3ZjOFkzYlFvYWxJRUtDbnNnU1p4UTAzNUducEVzdHUzVEJabjlYbUNSd1h1eTdiNEZadU04OEFSZmxDRFUyU3puZVNNSWV4TUxUaE1ES1pSejBQX2pSSmpKaE1wbTYzaDRZTnBSRWo0aVJ5OVg2UXd4c3pTUVZxUWJvWktySzNoU3B2M0tROEJaMDRZOER1M0xmd2hMcEhOX0FxNA?oc=5",
+"source":"MarketScreener Deutschland",
+"date":"2026-12-02T08:00:00Z",
+"first_seen":"2026-12-13T18:00:33Z",
+"ttags":[
+"Triodos / UmweltBank / GLS"
+],
+"qtags":[
+"Triodos / UmweltBank / GLS"
+],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"Triodos / UmweltBank / GLS"
+],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"afdcb855a5ee",
 "title":"Re-Twin holt 4,5 Mio. Euro für einen KI-Zwilling von Batteriespeichern",
 "url":"https://news.google.com/rss/articles/CBMieEFVX3lxTE5KMHUyeEljUS1lZ09OaFpheU1DNkhDLVA1Nlp4R1dXaXhVcjFBbHl2RGZGWi01cjFzVkNYQ2cwME5jX1RJSi1ZMWdEQldoVmZvU0FuYXpnU0ZjOElKQnJUOVVRRjA4YjNJc05hZnBCN1M0M0VIUmRWaQ?oc=5",
@@ -4422,6 +4559,34 @@
 ]
 },
 {
+"id":"e541c86f3a30",
+"title":"Speicher künftig auch im Namen",
+"url":"https://news.google.com/rss/articles/CBMiggFBVV95cUxONUpJc0p2ajJ0dV9xTzlhU0FnVmVMVlE1amd0dU9PV0tLbUlJSVBvMUVodWZVeTZvcDRQSkVPSkR2LXhQSTcwS0txVUtraklNTzRiRGJVeG1xZEFIc3RyUXFyZXV6YXhhR3lfUkhDV080MVZlQ1k4WGNXNnlpQkIxNUt3?oc=5",
+"source":"stadt+werk",
+"date":"2026-11-25T08:00:00Z",
+"first_seen":"2026-12-13T17:59:22Z",
+"ttags":[],
+"qtags":[
+"E.ON",
+"Mainova"
+],
+"cats0":[
+"Utility",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"E.ON",
+"Mainova"
+],
+"categories":[
+"Utility",
+"Stadtwerke"
+]
+},
+{
 "id":"bc2481c02961",
 "title":"Tag: Betriebsportfolio",
 "url":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5udERuWXNmMkFJRzJ4REJjZDF2MU9sQldUNzRVbnJPSVdKbER4d0JzUkFPSlNYd1hFaVNKMXZtUEdJU0F5d2lnMkRLTnl4enU1c3pBNzlRbzRSWnhobS1uUjhUWjc?oc=5",
@@ -4937,7 +5102,8 @@
 "Developer",
 "Utility",
 "Optimiser",
-"Stadtwerke"
+"Stadtwerke",
+"Market"
 ],
 "via":[
 "google"
@@ -4947,7 +5113,8 @@
 "Developer",
 "Utility",
 "Optimiser",
-"Stadtwerke"
+"Stadtwerke",
+"Market"
 ]
 },
 {
@@ -5270,9 +5437,13 @@
 "ttags":[
 "ADS-TEC Energy"
 ],
-"qtags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
 "cats0":[
-"Market"
+"Market",
+"Developer",
+"Stadtwerke"
 ],
 "via":[
 "google"
@@ -5282,9 +5453,31 @@
 ],
 "categories":[
 "Market",
-"Developer"
+"Developer",
+"Stadtwerke"
 ],
 "dupe_of":"a3ca6231f515"
+},
+{
+"id":"d01dc6332953",
+"title":"UK battery developer begins building 125 MWh system in Germany - Energy Storage",
+"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRllpQXFCc0M5dUsxNUdsbnFzUWZzZC1kV2MzUTR3UTlEUDJFVVpsOVNPNzhZMWNxc05yOXFtVmNyLThNNDR3OW1xZVJTNkQxZWFJa2JockRHeVliOUlFVm1LVHRfOVNLa3J5VFlXcEFCSWRybXZZQVJSWmZuelp5YmVHdnJGNmw1R1NRUF9qckI2ZWZOaGk3MjBmb0Y4VTB3bTNYQjJxeldWZzA?oc=5",
+"source":"ESS News",
+"date":"2026-11-19T08:00:00Z",
+"first_seen":"2026-12-13T18:00:44Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+],
+"dupe_of":"761198ab17d9"
 },
 {
 "id":"a7c3e8d65609",
