@@ -43,6 +43,9 @@ jobs:
       - name: Collect the news
         env:
           PYTHONUNBUFFERED: "1"
+          # the SEC asks automated requests to name a contact: set it once under Settings >
+          # Secrets and variables > Actions > Variables as SEC_CONTACT (without it, SEC filings are skipped)
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
         run: python3 scripts/update_news.py scripts/news_sources_mining.json newsdata/news-mining.json
 
       - name: Save
