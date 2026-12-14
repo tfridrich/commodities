@@ -1,4 +1,4 @@
-/* "Listening lately" column: the podcast episodes logged by .github/workflows/update-podcasts.yml.
+/* "Finished lately" column: the podcast episodes finished on Spotify, logged by .github/workflows/update-podcasts.yml.
    The log lives on the podcasts-data branch and is read straight from GitHub, so it shows new
    episodes within minutes without rebuilding the site. On wide screens it sits as a column to the
    right of the page; on narrower screens it appears below the page content. Uses the page's CSS
@@ -9,7 +9,7 @@
     const repo = location.hostname.endsWith('.github.io') ? (location.pathname.split('/')[1] || 'commodities') : 'commodities';
     return `https://raw.githubusercontent.com/${owner}/${repo}/podcasts-data/podcasts.json`;
   })();
-  const SHOW = 12;
+  const SHOW = 25;          // shown at first; "Show more" reveals the rest of the list
 
   const css = `
   .pod-col { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter, 24px) 56px; box-sizing: border-box; }
@@ -28,26 +28,13 @@
   .pod-bar i { display: block; height: 100%; background: var(--ink-2); }
   .pod-now { font-size: 11px; font-weight: 600; color: var(--bg); background: var(--ink); border-radius: 3px; padding: 1px 5px; }
   .pod-empty { font-size: 14px; color: var(--ink-2); padding: 10px 0; }
-  .pod-list.pod-short li:nth-child(n+6) { display: none; }
-  .pod-col h3 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 22px 0 6px; }
-  .pod-fin { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-2); }
-  .pod-fin li { padding: 7px 0; border-bottom: 1px solid var(--rule); }
-  .pod-fin .pod-ep { font-size: 13px; font-weight: 520; }
-  .pod-fin.pod-short li:nth-child(n+6) { display: none; }
+  .pod-list.pod-short li:nth-child(n+26) { display: none; }
   .pod-more { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; }
   @media (min-width: 1460px) {
     body.has-pod { display: grid; grid-template-columns: minmax(0, 1120px) 268px; justify-content: center; column-gap: 8px; }
     body.has-pod > .wrap { margin: 0; max-width: none; min-width: 0; }
     body.has-pod > .pod-col { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
                               margin: 0; padding: 48px 8px 24px 16px; border-left: 1px solid var(--rule); }
-    .pod-list.pod-short li:nth-child(n+6) { display: grid; }
-    .pod-fin.pod-short li:nth-child(n+6) { display: block; }
-    .pod-col h3 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 22px 0 6px; }
-  .pod-fin { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-2); }
-  .pod-fin li { padding: 7px 0; border-bottom: 1px solid var(--rule); }
-  .pod-fin .pod-ep { font-size: 13px; font-weight: 520; }
-  .pod-fin.pod-short li:nth-child(n+6) { display: none; }
-  .pod-more { display: none; }
   }`;
 
   const ago = (iso) => {
@@ -77,12 +64,17 @@
     </div></li>`;
   }
 
+  const released = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: d.slice(0, 4) === String(new Date().getFullYear()) ? undefined : 'numeric' }) : '');
   function finRow(e) {
+    const img = safeUrl(e.image) ? `<img src="${esc(e.image)}" alt="" loading="lazy">` : '<span class="pod-noimg"></span>';
     const show = safeUrl(e.show_url) ? `<a href="${esc(e.show_url)}" target="_blank" rel="noopener">${esc(e.show)}</a>` : esc(e.show);
-    const mins = e.duration_ms ? ` · ${Math.round(e.duration_ms / 60000)} min` : '';
-    return `<li><a class="pod-ep" href="${esc(safeUrl(e.url) || '#')}" target="_blank" rel="noopener" title="${esc(e.name)}">${esc(e.name)}</a>
-      <div class="pod-show">${show}${mins}</div>
-      <div class="pod-meta">${e.noticed ? 'finished ' + ago(e.noticed) : 'finished earlier'}</div></li>`;
+    const mins = e.duration_ms ? `${Math.round(e.duration_ms / 60000)} min` : '';
+    const when = e.noticed ? `finished ${ago(e.noticed)}` : (released(e.release_date) ? `released ${released(e.release_date)}` : '');
+    return `<li>${img}<div>
+      <a class="pod-ep" href="${esc(safeUrl(e.url) || '#')}" target="_blank" rel="noopener" title="${esc(e.name)}">${esc(e.name)}</a>
+      <div class="pod-show">${show}</div>
+      <div class="pod-meta"><span>${when}</span>${mins ? `<span>· ${mins}</span>` : ''}</div>
+    </div></li>`;
   }
 
   function mount() {
@@ -93,24 +85,21 @@
     document.head.appendChild(style);
     const col = document.createElement('aside');
     col.className = 'pod-col';
-    col.setAttribute('aria-label', 'Podcasts listened to lately');
-    col.innerHTML = '<h2>Listening lately</h2><p class="pod-sub">Podcasts on Spotify</p><div class="pod-body"><p class="pod-empty">Loading…</p></div>';
+    col.setAttribute('aria-label', 'Podcast episodes finished lately');
+    col.innerHTML = '<h2>Finished lately</h2><p class="pod-sub">Podcast episodes finished on Spotify</p><div class="pod-body"><p class="pod-empty">Loading…</p></div>';
     wrap.after(col);
     document.body.classList.add('has-pod');
 
     fetch(SOURCE, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((data) => {
-        const eps = (data.episodes || []).slice(0, SHOW);
-        const fin = (data.finished || []).slice(0, SHOW);
+        const fin = data.finished || [];
         const body = col.querySelector('.pod-body');
-        if (!eps.length && !fin.length) { body.innerHTML = '<p class="pod-empty">No episodes logged yet.</p>'; return; }
-        body.innerHTML = (eps.length ? `<ul class="pod-list pod-short">${eps.map(row).join('')}</ul>` +
-          (eps.length > 5 ? '<button type="button" class="pod-more" data-for="pod-list">Show more</button>' : '') : '') +
-          (fin.length ? `<h3>Finished</h3><ul class="pod-fin pod-short">${fin.map(finRow).join('')}</ul>` +
-          (fin.length > 5 ? '<button type="button" class="pod-more" data-for="pod-fin">Show more</button>' : '') : '');
-        body.querySelectorAll('.pod-more').forEach((more) => more.addEventListener('click', () => {
-          body.querySelector('.' + more.dataset.for).classList.remove('pod-short'); more.remove(); }));
+        if (!fin.length) { body.innerHTML = '<p class="pod-empty">No finished episodes yet.</p>'; return; }
+        body.innerHTML = `<ul class="pod-list pod-short">${fin.map(finRow).join('')}</ul>` +
+          (fin.length > SHOW ? `<button type="button" class="pod-more">Show all ${fin.length}</button>` : '');
+        const more = body.querySelector('.pod-more');
+        if (more) more.addEventListener('click', () => { body.querySelector('.pod-list').classList.remove('pod-short'); more.remove(); });
       })
       .catch(() => { col.remove(); document.body.classList.remove('has-pod'); });   // no log yet: show nothing
   }
