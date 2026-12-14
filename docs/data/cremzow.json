@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-14",
  "asset": {
   "name": "Cremzow",
   "mw": 22.0,
@@ -159,6 +159,15 @@
    "reported_gbp_mw_h": 17.19,
    "gbp_per_eur": 0.86615,
    "source": "NAV update Q1 FY26/27 (15 Sep 2026)"
+  },
+  {
+   "q": "2026-09",
+   "fy": "FY26/27",
+   "rev_gbp_k": 679.5,
+   "basis": 0.9,
+   "reported_gbp_mw_h": null,
+   "gbp_per_eur": 0.856,
+   "source": "Half-year report H1 FY26/27 (14 Dec 2026): H1 \u00a31,422.5k less the June quarter"
   }
  ],
  "splits": [
@@ -221,6 +230,16 @@
    "other": 0,
    "basis": 0.9,
    "source": "Full year FY25/26 less H1"
+  },
+  {
+   "label": "H1 FY26/27",
+   "from": "2026-06",
+   "to": "2026-09",
+   "ancillary": 1147.6,
+   "trading": 274.9,
+   "other": 0,
+   "basis": 0.9,
+   "source": "Half-year report H1 FY26/27 (14 Dec 2026)"
   }
  ],
  "facts": [
@@ -249,6 +268,11 @@
   {
    "period": "FY25/26",
    "availability": 93.0
+  },
+  {
+   "period": "H1 FY26/27",
+   "availability": 96.2,
+   "afrr_share": 81
   }
  ],
  "source_url": "https://www.gsenergystoragefund.com/content/news/corporate-news.asp"
