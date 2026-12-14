@@ -2,7 +2,8 @@
 
 Run on your own PC (needs only Python):  python spotify_get_token.py
 It asks for your app's Client ID and Client Secret, opens Spotify in the browser so you can
-approve read access to "what you're playing", then prints the refresh token to paste into
+approve read access to "what you're playing", your followed shows and your listening
+progress, then prints the refresh token to paste into
 the GitHub secret SPOTIFY_REFRESH_TOKEN.
 
 In your Spotify app's settings the Redirect URI must be exactly:
@@ -17,7 +18,8 @@ import urllib.request
 import webbrowser
 
 REDIRECT = "http://127.0.0.1:8888/callback"
-SCOPES = "user-read-currently-playing user-read-playback-state"
+# currently playing, plus the shows you follow and how far you got in each episode (for "Finished")
+SCOPES = "user-read-currently-playing user-read-playback-state user-library-read user-read-playback-position"
 
 
 def main():
