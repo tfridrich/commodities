@@ -11,7 +11,8 @@ actors (for the operator's company name) are read.
 
 Co-location: every unit belongs to a "Lokation", and every Lokation to one or more grid connection
 points (Netzanschlusspunkte). A battery plant counts as co-located when generation units are
-registered at the same Lokation or at a Lokation with the same grid connection point: wind,
+registered at the same Lokation or at a Lokation with the same grid connection point (a grid
+connection point shared by more than MAX_LOCATIONS_PER_NAP locations is a substation and is ignored): wind,
 biomass, hydro and conventional units are recognised from their tables; any other generation unit
 is solar (by elimination: the large solar table is not downloaded). A battery at the same grid
 connection as a consumption site (an industrial or commercial customer) is marked as such. A
@@ -40,6 +41,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "mastr_storage.json"
 MIN_MW = 2.0
+# a grid connection point shared by more locations than this is a substation busbar or a large
+# connection serving many plants, not a joint connection of one site; sharing it is not co-location
+MAX_LOCATIONS_PER_NAP = 3
 T0 = time.time()
 
 STATUS = {"31": "In Planung", "35": "In Betrieb", "37": "Vorübergehend stillgelegt", "38": "Endgültig stillgelegt"}
@@ -142,13 +146,16 @@ def colocation(engine, units, storage_ids):
                     consumer = "verbrauch" in str(getattr(r, "typ", "")).lower()
                     for n in ns:
                         nap_units[n].append(("consumer" if consumer else None, split(r.units)))
+    crowded = {n for n, g in nap_units.items() if len(g) > MAX_LOCATIONS_PER_NAP}
+    if crowded:
+        log(f"  {len(crowded):,} grid connection points with more than {MAX_LOCATIONS_PER_NAP} locations ignored (substation level)")
     out = {}
     for u in units.itertuples():
         loc = text(u.loc)
         if not loc or loc not in loc_units:
             continue
         kinds = set()
-        groups = [(None, loc_units[loc])] + [g for n in loc_naps.get(loc, []) for g in nap_units.get(n, [])]
+        groups = [(None, loc_units[loc])] + [g for n in loc_naps.get(loc, []) if n not in crowded for g in nap_units.get(n, [])]
         for tag, us in groups:
             for x in us:
                 if x in storage_ids:
