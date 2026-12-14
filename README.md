@@ -126,6 +126,14 @@ rebuild; no secrets are needed.
   feed's keyword filter: use it for big companies whose news is mostly about other things).
   `settings` in the oil & gas and mining files holds the language and the keyword filters.
   Saving the file starts a run.
+- **Company releases and filings** come straight from the source and show under the
+  *Company releases & filings* filter: SEC filings (for companies with a `"sec"` ticker in the
+  sources file), ASX announcements (`"asx"` code), US Federal Register notices (`"fedreg"` list)
+  and the newswire feeds marked `"official": true`. Routine notices (dividends, buy-backs, share
+  dealings, conference calls) are dropped by `settings.official_noise`.
+- **SEC contact (once):** the SEC asks automated requests to name a contact email. Add it under
+  *Settings → Secrets and variables → Actions → Variables → New repository variable*, name
+  `SEC_CONTACT`, value: your email. Without it the SEC filings are skipped (the run log says so).
 - **Add a LinkedIn post by hand:** add a block to `items` in the manual file (each file shows an
   example). Saving the file starts a run.
 - **Check what happened:** Actions tab → the workflow → latest run lists every source with how

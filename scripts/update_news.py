@@ -107,10 +107,10 @@ def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fetch(url, tries=3):
+def fetch(url, tries=3, ua=None):
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+            req = urllib.request.Request(url, headers={"User-Agent": ua or UA, "Accept": "application/rss+xml, application/xml, application/json, text/xml, */*"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
@@ -201,6 +201,115 @@ def tag_entities(text, pats):
     return found
 
 
+# ---------------------------------------------------------------------------
+# Official sources: SEC filings, ASX announcements, Federal Register, newswires
+# ---------------------------------------------------------------------------
+SEC_CONTACT = os.environ.get("SEC_CONTACT", "")   # the SEC asks automated requests to name a contact
+OFFICIAL_DAYS = 60                                # filings and announcements older than this are skipped
+_sec_tickers = None
+
+ITEMS_8K = {
+    "1.01": "material agreement", "1.02": "agreement terminated", "1.03": "bankruptcy",
+    "2.01": "acquisition or disposal completed", "2.02": "results of operations",
+    "2.03": "new financing", "2.05": "restructuring costs", "2.06": "impairment",
+    "3.02": "share issue", "5.01": "change of control", "5.02": "management change",
+    "7.01": "investor disclosure", "8.01": "other events"}
+FORMS = {"10-K": "annual report", "10-Q": "quarterly report", "20-F": "annual report",
+         "40-F": "annual report", "S-4": "merger registration", "SC TO-T": "tender offer"}
+NOISE_6K = re.compile(r"^(form )?6-?k|own shares|voting rights|pdmr|director|block listing|holding\(s\) in company|"
+                      r"transaction in|report of foreign|exhibit|cover|press release$|^$", re.I)
+NOISE_ASX = re.compile(r"buy-?back|director'?s'? interest|application for quotation|unquoted securities|substantial holder|"
+                       r"appendix \d|cleansing|proposed issue|issue of securities|quotation of securities|notification of|"
+                       r"change of address|company secretary|trading halt|reinstatement|constitution|proxy|"
+                       r"notice of (annual )?general meeting|letter to shareholders|investor presentation$", re.I)
+
+
+def sec_cik(ticker):
+    global _sec_tickers
+    if _sec_tickers is None:
+        data = json.loads(fetch("https://www.sec.gov/files/company_tickers.json",
+                                ua=f"commodities-news-bot {SEC_CONTACT}"))
+        _sec_tickers = {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
+    cik = _sec_tickers.get(ticker.upper())
+    if cik is None:
+        raise ValueError(f"ticker {ticker} not found at the SEC")
+    return cik
+
+
+def sec_items(entity):
+    """Recent material SEC filings of one company, as headline items."""
+    if not SEC_CONTACT:
+        raise RuntimeError("SEC_CONTACT is not set in the workflow")
+    cik = sec_cik(entity["sec"])
+    d = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
+                         ua=f"commodities-news-bot {SEC_CONTACT}"))
+    rec = d["filings"]["recent"]
+    since = now() - timedelta(days=OFFICIAL_DAYS)
+    out = []
+    for i, form in enumerate(rec["form"]):
+        date = parse_date(rec["acceptanceDateTime"][i]) or parse_date(rec["filingDate"][i] + "T12:00:00Z")
+        if date < since:
+            break
+        desc = (rec.get("primaryDocDescription") or [""] * len(rec["form"]))[i] or ""
+        if form == "8-K":
+            items = [x.strip() for x in (rec.get("items") or [""] * len(rec["form"]))[i].split(",") if x.strip()]
+            what = [ITEMS_8K[x] for x in items if x in ITEMS_8K]
+            if not what:
+                continue
+            text = ", ".join(dict.fromkeys(what))
+        elif form in FORMS:
+            text = FORMS[form]
+        elif form == "6-K":
+            if NOISE_6K.search(desc.strip()) or len(desc.strip()) < 8:
+                continue
+            text = desc.strip()
+        else:
+            continue
+        acc = rec["accessionNumber"][i]
+        doc = rec["primaryDocument"][i]
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}"
+        out.append({"title": f'{entity["name"]} {form}: {text[:1].upper() + text[1:]}', "url": url,
+                    "date": date, "source": "SEC filing", "summary": ""})
+    return out
+
+
+def asx_items(entity):
+    """Recent ASX announcements of one company (routine notices left out)."""
+    code = entity["asx"].upper()
+    d = json.loads(fetch(f"https://asx.api.markitdigital.com/asx-research/1.0/companies/{code.lower()}/announcements"))
+    since = now() - timedelta(days=OFFICIAL_DAYS)
+    out = []
+    for a in (d.get("data") or {}).get("items", []):
+        head = clean(a.get("headline", ""))
+        date = parse_date(a.get("date"))
+        if not head or not date or date < since or NOISE_ASX.search(head):
+            continue
+        sens = " (price sensitive)" if a.get("isPriceSensitive") else ""
+        named = any(head.lower().startswith(x.lower()) for x in [entity["name"]] + entity.get("aliases", []))
+        out.append({"title": head if named else f"{entity['name']}: {head}", "url": f"https://www.asx.com.au/markets/trade-our-cash-market/announcements.{code.lower()}",
+                    "date": date, "source": f"ASX announcement{sens}", "summary": ""})
+    return out
+
+
+def fedreg_items(src):
+    """US Federal Register documents (notices, rules) of given agencies."""
+    q = [("order", "newest"), ("per_page", "40")]
+    for a in src["agencies"]:
+        q.append(("conditions[agencies][]", a))
+    if src.get("term"):
+        q.append(("conditions[term]", src["term"]))
+    d = json.loads(fetch("https://www.federalregister.gov/api/v1/documents.json?" + urllib.parse.urlencode(q)))
+    since = now() - timedelta(days=OFFICIAL_DAYS)
+    out = []
+    for r in d.get("results", []):
+        date = parse_date((r.get("publication_date") or "") + "T12:00:00Z")
+        if not date or date < since or not r.get("title"):
+            continue
+        out.append({"title": clean(r["title"]), "url": r.get("html_url", ""), "date": date,
+                    "source": f'Federal Register ({src["name"]})', "summary": clean(r.get("abstract") or "")})
+    return out
+
+
 def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
     cfg = json.load(open(cfg_path, encoding="utf-8"))
     entities, topics, feeds = cfg["entities"], cfg["topics"], cfg["feeds"]
@@ -247,14 +356,14 @@ def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
         if source and title.endswith(" - " + source):
             title = title[: -len(source) - 3].strip()
         if not title:
-            return
+            return None
         date = raw["date"] or date_from_url(raw["url"])
         if date is None:
             if first_run:          # undated items on the first run may be years old: skip them
-                return
+                return None
             date = now()
         if date < cutoff:
-            return
+            return None
         iid = item_id(title)
         if iid in items:
             it = items[iid]
@@ -263,11 +372,12 @@ def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
             if category not in it["cats0"]:
                 it["cats0"].append(category)
             it["via"] = list(dict.fromkeys(it["via"] + [via]))
-            return
+            return iid
         items[iid] = {"id": iid, "title": title, "url": raw["url"], "source": source,
                       "date": iso(date), "first_seen": iso(now()), "ttags": tag_entities(title, pats),
                       "qtags": [entity] if entity else [], "cats0": [category], "via": [via]}
         added += 1
+        return iid
 
     jobs = []
     for f in feeds:
@@ -276,11 +386,44 @@ def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
         jobs.append(("entity", e))
     for t in topics:
         jobs.append(("topic", t))
+    for e in entities:                      # official sources of the same companies
+        if e.get("sec"):
+            jobs.append(("sec", e))
+        if e.get("asx"):
+            jobs.append(("asx", e))
+    for f in cfg.get("fedreg", []):
+        jobs.append(("fedreg", f))
+    official_rx = re.compile(st["official_noise"], re.I) if st.get("official_noise") else None
     t0 = time.time()
     total = len(jobs)
 
     for n, (kind, src) in enumerate(jobs, 1):
         label = src.get("name", "")
+        if kind in ("sec", "asx", "fedreg"):
+            kept = 0
+            try:
+                raw_items = {"sec": sec_items, "asx": asx_items, "fedreg": fedreg_items}[kind](src)
+                for r in raw_items:
+                    if official_rx and official_rx.search(r["title"]):
+                        continue
+                    if kind == "fedreg":
+                        if src.get("filter") == "relevance" and not relevant.search(r["title"]):
+                            continue
+                        iid = add(r, "Regulator", "fedreg")
+                        if iid and "Official" not in items[iid]["cats0"]:
+                            items[iid]["cats0"].append("Official")
+                    else:
+                        add(r, "Official", kind, entity=src["name"])
+                    kept += 1
+                status.append({"source": f"{label} ({kind})", "kind": kind, "ok": True, "found": len(raw_items), "kept": kept})
+            except Exception as e:
+                status.append({"source": f"{label} ({kind})", "kind": kind, "ok": False, "error": str(e)[:200]})
+                kept = f"FAILED ({str(e)[:80]})"
+            el = time.time() - t0
+            eta = el / n * (total - n)
+            print(f"[{n:>3}/{total}] {el:5.0f}s, ~{eta:4.0f}s left  {kind:<6} {label[:40]:<40} kept {kept}", flush=True)
+            time.sleep(0.3 if kind == "sec" else 0.6)
+            continue
         if kind == "feed":
             url = src["url"]
         elif kind == "entity":
@@ -303,8 +446,14 @@ def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
                         continue
                     if flt.endswith("+germany") and home and not home.search(text):
                         continue
+                    if flt == "entities" and not tag_entities(head, pats):
+                        continue
+                    if src.get("official") and official_rx and official_rx.search(head):
+                        continue
                     r["source"] = r["source"] or src["name"]
-                    add(r, src["category"], src["id"])
+                    iid = add(r, src["category"], src["id"])
+                    if src.get("official") and iid and "Official" not in items[iid]["cats0"]:
+                        items[iid]["cats0"].append("Official")
                 else:
                     if src.get("strict") and not relevant.search(head):
                         continue

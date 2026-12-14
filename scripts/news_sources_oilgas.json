@@ -8,7 +8,8 @@
   "entity_query": "(exploration OR discovery OR well OR drilling OR block OR licence OR license OR field OR upstream OR FID OR \"first oil\" OR \"farm-in\" OR offshore OR production)",
   "relevance": "discover|explor|\\bwells?\\b|drill|spud|\\bblocks?\\b|licen[cs]|bid(ding)? round|licensing round|acreage|farm[- ]?(in|out)|farmout|\\bfields?\\b|reservoir|apprais|\\bfid\\b|final investment|first (oil|gas)|production|output|barrels|\\bbpd\\b|\\bboe|offshore|onshore|upstream|\\bpsc\\b|production sharing|concession|seismic|\\brigs?\\b|fpso|subsea|e&p|reserves|shale|basin|deepwater|oil|gas\\b|lng|petroleum|hydrocarbon|tie-?back|platform",
   "exclude": "\\bwind\\b|solar|hydrogen|batter|\\bev\\b|electric vehicle|charging|petrol price|gasoline price|pump price|fuel price|diesel price|refiner|retail|oil prices?\\b|crude prices?\\b|oil futures|stocks? to (buy|watch)|price target|shares (rise|fall|jump|drop|slip|gain)|\\btranscript\\b|dividend|\\betf\\b|football|soccer",
-  "regulatory": "licen[cs]|round|block|award|acreage|exploration|production|petroleum|oil|gas|offshore|permit|lease|well"
+  "regulatory": "licen[cs]|round|block|award|acreage|exploration|production|petroleum|oil|gas|offshore|permit|lease|well",
+  "official_noise": "dividend|buy-?back|repurchase|own shares|conference call|to (host|present|participate)|webcast|investor (day|conference)|annual general meeting|notice of (annual )?meeting|voting results|director'?s? (dealing|interest)|stock option|grant of options|share consolidation|name change|transfer agent|early warning"
  },
  "feeds": [
   {
@@ -38,6 +39,46 @@
    "category": "Trade press",
    "filter": "relevance",
    "url": "https://www.energyvoice.com/feed/"
+  },
+  {
+   "id": "gnw-0533",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/0533-Exploration%20%26%20Production/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Exploration%20and%20Production"
+  },
+  {
+   "id": "gnw-0537",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/0537-Integrated%20Oil%20%26%20Gas/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Integrated%20Oil%20and%20Gas"
+  },
+  {
+   "id": "gnw-0573",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/0573-Oil%20Equipment%20%26%20Services/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Oil%20Equipment%20and%20Services"
+  },
+  {
+   "id": "newsfile-oil-gas",
+   "name": "Newsfile",
+   "category": "Official",
+   "official": true,
+   "filter": "all",
+   "url": "https://feeds.newsfilecorp.com/industry/oil-gas"
+  },
+  {
+   "id": "prn-energy",
+   "name": "PR Newswire",
+   "category": "Official",
+   "official": true,
+   "filter": "entities",
+   "url": "https://www.prnewswire.com/rss/energy-latest-news/energy-latest-news-list.rss"
   }
  ],
  "entities": [
@@ -50,7 +91,8 @@
     "Exxon"
    ],
    "strict": true,
-   "query": "\"ExxonMobil\""
+   "query": "\"ExxonMobil\"",
+   "sec": "XOM"
   },
   {
    "name": "Chevron",
@@ -60,7 +102,8 @@
     "Chevron"
    ],
    "strict": true,
-   "query": "\"Chevron\""
+   "query": "\"Chevron\"",
+   "sec": "CVX"
   },
   {
    "name": "Shell",
@@ -70,7 +113,8 @@
     "Shell"
    ],
    "strict": true,
-   "query": "\"Shell\" oil"
+   "query": "\"Shell\" oil",
+   "sec": "SHEL"
   },
   {
    "name": "BP",
@@ -80,7 +124,8 @@
     "BP"
    ],
    "strict": true,
-   "query": "\"BP\" oil"
+   "query": "\"BP\" oil",
+   "sec": "BP"
   },
   {
    "name": "TotalEnergies",
@@ -90,7 +135,8 @@
     "TotalEnergies"
    ],
    "strict": true,
-   "query": "\"TotalEnergies\""
+   "query": "\"TotalEnergies\"",
+   "sec": "TTE"
   },
   {
    "name": "Eni",
@@ -100,7 +146,8 @@
     "Eni"
    ],
    "strict": true,
-   "query": "\"Eni\" oil"
+   "query": "\"Eni\" oil",
+   "sec": "E"
   },
   {
    "name": "Equinor",
@@ -110,7 +157,8 @@
     "Equinor"
    ],
    "strict": true,
-   "query": "\"Equinor\""
+   "query": "\"Equinor\"",
+   "sec": "EQNR"
   },
   {
    "name": "ConocoPhillips",
@@ -120,7 +168,8 @@
     "ConocoPhillips"
    ],
    "strict": true,
-   "query": "\"ConocoPhillips\""
+   "query": "\"ConocoPhillips\"",
+   "sec": "COP"
   },
   {
    "name": "Petrobras",
@@ -130,7 +179,8 @@
     "Petrobras"
    ],
    "strict": true,
-   "query": "\"Petrobras\""
+   "query": "\"Petrobras\"",
+   "sec": "PBR"
   },
   {
    "name": "Saudi Aramco",
@@ -212,7 +262,9 @@
     "Woodside"
    ],
    "strict": true,
-   "query": "\"Woodside\""
+   "query": "\"Woodside\"",
+   "sec": "WDS",
+   "asx": "WDS"
   },
   {
    "name": "Santos",
@@ -222,7 +274,8 @@
     "Santos"
    ],
    "strict": true,
-   "query": "\"Santos\" oil"
+   "query": "\"Santos\" oil",
+   "asx": "STO"
   },
   {
    "name": "Repsol",
@@ -284,7 +337,8 @@
     "Oxy"
    ],
    "strict": true,
-   "query": "\"Occidental\""
+   "query": "\"Occidental\"",
+   "sec": "OXY"
   },
   {
    "name": "EOG Resources",
@@ -294,7 +348,8 @@
     "EOG"
    ],
    "strict": true,
-   "query": "\"EOG Resources\""
+   "query": "\"EOG Resources\"",
+   "sec": "EOG"
   },
   {
    "name": "APA Corp",
@@ -304,7 +359,8 @@
     "APA"
    ],
    "strict": true,
-   "query": "\"APA Corp\""
+   "query": "\"APA Corp\"",
+   "sec": "APA"
   },
   {
    "name": "Inpex",
@@ -335,7 +391,8 @@
     "YPF"
    ],
    "strict": true,
-   "query": "\"YPF\""
+   "query": "\"YPF\"",
+   "sec": "YPF"
   },
   {
    "name": "Ecopetrol",
@@ -345,7 +402,8 @@
     "Ecopetrol"
    ],
    "strict": true,
-   "query": "\"Ecopetrol\""
+   "query": "\"Ecopetrol\"",
+   "sec": "EC"
   },
   {
    "name": "Sonatrach",
@@ -415,7 +473,8 @@
     "Kosmos"
    ],
    "strict": false,
-   "query": "\"Kosmos Energy\""
+   "query": "\"Kosmos Energy\"",
+   "sec": "KOS"
   },
   {
    "name": "Tullow Oil",
@@ -477,7 +536,8 @@
     "88 Energy"
    ],
    "strict": false,
-   "query": "\"88 Energy\""
+   "query": "\"88 Energy\"",
+   "asx": "88E"
   },
   {
    "name": "Invictus Energy",
@@ -487,7 +547,8 @@
     "Invictus"
    ],
    "strict": true,
-   "query": "\"Invictus Energy\""
+   "query": "\"Invictus Energy\"",
+   "asx": "IVZ"
   },
   {
    "name": "Sintana Energy",
@@ -558,7 +619,8 @@
     "Vaalco"
    ],
    "strict": false,
-   "query": "\"Vaalco\""
+   "query": "\"Vaalco\"",
+   "sec": "EGY"
   },
   {
    "name": "Talos Energy",
@@ -568,7 +630,8 @@
     "Talos"
    ],
    "strict": true,
-   "query": "\"Talos Energy\""
+   "query": "\"Talos Energy\"",
+   "sec": "TALO"
   },
   {
    "name": "Energean",
@@ -598,7 +661,8 @@
     "Amplitude Energy"
    ],
    "strict": true,
-   "query": "\"Amplitude Energy\""
+   "query": "\"Amplitude Energy\"",
+   "asx": "AEL"
   },
   {
    "name": "Medco Energi",
@@ -659,7 +723,8 @@
     "GeoPark"
    ],
    "strict": false,
-   "query": "\"GeoPark\""
+   "query": "\"GeoPark\"",
+   "sec": "GPRK"
   },
   {
    "name": "Frontera Energy",
@@ -721,7 +786,8 @@
     "Schlumberger"
    ],
    "strict": true,
-   "query": "\"SLB\""
+   "query": "\"SLB\"",
+   "sec": "SLB"
   },
   {
    "name": "Halliburton",
@@ -731,7 +797,8 @@
     "Halliburton"
    ],
    "strict": true,
-   "query": "\"Halliburton\""
+   "query": "\"Halliburton\"",
+   "sec": "HAL"
   },
   {
    "name": "Baker Hughes",
@@ -741,7 +808,8 @@
     "Baker Hughes"
    ],
    "strict": true,
-   "query": "\"Baker Hughes\""
+   "query": "\"Baker Hughes\"",
+   "sec": "BKR"
   },
   {
    "name": "Weatherford",
@@ -751,7 +819,8 @@
     "Weatherford"
    ],
    "strict": true,
-   "query": "\"Weatherford\""
+   "query": "\"Weatherford\"",
+   "sec": "WFRD"
   },
   {
    "name": "TechnipFMC",
@@ -761,7 +830,8 @@
     "TechnipFMC"
    ],
    "strict": true,
-   "query": "\"TechnipFMC\""
+   "query": "\"TechnipFMC\"",
+   "sec": "FTI"
   },
   {
    "name": "Subsea7",
@@ -792,7 +862,8 @@
     "Transocean"
    ],
    "strict": true,
-   "query": "\"Transocean\""
+   "query": "\"Transocean\"",
+   "sec": "RIG"
   },
   {
    "name": "Valaris",
@@ -802,7 +873,8 @@
     "Valaris"
    ],
    "strict": true,
-   "query": "\"Valaris\""
+   "query": "\"Valaris\"",
+   "sec": "VAL"
   },
   {
    "name": "Noble Corp",
@@ -813,7 +885,8 @@
     "Noble Corporation"
    ],
    "strict": true,
-   "query": "\"Noble Corp\""
+   "query": "\"Noble Corp\"",
+   "sec": "NE"
   },
   {
    "name": "Seadrill",
@@ -823,7 +896,8 @@
     "Seadrill"
    ],
    "strict": true,
-   "query": "\"Seadrill\""
+   "query": "\"Seadrill\"",
+   "sec": "SDRL"
   },
   {
    "name": "Borr Drilling",
@@ -833,7 +907,8 @@
     "Borr"
    ],
    "strict": true,
-   "query": "\"Borr Drilling\""
+   "query": "\"Borr Drilling\"",
+   "sec": "BORR"
   },
   {
    "name": "Shelf Drilling",
@@ -894,7 +969,8 @@
     "Expro"
    ],
    "strict": true,
-   "query": "\"Expro\""
+   "query": "\"Expro\"",
+   "sec": "XPRO"
   },
   {
    "name": "Oceaneering",
@@ -904,7 +980,8 @@
     "Oceaneering"
    ],
    "strict": true,
-   "query": "\"Oceaneering\""
+   "query": "\"Oceaneering\"",
+   "sec": "OII"
   },
   {
    "name": "Nabors",
@@ -914,7 +991,8 @@
     "Nabors"
    ],
    "strict": true,
-   "query": "\"Nabors\""
+   "query": "\"Nabors\"",
+   "sec": "NBR"
   },
   {
    "name": "Helmerich & Payne",
@@ -924,7 +1002,8 @@
     "Helmerich & Payne"
    ],
    "strict": true,
-   "query": "\"Helmerich & Payne\""
+   "query": "\"Helmerich & Payne\"",
+   "sec": "HP"
   },
   {
    "name": "Odfjell Drilling",
@@ -1312,6 +1391,30 @@
    "category": "Service",
    "query": "drilling rig contract awarded offshore OR jackup OR drillship",
    "strict": true
+  }
+ ],
+ "fedreg": [
+  {
+   "name": "BOEM",
+   "agencies": [
+    "ocean-energy-management-bureau"
+   ],
+   "filter": "relevance"
+  },
+  {
+   "name": "BSEE",
+   "agencies": [
+    "safety-and-environmental-enforcement-bureau"
+   ],
+   "filter": "relevance"
+  },
+  {
+   "name": "BLM",
+   "agencies": [
+    "land-management-bureau"
+   ],
+   "term": "oil gas lease sale",
+   "filter": "relevance"
   }
  ]
 }

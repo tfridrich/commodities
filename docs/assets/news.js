@@ -19,6 +19,7 @@
   const css = `
   .news-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 18px 0 6px; }
   .news-controls .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  @media (min-width: 700px) { .news-controls .seg { flex-wrap: wrap; overflow: visible; } }
   .news-controls .seg button { white-space: nowrap; flex: 0 0 auto; }
   .news-find { display: flex; gap: 8px; flex-wrap: wrap; }
   .news-find select, .news-find input { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px; }

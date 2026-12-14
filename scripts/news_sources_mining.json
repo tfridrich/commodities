@@ -8,7 +8,8 @@
   "entity_query": "(exploration OR drilling OR discovery OR deposit OR \"mineral resource\" OR feasibility OR mine OR permit OR acquisition OR production)",
   "relevance": "explor|drill|discover|deposit|resource|reserve|\\bore\\b|grade|g/t|\\bmines?\\b|mining|miner|feasibility|\\bpfs\\b|\\bdfs\\b|\\bpea\\b|permit|concession|tenement|licen[cs]|claims?\\b|project|production|output|smelter|royalt|stream|acquisition|acquire|merger|takeover|copper|gold|silver|lithium|nickel|cobalt|zinc|uranium|iron ore|rare earth|graphite|platinum|palladium|\\btin\\b|tungsten|antimony|manganese|bauxite|potash|critical mineral|metal",
   "exclude": "bitcoin|crypto|data mining|text mining|(gold|silver|copper|lithium|metal|nickel) prices?\\b|price target|stocks? to (buy|watch)|shares (rise|fall|jump|drop|slip|gain)|\\btranscript\\b|dividend|\\betf\\b|jewel|football|soccer",
-  "regulatory": "mining|mineral|licen[cs]|permit|royalt|explor|export|critical"
+  "regulatory": "mining|mineral|licen[cs]|permit|royalt|explor|export|critical",
+  "official_noise": "dividend|buy-?back|repurchase|own shares|conference call|to (host|present|participate)|webcast|investor (day|conference)|annual general meeting|notice of (annual )?meeting|voting results|director'?s? (dealing|interest)|stock option|grant of options|share consolidation|name change|transfer agent|early warning"
  },
  "feeds": [
   {
@@ -38,6 +39,62 @@
    "category": "Trade press",
    "filter": "all",
    "url": "https://www.australianmining.com.au/feed/"
+  },
+  {
+   "id": "newsfile-mining-metals",
+   "name": "Newsfile",
+   "category": "Official",
+   "official": true,
+   "filter": "all",
+   "url": "https://feeds.newsfilecorp.com/industry/mining-metals"
+  },
+  {
+   "id": "newsfile-precious-metals",
+   "name": "Newsfile",
+   "category": "Official",
+   "official": true,
+   "filter": "all",
+   "url": "https://feeds.newsfilecorp.com/industry/precious-metals"
+  },
+  {
+   "id": "newsfile-non-ferrous-metals",
+   "name": "Newsfile",
+   "category": "Official",
+   "official": true,
+   "filter": "all",
+   "url": "https://feeds.newsfilecorp.com/industry/non-ferrous-metals"
+  },
+  {
+   "id": "gnw-1775",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/1775-General%20Mining/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20General%20Mining"
+  },
+  {
+   "id": "gnw-1777",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/1777-Gold%20Mining/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Gold%20Mining"
+  },
+  {
+   "id": "gnw-1779",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/1779-Platinum%20%26%20Precious%20Metals/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Platinum%20and%20Precious%20Metals"
+  },
+  {
+   "id": "gnw-1755",
+   "name": "GlobeNewswire",
+   "category": "Official",
+   "official": true,
+   "filter": "relevance",
+   "url": "https://www.globenewswire.com/RssFeed/industry/1755-Nonferrous%20Metals/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20Nonferrous%20Metals"
   }
  ],
  "entities": [
@@ -49,7 +106,9 @@
     "BHP"
    ],
    "strict": true,
-   "query": "\"BHP\""
+   "query": "\"BHP\"",
+   "sec": "BHP",
+   "asx": "BHP"
   },
   {
    "name": "Rio Tinto",
@@ -59,7 +118,9 @@
     "Rio Tinto"
    ],
    "strict": true,
-   "query": "\"Rio Tinto\""
+   "query": "\"Rio Tinto\"",
+   "sec": "RIO",
+   "asx": "RIO"
   },
   {
    "name": "Glencore",
@@ -89,7 +150,8 @@
     "Vale"
    ],
    "strict": true,
-   "query": "\"Vale\" mining"
+   "query": "\"Vale\" mining",
+   "sec": "VALE"
   },
   {
    "name": "Freeport-McMoRan",
@@ -100,7 +162,8 @@
     "Freeport"
    ],
    "strict": true,
-   "query": "\"Freeport-McMoRan\""
+   "query": "\"Freeport-McMoRan\"",
+   "sec": "FCX"
   },
   {
    "name": "Newmont",
@@ -110,7 +173,8 @@
     "Newmont"
    ],
    "strict": true,
-   "query": "\"Newmont\""
+   "query": "\"Newmont\"",
+   "sec": "NEM"
   },
   {
    "name": "Barrick",
@@ -120,7 +184,8 @@
     "Barrick"
    ],
    "strict": true,
-   "query": "\"Barrick\""
+   "query": "\"Barrick\"",
+   "sec": "B"
   },
   {
    "name": "Agnico Eagle",
@@ -130,7 +195,8 @@
     "Agnico Eagle"
    ],
    "strict": true,
-   "query": "\"Agnico Eagle\""
+   "query": "\"Agnico Eagle\"",
+   "sec": "AEM"
   },
   {
    "name": "Teck Resources",
@@ -140,7 +206,8 @@
     "Teck"
    ],
    "strict": true,
-   "query": "\"Teck Resources\""
+   "query": "\"Teck Resources\"",
+   "sec": "TECK"
   },
   {
    "name": "First Quantum",
@@ -180,7 +247,8 @@
     "Southern Copper"
    ],
    "strict": true,
-   "query": "\"Southern Copper\""
+   "query": "\"Southern Copper\"",
+   "sec": "SCCO"
   },
   {
    "name": "Zijin Mining",
@@ -210,7 +278,8 @@
     "Fortescue"
    ],
    "strict": true,
-   "query": "\"Fortescue\""
+   "query": "\"Fortescue\"",
+   "asx": "FMG"
   },
   {
    "name": "Ivanhoe Mines",
@@ -250,7 +319,8 @@
     "Albemarle"
    ],
    "strict": true,
-   "query": "\"Albemarle\""
+   "query": "\"Albemarle\"",
+   "sec": "ALB"
   },
   {
    "name": "SQM",
@@ -260,7 +330,8 @@
     "SQM"
    ],
    "strict": true,
-   "query": "\"SQM\""
+   "query": "\"SQM\"",
+   "sec": "SQM"
   },
   {
    "name": "Pilbara Minerals",
@@ -271,7 +342,8 @@
     "PLS"
    ],
    "strict": true,
-   "query": "\"Pilbara Minerals\""
+   "query": "\"Pilbara Minerals\"",
+   "asx": "PLS"
   },
   {
    "name": "Northern Star",
@@ -281,7 +353,8 @@
     "Northern Star"
    ],
    "strict": true,
-   "query": "\"Northern Star\""
+   "query": "\"Northern Star\"",
+   "asx": "NST"
   },
   {
    "name": "Kinross",
@@ -291,7 +364,8 @@
     "Kinross"
    ],
    "strict": true,
-   "query": "\"Kinross\""
+   "query": "\"Kinross\"",
+   "sec": "KGC"
   },
   {
    "name": "Gold Fields",
@@ -301,7 +375,8 @@
     "Gold Fields"
    ],
    "strict": true,
-   "query": "\"Gold Fields\""
+   "query": "\"Gold Fields\"",
+   "sec": "GFI"
   },
   {
    "name": "AngloGold Ashanti",
@@ -311,7 +386,8 @@
     "AngloGold"
    ],
    "strict": true,
-   "query": "\"AngloGold Ashanti\""
+   "query": "\"AngloGold Ashanti\"",
+   "sec": "AU"
   },
   {
    "name": "Sibanye-Stillwater",
@@ -322,7 +398,8 @@
     "Sibanye"
    ],
    "strict": true,
-   "query": "\"Sibanye-Stillwater\""
+   "query": "\"Sibanye-Stillwater\"",
+   "sec": "SBSW"
   },
   {
    "name": "Nornickel",
@@ -343,7 +420,8 @@
     "South32"
    ],
    "strict": true,
-   "query": "\"South32\""
+   "query": "\"South32\"",
+   "asx": "S32"
   },
   {
    "name": "Hudbay",
@@ -353,7 +431,8 @@
     "Hudbay"
    ],
    "strict": true,
-   "query": "\"Hudbay\""
+   "query": "\"Hudbay\"",
+   "sec": "HBM"
   },
   {
    "name": "MMG",
@@ -404,7 +483,8 @@
     "Lynas"
    ],
    "strict": true,
-   "query": "\"Lynas\""
+   "query": "\"Lynas\"",
+   "asx": "LYC"
   },
   {
    "name": "MP Materials",
@@ -414,7 +494,8 @@
     "MP Materials"
    ],
    "strict": true,
-   "query": "\"MP Materials\""
+   "query": "\"MP Materials\"",
+   "sec": "MP"
   },
   {
    "name": "KoBold Metals",
@@ -434,7 +515,8 @@
     "Ivanhoe Electric"
    ],
    "strict": false,
-   "query": "\"Ivanhoe Electric\""
+   "query": "\"Ivanhoe Electric\"",
+   "sec": "IE"
   },
   {
    "name": "Arizona Sonoran",
@@ -454,7 +536,8 @@
     "Hot Chili"
    ],
    "strict": false,
-   "query": "\"Hot Chili\""
+   "query": "\"Hot Chili\"",
+   "asx": "HCH"
   },
   {
    "name": "Patriot Battery Metals",
@@ -524,7 +607,8 @@
     "Chalice"
    ],
    "strict": true,
-   "query": "\"Chalice Mining\""
+   "query": "\"Chalice Mining\"",
+   "asx": "CHN"
   },
   {
    "name": "ioneer",
@@ -535,7 +619,8 @@
     "Ioneer"
    ],
    "strict": false,
-   "query": "\"ioneer\""
+   "query": "\"ioneer\"",
+   "asx": "INR"
   },
   {
    "name": "Liontown",
@@ -545,7 +630,8 @@
     "Liontown"
    ],
    "strict": false,
-   "query": "\"Liontown\""
+   "query": "\"Liontown\"",
+   "asx": "LTR"
   },
   {
    "name": "Snowline Gold",
@@ -585,7 +671,8 @@
     "Western Copper"
    ],
    "strict": true,
-   "query": "\"Western Copper\""
+   "query": "\"Western Copper\"",
+   "sec": "WRN"
   },
   {
    "name": "Trilogy Metals",
@@ -595,7 +682,8 @@
     "Trilogy Metals"
    ],
    "strict": false,
-   "query": "\"Trilogy Metals\""
+   "query": "\"Trilogy Metals\"",
+   "sec": "TMQ"
   },
   {
    "name": "Talon Metals",
@@ -615,7 +703,8 @@
     "Lithium Americas"
    ],
    "strict": false,
-   "query": "\"Lithium Americas\""
+   "query": "\"Lithium Americas\"",
+   "sec": "LAC"
   },
   {
    "name": "Standard Lithium",
@@ -625,7 +714,8 @@
     "Standard Lithium"
    ],
    "strict": false,
-   "query": "\"Standard Lithium\""
+   "query": "\"Standard Lithium\"",
+   "sec": "SLI"
   },
   {
    "name": "Atlas Lithium",
@@ -635,7 +725,8 @@
     "Atlas Lithium"
    ],
    "strict": false,
-   "query": "\"Atlas Lithium\""
+   "query": "\"Atlas Lithium\"",
+   "sec": "ATLX"
   },
   {
    "name": "Sigma Lithium",
@@ -645,7 +736,8 @@
     "Sigma Lithium"
    ],
    "strict": false,
-   "query": "\"Sigma Lithium\""
+   "query": "\"Sigma Lithium\"",
+   "sec": "SGML"
   },
   {
    "name": "Arafura",
@@ -655,7 +747,8 @@
     "Arafura"
    ],
    "strict": true,
-   "query": "\"Arafura\""
+   "query": "\"Arafura\"",
+   "asx": "ARU"
   },
   {
    "name": "Energy Fuels",
@@ -665,7 +758,8 @@
     "Energy Fuels"
    ],
    "strict": true,
-   "query": "\"Energy Fuels\""
+   "query": "\"Energy Fuels\"",
+   "sec": "UUUU"
   },
   {
    "name": "NexGen Energy",
@@ -675,7 +769,8 @@
     "NexGen"
    ],
    "strict": false,
-   "query": "\"NexGen Energy\""
+   "query": "\"NexGen Energy\"",
+   "sec": "NXE"
   },
   {
    "name": "Denison Mines",
@@ -685,7 +780,8 @@
     "Denison"
    ],
    "strict": true,
-   "query": "\"Denison Mines\""
+   "query": "\"Denison Mines\"",
+   "sec": "DNN"
   },
   {
    "name": "Earth AI",
@@ -705,7 +801,8 @@
     "Ero Copper"
    ],
    "strict": false,
-   "query": "\"Ero Copper\""
+   "query": "\"Ero Copper\"",
+   "sec": "ERO"
   },
   {
    "name": "Skeena",
@@ -736,7 +833,8 @@
     "Perpetua"
    ],
    "strict": true,
-   "query": "\"Perpetua Resources\""
+   "query": "\"Perpetua Resources\"",
+   "sec": "PPTA"
   },
   {
    "name": "Epiroc",
@@ -786,7 +884,8 @@
     "Perenti"
    ],
    "strict": true,
-   "query": "\"Perenti\""
+   "query": "\"Perenti\"",
+   "asx": "PRN"
   },
   {
    "name": "Orica",
@@ -796,7 +895,8 @@
     "Orica"
    ],
    "strict": true,
-   "query": "\"Orica\" mining"
+   "query": "\"Orica\" mining",
+   "asx": "ORI"
   },
   {
    "name": "Metso",
@@ -837,7 +937,8 @@
     "MinRes"
    ],
    "strict": true,
-   "query": "\"Mineral Resources\""
+   "query": "\"Mineral Resources\"",
+   "asx": "MIN"
   },
   {
    "name": "Imdex",
@@ -848,7 +949,8 @@
     "Imdex"
    ],
    "strict": false,
-   "query": "\"Imdex\""
+   "query": "\"Imdex\"",
+   "asx": "IMD"
   },
   {
    "name": "ALS",
@@ -992,7 +1094,8 @@
     "Franco-Nevada"
    ],
    "strict": true,
-   "query": "\"Franco-Nevada\""
+   "query": "\"Franco-Nevada\"",
+   "sec": "FNV"
   },
   {
    "name": "Wheaton Precious Metals",
@@ -1002,7 +1105,8 @@
     "Wheaton"
    ],
    "strict": true,
-   "query": "\"Wheaton Precious Metals\""
+   "query": "\"Wheaton Precious Metals\"",
+   "sec": "WPM"
   },
   {
    "name": "Royal Gold",
@@ -1012,7 +1116,8 @@
     "Royal Gold"
    ],
    "strict": true,
-   "query": "\"Royal Gold\""
+   "query": "\"Royal Gold\"",
+   "sec": "RGLD"
   },
   {
    "name": "Osisko Gold Royalties",
@@ -1022,7 +1127,8 @@
     "Osisko"
    ],
    "strict": true,
-   "query": "\"Osisko Gold Royalties\""
+   "query": "\"Osisko Gold Royalties\"",
+   "sec": "OR"
   },
   {
    "name": "Triple Flag",
@@ -1032,7 +1138,8 @@
     "Triple Flag"
    ],
    "strict": true,
-   "query": "\"Triple Flag\""
+   "query": "\"Triple Flag\"",
+   "sec": "TFPM"
   },
   {
    "name": "Orion Resource Partners",
@@ -1159,6 +1266,24 @@
    "category": "Junior",
    "query": "mineral exploration startup OR start-up raises OR funding",
    "strict": true
+  }
+ ],
+ "fedreg": [
+  {
+   "name": "BLM",
+   "agencies": [
+    "land-management-bureau"
+   ],
+   "term": "mining OR mineral OR lithium OR copper",
+   "filter": "relevance"
+  },
+  {
+   "name": "USGS",
+   "agencies": [
+    "geological-survey"
+   ],
+   "term": "critical minerals",
+   "filter": "all"
   }
  ]
 }
