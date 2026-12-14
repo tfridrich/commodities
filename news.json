@@ -1,7 +1,7 @@
 {
-"updated":"2026-12-13T18:00:47Z",
+"updated":"2026-12-14T04:18:52Z",
 "sources_ok":76,
-"sources_total":76,
+"sources_total":77,
 "status":[
 {
 "source":"Bundesnetzagentur",
@@ -77,8 +77,8 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":1
+"found":4,
+"kept":0
 },
 {
 "source":"Terra One",
@@ -252,8 +252,8 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":4
+"found":9,
+"kept":5
 },
 {
 "source":"LEAG",
@@ -287,7 +287,7 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":6
 },
 {
@@ -329,7 +329,7 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":3
 },
 {
@@ -357,7 +357,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":1
 },
 {
@@ -378,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Entrix",
@@ -420,8 +420,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":8
+"found":9,
+"kept":7
 },
 {
 "source":"Elli",
@@ -448,8 +448,8 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":1
+"found":4,
+"kept":2
 },
 {
 "source":"DKB",
@@ -469,8 +469,8 @@
 "source":"Helaba",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"LBBW",
@@ -504,29 +504,29 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":16
+"found":25,
+"kept":15
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":10,
-"kept":8
+"found":9,
+"kept":7
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":24,
-"kept":21
+"found":23,
+"kept":20
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":36,
-"kept":18
+"found":35,
+"kept":19
 },
 {
 "source":"Germany BESS (English)",
@@ -534,9 +534,35 @@
 "ok":true,
 "found":65,
 "kept":39
+},
+{
+"source":"ADS-TEC Energy (sec)",
+"kind":"sec",
+"ok":false,
+"error":"SEC_CONTACT is not set in the workflow"
 }
 ],
 "items":[
+{
+"id":"a6504dc36ebc",
+"title":"Solarstrom vom Hang: In Hünfeld entsteht eine neue PV-Anlage mit Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOem1oaXhtQUFKTTNJYUwzUnFYTDFFUVUwU1pveXQ0dW52S1VOOHl6VlU4MFBTTlVLeER6YXhjUC13UmZ1RWZiUkEwUWdlbGk3WGpjY29fX204Nk1qdjMwUGxKZHpGeEUzUk5qOUtJRWZ0SGZPZjZTc3ZxYkFOVDRhWFE3cDlwZ3VpWm52NE9VNklQTmJDcWZFR0U1XzdxZWREdGJfZGloajhMSk1WNmJXbXhCcXJ6QTlTX0NJOFFQdFI?oc=5",
+"source":"Fuldaer Zeitung",
+"date":"2026-12-14T03:31:00Z",
+"first_seen":"2026-12-14T04:18:41Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Stadtwerke"
+]
+},
 {
 "id":"ad2c1df8ab53",
 "title":"Voltfang und GAIA bauen Großbatteriespeicher an Solarparks",
@@ -2985,6 +3011,30 @@
 "qtags":[],
 "cats0":[
 "Trade press"
+]
+},
+{
+"id":"45dba6e7dd38",
+"title":"Bangen um Hunderttausende Euro: 50Hertz zieht Energieprojekten im Saalekreis den Stecker",
+"url":"https://news.google.com/rss/articles/CBMijgFBVV95cUxOakhXS21HSFgxTmNsNWFzdEZ2aDlqbFV0S3o5Y01VN2p6dk90RG5nMVV1b192OEtQSGVkclM4V1JzX01QNDRPcVM3Zks5WXRvVFIxMC14WEREVGlIZFppWVJVZmZiOVJmOWE5UUM5eThha2FEdWlfNGlkYkoxc2w3N0hKXzM5cnRkUGZfTm1n?oc=5",
+"source":"Mitteldeutsche Zeitung",
+"date":"2026-12-04T12:55:00Z",
+"first_seen":"2026-12-14T04:16:33Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
 ]
 },
 {
