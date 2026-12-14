@@ -26,9 +26,9 @@ import urllib.request
 from datetime import datetime, timezone
 
 KEEP = 40                 # episodes kept in the file
-KEEP_FINISHED = 60        # finished episodes kept
+KEEP_FINISHED = 150       # finished episodes kept
 FINISHED_EVERY_MIN = 55   # how often the followed shows are checked for finished episodes
-EPISODES_PER_SHOW = 20    # newest episodes looked at per show
+EPISODES_PER_SHOW = 30    # newest episodes looked at per show
 PROGRESS_STEP = 0.05      # save progress changes only in 5 % steps, so the repo isn't flooded with commits
 
 
