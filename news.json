@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-14T08:04:37Z",
+"updated":"2026-12-15T06:50:39Z",
 "sources_ok":76,
 "sources_total":77,
 "status":[
@@ -43,49 +43,49 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":5
+"kept":2
 },
 {
 "source":"Energy-Storage.news",
 "kind":"feed",
 "ok":true,
 "found":300,
-"kept":12
+"kept":11
 },
 {
 "source":"Solarserver",
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":15
+"kept":14
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":3
+"kept":4
 },
 {
 "source":"Mirai Power",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":0
 },
 {
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Eco Stor",
@@ -98,8 +98,8 @@
 "source":"Kyon Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":9,
+"kept":9
 },
 {
 "source":"Green Flexibility",
@@ -126,8 +126,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":3,
+"kept":3
 },
 {
 "source":"Giga Storage",
@@ -224,15 +224,15 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":6,
+"kept":6
 },
 {
 "source":"Voltworks",
@@ -252,22 +252,22 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":5
+"found":7,
+"kept":3
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":3,
+"kept":3
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":4,
+"kept":3
 },
 {
 "source":"E.ON",
@@ -280,15 +280,15 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":5
+"found":8,
+"kept":6
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":5
+"found":10,
+"kept":6
 },
 {
 "source":"Statkraft",
@@ -301,14 +301,14 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":2
 },
 {
 "source":"SWB Bremen",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -357,7 +357,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":1
 },
 {
@@ -378,8 +378,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":6,
+"kept":6
 },
 {
 "source":"Entrix",
@@ -406,8 +406,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":4,
+"kept":4
 },
 {
 "source":"Next Kraftwerke",
@@ -420,8 +420,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":8
+"found":9,
+"kept":7
 },
 {
 "source":"Elli",
@@ -449,13 +449,13 @@
 "kind":"entity",
 "ok":true,
 "found":4,
-"kept":2
+"kept":1
 },
 {
 "source":"DKB",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -469,8 +469,8 @@
 "source":"Helaba",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"LBBW",
@@ -504,7 +504,7 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":26,
+"found":27,
 "kept":16
 },
 {
@@ -518,21 +518,21 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":22,
-"kept":19
+"found":23,
+"kept":20
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":36,
-"kept":20
+"found":35,
+"kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":66,
+"found":65,
 "kept":37
 },
 {
@@ -544,6 +544,214 @@
 ],
 "items":[
 {
+"id":"36aa2d24ba85",
+"title":"SPC Energy baut Fertigung zylindrischer Natrium-Ionen-Batteriezellen in Deutschland auf",
+"url":"https://www.pv-magazine.de/2026/12/14/spc-energy-baut-fertigung-zylindrischer-natrium-ionen-batteriezellen-in-deutschland-auf/",
+"source":"pv magazine",
+"date":"2026-12-14T14:52:43Z",
+"first_seen":"2026-12-15T06:48:08Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"1212b2f9dd03",
+"title":"Voltfang and GAIA to add batteries at German solar parks",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUTFNSnNiMlJKM05GVWF4UF9kWVA1LWl2NkphbXhKSEtRYXY0VFdacUtWaWQ2MkZYemZyWVZKMDI3Z0N3MXFrYk5aNC1HZC1MbG5DVl9aM3c3UWRJNTh3QjkwdjlNRUh1T3lTU2gta2dReWJPemN0NkVnT1ZxbDh1WDFobU1kQW1jUWYyOUpEbnFBOHpNdUpRRFFtU0EwSVBtWmFRQUxxckx3NlN6akxfMGRSWTRUcG1feWZmYnZNYjc?oc=5",
+"source":"Solarbytes",
+"date":"2026-12-14T13:11:22Z",
+"first_seen":"2026-12-15T06:50:37Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"86de627bab94",
+"title":"EU-Kommission will Abhängigkeit bei Solarwechselrichtern verringern",
+"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdXM1Yzg3S1ZpR1VMWERkYzZSdE5mYjZMUk9rZzMzRFh5U1haOHdyMC1OX3h1RjRVV281aDZ5dHZGTHNydTNGM3NYSUlUV016U0pPcE5LU1pZaXZvdkZ6YTBld2k5N2NfMFBVUjhzN0tNMVd6Vk5HZzRLU3daZng1N1pzYzBobXZpRkdXZFdlLXdBeDVhdGtGY3R6bGh4d3BjWVJ1LTNJLVdYTEE?oc=5",
+"source":"Photovoltaik.eu",
+"date":"2026-12-14T12:00:06Z",
+"first_seen":"2026-12-15T06:48:20Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"2e32cc532ca6",
+"title":"GAIA entwickelt Solarparks nur noch mit Speicher",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/gaia-entwickelt-solarparks-nur-noch-mit-speicher",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-14T11:58:56Z",
+"first_seen":"2026-12-15T06:48:11Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"bfaaaaccd7e2",
+"title":"HTW Berlin entwickelt Bewertungsindex für Wechselrichter",
+"url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxPTWRxcURvVWlka3dEcFdIWjVOU1B1ejF6cFBSZktRWE01dGl0bWRyZW1hTzY3N0NxekJuZ2l6X0N5NjJTcVJYalI1QWdVY2x4Q0dmSWx5WlhBWUdxX2N1RVEwZHdPaUp1TVEySlItdXBUdDZkRDdkUU4zdUtsUm4zUng5ajNPWWlaX05IcDdkejVldURucnQ0Vk5nVE5RZVIzLWc?oc=5",
+"source":"Photovoltaik.eu",
+"date":"2026-12-14T11:54:47Z",
+"first_seen":"2026-12-15T06:49:02Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"0774bd8991ce",
+"title":"Mitnetz Strom: Erstmals flexible Netzanschlussverträge für Speicher",
+"url":"https://www.solarserver.de/2026/12/14/mitnetz-strom-erstmals-flexible-netzanschlussvertraege-fuer-speicher/",
+"source":"Solarserver",
+"date":"2026-12-14T11:30:00Z",
+"first_seen":"2026-12-15T06:48:09Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"718571e078b0",
+"title":"Kyon Energy Starts Construction Of 100 MW BESS In Germany",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxNT1VNUENNa19WYUJoWEw2aXkyZGtuSkhrX0JXNmNNdUtaVzk1Um1xakVTc2JJR01zam1ZRkh5clY3Z2JCYkVTVUtUSERGaTlPZzkxWXIwelFPZ3J5dm9NTVk2NnRDNzBZUFoxMFFmZkZYSDZnQ09yWHFlcTVGVkdRdGs5Z0JSUnpwZHFQMkN3TlpjMDFn?oc=5",
+"source":"TaiyangNews",
+"date":"2026-12-14T10:15:00Z",
+"first_seen":"2026-12-15T06:50:37Z",
+"ttags":[
+"Kyon Energy"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Market",
+"Developer"
+]
+},
+{
+"id":"b6a280c726f4",
+"title":"Langfristiger Vertrag über Batterieflexibilität",
+"url":"https://news.google.com/rss/articles/CBMimgFBVV95cUxNTjRIM1QzOXR1QnpfWGRJQ1BSN0dFZHRYMVJHU0Z2MU9CYlFIWk9LRGhzZmZoZC04TUtZaEpYeWxVYTFEV0dIeWl6UzhkWV9yUW5wUFNMYjI1dy1fOFJxekdjLUlESE5GQVVYOWJJQ3JaNUhmS2JfaGw5OGhPUkRvMEN5a3paVEJSSWN2alUyOHhkd09LZ0hCeGRn?oc=5",
+"source":"stadt+werk",
+"date":"2026-12-14T10:01:09Z",
+"first_seen":"2026-12-15T06:49:19Z",
+"ttags":[],
+"qtags":[
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser",
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser",
+"Bank"
+]
+},
+{
+"id":"9b30afbfa07a",
+"title":"Uniper secures seven-year deal for 96 MW of battery storage flexibility in Germany",
+"url":"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYUdKSFFHMUNoY05Yd0QzSFBiV3VqRllpdnlNWGdDbjY1SWROMlM1LUx1R2gyUldTLTJtX0h4cjV4RlJJZzE5bi1QNjNDVS13enh0MWh0b3Z2OS14NUNQNFNxZkJCZGpKb3ZhNXR6QzBuWWNlODlDRnZUOWEydENxNk1lRHRCNnRwZk5XMG10Zlo2Ukdzc0laa003R3J3MVNDYWJ6VjJWNFVKeXVlUjNLWF84X1F1Qkl0UGMw?oc=5",
+"source":"ESS News",
+"date":"2026-12-14T08:48:24Z",
+"first_seen":"2026-12-15T06:50:37Z",
+"ttags":[
+"Uniper"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
 "id":"b02db1d3108c",
 "title":"Verkauf von baureifem Batteriespeicherprojekt",
 "url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQbEZ4UGtSOXl0YTlVbmRrelNtQS1jbzdnVG85NWJ5eTkxdU5aVmVzZFdwQ043Tlc2S084bjNfX25oYW5SOExfang1TkktUUw0WTQzMHczTTlnOVZFR0hBTi1JT2RneTlqRGNDOUJEYjJyVk1GMWVsT3diRU1Zc3lLSElVczEyNzlZOVJlWGpMRDZUMUg0?oc=5",
@@ -553,23 +761,49 @@
 "ttags":[],
 "qtags":[
 "Trianel",
-"Thüga"
+"Thüga",
+"Flower"
 ],
 "cats0":[
 "Utility",
 "Stadtwerke",
+"Market",
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Utility",
+"Stadtwerke",
+"Market",
+"Optimiser"
+]
+},
+{
+"id":"fc3771c11778",
+"title":"Appl baut Großbatteriespeicher in Wemding",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPeWlfUlFTcUVGQTV6UzQxaVR0enl4STQ1LUVPdkV2ZTdIUzZUQVBFd3BKZzI3cHVtS2pMM1pfY1NjanBFSm1PM1I1dUphUHJvTjNBRy0yd2VZZV80blh5TGc2Z1VIZl94N0YtNHh1ajFEcEpMQkN6Nl9BaF9SZzBQQVNlREgtVHNqMTVNWTdoZTZHajRmWGRCZ2g2YjZFcjRPUDQ1emEyNVJRTXdVYmpIQW1uN0VwSm9hcThuUmdpcjg?oc=5",
+"source":"B4B Schwaben",
+"date":"2026-12-14T05:00:00Z",
+"first_seen":"2026-12-15T06:49:02Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer",
 "Market"
 ],
 "via":[
 "google"
 ],
 "tags":[
-"Trianel",
-"Thüga"
+"ADS-TEC Energy"
 ],
 "categories":[
-"Utility",
-"Stadtwerke",
+"Developer",
 "Market"
 ]
 },
@@ -1226,6 +1460,35 @@
 ]
 },
 {
+"id":"a6d9a791b039",
+"title":"Flower and Uniper Sign 7-Year Battery Flexibility Agreement in Germany | Flower International",
+"url":"https://news.google.com/rss/articles/CBMi1wFBVV95cUxQR1E4VkhfMVZwY0VGbEliUkJLclZmTks5bmVScFFzNFpkLXh0TWt1VEdwdUxXdjJWc0V1dUMwMkJoWWVTN043VnNpOEp5Wl9FOVQyemJSVkZGWk5IVXpFRUMwd1lQdWFUR0VjLU1ZN3lMblJuek9MN3dIS001NUJMUlVadHBBTFF3LVhuZGFXMzF5LTJQRk1NbEhzdUx4SUtlU3V0UjZrMWZRZTZaODdQYnc1bkNXbjRtU3lBRjF4eERfSTg4X0Y3ZUNTWnNKTk1Gb3E5VGxUSQ?oc=5",
+"source":"Via TT",
+"date":"2026-12-11T10:00:00Z",
+"first_seen":"2026-12-15T06:50:37Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Market",
+"Utility",
+"Optimiser"
+],
+"dupe_of":"e9582c9f147e"
+},
+{
 "id":"994464890d4b",
 "title":"GAIA und Voltfang planen Batteriespeicher für Solarpark",
 "url":"https://www.solarserver.de/2026/12/11/batteriespeicher-fuer-solarpark-mit-5-mw-geplant/",
@@ -1263,6 +1526,30 @@
 "tags":[],
 "categories":[
 "Trade press"
+]
+},
+{
+"id":"a27265ead0e7",
+"title":"Solarfinanzierung & Rechtsfragen | pv magazine Deutschland",
+"url":"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ENXV3MlZOYUV3OGJqdHMtV0tianpnNm5GTXlZTVJtNFBxUkp1QXd6RzJ1d3BHM1ZETHBxUGprSzJMZU5JR0xLZ2NRNkpFT2R0aTZJSkpjb1Y5SGdyakEw?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-11T08:00:00Z",
+"first_seen":"2026-12-15T06:48:18Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -1974,7 +2261,8 @@
 "Eco Stor",
 "Thüga",
 "N-ERGIE",
-"Flower"
+"Flower",
+"Trianel"
 ],
 "cats0":[
 "Stadtwerke",
@@ -2007,7 +2295,8 @@
 "Eco Stor",
 "LEAG",
 "Thüga",
-"Flower"
+"Flower",
+"Trianel"
 ],
 "cats0":[
 "Stadtwerke",
@@ -2692,17 +2981,15 @@
 "Developer",
 "Optimiser"
 ],
-"tags":[
-"Eco Stor",
-"Suena"
-],
+"tags":[],
 "via":[
 "google"
 ],
 "ttags":[],
 "qtags":[
 "Eco Stor",
-"Suena"
+"Suena",
+"energy2market"
 ],
 "cats0":[
 "Developer",
@@ -4093,6 +4380,26 @@
 ]
 },
 {
+"id":"cee821f962dd",
+"title":"Groundbreaking ceremony for 1.6 GWh Stadorf BESS in Germany",
+"url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxQazg3b2pzRFI3bHU2S0F2Y19EcEE1T2xPMm0tNmxUQkUyTjM0VzN2ZXJDZW13MVdpVWlHcU9nZWZ1c3Rlb3h5bE9pNnh4RERVczlyMEIxNFg1TWlHeTQ0V1hHRFFjS25tTV9WcWNMWVA1eTFjWUZ3ZnkzOGdMemY2V0pOM2diZmVjVVJwckhNSllWY1pSQ2g0M2ZLeEg?oc=5",
+"source":"ESS News",
+"date":"2026-11-30T08:00:00Z",
+"first_seen":"2026-12-15T06:50:37Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"27afaa1f383a",
 "title":"Batteriespeicher: Stadtwerke Menden setzen auf Partner",
 "url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxONlBpNTAxOURiZ0ZWcnkyRFUzcUp6dndMQ3R2TDVBMHo2LU1xWXJJZ2x5SzJtcHd6eWcxZUlXbnlaZm9weUJVRHNEdVNLZFQ0VV9JVDAzblV4VGJJeHFkQ3AtVTA3RjhmTjFrTDU1amE3S0tOV2dUTkcxUVBHVDlpNWRkQ0k5UnNHdmhnOUtwSWthQQ?oc=5",
@@ -5357,20 +5664,24 @@
 "date":"2026-11-19T08:00:00Z",
 "first_seen":"2026-12-09T12:32:46Z",
 "categories":[
-"Bank"
+"Bank",
+"Utility"
 ],
 "tags":[
-"Santander"
+"Santander",
+"Vattenfall"
 ],
 "via":[
 "google"
 ],
 "ttags":[],
 "qtags":[
-"Santander"
+"Santander",
+"Vattenfall"
 ],
 "cats0":[
-"Bank"
+"Bank",
+"Utility"
 ]
 },
 {
@@ -6445,6 +6756,38 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"1b92f6baed37",
+"title":"Flower plant Batteriespeicher mit 500 Megawatt in Lübbenau",
+"url":"https://news.google.com/rss/articles/CBMilwJBVV95cUxOMVhmWUxmSkhfTmdHUG1nLUpLcnRsc0I5RUljQzdfLURTNWV3Nnd2cmMxNW1qR2x3N2M1dE1EUDJCSmFKMnRFNVZ3NlZmMWtEVHNUZG1Qb1dhVmVMWlpZeGE0WnR4Wkd4OWlvVUctOTF2bGJEa0J2empUai1tT2FDQVRNV0VzZ2tfSW5Ta3FrdktlNHd1U0Q4WXVlTEZJR2hHTUlpUGZCQkM1Y09jVURYX2h0N2R1cm1weUNmYi05MjZReUphRE00RjNRLUZDNHhwTkxfNWxrMjVzVXVkMFpUSWxWMU9nUVAtWWFxRlJTUVJaU3o4NlNLMTJOelNyZk96ZFpLRkdMQ3J2YlpPdndUREJUMDZyWTQ?oc=5",
+"source":"NIEDERLAUSITZ aktuell",
+"date":"2026-11-16T08:00:00Z",
+"first_seen":"2026-12-15T06:48:53Z",
+"ttags":[
+"Flower"
+],
+"qtags":[
+"Harmony Energy",
+"Flower"
+],
+"cats0":[
+"Developer",
+"Optimiser",
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"Flower",
+"Harmony Energy"
+],
+"categories":[
+"Developer",
+"Optimiser",
+"Bank"
 ]
 },
 {
