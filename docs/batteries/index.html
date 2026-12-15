@@ -72,6 +72,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .tip-grid .h { color: var(--ink-2); text-align: right; }
 .tip-grid .v { text-align: right; }
 .tip-grid.cols2 { grid-template-columns: auto auto; }
+#mastr-table th.sortable { cursor: pointer; user-select: none; }
+#mastr-table th.sortable:hover { color: var(--ink); }
+#mastr-table th .arr { font-size: 10px; margin-left: 3px; }
 #mastr-map { height: 600px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); }
 @media (max-width: 560px) { #mastr-map { height: 440px; } }
 .mastr-pop b { display: block; margin-bottom: 2px; } .mastr-pop { font-size: 13px; line-height: 1.4; }
@@ -406,7 +409,7 @@ td.tot, th.tot { font-weight: 600; }
       <div class="legend" id="mastr-map-legend" style="margin-top:8px"></div>
     </section>
     <section class="full">
-      <h2 id="mastr-month-title">Plants of the month</h2>
+      <h2 id="mastr-month-title">Plants</h2>
       <div class="controls" id="mastr-month-controls" style="margin-bottom:10px"></div>
       <p class="sub" id="mastr-month-sub"></p>
       <div class="table-wrap table-scroll"><table id="mastr-table"></table></div>
@@ -946,6 +949,7 @@ td.tot, th.tot { font-weight: 600; }
     const unitTxt = () => (st.unit === 'n' ? 'plants' : st.unit === 'mwh' ? 'MWh' : 'MW');
     const TYPES = { standalone: 'Standalone', pv: 'Co-located with solar', wind: 'Co-located with wind', 'pv+wind': 'Co-located with solar and wind',
       other: 'Co-located with conventional or other generation', consumer: 'Industrial / commercial site' };
+    const TSHORT = { standalone: 'Standalone', pv: 'Co-loc. solar', wind: 'Co-loc. wind', 'pv+wind': 'Co-loc. solar + wind', other: 'Co-loc. conventional / other', consumer: 'Industrial site' };
     const TCOL = { standalone: '--tb1', pv: '--tb2', wind: '--tb3', 'pv+wind': '--tb4', other: '--ink-2', consumer: '--ink-2' };
     const hasColoc = P.some((p) => p.coloc);
     const typeOk = (p) => !st.type || (st.type === 'coloc' ? p.coloc && p.coloc !== 'standalone' && p.coloc !== 'consumer' : p.coloc === st.type);
@@ -1067,40 +1071,77 @@ td.tot, th.tot { font-weight: 600; }
       document.getElementById('mastr-cum-sub').textContent = `Cumulative power (MW) and usable storage capacity (MWh) of the battery plants of 2 MW or more in operation${where()}, by month of commissioning. Plants shut down since are not included.`;
     }
 
-    // month list
-    const mSel = document.createElement('select'); mSel.className = 'cmp-select'; mSel.setAttribute('aria-label', 'Month');
+    // plant list
     const allMonths = [...new Set(P.flatMap((p) => [p.opMonth, p.planMonth]).filter(Boolean))].sort().reverse();
-    mSel.append(...allMonths.map((m) => new Option(mf(toM(m)), m)));
+    const pMonth = (p) => p.opMonth || p.planMonth;      // commissioning month (in operation) or registration month (planned)
+    const isColoc = (p) => p.coloc && p.coloc !== 'standalone';
+    const kindOk = (p, k) => !k || (k === 'standalone' ? !isColoc(p) : k === 'coloc' ? isColoc(p) : p.coloc === k);
+    const inPeriod = (p, per) => !per || (per.startsWith('Y') ? (pMonth(p) || '').startsWith(per.slice(1)) : pMonth(p) === per);
+    const perLabel = (per) => (!per ? 'all months' : per.startsWith('Y') ? per.slice(1) : mf(toM(per)));
+    const periodSelect = (label, value, onChange) => {
+      const el = document.createElement('select'); el.className = 'cmp-select'; el.setAttribute('aria-label', label);
+      const years = [...new Set(allMonths.map((m) => m.slice(0, 4)))];
+      el.append(new Option('All months', ''), ...years.map((y) => new Option(`Year ${y}`, 'Y' + y)), ...allMonths.map((m) => new Option(mf(toM(m)), m)));
+      el.value = value;
+      el.addEventListener('change', () => onChange(el.value));
+      const w = document.createElement('div'); w.className = 'seg'; w.append(el); return [w, el];
+    };
     st.month = allMonths.find((m) => m <= nowM) || allMonths[0];
-    mSel.value = st.month;
-    mSel.addEventListener('change', () => { st.month = mSel.value; drawBars(); drawList(); });
-    const mWrap = document.createElement('div'); mWrap.className = 'seg'; mWrap.append(mSel);
-    document.getElementById('mastr-month-controls').append(mWrap);
+    st.listStatus = 'all'; st.listKind = ''; st.sort = { key: 'status', dir: 1 };
+    const [mWrap, mSel] = periodSelect('Period of the list', st.month, (v) => { st.month = v; drawBars(); drawList(); });
+    document.getElementById('mastr-month-controls').append(mWrap,
+      seg('Status', [['all', 'All'], ['operating', 'In operation'], ['planned', 'Planned']], st.listStatus, (v) => { st.listStatus = v; drawList(); }),
+      seg('Type', [['', 'All'], ['standalone', 'Standalone'], ['coloc', 'Co-located']], st.listKind, (v) => { st.listKind = v; drawList(); }));
+    const COLS = [
+      ['status', 'Status', (p) => (p.status === 'planned' ? 1 : 0)], ['name', 'Name', (p) => (p.name || '').toLowerCase()],
+      ['company', 'Operator', (p) => (p.company || '').toLowerCase()], ['town', 'Location', (p) => (p.town || '').toLowerCase()],
+      ['state', 'Federal state', (p) => p.state || ''], ['coloc', 'Type', (p) => TYPES[p.coloc] || ''],
+      ['mw', 'MW', (p) => p.mw], ['mwh', 'MWh', (p) => p.mwh ?? -1],
+      ['date', 'Date', (p) => (p.status === 'planned' ? p.planned || p.registered || '' : p.commissioned || '')], ['id', 'MaStR number', (p) => p.id]];
     function drawList() {
       const t = document.getElementById('mastr-table'); t.replaceChildren();
-      const ps = sel();
-      const op = ps.filter((p) => p.opMonth === st.month).sort((a, c) => c.mw - a.mw);
-      const pl = ps.filter((p) => p.planMonth === st.month).sort((a, c) => c.mw - a.mw);
-      document.getElementById('mastr-month-title').textContent = `Plants of ${mf(toM(st.month))}${st.state ? ', ' + st.state : ''}`;
-      document.getElementById('mastr-month-sub').textContent = `${op.length} went into operation (${fmt(d3.sum(op, (p) => p.mw), 1)} MW, ${fmt(d3.sum(op, (p) => p.mwh || 0), 0)} MWh); ${pl.length} were newly registered as planned (${fmt(d3.sum(pl, (p) => p.mw), 1)} MW, ${fmt(d3.sum(pl, (p) => p.mwh || 0), 0)} MWh).`;
-      const head = ['Status', 'Name', 'Operator', 'Location', 'Federal state', 'Type', 'MW', 'MWh', 'Date', 'MaStR number'];
-      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const ps = sel().filter((p) => p.status !== 'decommissioned' && inPeriod(p, st.month)
+        && (st.listStatus === 'all' || p.status === st.listStatus) && kindOk(p, st.listKind));
+      const op = ps.filter((p) => p.status !== 'planned'), pl = ps.filter((p) => p.status === 'planned');
+      const [key, , getter] = COLS.find((c) => c[0] === st.sort.key);
+      const dir = st.sort.dir;
+      ps.sort((a, c) => { const x = getter(a), y = getter(c); return (x < y ? -1 : x > y ? 1 : 0) * dir || c.mw - a.mw; });
+      document.getElementById('mastr-month-title').textContent = `Plants, ${perLabel(st.month)}${st.state ? ', ' + st.state : ''}`;
+      const sum = (xs) => `${fmt(d3.sum(xs, (p) => p.mw), 1)} MW, ${fmt(d3.sum(xs, (p) => p.mwh || 0), 0)} MWh`;
+      document.getElementById('mastr-month-sub').textContent = `${ps.length} plants. ` +
+        (st.listStatus !== 'planned' ? `In operation: ${op.length} (${sum(op)})${st.month ? ', by month of commissioning' : ''}. ` : '') +
+        (st.listStatus !== 'operating' ? `Planned: ${pl.length} (${sum(pl)})${st.month ? ', by month of registration' : ''}. ` : '') +
+        `Standalone ${ps.filter((p) => !isColoc(p)).length}, co-located ${ps.filter(isColoc).length}. Click a column heading to sort.`;
+      const tr0 = t.createTHead().insertRow();
+      COLS.forEach(([k, label]) => {
+        const c = document.createElement('th'); c.className = 'sortable'; c.textContent = label; c.tabIndex = 0;
+        if (['name', 'company', 'town', 'state', 'coloc'].includes(k)) c.style.textAlign = 'left';
+        c.setAttribute('aria-sort', k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none');
+        if (k === key) { const ar = document.createElement('span'); ar.className = 'arr'; ar.textContent = dir > 0 ? '▲' : '▼'; c.append(ar); }
+        const go = () => { st.sort = { key: k, dir: k === key ? -dir : (['mw', 'mwh', 'date'].includes(k) ? -1 : 1) }; drawList(); };
+        c.addEventListener('click', go); c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        tr0.append(c);
+      });
       const tb = t.createTBody();
-      const row = (p, kind) => {
+      for (const p of ps) {
+        const op_ = p.status !== 'planned';
         const tr = tb.insertRow();
-        const cells = [kind === 'op' ? 'In operation' : 'Planned', p.name || '—', p.company || '—', [p.plz, p.town].filter(Boolean).join(' ') || '—', p.state || '—', TYPES[p.coloc] || '—',
+        const cells = [op_ ? (p.status === 'operating' ? 'In operation' : p.status) : 'Planned', p.name || '—', p.company || '—', [p.plz, p.town].filter(Boolean).join(' ') || '—', p.state || '—', TSHORT[p.coloc] || '—',
           fmt(p.mw, 1), p.mwh == null ? '—' : fmt(p.mwh, 1),
-          kind === 'op' ? `since ${dayFmt(p.commissioned)}` : (p.planned ? `planned for ${dayFmt(p.planned)}` : 'no date'), p.id];
-        cells.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i >= 1 && i <= 5) { td.style.textAlign = 'left'; td.style.whiteSpace = 'normal'; } });
-        tr.cells[0].style.color = kind === 'op' ? css('--tb1') : css('--tb2'); tr.cells[0].style.fontWeight = 600;
-      };
-      op.forEach((p) => row(p, 'op')); pl.forEach((p) => row(p, 'pl'));
-      if (!op.length && !pl.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = head.length; td.textContent = 'No plants of 2 MW or more in this month.'; td.style.textAlign = 'left'; }
+          op_ ? `since ${dayFmt(p.commissioned)}` : (p.planned ? `planned for ${dayFmt(p.planned)}` : 'no date'), p.id];
+        cells.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i >= 1 && i <= 5) { td.style.textAlign = 'left'; td.style.whiteSpace = i === 5 ? 'nowrap' : 'normal'; } });
+        tr.cells[0].style.color = op_ ? css('--tb1') : css('--tb2'); tr.cells[0].style.fontWeight = 600;
+      }
+      if (!ps.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = COLS.length; td.textContent = 'No plants of 2 MW or more for this selection.'; td.style.textAlign = 'left'; }
     }
     // map
     let map = null, layer = null;
     const mc = document.getElementById('mastr-map-controls');
-    mc.append(seg('Show', [['all', 'All'], ['operating', 'In operation'], ['planned', 'Planned']], st.show, (v) => { st.show = v; drawMap(); }),
+    st.mapPeriod = ''; st.mapKind = '';
+    const [mpWrap] = periodSelect('Period of the map', st.mapPeriod, (v) => { st.mapPeriod = v; drawMap(); });
+    mc.append(mpWrap,
+      seg('Show', [['all', 'All'], ['operating', 'In operation'], ['planned', 'Planned']], st.show, (v) => { st.show = v; drawMap(); }),
+      seg('Type', [['', 'All'], ['standalone', 'Standalone'], ['coloc', 'Co-located']], st.mapKind, (v) => { st.mapKind = v; drawMap(); }),
       seg('Colour by', [['status', 'Status'], ['type', 'Standalone / co-located']], st.color, (v) => { st.color = v; drawMap(); }));
     const SCOL = { operating: '--tb1', planned: '--tb2', 'temporarily shut down': '--ink-2', decommissioned: '--ink-2' };
     const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1115,7 +1156,8 @@ td.tot, th.tot { font-weight: 600; }
       map.invalidateSize();
       if (layer) layer.remove();
       layer = L.layerGroup().addTo(map);
-      const ps = sel().filter((p) => p.lat && p.lon && (st.show === 'all' || p.status === st.show) && p.status !== 'decommissioned').sort((a, c) => c.mw - a.mw);
+      const ps = sel().filter((p) => p.lat && p.lon && (st.show === 'all' || p.status === st.show) && p.status !== 'decommissioned'
+        && kindOk(p, st.mapKind) && inPeriod(p, st.mapPeriod)).sort((a, c) => c.mw - a.mw);
       for (const p of ps) {
         const colr = css(st.color === 'type' ? TCOL[p.coloc] || '--ink-2' : SCOL[p.status] || '--ink-2');
         const r = Math.max(3, Math.min(26, 2.2 * Math.sqrt(p.mw)));
@@ -1125,8 +1167,8 @@ td.tot, th.tot { font-weight: 600; }
             `<br>${esc(TYPES[p.coloc] || '')}${p.approx ? '<br><i>Position: centre of the postcode area</i>' : ''}<br><small>${esc(p.id)}</small></div>`)
           .addTo(layer);
       }
-      const missing = sel().filter((p) => !(p.lat && p.lon)).length;
-      document.getElementById('mastr-map-sub').textContent = `${ps.length} battery plants of 2 MW or more${where()}; circle size by MW, dashed circles are planned. ${missing ? missing + ' plants without a position are not shown. ' : ''}Uses the federal-state and type filters above. Click a circle for details.`;
+      const missing = sel().filter((p) => !(p.lat && p.lon) && inPeriod(p, st.mapPeriod) && kindOk(p, st.mapKind) && (st.show === 'all' || p.status === st.show)).length;
+      document.getElementById('mastr-map-sub').textContent = `${ps.length} battery plants of 2 MW or more${where()}, ${perLabel(st.mapPeriod)}: ${fmt(d3.sum(ps, (p) => p.mw), 0)} MW, ${fmt(d3.sum(ps, (p) => p.mwh || 0), 0)} MWh. Circle size by MW, dashed circles are planned. ${st.mapPeriod ? 'A plant belongs to the month it went into operation, or for planned plants the month it was registered. ' : ''}${missing ? missing + ' plants without a position are not shown. ' : ''}Click a circle for details.`;
       const items = st.color === 'type' ? Object.entries(TYPES).filter(([k]) => k !== 'other' || P.some((p) => p.coloc === 'other')).map(([k, v]) => [v, css(TCOL[k])])
         : [['In operation', css('--tb1')], ['Planned', css('--tb2')]];
       legend('mastr-map-legend', items);
