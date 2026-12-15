@@ -30,8 +30,9 @@ Caching and fallbacks (Yahoo blocks many cloud servers, including GitHub's):
     latest settled trading day is not requested at all, and neither is a forward curve that
     already has that day. Repeated runs therefore cost almost no Yahoo requests.
   - EUR/USD and GBP/USD come from the ECB (official reference rates), Yahoo only as fallback.
-  - When Yahoo refuses, WTI and Henry Hub front-month settlements are filled in from the EIA
-    (NYMEX contract 1, series RCLC1 and RNGC1), if EIA_API_KEY is set. EIA lags a few days.
+  - Whenever Yahoo leaves WTI or Henry Hub behind (refused, or no new days), their front-month
+    settlements are filled in from the EIA (NYMEX contract 1, series RCLC1 and RNGC1), if
+    EIA_API_KEY is set. EIA publishes weekly, so these are then at most about a week old.
   - Whatever is still missing (Brent, TTF, NBP, forward curves) is filled in by the next run
     that gets through to Yahoo, e.g. the scheduled task on Thomas's PC (local_runner/).
 
@@ -506,14 +507,19 @@ def update_prices(args, today):
             print(f"::warning::{s['key']}: {e}")
             failures.append(s["key"])
             got = {}
-            fb = EIA_FILL.get(s["key"])
-            if fb and eia_key and data:
-                after = dt.date.fromisoformat(max(data)) + dt.timedelta(days=1)
-                try:
-                    got = fetch_eia(fb["route"], fb["id"], after, eia_key)
-                    print(f"{s['key']:<11} {len(got):>5} days from {after}  (EIA fallback {fb['id']})")
-                except Exception as e2:
-                    print(f"::warning::{s['key']} EIA fallback: {e2}")
+        # Whenever Yahoo leaves a series behind (refused, or answered without the latest days),
+        # WTI and Henry Hub are filled from the same NYMEX front-month contract on EIA. EIA
+        # publishes once a week, so this keeps them at most about a week old instead of stuck.
+        fb = EIA_FILL.get(s["key"])
+        have = merge(data, got, 3)
+        if fb and eia_key and have and not up_to_date(have, settled):
+            after = dt.date.fromisoformat(max(have)) + dt.timedelta(days=1)
+            try:
+                extra = fetch_eia(fb["route"], fb["id"], after, eia_key)
+                print(f"{s['key']:<11} {len(extra):>5} days from {after}  (EIA fallback {fb['id']})")
+                got = {**got, **extra}
+            except Exception as e2:
+                print(f"::warning::{s['key']} EIA fallback: {e2}")
         full = old.get("full_history", False) or (bool(got) and start == HISTORY_START)
         new_series[s["key"]] = {**meta, "full_history": full, "data": merge(data, got, 3)}
 

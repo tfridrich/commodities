@@ -95,6 +95,8 @@ footer a { color: inherit; }
 .cnav-links a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .compact .cnav { margin-bottom: 12px; padding-bottom: 10px; }
 @media (max-width: 560px) { .cnav-links a { padding: 5px 12px; font-size: 14px; } }
+.stale { color: var(--s5); font-weight: 600; }
+.stale-note { display: block; font-size: 14px; color: var(--ink-2); margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -250,6 +252,7 @@ footer a { color: inherit; }
     <li>Forward curves are the daily settlement prices of each NYMEX contract month (DCE for coking coal and coke). Yahoo Finance lists only some of the later months (Brent in particular), and contracts that have expired drop out, so older curves start later. Gaps in a curve are bridged with a straight line; strips are shown only when every month in them has a price. The dotted history line is the monthly average of the front-month price from the Crude oil and Natural gas tabs; the flat bars are the actual yearly averages for past years and the Cal strips for the years ahead.</li>
     <li>No forward curve is shown for TTF and NBP: the exchanges that host them (ICE Endex, EEX) license their settlement prices and do not allow automated republication.</li>
     <li>Spot prices marked "EIA" are the US Energy Information Administration's daily spot assessments. They appear once a week, a few days after the trading day.</li>
+    <li>The daily futures prices come from a free price service that often refuses automated downloads. When it does, WTI and Henry Hub are filled in from the EIA's record of the same NYMEX front-month contract (at most about a week old), and the summary at the top shows the EIA spot price wherever it is newer than the futures price. There is no free official daily source for Brent futures, TTF or NBP: the IEA and ICE license their price data, EEX requires a licence to republish its gas indices, and the European Commission publishes only weekly consumer prices. Prices that are more than a week older than the rest are marked ⚠ until the next successful download.</li>
     <li>Diesel, gasoline and jet fuel: daily wholesale (spot) prices of the US markets in New York Harbor and on the Gulf Coast, as published by the US Energy Information Administration (EIA, from Refinitiv), before taxes and before retail margins. The European benchmarks (ICE Gasoil futures, Argus and Platts assessments for Northwest Europe, Rotterdam) are licensed. US and European wholesale prices move closely together, as the products are traded across the Atlantic. 1 barrel = 42 US gallons = 159 litres; in "€/l" the price is per litre before taxes, which is far below the pump price (in Germany taxes, levies and VAT make up roughly half of it).</li>
     <li>Pump prices Germany and Austria: the European Commission's <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">Weekly Oil Bulletin</a>. Each member state reports the average consumer prices of the Monday of each week, incl. and excl. taxes; the bulletin appears one or two days later. Euro-super 95 and diesel are the average pump prices; heating oil (Heizöl extra leicht) is the price for household deliveries (in Germany for orders of a few thousand litres). Taxes incl. VAT, excise duty (Energiesteuer in Germany, Mineralölsteuer in Austria), the national CO₂ price (Germany since 2021, Austria since October 2022) and smaller levies. The EU average is weighted by consumption. Data since 2005.</li>
     <li>Coal comes in two kinds. Thermal (steam) coal is burnt in power plants; metallurgical (coking) coal is baked into coke, which reduces iron ore to iron in blast furnaces. The daily European and international thermal coal benchmarks (API2 Rotterdam, API4 Richards Bay, Newcastle globalCOAL) and the seaborne coking coal assessments (Australian premium hard coking coal) are licensed by Argus, McCloskey and Platts, and the Chinese thermal coal futures on the Zhengzhou exchange are no longer actively traded, so thermal coal is shown as the IMF's monthly average of the Australian (Newcastle, 6,000 kcal/kg FOB) export price, drawn as a flat step for each month and published one to two months later.</li>
@@ -283,6 +286,9 @@ footer a { color: inherit; }
     jet_usgc: { color: '--s3' }, heating_nyh: { color: '--s4' },
     coal_au: { color: '--s1', dash: '6 3' }, dce_jm: { color: '--s2' }, dce_j: { color: '--s3' },
   };
+  // Official EIA spot price used when the futures price of the same benchmark is older
+  const SPOT_OF = { brent: 'brent_spot', wti: 'wti_spot', hh: 'hh_spot' };
+  const STALE_DAYS = 7;   // a price older than this (vs. the newest in its tab) is marked as stale
   const SPREADS = {
     oil: [{ key: 'brent_wti', label: 'Brent – WTI', a: 'brent', b: 'wti', color: '--s4' }],
     gas: [{ key: 'ttf_hh', label: 'TTF – Henry Hub', a: 'ttf', b: 'hh', color: '--s4' },
@@ -452,9 +458,12 @@ footer a { color: inherit; }
     const isM = (s) => s.freq === 'monthly';
     const axisSeries = series.some((s) => !isM(s)) ? series.filter((s) => !isM(s)) : series;
     const dates = [...new Set(axisSeries.flatMap((s) => s.dates))].sort();
+    // an EIA spot line is switched on when its futures price is more than STALE_DAYS older
+    const spotNeeded = (s) => { const fut = series.find((x) => SPOT_OF[x.key] === s.key);
+      return !!fut && (toDate(s.dates.at(-1)) - toDate(fut.dates.at(-1))) / 864e5 > STALE_DAYS; };
     const unitParam = params.get('unit');
     const st = { gran: 'daily', range: '365', unit: UNITS[group].includes(unitParam) ? unitParam : UNITS[group][0],
-                 on: Object.fromEntries(all.map((s) => [s.key, !s.off])) };
+                 on: Object.fromEntries(all.map((s) => [s.key, !s.off || spotNeeded(s)])) };
 
     let daily = [];   // [{date, key: value in st.unit}]
     function buildDaily() {
@@ -521,6 +530,7 @@ footer a { color: inherit; }
     }
     function latestTable() {
       const head = ['Benchmark', 'Last close', `In ${st.unit.replace('GBp/therm', 'p/therm')}${VAT.ex && series.some((s) => s.vat) ? ' excl. VAT' : ''}`, 'Day', '1 day', '1 week', '1 month', 'Year to date', '1 year'];
+      const newest = series.filter((s) => !isM(s)).map((s) => s.dates.at(-1)).sort().at(-1) || '';
       const rows = series.map((s) => {
         const d = s.dates.at(-1), v = s.data[d], t = toDate(d);
         const back = (days) => lastOnOrBefore(s, iso(new Date(t.getTime() - days * 86400000)));
@@ -530,7 +540,9 @@ footer a { color: inherit; }
         const name = document.createElement('span'); name.append(swatch(s), s.label);
         const small = document.createElement('small'); small.textContent = s.desc; name.append(small);
         const big = document.createElement('span'); big.textContent = money(v, s.unit);
-        return [name, big, money(conv(vatAdj(s, v), s.unit, st.unit, d), st.unit), d3.utcFormat(isM(s) ? '%b %Y' : '%-d %b')(t), ch(prev), ch(isM(s) ? null : back(7)), ch(back(30)), ch(ytd), ch(back(365))];
+        const when = document.createElement('span'); when.textContent = d3.utcFormat(isM(s) ? '%b %Y' : '%-d %b')(t);
+        if (!isM(s) && (toDate(newest) - t) / 864e5 > STALE_DAYS) { when.className = 'stale'; when.title = 'No newer price yet: the daily download of this price is refused at the moment.'; when.textContent += ' ⚠'; }
+        return [name, big, money(conv(vatAdj(s, v), s.unit, st.unit, d), st.unit), when, ch(prev), ch(isM(s) ? null : back(7)), ch(back(30)), ch(ytd), ch(back(365))];
       });
       const tb = simpleTable(q('[data-latest]'), head, rows);
       tb.querySelectorAll('tr').forEach((tr) => tr.cells[1].classList.add('big'));
@@ -567,13 +579,22 @@ footer a { color: inherit; }
       let main = series.filter((s) => s.source !== 'eia' && !isM(s));
       if (!main.length) main = series.filter((s) => !isM(s));   // e.g. refined products: EIA spot prices only
       if (!main.length) return;
+      // When a futures price is older than the official EIA spot price of the same benchmark
+      // (the futures download was refused), show the newer spot price instead.
+      main = main.map((s) => { const alt = series.find((x) => x.key === SPOT_OF[s.key]); return alt && alt.dates.at(-1) > s.dates.at(-1) ? alt : s; });
       const d = main.map((s) => s.dates.at(-1)).sort().at(-1);
-      L.append(`Closing prices on ${dayFmt(toDate(d))}: `);
+      L.append(`Latest prices, ${dayFmt(toDate(d))}: `);
       main.forEach((s, i) => {
         const dd = s.dates.at(-1), v = s.data[dd], p = s.dates.length > 1 ? (v / s.data[s.dates.at(-2)] - 1) * 100 : null;
         L.append(i ? (i === main.length - 1 ? ' and ' : ', ') : '', `${s.label} `, b(money(v, s.unit)), ` (${pct(p)}${dd !== d ? `, ${d3.utcFormat('%-d %b')(toDate(dd))}` : ''})`);
       });
       L.append('.');
+      const stale = main.filter((s) => (toDate(d) - toDate(s.dates.at(-1))) / 864e5 > STALE_DAYS);
+      if (stale.length) {
+        const note = document.createElement('span'); note.className = 'stale-note';
+        note.textContent = ` ${stale.map((s) => s.label).join(' and ')}: no newer price yet (the daily futures download is refused at the moment; free official sources for ${stale.length > 1 ? 'these benchmarks' : 'this benchmark'} are not available).`;
+        L.append(note);
+      }
     }
 
     buildDaily(); lede(); tables();
