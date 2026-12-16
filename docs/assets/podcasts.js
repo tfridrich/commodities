@@ -47,7 +47,8 @@
   .pod-now { font-size: 11px; font-weight: 600; color: var(--bg); background: var(--ink); border-radius: 3px; padding: 1px 5px; }
   .pod-empty { font-size: 14px; color: var(--ink-2); padding: 10px 0; }
   .pod-list.pod-short li:nth-child(n+26) { display: none; }
-  .nw-sec { margin-bottom: 28px; }
+  .nw-row { margin-bottom: 28px; }
+  .col-head { background: var(--bg); }
   .nw-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 8px; }
   .nw-tabs button { font: inherit; font-size: 12px; color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
   .nw-tabs button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
@@ -69,8 +70,12 @@
   @media (min-width: 1460px) {
     body.has-pod { display: grid; grid-template-columns: minmax(0, 1120px) 268px; justify-content: center; column-gap: 8px; }
     body.has-pod > .wrap { margin: 0; max-width: none; min-width: 0; }
-    body.has-pod > .pod-col { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
-                              margin: 0; padding: 48px 8px 24px 16px; border-left: 1px solid var(--rule); }
+    /* two rows of equal height, news on top and podcasts (with X) below, each scrolling on its own */
+    body.has-pod > .pod-col { position: sticky; top: 0; align-self: start; height: 100vh; overflow: hidden;
+                              display: flex; flex-direction: column; margin: 0; padding: 32px 0 12px 16px; border-left: 1px solid var(--rule); }
+    body.has-pod > .pod-col .col-row { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-right: 8px; margin: 0; scrollbar-width: thin; }
+    body.has-pod > .pod-col .col-row + .col-row { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 14px; }
+    body.has-pod > .pod-col .col-head { position: sticky; top: 0; z-index: 1; padding-bottom: 2px; }
   }`;
 
   const ago = (iso) => {
@@ -139,7 +144,7 @@
         .sort((a, b) => b.date.localeCompare(a.date)).slice(0, NEWS_MAX).map((it) => ({ ...it, feed: f })))))
       .then((res) => {
         all = res.filter((r) => r.status === 'fulfilled').flatMap((r) => r.value).sort((a, b) => b.date.localeCompare(a.date));
-        if (!all.length) { sec.remove(); return; }
+        if (!all.length) { sec.closest('.col-row').remove(); return; }
         draw();
       });
   }
@@ -153,14 +158,14 @@
     const col = document.createElement('aside');
     col.className = 'pod-col';
     col.setAttribute('aria-label', 'Podcast episodes finished lately and posts on X');
-    col.innerHTML = `<section class="nw-sec"><h2>Latest news</h2><p class="pod-sub">Battery storage in Germany, upstream oil &amp; gas and mining</p>
-        <div class="nw-tabs" role="group" aria-label="News feed"><button type="button" data-k="all" aria-pressed="true">All</button>${NEWS.map((f) => `<button type="button" data-k="${f.key}" aria-pressed="false">${esc(f.label)}</button>`).join('')}</div>
-        <div class="nw-body"><p class="pod-empty">Loading…</p></div></section>` +
-      '<section class="pod-sec"><h2>Finished lately</h2><p class="pod-sub">Podcast episodes finished on Spotify</p><div class="pod-body"><p class="pod-empty">Loading…</p></div></section>' +
+    col.innerHTML = `<div class="col-row nw-row"><section class="nw-sec"><div class="col-head"><h2>Latest news</h2><p class="pod-sub">Battery storage in Germany, upstream oil &amp; gas and mining</p>
+        <div class="nw-tabs" role="group" aria-label="News feed"><button type="button" data-k="all" aria-pressed="true">All</button>${NEWS.map((f) => `<button type="button" data-k="${f.key}" aria-pressed="false">${esc(f.label)}</button>`).join('')}</div></div>
+        <div class="nw-body"><p class="pod-empty">Loading…</p></div></section></div>` +
+      '<div class="col-row pod-row"><section class="pod-sec"><div class="col-head"><h2>Finished lately</h2><p class="pod-sub">Podcast episodes finished on Spotify</p></div><div class="pod-body"><p class="pod-empty">Loading…</p></div></section>' +
       `<section class="x-sec"><h2>On X</h2><p class="pod-sub">${esc(X_LIST_NAME)}: posts from the people I follow</p>
         <div class="x-box"><p>The posts are loaded from X (X Corp., USA), which then receives your IP address and may set cookies. They load only when you click.</p>
         <button type="button" class="x-load">Show posts from X</button>
-        <p style="margin-top:10px"><a class="x-open" href="${X_LIST}" target="_blank" rel="noopener">Open the list on X ↗</a></p></div></section>`;
+        <p style="margin-top:10px"><a class="x-open" href="${X_LIST}" target="_blank" rel="noopener">Open the list on X ↗</a></p></div></section></div>`;
     wrap.after(col);
     document.body.classList.add('has-pod');
     loadNews(col);
