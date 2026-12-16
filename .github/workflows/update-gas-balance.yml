@@ -1,4 +1,4 @@
-name: Update Germany gas balance and publish site
+name: Update Germany energy balance and publish site
 
 on:
   schedule:
@@ -49,15 +49,30 @@ jobs:
             python scripts/update_gas_balance.py
           fi
 
+      - name: Fetch oil balance (Eurostat monthly oil statistics, BAFA data)
+        continue-on-error: true    # monthly data; never hold back the gas update
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/update_oil_balance.py
+
+      - name: Fetch coal balance (Eurostat monthly coal and trade statistics)
+        continue-on-error: true    # monthly data; never hold back the gas update
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/update_coal_balance.py
+
       - name: Save updated data to the repository
         run: |
           git config user.name "tb-spread-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/gas_balance.json
+          for f in docs/data/oil_balance.json docs/data/coal_balance.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "No new data."
           else
-            git commit -m "Update Germany gas balance $(date -u +%Y-%m-%d)"
+            git commit -m "Update Germany energy balance $(date -u +%Y-%m-%d)"
             git pull --rebase --quiet
             git push
           fi
