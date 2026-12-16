@@ -5,16 +5,29 @@
    right of the page; on narrower screens it appears below the page content. Uses the page's CSS
    variables (--ink, --ink-2, --surface, --rule, --bg). */
 (function () {
-  const SOURCE = (() => {
+  const RAW = (() => {
     const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'tfridrich';
     const repo = location.hostname.endsWith('.github.io') ? (location.pathname.split('/')[1] || 'commodities') : 'commodities';
-    return `https://raw.githubusercontent.com/${owner}/${repo}/podcasts-data/podcasts.json`;
+    return `https://raw.githubusercontent.com/${owner}/${repo}`;
   })();
+  const SOURCE = `${RAW}/podcasts-data/podcasts.json`;
   const SHOW = 25;          // shown at first; "Show more" reveals the rest of the list
   // Public X list shown under the podcasts ("On X"). Nothing is loaded from X until a visitor
   // clicks the button, so no X scripts or cookies reach visitors who don't ask for them.
   const X_LIST = 'https://x.com/i/lists/2133143028328264020';
   const X_LIST_NAME = 'Mining and oil & gas';
+  // "Latest news": the newest headlines of the three news feeds (written by the update-news*.yml
+  // workflows to the news-data branch), with a link to each full news page.
+  const NEWS = [
+    { key: 'bess', label: 'BESS', file: 'news', page: 'batteries/#news' },
+    { key: 'og', label: 'Oil & gas', file: 'news-oilgas', page: 'upstream/' },
+    { key: 'mining', label: 'Mining', file: 'news-mining', page: 'mining/' },
+  ];
+  const NEWS_SHOW = 12, NEWS_MAX = 40;
+  const SITE = (() => {   // the site's root, from this script's own address (…/assets/podcasts.js)
+    const me = document.currentScript && document.currentScript.src;
+    return me ? new URL('../', me).href : '';
+  })();
 
   const css = `
   .pod-col { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter, 24px) 56px; box-sizing: border-box; }
@@ -34,6 +47,19 @@
   .pod-now { font-size: 11px; font-weight: 600; color: var(--bg); background: var(--ink); border-radius: 3px; padding: 1px 5px; }
   .pod-empty { font-size: 14px; color: var(--ink-2); padding: 10px 0; }
   .pod-list.pod-short li:nth-child(n+26) { display: none; }
+  .nw-sec { margin-bottom: 28px; }
+  .nw-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 8px; }
+  .nw-tabs button { font: inherit; font-size: 12px; color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
+  .nw-tabs button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+  .nw-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .nw-list li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  .nw-list a.nw-t { font-size: 14px; font-weight: 560; color: var(--ink); text-decoration: none; line-height: 1.3;
+                    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .nw-list a.nw-t:hover { text-decoration: underline; }
+  .nw-meta { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+  .nw-feed { font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  .nw-all { display: inline-block; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .nw-list.nw-short li:nth-child(n+13) { display: none; }
   .x-sec { margin-top: 28px; }
   .x-box { border-top: 2px solid var(--ink); padding-top: 12px; }
   .x-box p { font-size: 13px; color: var(--ink-2); line-height: 1.45; margin: 0 0 10px; }
@@ -87,6 +113,37 @@
     </div></li>`;
   }
 
+  function loadNews(col) {
+    const sec = col.querySelector('.nw-sec'), body = sec.querySelector('.nw-body');
+    let all = [], key = 'all';
+    const draw = () => {
+      const list = (key === 'all' ? all : all.filter((it) => it.feed.key === key)).slice(0, NEWS_MAX);
+      if (!list.length) { body.innerHTML = '<p class="pod-empty">No news yet.</p>'; return; }
+      const pages = key === 'all' ? NEWS : NEWS.filter((f) => f.key === key);
+      body.innerHTML = `<ul class="nw-list nw-short">${list.map((it) => `<li>
+          <a class="nw-t" href="${esc(safeUrl(it.url) || '#')}" target="_blank" rel="noopener" title="${esc(it.title)}">${esc(it.title)}</a>
+          <div class="nw-meta">${key === 'all' ? `<span class="nw-feed">${esc(it.feed.label)}</span> · ` : ''}${esc(it.source || '')} · ${ago(it.date)}</div></li>`).join('')}</ul>` +
+        (list.length > NEWS_SHOW ? `<button type="button" class="pod-more">Show ${list.length - NEWS_SHOW} more</button><br>` : '') +
+        pages.map((f) => `<a class="nw-all" href="${esc(SITE + f.page)}">All ${esc(f.label === 'BESS' ? 'BESS' : f.label.toLowerCase())} news →</a>`).join('<br>');
+      const more = body.querySelector('.pod-more');
+      if (more) more.addEventListener('click', () => { body.querySelector('.nw-list').classList.remove('nw-short'); more.remove(); });
+    };
+    sec.querySelector('.nw-tabs').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      sec.querySelectorAll('.nw-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      key = b.dataset.k; draw();
+    });
+    Promise.allSettled(NEWS.map((f) => fetch(`${RAW}/news-data/${f.file}.json`, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => (d.items || []).filter((it) => it.title && it.date && !it.dupe_of && Date.parse(it.date) <= Date.now() + 36e5)
+        .sort((a, b) => b.date.localeCompare(a.date)).slice(0, NEWS_MAX).map((it) => ({ ...it, feed: f })))))
+      .then((res) => {
+        all = res.filter((r) => r.status === 'fulfilled').flatMap((r) => r.value).sort((a, b) => b.date.localeCompare(a.date));
+        if (!all.length) { sec.remove(); return; }
+        draw();
+      });
+  }
+
   function mount() {
     const wrap = document.querySelector('body > .wrap');
     if (!wrap) return;
@@ -96,13 +153,17 @@
     const col = document.createElement('aside');
     col.className = 'pod-col';
     col.setAttribute('aria-label', 'Podcast episodes finished lately and posts on X');
-    col.innerHTML = '<section class="pod-sec"><h2>Finished lately</h2><p class="pod-sub">Podcast episodes finished on Spotify</p><div class="pod-body"><p class="pod-empty">Loading…</p></div></section>' +
+    col.innerHTML = `<section class="nw-sec"><h2>Latest news</h2><p class="pod-sub">Battery storage in Germany, upstream oil &amp; gas and mining</p>
+        <div class="nw-tabs" role="group" aria-label="News feed"><button type="button" data-k="all" aria-pressed="true">All</button>${NEWS.map((f) => `<button type="button" data-k="${f.key}" aria-pressed="false">${esc(f.label)}</button>`).join('')}</div>
+        <div class="nw-body"><p class="pod-empty">Loading…</p></div></section>` +
+      '<section class="pod-sec"><h2>Finished lately</h2><p class="pod-sub">Podcast episodes finished on Spotify</p><div class="pod-body"><p class="pod-empty">Loading…</p></div></section>' +
       `<section class="x-sec"><h2>On X</h2><p class="pod-sub">${esc(X_LIST_NAME)}: posts from the people I follow</p>
         <div class="x-box"><p>The posts are loaded from X (X Corp., USA), which then receives your IP address and may set cookies. They load only when you click.</p>
         <button type="button" class="x-load">Show posts from X</button>
         <p style="margin-top:10px"><a class="x-open" href="${X_LIST}" target="_blank" rel="noopener">Open the list on X ↗</a></p></div></section>`;
     wrap.after(col);
     document.body.classList.add('has-pod');
+    loadNews(col);
     col.querySelector('.x-load').addEventListener('click', () => {
       const box = col.querySelector('.x-box');
       const dark = document.documentElement.dataset.theme === 'dark' ||
