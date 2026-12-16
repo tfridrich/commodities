@@ -1,7 +1,7 @@
 {
-"updated":"2026-12-16T04:27:39Z",
-"sources_ok":76,
-"sources_total":77,
+"updated":"2026-12-16T10:41:01Z",
+"sources_ok":77,
+"sources_total":78,
 "status":[
 {
 "source":"Bundesnetzagentur",
@@ -57,7 +57,7 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":13
+"kept":12
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
@@ -65,6 +65,13 @@
 "ok":true,
 "found":20,
 "kept":4
+},
+{
+"source":"KfW",
+"kind":"feed",
+"ok":true,
+"found":10,
+"kept":0
 },
 {
 "source":"Mirai Power",
@@ -203,8 +210,8 @@
 "source":"Harmony Energy",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"Suncatcher",
@@ -217,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Enertrag",
@@ -246,7 +253,7 @@
 "kind":"entity",
 "ok":true,
 "found":15,
-"kept":3
+"kept":2
 },
 {
 "source":"EnBW",
@@ -273,8 +280,8 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":13,
-"kept":2
+"found":12,
+"kept":3
 },
 {
 "source":"Vattenfall",
@@ -301,8 +308,8 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":2
+"found":7,
+"kept":3
 },
 {
 "source":"SWB Bremen",
@@ -336,7 +343,7 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":0,
 "kept":0
 },
 {
@@ -350,7 +357,7 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
@@ -420,15 +427,15 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":7
 },
 {
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":1
+"found":9,
+"kept":2
 },
 {
 "source":"NORD/LB",
@@ -448,8 +455,8 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":1
+"found":4,
+"kept":0
 },
 {
 "source":"DKB",
@@ -504,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":27,
+"found":28,
 "kept":15
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":8
+"found":8,
+"kept":7
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":22
+"found":24,
+"kept":21
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":37,
-"kept":20
+"kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":64,
-"kept":38
+"found":65,
+"kept":35
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -543,6 +550,74 @@
 }
 ],
 "items":[
+{
+"id":"bdcff1e240f1",
+"title":"Batteriespeicher: EWE-Tochter setzt Wachstum fort",
+"url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxOSVkyWUQwd0hmYzZDMURvTkZNRW1SX2NIcExlWmw3VDRvdWV2NW0yOEVKNEtydWo2dGRSYzNLdUF5RnFISFJJV2x2Rmlpbk9KemNEWDBMNW5qTzJXTFJJRTVwSVBQeS15M0dGU05uc3ByczdzUFR2X3g4TXBjZ0Vzc1F1b1Z5Z3hhVjJ4YzM3TUptNy00alNuczgtUVROWG9zUXFqb0ptaw?oc=5",
+"source":"OM Online",
+"date":"2026-12-16T09:00:00Z",
+"first_seen":"2026-12-16T10:39:19Z",
+"ttags":[],
+"qtags":[
+"Be.storaged",
+"EWE"
+],
+"cats0":[
+"Developer",
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Be.storaged",
+"EWE"
+],
+"categories":[
+"Developer",
+"Utility"
+]
+},
+{
+"id":"de3480b083c5",
+"title":"MiSpeL: 25 Prozent Rendite für Gewerbespeicher mit Arbitragehandel",
+"url":"https://www.pv-magazine.de/2026/12/16/mispel-25-prozent-rendite-fuer-gewerbespeicher-mit-arbitragehandel/",
+"source":"pv magazine",
+"date":"2026-12-16T08:45:00Z",
+"first_seen":"2026-12-16T10:38:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"d188a9afe9c7",
+"title":"Aksa-Enerji-Aktie: Kredit für Wind- und Speicherprojekt",
+"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxNWW1mNVMzaHQtd0lPcVU5bFFNYzVmcHlQVnp0RDZWNzdMdEc2R2R0cG51S25SS09kQnpkeW4zdlBINl9hdEtOT0VycHp5a0NrZU1DRGFvTEtpTkRUVXpnRHFjWEl6S0d4RHN2UDhJeklTamN2ZVVPUmdWM3g4WkdHRzNaeHFTQ2lGZVNTZGI5a2dSZUpVQWVZVjlzTXR4dkxnNXZCdkF3X1NrdzlCQ0NIclVhVQ?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-16T05:37:24Z",
+"first_seen":"2026-12-16T10:40:56Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
 {
 "id":"42b73b0a1959",
 "title":"Elektromobilität: Albers Logistik Varel holt zehn E-Lkw auf den Hof",
@@ -565,6 +640,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"fdc07907ca26",
+"title":"Finanzierung für Arevons Cormorant-Batteriespeicher über rund 566 Millionen Dollar abgeschlossen",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxORG1pUkFILUNjT2QzWHlEUUxuUzBxSFZxMTdWMkdlUm04RWZQdFJpazNWbm9HMENCODRxTmZELV9acmdxMXFJeXQ1am83VVpTY0ZjdmZqWTFtdUZubEdpYjhjUDBhZmhWRVlONXRldUxjcUs0REFCNUdDUWhQTzV2WTQ0dUZGTjluXzZvT1E4d3FfaGF3cVdHTU1MMA?oc=5",
+"source":"Securities.io",
+"date":"2026-12-15T12:47:04Z",
+"first_seen":"2026-12-16T10:40:56Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -2478,7 +2573,8 @@
 "Thüga",
 "N-ERGIE",
 "Flower",
-"Trianel"
+"Trianel",
+"EnBW"
 ],
 "cats0":[
 "Stadtwerke",
@@ -2486,6 +2582,30 @@
 "Developer",
 "Utility",
 "Optimiser"
+]
+},
+{
+"id":"7bbbcb328f4f",
+"title":"Einspeisesteckdose: Wie eine bayerische Erfindung die Energiewende in ganz Deutschland vorantreiben könnte",
+"url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPYTlJbDBSTWhoeWN1VmYyOHh3R2xRX09yR1o5UHF3Y09EQndkd29tUE1CZHlBM1Y2MnJLTGI4R0Vaam40NWowTXVjVjNOR0NVT1h3Tzk0REtXXzZWSzkyYVlhR2xqMHZUYldRZFM4VlhYc3M5bXlBbEJpZU81Qm9LbzhwWTVobWpFYjZsbHkxcEJDYW1HY2dXeWxURXBWTEdNVnQ1czV4OFhhMzgycFQ0VkFUejVDb3g1aDFDX3lXM3RlQ19qOWN2ZXNib1lkUVhJNU84UUgtbGJOMFBuc0dR?oc=5",
+"source":"SZ.de",
+"date":"2026-12-09T07:41:00Z",
+"first_seen":"2026-12-16T10:38:44Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -2512,7 +2632,8 @@
 "LEAG",
 "Thüga",
 "Flower",
-"Trianel"
+"Trianel",
+"EnBW"
 ],
 "cats0":[
 "Stadtwerke",
@@ -5368,6 +5489,36 @@
 "categories":[
 "Utility",
 "Stadtwerke"
+]
+},
+{
+"id":"e70b3a38b895",
+"title":"VW-Autos als Stromspeicher: V2G-Start mit Elli",
+"url":"https://news.google.com/rss/articles/CBMingFBVV95cUxPQnk0V2Zmd3lDMlBwS1lDTnV6U1FKbXRacFp1U1hENENNMlFrakhVVUFtcV9TQmdUdC1CYUdyUU9GajJvelI1OERFdTExb3ZHeTJGeXVDX0xTODZ5Y2pBcWl6dlRROXJUWW1fT0ZHM2NZdG1uRHdiZ0JHeEhwenNxVVNYYk5kZ1dTMFRaQUstR3gzTllKRC1mYzdreEtxZw?oc=5",
+"source":"connect.de",
+"date":"2026-11-25T08:00:00Z",
+"first_seen":"2026-12-16T10:39:37Z",
+"ttags":[
+"Elli"
+],
+"qtags":[
+"E.ON",
+"Elli"
+],
+"cats0":[
+"Utility",
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Elli",
+"E.ON"
+],
+"categories":[
+"Utility",
+"Optimiser"
 ]
 },
 {
