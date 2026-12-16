@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-16T10:41:01Z",
+"updated":"2026-12-16T17:25:55Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -15,7 +15,7 @@
 "kind":"feed",
 "ok":true,
 "found":50,
-"kept":4
+"kept":3
 },
 {
 "source":"BNetzA Große Beschlusskammer Energie",
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":4
+"kept":2
 },
 {
 "source":"Energy-Storage.news",
@@ -57,7 +57,7 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":12
+"kept":11
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Voltworks",
@@ -266,22 +266,22 @@
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":5,
+"kept":4
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":5,
+"kept":4
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":12,
-"kept":3
+"found":11,
+"kept":2
 },
 {
 "source":"Vattenfall",
@@ -294,14 +294,14 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":6
+"found":9,
+"kept":5
 },
 {
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -336,7 +336,7 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":6,
 "kept":4
 },
 {
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":1
 },
 {
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":7
+"found":9,
+"kept":6
 },
 {
 "source":"Elli",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":0
 },
 {
@@ -476,8 +476,8 @@
 "source":"Helaba",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"LBBW",
@@ -504,15 +504,15 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":1
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":28,
-"kept":15
+"found":30,
+"kept":16
 },
 {
 "source":"Großbatteriespeicher",
@@ -525,22 +525,22 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":24,
-"kept":21
+"found":25,
+"kept":22
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":37,
-"kept":18
+"found":40,
+"kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":65,
-"kept":35
+"found":67,
+"kept":36
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,126 @@
 }
 ],
 "items":[
+{
+"id":"c172c1228499",
+"title":"Luxcara advances 150MW German battery project",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxOd25MRkc0eUdTOFgtdmV2ZFhjbl8zcG9iMHVhcWFEdU5iUTc5VjYyMUlwNGNlMjFNM2VTYkJDclRlbEg1SmNucm1xTFJrT05kd000dDNrSE1aWWdvVWNMS2Y0RlJ5UEotcURvWkFHX21PcW1pSnpNRV9Xd0t5MHJlVzBMeDBFSGVEUUVQTTNBLWwyT3U0X0Q4dHp1aw?oc=5",
+"source":"reNEWS",
+"date":"2026-12-16T14:43:41Z",
+"first_seen":"2026-12-16T17:25:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"ce7efaf062ea",
+"title":"Fraport sucht Partner für Bau eines 5-Stunden-Speichers am Flughafen",
+"url":"https://www.pv-magazine.de/2026/12/16/fraport-sucht-partner-fuer-bau-eines-5-stunden-speichers-am-flughafen/",
+"source":"pv magazine",
+"date":"2026-12-16T14:23:55Z",
+"first_seen":"2026-12-16T17:23:19Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"e48c7cd22ebc",
+"title":"Luxcara advances 150 MW battery storage project \"Hadrian\" in Lower Saxony",
+"url":"https://news.google.com/rss/articles/CBMirgJBVV95cUxOOFppa0RwS3BfMEJMX3NGQTZLakdLelpMR0lFREExVkZUbTZHdFRjRmcyVXllYVdqNk1ydGNUOVg5Y2tlZzRoOXdVcVpGZnBGd2NmcTVPYjVocmdXRDd3LWstTDIzSUtqRHk1emhSODM3TzFyem1BQmR0VEJReXZubDFneld1SU1WNEU2WFE0SHJzOE5qNEpkeXhKLUJrVDhFcDBTRml1QVB6NHdQeV92dFRGcHdZbjFhX3VSaEtIZDdMYmhHbW5LRjhrQ09RdEhRM2R6c0NSVmRJZjFMb1BZaVRfUzF6SmJrLWQtMTM2SzdBRnlZSWVaaTkzWTlsOTNDd3puVG5XS2RMVUlkaGlsbE1jQlFHWGJiMWUwX0gwbUlmVVBKcVRJYXEtNHA5Zw?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-16T12:59:21Z",
+"first_seen":"2026-12-16T17:25:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"e0a1374ed0f0",
+"title":"Gewerbespeicher amortisieren sich mit und ohne Industriestrompreis",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/gewerbespeicher-amortisieren-sich-mit-und-ohne-industriestrompreis",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-16T12:30:06Z",
+"first_seen":"2026-12-16T17:23:22Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"66d125f1c4af",
+"title":"Grafenschlag wird zum ersten W.E.B-Kraftwerkspark mit Speicher",
+"url":"https://news.google.com/rss/articles/CBMivgFBVV95cUxPakhCdmsxYXlCMmZHY0w0UmttMTVKVlppWGhfWEdlR0RiM25HUmhtT1ZRa2NsWU9BZi1faHprMXhXb3RWV2R6SDRXQ1VWOS1rbDVCbk1La3Z1MWxZZ2JKUUQ5NnpZTW9Ua0xLTmo5X1NjM2ZuX0V5VS1NU0paa0FTemhFNFV2cEViU2NiZE1OM1J3aEVCSGsyYU5neUYyNWRodE9sQUFKSDhOLUtVbThPa05EakRSWWh3ZEdrb3dB?oc=5",
+"source":"NÖN.at - Niederösterreichische Nachrichten",
+"date":"2026-12-16T12:30:00Z",
+"first_seen":"2026-12-16T17:25:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"11389269fc37",
+"title":"Münchner Batterie-Startup Battery Energy Organisation (BEO) holt 44 Mio. Euro",
+"url":"https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTHg5cEdyTFA3Sk9KRmRtWEdrcVNIMzVxTFltU3N6cFVaZzdES3BjMXZ6RUJ3LXRjcF9DQmJuWkdBcGxvQzRJS2hwQ1ByTENzei1XZWNvS0hobzBpSUtOUGNIU3NMdFExajdzM3k0RGotZXRzSTF1VlZDUzdRSVVGX2hRTnJPVndhZEd1VzRhZ01BM3FTUEg2RmN5bExGNkhCVTBDbFREdEtUZw?oc=5",
+"source":"brutkasten",
+"date":"2026-12-16T09:31:14Z",
+"first_seen":"2026-12-16T17:25:50Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
 {
 "id":"bdcff1e240f1",
 "title":"Batteriespeicher: EWE-Tochter setzt Wachstum fort",
@@ -758,7 +878,8 @@
 "first_seen":"2026-12-16T04:25:25Z",
 "ttags":[],
 "qtags":[
-"Be.storaged"
+"Be.storaged",
+"ADS-TEC Energy"
 ],
 "cats0":[
 "Developer"
@@ -767,7 +888,8 @@
 "google"
 ],
 "tags":[
-"Be.storaged"
+"Be.storaged",
+"ADS-TEC Energy"
 ],
 "categories":[
 "Developer"
@@ -5743,6 +5865,26 @@
 ]
 },
 {
+"id":"fe7b54d6bea7",
+"title":"Report: Insolvenzen in Photovoltaik- und Speicherbranche treffen immer größere Unternehmen",
+"url":"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSDJuLS1YQjlsNDFjcUJ3MGd5VmExNVpJbTdkN2pfTS1SZ3MzRlNIaWhIUzRrdjVoeXBFbjVsQmgteWpBWlZ2YnFBTE9nLW03Zi1fY3EwbWFFZEpGOVkxYWs1NEtoRTNxRmFxNVVFaDFNWUVHQ0pmZnZhSlQ3dkl1Z1JoeElGOS1zRTFxOTdBdUxNQWhTQzhlZHp4eFFXbllQT0pOS2NobnNERjBOczhHNDU1Vk9naUtpTWE4U19jeGpSUDNCeTFoZQ?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-11-23T08:00:00Z",
+"first_seen":"2026-12-16T17:25:50Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"7ef4f2028a2e",
 "title":"Einer der größten Batteriespeicher Schwabens geht im Allgäu in Betrieb",
 "url":"https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVEJHTDZhanJGY0RjbW15eWZTNUQxUlE0VF9hNGl0eTJ4VW9ZYzVpeVRBelFmQk1MSG9xU25VOW9PY2xEVVZSd0dLT3V0dkxybzVFbEliZzZXZlBHLUVLTkhsRHhROEtvTFphWnp4cV9IZ3AxeUV4YThubG9HVk90M3E0ZDBjQTJ0d1Byd2d5eWloR21SMWJCSkE2cDlHUkF4UkRHOVdtUFMwRktJcXVYRHNfeHNXN1pXcnJFMUJLVmpjbTc2NjBlbnVsMkFoRFB0SnVIVVJxWGpMcm5OUW91X0pUU2RLZw?oc=5",
@@ -6061,21 +6203,26 @@
 "first_seen":"2026-12-16T04:26:31Z",
 "ttags":[],
 "qtags":[
-"Thüga"
+"Thüga",
+"EnBW",
+"Trianel",
+"Flower"
 ],
 "cats0":[
 "Utility",
-"Stadtwerke"
+"Stadtwerke",
+"Optimiser",
+"Bank"
 ],
 "via":[
 "google"
 ],
-"tags":[
-"Thüga"
-],
+"tags":[],
 "categories":[
 "Utility",
-"Stadtwerke"
+"Stadtwerke",
+"Optimiser",
+"Bank"
 ]
 },
 {
