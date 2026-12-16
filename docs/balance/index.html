@@ -240,26 +240,134 @@ section.first { margin-top: 18px; }
   </div>
 
   <div class="panel" id="panel-oil" role="tabpanel" aria-labelledby="tab-oil" hidden>
-    <p class="lede">The oil balance comes next: a <b>monthly</b> balance of crude oil and oil products.</p>
-    <ul class="notes plan">
-      <li>Crude imports by country, refinery input and output, product imports and exports, and domestic sales by product, from BAFA's official monthly oil data (Amtliche Mineralöldaten).</li>
-      <li>Stocks, including the strategic reserve held by the EBV.</li>
-      <li>Published about two months after the month ends.</li>
+    <p class="lede" data-lede>Loading the oil balance…</p>
+    <div class="kpis" data-kpis></div>
+
+    <div class="controls bar-controls">
+      <div class="seg" data-res role="group" aria-label="Resolution">
+        <button type="button" data-v="month" aria-pressed="true">Monthly</button>
+        <button type="button" data-v="year" aria-pressed="false">Yearly</button>
+      </div>
+      <div class="seg" data-range role="group" aria-label="Period">
+        <button type="button" data-v="24" aria-pressed="false">2 years</button>
+        <button type="button" data-v="60" aria-pressed="true">5 years</button>
+        <button type="button" data-v="all" aria-pressed="false">All (2008-)</button>
+      </div>
+      <span class="unit-note" data-unit>1000 tonnes per month</span>
+    </div>
+
+    <section class="first">
+      <h2>Crude oil imports by country of origin</h2>
+      <p class="sub">Where the crude refined in Germany comes from: Norway and Russia, the six largest other suppliers of the last 12 months, and all others combined. German crude production adds about 0.1 Mt a month. "Other" includes countries that Eurostat reports only as regional totals for confidentiality.</p>
+      <div class="hero"><div class="chart" data-chart="crude"></div><div class="legend" data-legend="crude"></div></div>
+    </section>
+
+    <section>
+      <h2>Oil products: supply</h2>
+      <p class="sub">Products from German refineries, product imports, other inputs (e.g. petrochemical returns, recycled oil) and products taken out of stock.</p>
+      <div class="hero"><div class="chart" data-chart="psupply"></div><div class="legend" data-legend="psupply"></div></div>
+    </section>
+
+    <section>
+      <h2>Oil products: use</h2>
+      <p class="sub">Deliveries to the German market, exports, ship bunkers for international voyages and products put into stock.</p>
+      <div class="hero"><div class="chart" data-chart="puse"></div><div class="legend" data-legend="puse"></div></div>
+    </section>
+
+    <section>
+      <h2>Deliveries to the German market by product</h2>
+      <p class="sub">Gross inland deliveries as observed: what oil companies sold in Germany.</p>
+      <div class="hero"><div class="chart" data-chart="deliv"></div><div class="legend" data-legend="deliv"></div></div>
+    </section>
+
+    <section>
+      <h2>Balance check: statistical difference</h2>
+      <p class="sub">Calculated minus observed inland deliveries of oil products, as a share of observed deliveries (Eurostat's statistical difference). Large swings in 2026 follow BAFA's switch to new product categories in January 2026.</p>
+      <div class="hero"><div class="chart small" data-chart="odiff"></div></div>
+    </section>
+
+    <section>
+      <h2>Oil stocks in Germany</h2>
+      <p class="sub">Closing stocks at the end of each month, crude oil and products, and the part held as EU emergency stocks (largely the strategic reserve of the EBV).</p>
+      <div class="hero"><div class="chart small" data-chart="ostocks"></div><div class="legend" data-legend="ostocks"></div></div>
+    </section>
+
+    <section>
+      <h2>Monthly balance</h2>
+      <p class="sub">1000 tonnes. <button type="button" class="linkbtn" data-csv>Download monthly data (CSV)</button></p>
+      <div class="table-wrap table-scroll"><table data-monthly></table></div>
+    </section>
+
+    <ul class="notes full">
+      <li><b>Source:</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_oilm/default/table">Eurostat monthly oil statistics</a> (nrg_cb_oilm, nrg_ti_oilm, nrg_stk_oilm). For Germany they carry the official BAFA figures (<a href="https://www.bafa.de/DE/Energie/Rohstoffe/Mineraloelstatistik/mineraloel_node.html">Amtliche Mineralöldaten</a>), e.g. crude imports in September 2026: 6,877,002 t in both. A new month appears about two to three months after it ends.</li>
+      <li><b>Products supply and use</b> follow Eurostat's balance: refinery output + imports + other inputs + stock draw = inland deliveries + exports + international marine bunkers + stock build + statistical difference. "Other inputs, net" combines primary product receipts, recovered and recycled products and interproduct transfers, minus products transferred back to refineries and refinery fuel.</li>
+      <li><b>Data quality:</b> BAFA changed its reporting system in April 2024 and its product categories in January 2026. Some months since then show large statistical differences, and BAFA's figures for recent months are provisional.</li>
     </ul>
   </div>
 
   <div class="panel" id="panel-coal" role="tabpanel" aria-labelledby="tab-coal" hidden>
-    <p class="lede">The coal balance comes after oil: <b>monthly</b> hard coal and lignite.</p>
-    <ul class="notes plan">
-      <li>Hard coal and coke imports by country of origin from Destatis (GENESIS table 43511). All hard coal has been imported since the last German mines closed in 2018.</li>
-      <li>Lignite production, which almost all goes to power plants, from Statistik der Kohlenwirtschaft.</li>
-      <li>A daily estimate of coal burned in power plants from ENTSO-E generation data, to cover the months before the official figures are published.</li>
+    <p class="lede" data-lede>Loading the coal balance…</p>
+    <div class="kpis" data-kpis></div>
+
+    <section class="first">
+      <h2>Coal burned in power plants, daily estimate</h2>
+      <p class="sub">Lignite and hard coal used for electricity and heat, estimated from daily coal power generation (ENTSO-E) with tonnes per GWh calibrated on the last 12 months of official data. This is the most current coal indicator; the official monthly figures below follow two to three months later.</p>
+      <div class="hero"><div class="chart" data-chart="cdaily"></div><div class="legend" data-legend="cdaily"></div></div>
+    </section>
+
+    <div class="controls bar-controls">
+      <div class="seg" data-res role="group" aria-label="Resolution">
+        <button type="button" data-v="month" aria-pressed="true">Monthly</button>
+        <button type="button" data-v="year" aria-pressed="false">Yearly</button>
+      </div>
+      <div class="seg" data-range role="group" aria-label="Period">
+        <button type="button" data-v="24" aria-pressed="false">2 years</button>
+        <button type="button" data-v="60" aria-pressed="true">5 years</button>
+        <button type="button" data-v="all" aria-pressed="false">All (2008-)</button>
+      </div>
+      <span class="unit-note" data-unit>1000 tonnes per month</span>
+    </div>
+
+    <section>
+      <h2>Hard coal: where it goes</h2>
+      <p class="sub">All hard coal is imported since the last German mines closed in 2018; imports equal use. Power and heat plants, coke ovens (coke for blast furnaces), the steel industry (coal blown directly into blast furnaces) and other industry.</p>
+      <div class="hero"><div class="chart" data-chart="huse"></div><div class="legend" data-legend="huse"></div></div>
+    </section>
+
+    <section>
+      <h2>Hard coal imports by country of dispatch</h2>
+      <p class="sub">Monthly foreign-trade statistics (customs code 2701). Coal arriving through another EU country is recorded under that country: "Netherlands" is mostly overseas coal transshipped in Rotterdam and Amsterdam. The true origin follows in the next chart, once a year.</p>
+      <div class="hero"><div class="chart" data-chart="hdisp"></div><div class="legend" data-legend="hdisp"></div></div>
+    </section>
+
+    <section>
+      <h2>Hard coal imports by country of origin</h2>
+      <p class="sub">Where the coal was mined, from the annual energy statistics (published about 1.5 years after the year ends). Russia supplied about half until the EU import ban took effect in August 2022.</p>
+      <div class="hero"><div class="chart" data-chart="horig"></div><div class="legend" data-legend="horig"></div></div>
+    </section>
+
+    <section>
+      <h2>Lignite: production and use</h2>
+      <p class="sub">Lignite is mined and burned locally, almost all in power plants next to the mines (Rhineland, Lusatia, Central Germany). Other uses include briquettes, dust and industry.</p>
+      <div class="hero"><div class="chart" data-chart="luse"></div><div class="legend" data-legend="luse"></div></div>
+    </section>
+
+    <section>
+      <h2>Monthly balance</h2>
+      <p class="sub">1000 tonnes. <button type="button" class="linkbtn" data-csv>Download monthly data (CSV)</button></p>
+      <div class="table-wrap table-scroll"><table data-monthly></table></div>
+    </section>
+
+    <ul class="notes full">
+      <li><b>Source:</b> <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_sffm/default/table">Eurostat monthly coal statistics</a> (nrg_cb_sffm), which carry the official German figures (Statistik der Kohlenwirtschaft, Destatis); imports by country of dispatch from Eurostat's foreign-trade database (Comext, code 2701); imports by country of origin from the annual energy statistics (nrg_ti_sff). Quantities in tonnes, not energy: a tonne of lignite holds about a third of the energy of a tonne of hard coal.</li>
+      <li><b>Daily estimate:</b> coal power generation (fossil brown coal/lignite and fossil hard coal) from the ENTSO-E Transparency Platform, multiplied by the coal used per GWh in power and heat plants over the last 12 months of official data. It covers plants that report to ENTSO-E; coal for district heating without power output and in industrial plants is not included.</li>
+      <li><b>Not shown:</b> hard coal stocks, which Germany no longer reports monthly. Coke production and imports are in the CSV download.</li>
     </ul>
   </div>
 
   <footer>
     <p id="updated"></p>
-    <p class="full">Gas flows: ENTSOG Transparency Platform. Consumption: Trading Hub Europe. Storage: GIE AGSI+ (Gas Infrastructure Europe). Calculations by this site; updated daily.</p>
+    <p class="full">Gas flows: ENTSOG Transparency Platform. Gas consumption: Trading Hub Europe. Gas storage: GIE AGSI+ (Gas Infrastructure Europe). Oil: Eurostat monthly oil statistics, national data from BAFA (Amtliche Mineralöldaten). Coal: Eurostat monthly coal and foreign-trade statistics; coal power generation from ENTSO-E. Calculations by this site; gas and the daily coal estimate updated daily, oil and coal balances monthly.</p>
   </footer>
 </div>
 
@@ -342,14 +450,15 @@ section.first { margin-top: 18px; }
   }
 
   // ---------- one stacked chart (area for daily/weekly, bars for monthly) ----------
-  function stacked(el, legendEl, data, series, res, label) {
-    const on = series.filter((s) => !state.hidden[s.k]);
+  function stacked(el, legendEl, data, series, res, label, st = state, note) {
+    const on = series.filter((s) => !st.hidden[s.k]);
+    const band = res === 'month' || res === 'year';
     legendEl.innerHTML = '';
     for (const s of series) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'toggle'; b.setAttribute('aria-pressed', String(!state.hidden[s.k]));
+      b.type = 'button'; b.className = 'toggle'; b.setAttribute('aria-pressed', String(!st.hidden[s.k]));
       b.innerHTML = `<span class="sw blk" style="background:${css(s.c)}"></span>${s.label}`;
-      b.onclick = () => { state.hidden[s.k] = !state.hidden[s.k]; draw(); };
+      b.onclick = () => { st.hidden[s.k] = !st.hidden[s.k]; (st.redraw || draw)(); };
       legendEl.appendChild(b);
     }
     const W = el.clientWidth || 800, H = el.classList.contains('small') ? 220 : 320;
@@ -358,21 +467,21 @@ section.first { margin-top: 18px; }
     if (!data.length) { el.textContent = 'No data for this period.'; return; }
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
     const stack = d3.stack().keys(on.map((s) => s.k)).value((d, k) => Math.max(0, d[k] || 0))(data);
-    const x = res === 'month'
+    const x = band
       ? d3.scaleBand().domain(data.map((d) => +d.date)).range([m.l, W - m.r]).paddingInner(0.18)
       : d3.scaleUtc().domain(d3.extent(data, (d) => d.date)).range([m.l, W - m.r]);
     const ymax = d3.max(stack.length ? stack[stack.length - 1] : [[0, 0]], (d) => d[1]) || 1;
     const y = d3.scaleLinear().domain([0, ymax * 1.05]).nice().range([H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(fmt0))
       .call((g) => g.select('.domain').remove());
-    const xa = res === 'month'
-      ? d3.axisBottom(x).tickValues(x.domain().filter((d, i, a) => i % Math.ceil(a.length / 10) === 0)).tickFormat((d) => d3.utcFormat(data.length > 24 ? '%b %y' : '%b')(new Date(d)))
+    const xa = band
+      ? d3.axisBottom(x).tickValues(x.domain().filter((d, i, a) => i % Math.ceil(a.length / 10) === 0)).tickFormat((d) => d3.utcFormat(res === 'year' ? '%Y' : data.length > 24 ? '%b %y' : '%b')(new Date(d)))
       : d3.axisBottom(x).ticks(W / 90);
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(xa.tickSizeOuter(0));
     const surf = css('--surface');
     stack.forEach((layer, i) => {
       const col = css(on[i].c);
-      if (res === 'month') {
+      if (band) {
         svg.append('g').selectAll('rect').data(layer).join('rect')
           .attr('x', (d) => x(+d.data.date)).attr('width', x.bandwidth())
           .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
@@ -382,26 +491,29 @@ section.first { margin-top: 18px; }
           .attr('d', d3.area().x((d) => x(d.data.date)).y0((d) => y(d[0])).y1((d) => y(d[1])).curve(d3.curveStepAfter));
       }
     });
-    hover(el, svg, data, x, res, W, H, m, (d) => [...on].reverse().map((s) => [s.label, d[s.k], css(s.c)]), label);
+    hover(el, svg, data, x, res, W, H, m, (d) => [...on].reverse().map((s) => [s.label, d[s.k], css(s.c)]), label, note);
   }
 
-  function hover(el, svg, data, x, res, W, H, m, linesFor, total) {
+  function hover(el, svg, data, x, res, W, H, m, linesFor, total, note) {
+    const band = res === 'month' || res === 'year';
     const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.appendChild(tip);
     const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', css('--ink-2')).attr('stroke-width', 1).attr('opacity', 0);
     const pick = (px) => {
-      if (res === 'month') { const i = Math.floor((px - m.l) / ((W - m.l - m.r) / data.length)); return data[Math.max(0, Math.min(data.length - 1, i))]; }
+      if (band) { const i = Math.floor((px - m.l) / ((W - m.l - m.r) / data.length)); return data[Math.max(0, Math.min(data.length - 1, i))]; }
       const t = x.invert(px); const i = d3.bisector((d) => d.date).center(data, t); return data[i];
     };
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
       .on('pointermove', (e) => {
         const [px] = d3.pointer(e); const d = pick(px); if (!d) return;
-        const cx = res === 'month' ? x(+d.date) + x.bandwidth() / 2 : x(d.date);
+        const cx = band ? x(+d.date) + x.bandwidth() / 2 : x(d.date);
         rule.attr('x1', cx).attr('x2', cx).attr('opacity', 0.5);
-        const when = res === 'month' ? monFmt(d.date) : res === 'week' ? wkFmt(d.date) : dayFmt(d.date);
+        const when = res === 'year' ? d3.utcFormat('%Y')(d.date) : res === 'month' ? monFmt(d.date) : res === 'week' ? wkFmt(d.date) : dayFmt(d.date);
         const lines = linesFor(d);
-        tip.innerHTML = `<div class="tip-date">${when}${res === 'day' ? '' : ' · average per day'}</div><div class="tip-grid">` +
-          lines.map(([l, v, c]) => `<span>${c ? `<span class="sw blk" style="background:${c}"></span>` : ''}${l}</span><span class="v">${typeof v === 'string' ? v : fmt0(v)}</span>`).join('') +
-          (total ? `<span><b>${total}</b></span><span class="v"><b>${fmt0(d3.sum(lines, (l) => (typeof l[1] === 'number' ? l[1] : 0)))}</b></span>` : '') + '</div>';
+        const nv = (v) => (Math.abs(v) < 100 && v % 1 ? fmt1 : fmt0)(v);
+        const nt = typeof note === 'function' ? note(d) : note;
+        tip.innerHTML = `<div class="tip-date">${when}${nt != null ? nt : res === 'day' ? '' : ' · average per day'}</div><div class="tip-grid">` +
+          lines.map(([l, v, c]) => `<span>${c ? `<span class="sw blk" style="background:${c}"></span>` : ''}${l}</span><span class="v">${typeof v === 'string' ? v : nv(v)}</span>`).join('') +
+          (total ? `<span><b>${total}</b></span><span class="v"><b>${nv(d3.sum(lines, (l) => (typeof l[1] === 'number' ? l[1] : 0)))}</b></span>` : '') + '</div>';
         tip.hidden = false;
         const tw = tip.offsetWidth; tip.style.left = Math.min(W - tw - 4, Math.max(0, cx + 12 + tw > W ? cx - tw - 12 : cx + 12)) + 'px';
       })
@@ -426,8 +538,8 @@ section.first { margin-top: 18px; }
       .attr('y', (d) => y(Math.max(0, d.diffPct))).attr('height', (d) => Math.abs(y(d.diffPct) - y(0)))
       .attr('fill', css('--c1'));
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2'));
-    hover(el, svg, data, Object.assign((v) => x(v), { bandwidth: x.bandwidth }), 'month', W, H, m,
-      (d) => [['Supply', d.supply], ['Use', d.use], ['Difference', d.diff], ['Share of consumption', pct(d.diffPct)]]);
+    hover(el, svg, data, Object.assign((v) => x(v), { bandwidth: x.bandwidth }), res === 'day' ? 'month' : res, W, H, m,
+      (d) => [['Supply', d.supply], ['Use', d.use], ['Difference', d.diff], ['Share of consumption', pct(d.diffPct)]], null, res === 'day' ? '' : ' · average per day');
   }
 
   function storageChart(el, legendEl, gs) {
@@ -525,6 +637,349 @@ section.first { margin-top: 18px; }
     }));
   }
 
+  const getJson = (url) => fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+  // ======================= OIL (monthly, Eurostat) =======================
+  const oilPanel = document.getElementById('panel-oil');
+  const oilState = { res: 'month', range: '60', hidden: {}, redraw: () => drawOil() };
+  const PCOLORS = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6', '--c7', '--c8'];
+  const OSUPPLY = [
+    { k: 'ro', label: 'Refinery output', c: '--c1' },
+    { k: 'pimp', label: 'Product imports', c: '--c3' },
+    { k: 'oth_in', label: 'Other inputs, net', c: '--c5' },
+    { k: 'stk_draw', label: 'From stock', c: '--c6' },
+  ];
+  const OUSE = [
+    { k: 'gid', label: 'Inland deliveries', c: '--c7' },
+    { k: 'pexp', label: 'Product exports', c: '--c3' },
+    { k: 'bunk', label: 'Marine bunkers', c: '--c4' },
+    { k: 'oth_out', label: 'Other uses, net', c: '--c5' },
+    { k: 'stk_build', label: 'Into stock', c: '--c6' },
+  ];
+  const DELIV = [
+    { k: 'O46711', c: '--c1' }, { k: 'O46712', c: '--c2' }, { k: 'O4652', c: '--c3' }, { k: 'O4661', c: '--c4' },
+    { k: 'O4640', c: '--c5' }, { k: 'O4630', c: '--c6' }, { k: 'O4680', c: '--c7' }, { k: 'd_other', label: 'Other products', c: '--grey' },
+  ];
+  let OIL = null, OROWS = [], CRUDE_SERIES = [];
+  const mParse = d3.utcParse('%Y-%m');
+  const nz = (v) => (v == null ? 0 : v);
+
+  function buildOil(o) {
+    const pn = o.partner_names || {};
+    const feat = (o.featured_partners || []).filter((p) => o.crude_imports[p]);
+    CRUDE_SERIES = feat.map((p, i) => ({ k: 'cr_' + p, label: pn[p] || p, c: PCOLORS[i] }))
+      .concat([{ k: 'cr_other', label: 'Other countries', c: '--grey' }]);
+    DELIV.forEach((d) => { if (!d.label) d.label = o.product_names[d.k]; });
+    const P = o.products, C = o.crude;
+    return o.months.map((m, i) => {
+      const r = { date: mParse(m), month: m };
+      const tot = nz(o.crude_imports_total ? o.crude_imports_total[i] : C.IMP[i]);
+      let named = 0;
+      for (const p of feat) { r['cr_' + p] = nz(o.crude_imports[p][i]); named += r['cr_' + p]; }
+      r.cr_other = Math.max(0, tot - named); r.crude_imp = tot;
+      r.crude_prod = nz(C.IPRD[i]); r.ri = nz(C.RI_OBS[i]); r.crude_stk = nz(C.STK_CHG[i]);
+      r.ro = nz(P.TO_RPI_RO[i]); r.pimp = nz(P.IMP[i]); r.pexp = nz(P.EXP[i]); r.bunk = nz(P.INTMARB[i]);
+      const oth = nz(P.RCV_RCY[i]) + nz(P.PPR[i]) + nz(P.IT[i]) - nz(P.PT[i]) - nz(P.RF[i]);
+      r.oth_in = Math.max(0, oth); r.oth_out = Math.max(0, -oth);
+      const stk = nz(P.STK_CHG[i]);                  // positive = stock build
+      r.stk_build = Math.max(0, stk); r.stk_draw = Math.max(0, -stk);
+      r.gid = nz(P.GID_OBS[i]); r.gid_cal = nz(P.GID_CAL[i]); r.sdiff = nz(P.STATDIFF[i]);
+      r.sdiffPct = r.gid ? r.sdiff / r.gid : 0;
+      let split = 0;
+      for (const d of DELIV) if (d.k !== 'd_other') { r[d.k] = nz(o.deliveries[d.k] && o.deliveries[d.k][i]); split += r[d.k]; }
+      r.d_other = Math.max(0, r.gid - split);
+      const S = o.stocks || {};
+      r.st_crude = S.crude_total ? S.crude_total[i] : null; r.st_prod = S.products_total ? S.products_total[i] : null;
+      r.st_crude_eu = S.crude_eu_emergency ? S.crude_eu_emergency[i] : null; r.st_prod_eu = S.products_eu_emergency ? S.products_eu_emergency[i] : null;
+      return r;
+    });
+  }
+  const OKEYS = () => ['crude_imp', 'crude_prod', 'ri', 'ro', 'pimp', 'pexp', 'bunk', 'oth_in', 'oth_out', 'stk_build', 'stk_draw', 'gid', 'gid_cal', 'sdiff',
+    'cr_other', ...CRUDE_SERIES.map((s) => s.k), ...DELIV.map((d) => d.k)];
+  function oilView() {
+    let rows = OROWS;
+    if (oilState.range !== 'all') rows = rows.slice(-(+oilState.range));
+    if (oilState.res === 'month') return rows;
+    const g = d3.groups(rows, (r) => r.date.getUTCFullYear());
+    return g.map(([y, a]) => {
+      const o = { date: new Date(Date.UTC(y, 0, 1)), n: a.length };
+      for (const k of OKEYS()) o[k] = d3.sum(a, (r) => r[k]) / 1000;     // Mt per year
+      // netting within the year: stock and other flows shown as the year's net
+      const stk = o.stk_build - o.stk_draw; o.stk_build = Math.max(0, stk); o.stk_draw = Math.max(0, -stk);
+      const oth = o.oth_in - o.oth_out; o.oth_in = Math.max(0, oth); o.oth_out = Math.max(0, -oth);
+      o.sdiffPct = o.gid ? o.sdiff / o.gid : 0;
+      const last = a[a.length - 1]; Object.assign(o, { st_crude: last.st_crude, st_prod: last.st_prod, st_crude_eu: last.st_crude_eu, st_prod_eu: last.st_prod_eu });
+      return o;
+    });
+  }
+
+  function oilKpis() {
+    const L = OROWS[OROWS.length - 1], Y = OROWS.find((r) => r.month === `${L.date.getUTCFullYear() - 1}-${L.month.slice(5)}`);
+    const mon = d3.utcFormat('%B %Y')(L.date);
+    const cell = (label, k, unit, fmt = fmt0) => {
+      const v = L[k], ly = Y ? Y[k] : null, ch = ly ? (v - ly) / Math.abs(ly) : null;
+      return `<div class="kpi"><div class="kpi-l">${label}</div><div class="kpi-v">${fmt(v)}</div><div class="kpi-s">${unit}, ${mon}` +
+        `${ch != null && isFinite(ch) ? ` · <span class="${ch >= 0 ? 'up' : 'down'}">${pct(ch)}</span> vs a year ago` : ''}</div></div>`;
+    };
+    L.stocks = (L.st_crude || 0) + (L.st_prod || 0); if (Y) Y.stocks = (Y.st_crude || 0) + (Y.st_prod || 0);
+    oilPanel.querySelector('[data-kpis]').innerHTML = [
+      cell('Crude imports', 'crude_imp', 'kt'), cell('Refinery crude intake', 'ri', 'kt'), cell('Product imports', 'pimp', 'kt'),
+      cell('Product exports', 'pexp', 'kt'), cell('Inland deliveries', 'gid', 'kt'), cell('Stocks, crude + products', 'stocks', 'kt, end of month')].join('');
+    const top = CRUDE_SERIES.filter((s) => s.k !== 'cr_other').map((s) => [s.label, L[s.k]]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const share = (v) => d3.format('.0%')(v / L.crude_imp);
+    oilPanel.querySelector('[data-lede]').innerHTML =
+      `In <b>${mon}</b> Germany imported <b>${fmt1(L.crude_imp / 1000)} Mt</b> of crude oil, mainly from ` +
+      top.map(([n, v]) => `${n} (${share(v)})`).join(', ') + `. Refineries produced <b>${fmt1(L.ro / 1000)} Mt</b> of products; ` +
+      `<b>${fmt1(L.gid / 1000)} Mt</b> went to the German market, ${fmt1(L.pexp / 1000)} Mt were exported. ` +
+      `<span class="muted">Latest month published by Eurostat; recent months are provisional.</span>`;
+  }
+
+  function oilStocks(el, legendEl, data) {
+    const W = el.clientWidth || 800, H = 240, m = { t: 10, r: 12, b: 26, l: 56 };
+    el.innerHTML = '';
+    const rows = data.filter((d) => d.st_crude != null);
+    if (!rows.length) { el.textContent = 'No stock data.'; return; }
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    const band = oilState.res === 'year';
+    const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.date)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => Math.max(d.st_crude, d.st_prod)) * 1.1]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => fmt0(v / 1000) + ' Mt'))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W / 90).tickSizeOuter(0));
+    const L = [['st_crude', '--c1', null, 'Crude oil'], ['st_crude_eu', '--c1', '5 4', 'of which EU emergency'], ['st_prod', '--c3', null, 'Oil products'], ['st_prod_eu', '--c3', '5 4', 'of which EU emergency']];
+    for (const [k, c, dash] of L) {
+      svg.append('path').datum(rows.filter((r) => r[k] != null)).attr('fill', 'none').attr('stroke', css(c)).attr('stroke-width', 2).attr('stroke-dasharray', dash)
+        .attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d[k])).curve(band ? d3.curveLinear : d3.curveMonotoneX));
+    }
+    legendEl.innerHTML = `<span><span class="sw" style="background:${css('--c1')}"></span>Crude oil</span><span><span class="sw" style="background:${css('--c3')}"></span>Oil products</span><span><span class="sw dash"></span>of which EU emergency stocks</span>`;
+    hover(el, svg, rows, x, 'day', W, H, m, (d) => L.map(([k, c, , n]) => [n + ' (Mt)', d[k] == null ? '–' : fmt1(d[k] / 1000), css(c)]), null,
+      oilState.res === 'year' ? ' · end of year' : ' · end of month');
+  }
+
+  function oilDiff(el, data) {
+    const W = el.clientWidth || 800, H = 220, m = { t: 10, r: 12, b: 26, l: 56 };
+    el.innerHTML = ''; if (!data.length) return;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    const x = d3.scaleBand().domain(data.map((d) => +d.date)).range([m.l, W - m.r]).paddingInner(0.15);
+    const ext = Math.max(0.05, d3.max(data, (d) => Math.abs(d.sdiffPct)) || 0);
+    const y = d3.scaleLinear().domain([-ext, ext]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('+.0%')))
+      .call((g) => g.select('.domain').remove());
+    const tv = x.domain().filter((d, i, a) => i % Math.ceil(a.length / 10) === 0);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(tv).tickSizeOuter(0)
+      .tickFormat((d) => d3.utcFormat(oilState.res === 'year' ? '%Y' : '%b %y')(new Date(d))));
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (d) => x(+d.date)).attr('width', Math.max(1, x.bandwidth()))
+      .attr('y', (d) => y(Math.max(0, d.sdiffPct))).attr('height', (d) => Math.abs(y(d.sdiffPct) - y(0))).attr('fill', css('--c1'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2'));
+    const u = oilState.res === 'year' ? 'Mt' : 'kt';
+    hover(el, svg, data, Object.assign((v) => x(v), { bandwidth: x.bandwidth }), oilState.res, W, H, m,
+      (d) => [[`Deliveries, calculated (${u})`, d.gid_cal], [`Deliveries, observed (${u})`, d.gid], [`Difference (${u})`, d.sdiff], ['Share of observed', pct(d.sdiffPct)]], null,
+      (d) => (d.n && d.n < 12 ? ` · ${d.n} months only` : ''));
+  }
+
+  function oilTable() {
+    const head = ['Month', 'Crude imports', 'Crude production', 'Refinery intake', 'Refinery output', 'Product imports', 'Product exports', 'Bunkers', 'Inland deliveries', 'Stat. difference', 'Stocks crude', 'Stocks products'];
+    const f = (v) => (v == null ? '–' : fmt0(v));
+    oilPanel.querySelector('[data-monthly]').innerHTML = `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+      [...OROWS].reverse().map((r) => `<tr><td>${monFmt(r.date)}</td><td>${f(r.crude_imp)}</td><td>${f(r.crude_prod)}</td><td>${f(r.ri)}</td><td>${f(r.ro)}</td>` +
+        `<td>${f(r.pimp)}</td><td>${f(r.pexp)}</td><td>${f(r.bunk)}</td><td><b>${f(r.gid)}</b></td><td>${pct(r.sdiffPct)}</td><td>${f(r.st_crude)}</td><td>${f(r.st_prod)}</td></tr>`).join('') + '</tbody>';
+  }
+  function oilCsv() {
+    const cols = ['month', 'crude_imp', ...CRUDE_SERIES.map((s) => s.k), 'crude_prod', 'ri', 'ro', 'pimp', 'pexp', 'bunk', 'oth_in', 'oth_out', 'stk_build', 'stk_draw', 'gid', 'gid_cal', 'sdiff',
+      ...DELIV.map((d) => d.k), 'st_crude', 'st_crude_eu', 'st_prod', 'st_prod_eu'];
+    const names = { cr_other: 'crude_imp_other' }; CRUDE_SERIES.forEach((s) => { if (s.k !== 'cr_other') names[s.k] = 'crude_imp_' + s.label.replace(/\W+/g, '_'); });
+    DELIV.forEach((d) => { names[d.k] = 'deliveries_' + d.label.replace(/\W+/g, '_'); });
+    const lines = OROWS.map((r) => cols.map((c) => (c === 'month' ? r.month : r[c] == null ? '' : Math.round(r[c] * 10) / 10)).join(','));
+    const blob = new Blob(['# 1000 tonnes per month. Source: Eurostat (BAFA data)\n' + cols.map((c) => names[c] || c).join(',') + '\n' + lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'germany_oil_balance.csv'; a.click();
+  }
+
+  function drawOil() {
+    if (!OROWS.length || oilPanel.hidden) return;
+    const data = oilView(), res = oilState.res;
+    const unit = res === 'year' ? 'Mt per year (first and last year may be part-years)' : '1000 tonnes per month';
+    oilPanel.querySelector('[data-unit]').textContent = unit;
+    const note = res === 'year' ? (d) => ' · Mt' + (d.n < 12 ? ` · ${d.n} months only` : '') : ' · kt';
+    const q = (s) => oilPanel.querySelector(s);
+    stacked(q('[data-chart=crude]'), q('[data-legend=crude]'), data, CRUDE_SERIES, res, 'Total crude imports', oilState, note);
+    stacked(q('[data-chart=psupply]'), q('[data-legend=psupply]'), data, OSUPPLY, res, 'Total supply', oilState, note);
+    stacked(q('[data-chart=puse]'), q('[data-legend=puse]'), data, OUSE, res, 'Total use', oilState, note);
+    stacked(q('[data-chart=deliv]'), q('[data-legend=deliv]'), data, DELIV, res, 'Inland deliveries', oilState, note);
+    oilDiff(q('[data-chart=odiff]'), data);
+    oilStocks(q('[data-chart=ostocks]'), q('[data-legend=ostocks]'), data);
+  }
+  for (const [sel, key] of [['[data-res]', 'res'], ['[data-range]', 'range']]) {
+    oilPanel.querySelectorAll(sel + ' button').forEach((b) => b.addEventListener('click', () => {
+      oilState[key] = b.dataset.v;
+      oilPanel.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      drawOil();
+    }));
+  }
+  getJson('../data/oil_balance.json').then((o) => {
+    OIL = o; OROWS = buildOil(o);
+    if (!OROWS.length) throw new Error('no months in the data file');
+    oilKpis(); oilTable();
+    oilPanel.querySelector('[data-csv]').onclick = oilCsv;
+    drawOil();
+  }).catch((e) => { oilPanel.querySelector('[data-lede]').textContent = `The oil balance is not available yet (${e.message}). It appears after the first run of the "Update oil balance" workflow.`; });
+
+  // ======================= COAL (monthly Eurostat + daily ENTSO-E estimate) =======================
+  const coalPanel = document.getElementById('panel-coal');
+  const coalState = { res: 'month', range: '60', hidden: {}, redraw: () => drawCoal() };
+  const CDAILY = [{ k: 'lig_kt', label: 'Lignite', c: '--c2' }, { k: 'hc_kt', label: 'Hard coal', c: '--c1' }];
+  const HUSE = [
+    { k: 'h_power', label: 'Power and heat plants', c: '--c1' },
+    { k: 'h_coke', label: 'Coke ovens', c: '--c3' },
+    { k: 'h_steel', label: 'Steel industry', c: '--c4' },
+    { k: 'h_ind', label: 'Other industry', c: '--c5' },
+    { k: 'h_oth', label: 'Other', c: '--grey' },
+  ];
+  const LUSE = [
+    { k: 'l_power', label: 'Power and heat plants', c: '--c2' },
+    { k: 'l_oth', label: 'Other uses', c: '--c5' },
+    { k: 'l_stk', label: 'Into stock', c: '--c6' },
+  ];
+  let COAL = null, CROWS = [], CDROWS = [], CORIG = [], DISP_SERIES = [], ORIG_SERIES = [], CFACT = null;
+
+  function buildCoal(o, gen) {
+    const H = o.hard, L = o.lignite, K = o.coke || {};
+    const g = (s, i) => (s ? nz(s[i]) : 0);
+    // one colour per country across both import charts
+    const union = [...new Set([...(o.origin_featured || []), ...(o.dispatch_featured || [])])].slice(0, 8);
+    const col = Object.fromEntries(union.map((p, i) => [p, PCOLORS[i]]));
+    const names = { ...(o.origin_names || {}), ...(o.dispatch_names || {}) };
+    if (names.NL) names.NL = 'Netherlands (transshipment)';
+    DISP_SERIES = (o.dispatch_featured || []).filter((p) => col[p]).map((p) => ({ k: 'dp_' + p, label: names[p] || p, c: col[p] }))
+      .concat([{ k: 'dp_other', label: 'Other countries', c: '--grey' }]);
+    ORIG_SERIES = (o.origin_featured || []).filter((p) => col[p]).map((p) => ({ k: 'or_' + p, label: (o.origin_names || {})[p] || p, c: col[p] }))
+      .concat([{ k: 'or_other', label: 'Other countries', c: '--grey' }]);
+    const dpos = Object.fromEntries((o.dispatch_months || []).map((m, i) => [m, i]));
+    const rows = o.months.map((m, i) => {
+      const r = { date: mParse(m), month: m };
+      r.h_imp = g(H.IMP, i); r.h_power = g(H.TI_EHG_MAP, i); r.h_coke = g(H.TI_CO, i);
+      r.h_steel = g(H.FC_IND_IS, i); r.h_ind = Math.max(0, g(H.FC_IND, i) - r.h_steel); r.h_oth = g(H.FC_OTH, i);
+      r.h_gid = H.GID_OBS ? g(H.GID_OBS, i) : g(H.GID_CAL, i);
+      r.l_prod = g(L.IPRD, i); r.l_power = g(L.TI_EHG_MAP, i); r.l_gid = g(L.GID_CAL, i);
+      r.l_oth = Math.max(0, r.l_gid - r.l_power); const st = g(L.STK_CHG, i); r.l_stk = Math.max(0, st);
+      r.l_stock = L.STKCL_NAT ? L.STKCL_NAT[i] : null;
+      r.k_prod = g(K.IPRD, i); r.k_imp = g(K.IMP, i);
+      if (m in dpos) {
+        let named = 0, tot = 0;
+        for (const [p, s] of Object.entries(o.dispatch)) tot += nz(s[dpos[m]]);
+        for (const sr of DISP_SERIES) if (sr.k !== 'dp_other') { r[sr.k] = nz(o.dispatch[sr.k.slice(3)][dpos[m]]); named += r[sr.k]; }
+        r.dp_other = Math.max(0, tot - named); r.dp_total = tot;
+      }
+      return r;
+    });
+    // annual imports by origin
+    CORIG = (o.origin_years || []).map((y, i) => {
+      const r = { date: new Date(Date.UTC(+y, 0, 1)), n: 12 }; let tot = 0, named = 0;
+      for (const s of Object.values(o.origin)) tot += nz(s[i]);
+      for (const sr of ORIG_SERIES) if (sr.k !== 'or_other') { r[sr.k] = nz(o.origin[sr.k.slice(3)][i]) / 1000; named += r[sr.k] * 1000; }
+      r.or_other = Math.max(0, tot - named) / 1000; return r;
+    });
+    // daily estimate: tonnes per GWh from the last 12 months with both official use and generation
+    CDROWS = []; CFACT = null;
+    const z = gen && gen.markets && gen.markets.DE_LU;
+    if (z) {
+      const iL = z.types.indexOf('B02'), iH = z.types.indexOf('B05');
+      const both = rows.filter((r) => z.monthly[r.month] && r.l_power > 0 && r.h_power > 0).slice(-12);
+      if (iL >= 0 && iH >= 0 && both.length >= 6) {
+        const sum = (f) => d3.sum(both, f);
+        CFACT = { lig: sum((r) => r.l_power) / sum((r) => z.monthly[r.month][iL]), hc: sum((r) => r.h_power) / sum((r) => z.monthly[r.month][iH]),
+          from: both[0].month, to: both[both.length - 1].month };
+        CDROWS = Object.keys(z.daily).sort().map((d) => {
+          const v = z.daily[d]; return { date: parse(d), day: d, lig_gwh: nz(v[iL]), hc_gwh: nz(v[iH]), lig_kt: nz(v[iL]) * CFACT.lig, hc_kt: nz(v[iH]) * CFACT.hc };
+        });
+        // monthly estimate for months after the official data (shown in the table)
+        COAL.est = Object.keys(z.monthly).filter((m) => m > rows[rows.length - 1].month).sort()
+          .map((m) => ({ month: m, l: z.monthly[m][iL] * CFACT.lig, h: z.monthly[m][iH] * CFACT.hc }));
+      }
+    }
+    return rows;
+  }
+  function coalView() {
+    let rows = CROWS;
+    if (coalState.range !== 'all') rows = rows.slice(-(+coalState.range));
+    if (coalState.res === 'month') return rows;
+    const keys = ['h_imp', 'h_power', 'h_coke', 'h_steel', 'h_ind', 'h_oth', 'h_gid', 'l_prod', 'l_power', 'l_gid', 'l_oth', 'l_stk', 'k_prod', 'k_imp', 'dp_other', ...DISP_SERIES.map((s) => s.k)];
+    return d3.groups(rows, (r) => r.date.getUTCFullYear()).map(([y, a]) => {
+      const o = { date: new Date(Date.UTC(y, 0, 1)), n: a.length };
+      for (const k of keys) o[k] = d3.sum(a, (r) => r[k] || 0) / 1000;
+      return o;
+    });
+  }
+  function coalKpis() {
+    const L = CROWS[CROWS.length - 1], Y = CROWS.find((r) => r.month === `${L.date.getUTCFullYear() - 1}-${L.month.slice(5)}`);
+    const mon = d3.utcFormat('%B %Y')(L.date);
+    const box = (label, v, ly, sub, f = fmt0) => {
+      const ch = ly ? (v - ly) / Math.abs(ly) : null;
+      return `<div class="kpi"><div class="kpi-l">${label}</div><div class="kpi-v">${f(v)}</div><div class="kpi-s">${sub}` +
+        `${ch != null && isFinite(ch) ? ` · <span class="${ch >= 0 ? 'up' : 'down'}">${pct(ch)}</span> vs a year ago` : ''}</div></div>`;
+    };
+    const cells = [];
+    let lede = '';
+    if (CDROWS.length) {
+      const wk = CDROWS.slice(-7), last = wk[wk.length - 1];
+      const lyEnd = d3.utcDay.offset(last.date, -364), ly = CDROWS.filter((r) => r.date > d3.utcDay.offset(lyEnd, -7) && r.date <= lyEnd);
+      const tot = (a) => d3.mean(a, (r) => r.lig_kt + r.hc_kt);
+      cells.push(box('Coal to power plants, estimate', tot(wk), ly.length ? tot(ly) : null, `kt per day, 7 days to ${dayFmt(last.date)}`));
+      lede = `In the week to <b>${dayFmt(last.date)}</b> German power plants burned an estimated <b>${fmt0(tot(wk))} kt</b> of coal a day ` +
+        `(${fmt0(d3.mean(wk, (r) => r.lig_kt))} kt lignite, ${fmt0(d3.mean(wk, (r) => r.hc_kt))} kt hard coal). `;
+    }
+    cells.push(box('Hard coal imports', L.h_imp, Y && Y.h_imp, `kt, ${mon}`), box('Hard coal to power plants', L.h_power, Y && Y.h_power, `kt, ${mon}`),
+      box('Lignite production', L.l_prod, Y && Y.l_prod, `kt, ${mon}`), box('Lignite to power plants', L.l_power, Y && Y.l_power, `kt, ${mon}`));
+    coalPanel.querySelector('[data-kpis]').innerHTML = cells.join('');
+    const top = DISP_SERIES.filter((s) => s.k !== 'dp_other' && s.k !== 'dp_NL').map((s) => [s.label, L[s.k] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 3).filter((x) => x[1] > 0);
+    coalPanel.querySelector('[data-lede]').innerHTML = lede +
+      `In <b>${mon}</b>, the latest official month, Germany imported <b>${fmt1(L.h_imp / 1000)} Mt</b> of hard coal` +
+      (top.length ? ` (largest direct suppliers: ${top.map(([n, v]) => `${n} ${fmt0(v)} kt`).join(', ')}, plus ${fmt0(L.dp_NL || 0)} kt via the Netherlands)` : '') +
+      ` and mined <b>${fmt1(L.l_prod / 1000)} Mt</b> of lignite.`;
+  }
+  function coalTable() {
+    const head = ['Month', 'Hard coal imports', 'to power plants', 'to coke ovens', 'to industry', 'Lignite production', 'to power plants', 'Lignite stock', 'Coke production', 'Coke imports'];
+    const f = (v) => (v == null ? '–' : fmt0(v));
+    const est = (COAL.est || []).slice().reverse().map((e) => `<tr class="muted"><td>${monFmt(mParse(e.month))} <small>(${e.month === d3.utcFormat('%Y-%m')(new Date()) ? 'estimate, month to date' : 'estimate'})</small></td><td>–</td><td>${f(e.h)}</td><td>–</td><td>–</td><td>–</td><td>${f(e.l)}</td><td>–</td><td>–</td><td>–</td></tr>`).join('');
+    coalPanel.querySelector('[data-monthly]').innerHTML = `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` + est +
+      [...CROWS].reverse().map((r) => `<tr><td>${monFmt(r.date)}</td><td><b>${f(r.h_imp)}</b></td><td>${f(r.h_power)}</td><td>${f(r.h_coke)}</td><td>${f(r.h_steel + r.h_ind)}</td>` +
+        `<td><b>${f(r.l_prod)}</b></td><td>${f(r.l_power)}</td><td>${f(r.l_stock)}</td><td>${f(r.k_prod)}</td><td>${f(r.k_imp)}</td></tr>`).join('') + '</tbody>';
+  }
+  function coalCsv() {
+    const cols = ['month', 'h_imp', 'h_power', 'h_coke', 'h_steel', 'h_ind', 'h_oth', 'l_prod', 'l_power', 'l_oth', 'l_stock', 'k_prod', 'k_imp', ...DISP_SERIES.map((s) => s.k)];
+    const names = { h_imp: 'hard_coal_imports', h_power: 'hard_coal_power_heat', h_coke: 'hard_coal_coke_ovens', h_steel: 'hard_coal_steel_industry', h_ind: 'hard_coal_other_industry',
+      h_oth: 'hard_coal_other', l_prod: 'lignite_production', l_power: 'lignite_power_heat', l_oth: 'lignite_other_uses', l_stock: 'lignite_stock_end', k_prod: 'coke_production', k_imp: 'coke_imports' };
+    DISP_SERIES.forEach((s) => { names[s.k] = 'hard_coal_imports_dispatch_' + s.label.replace(/\W+/g, '_'); });
+    const lines = CROWS.map((r) => cols.map((c) => (c === 'month' ? r.month : r[c] == null ? '' : Math.round(r[c] * 10) / 10)).join(','));
+    const blob = new Blob(['# 1000 tonnes per month. Source: Eurostat (nrg_cb_sffm, Comext 2701)\n' + cols.map((c) => names[c] || c).join(',') + '\n' + lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'germany_coal_balance.csv'; a.click();
+  }
+  function drawCoal() {
+    if (!CROWS.length || coalPanel.hidden) return;
+    const q = (s) => coalPanel.querySelector(s), res = coalState.res, data = coalView();
+    q('[data-unit]').textContent = res === 'year' ? 'Mt per year (first and last year may be part-years)' : '1000 tonnes per month';
+    const note = res === 'year' ? (d) => ' · Mt' + (d.n < 12 ? ` · ${d.n} months only` : '') : ' · kt';
+    if (CDROWS.length) stacked(q('[data-chart=cdaily]'), q('[data-legend=cdaily]'), CDROWS, CDAILY, 'day', 'Total, kt', coalState, ' · kt (estimate)');
+    else q('[data-chart=cdaily]').textContent = 'The daily estimate needs the generation data of the Power page.';
+    stacked(q('[data-chart=huse]'), q('[data-legend=huse]'), data, HUSE, res, 'Total use', coalState, note);
+    stacked(q('[data-chart=hdisp]'), q('[data-legend=hdisp]'), data.filter((r) => r.dp_other != null || DISP_SERIES.some((s) => r[s.k])), DISP_SERIES, res, 'Total imports', coalState, note);
+    stacked(q('[data-chart=horig]'), q('[data-legend=horig]'), CORIG, ORIG_SERIES, 'year', 'Total imports', coalState, ' · Mt');
+    stacked(q('[data-chart=luse]'), q('[data-legend=luse]'), data, LUSE, res, 'Total', coalState, note);
+  }
+  for (const [sel, key] of [['[data-res]', 'res'], ['[data-range]', 'range']]) {
+    coalPanel.querySelectorAll(sel + ' button').forEach((b) => b.addEventListener('click', () => {
+      coalState[key] = b.dataset.v;
+      coalPanel.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      drawCoal();
+    }));
+  }
+  Promise.all([getJson('../data/coal_balance.json'), getJson('../data/generation.json').catch(() => null)]).then(([o, gen]) => {
+    COAL = o; CROWS = buildCoal(o, gen);
+    if (!CROWS.length) throw new Error('no months in the data file');
+    coalKpis(); coalTable();
+    coalPanel.querySelector('[data-csv]').onclick = coalCsv;
+    drawCoal();
+  }).catch((e) => { coalPanel.querySelector('[data-lede]').textContent = `The coal balance is not available yet (${e.message}). It appears after the first run of the "Update Germany energy balance" workflow.`; });
+
   // ---------- tabs ----------
   const tabs = [...document.querySelectorAll('[role=tab]')];
   function selectTab(tab, focus) {
@@ -536,7 +991,7 @@ section.first { margin-top: 18px; }
     if (focus) tab.focus();
     const key = tab.id.replace('tab-', '');
     history.replaceState(null, '', key === 'gas' ? location.pathname + location.search : '#' + key);
-    draw();
+    draw(); drawOil(); drawCoal();
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => selectTab(t));
@@ -544,10 +999,9 @@ section.first { margin-top: 18px; }
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
     });
   });
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { draw(); drawOil(); drawCoal(); }, 150); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { draw(); drawOil(); drawCoal(); });
 
-  const getJson = (url) => fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
   Promise.all([getJson('../data/gas_balance.json'), getJson('../data/gas_storage.json').catch(() => null)])
     .then(([gb, gs]) => {
       GS = gs; ROWS = build(gb);
@@ -574,5 +1028,6 @@ section.first { margin-top: 18px; }
   bar.addEventListener('click', show); addEventListener('load', show); setTimeout(show, 0);
 })();
 </script>
+<script src="../assets/podcasts.js" defer></script>
 </body>
 </html>

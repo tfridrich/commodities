@@ -141,7 +141,7 @@ rebuild; no secrets are needed.
 - **Test on your PC:** `python scripts/update_news.py scripts/news_sources_oilgas.json news-oilgas.json`
   (or the BESS or mining file) shows the progress per source and writes the file locally.
 
-## 8. Germany energy balance (gas daily; oil and coal to follow)
+## 8. Germany energy balance (gas daily, oil and coal monthly)
 
 The page `docs/balance/` ("Energy balance DE" in the top menu) shows Germany's daily natural
 gas balance: pipeline imports by border country, LNG, German production, storage withdrawal
@@ -152,7 +152,16 @@ and injection, exports and consumption (households and small business vs. indust
   UTC). **No API key is needed**: both sources are free and open.
   * ENTSOG Transparency Platform: daily physical flows at every German entry/exit point.
   * Trading Hub Europe: daily aggregated consumption (SLP and RLM), from 1 Oct 2021.
-* **First run:** *Actions* -> **Update Germany gas balance and publish site** -> *Run
+* **Oil tab:** `scripts/update_oil_balance.py` writes `docs/data/oil_balance.json` from
+  Eurostat's monthly oil statistics (open API, no key; for Germany these are BAFA's official
+  figures). It runs in the same workflow; Eurostat adds a month about 2-3 months after it
+  ends, and the script takes a few seconds, so checking daily costs nothing.
+* **Coal tab:** `scripts/update_coal_balance.py` writes `docs/data/coal_balance.json` from
+  Eurostat (open API, no key): the monthly coal balance (hard coal, lignite, coke), monthly
+  hard coal imports by country of dispatch (Comext, code 2701) and annual imports by true
+  country of origin. The daily "coal burned in power plants" estimate is calculated in the
+  page from `generation.json` (Power workflow), calibrated on the last 12 official months.
+* **First run:** *Actions* -> **Update Germany energy balance and publish site** -> *Run
   workflow*. With no data file yet it builds the full history from Oct 2021 by itself
   (10-20 minutes; the log shows elapsed seconds for every request). Afterwards each run only
   refreshes the last 45 days (ENTSOG corrections) and the last 100 days of consumption

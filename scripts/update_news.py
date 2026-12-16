@@ -451,7 +451,8 @@ def main(out_path, cfg_path=os.path.join(HERE, "news_sources.json")):
                     if src.get("official") and official_rx and official_rx.search(head):
                         continue
                     r["source"] = r["source"] or src["name"]
-                    iid = add(r, src["category"], src["id"])
+                    co = src.get("company") if src.get("company") in ent_by_name else None
+                    iid = add(r, src["category"], src["id"], entity=co)   # a company's own feed is tagged with it
                     if src.get("official") and iid and "Official" not in items[iid]["cats0"]:
                         items[iid]["cats0"].append("Official")
                 else:
