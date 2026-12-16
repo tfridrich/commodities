@@ -141,6 +141,28 @@ rebuild; no secrets are needed.
 - **Test on your PC:** `python scripts/update_news.py scripts/news_sources_oilgas.json news-oilgas.json`
   (or the BESS or mining file) shows the progress per source and writes the file locally.
 
+## 8. Germany energy balance (gas daily; oil and coal to follow)
+
+The page `docs/balance/` ("Energy balance DE" in the top menu) shows Germany's daily natural
+gas balance: pipeline imports by border country, LNG, German production, storage withdrawal
+and injection, exports and consumption (households and small business vs. industry and power).
+
+* **Script:** `scripts/update_gas_balance.py` writes `docs/data/gas_balance.json`.
+* **Workflow:** `.github/workflows/update-gas-balance.yml` runs twice a day (13:41 and 05:41
+  UTC). **No API key is needed**: both sources are free and open.
+  * ENTSOG Transparency Platform: daily physical flows at every German entry/exit point.
+  * Trading Hub Europe: daily aggregated consumption (SLP and RLM), from 1 Oct 2021.
+* **First run:** *Actions* -> **Update Germany gas balance and publish site** -> *Run
+  workflow*. With no data file yet it builds the full history from Oct 2021 by itself
+  (10-20 minutes; the log shows elapsed seconds for every request). Afterwards each run only
+  refreshes the last 45 days (ENTSOG corrections) and the last 100 days of consumption
+  (THE replaces preliminary values with final ones). To rebuild everything, type `yes` in
+  the *full* field.
+* **Check:** the script prints supply, demand and the statistical difference for the latest
+  day. From 2023 on the difference is mostly within ±3%; the page shows it as its own chart.
+  The gas-storage level on the same page comes from the existing AGSI+ data
+  (`gas_storage.json`, oil & gas workflow).
+
 ## Notes
 
 - **TBx** = average of the x most expensive hourly prices minus the average of the x cheapest,

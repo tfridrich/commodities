@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Germany energy balance · gas imports, exports, storage and consumption · Commodities</title>
+<meta name="description" content="Daily natural gas balance for Germany: pipeline imports by country, LNG, production, storage, exports and consumption, updated automatically every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root {
+  --bg: #F3F6F7; --surface: #FFFFFF; --ink: #15212B; --ink-2: #51606B; --rule: #D5DDE1; --grid: #E4EAED;
+  --s1: #0A6C93; --s2: #B2741A; --s3: #3D8A55; --s4: #6A4C9C; --s5: #B03A48;
+  --focus: #0A6C93; --gutter: 16px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101820; --surface: #16212B; --ink: #E7EDF0; --ink-2: #9AAAB5; --rule: #2A3945; --grid: #22303B;
+    --s1: #4DB3DB; --s2: #E2A54A; --s3: #6CC487; --s4: #A98EE0; --s5: #E57B87; --focus: #4DB3DB; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101820; --surface: #16212B; --ink: #E7EDF0; --ink-2: #9AAAB5; --rule: #2A3945; --grid: #22303B;
+  --s1: #4DB3DB; --s2: #E2A54A; --s3: #6CC487; --s4: #A98EE0; --s5: #E57B87; --focus: #4DB3DB; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 40px var(--gutter) 56px; }
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.05; font-weight: 640; font-stretch: 118%; letter-spacing: -0.01em; margin: 0 0 14px; }
+h2 { font-size: 21px; line-height: 1.25; font-weight: 620; font-stretch: 110%; margin: 0 0 4px; }
+.lede { font-size: 18px; color: var(--ink-2); margin: 22px 0 0; }
+.lede b { color: var(--ink); font-weight: 600; }
+.sub { color: var(--ink-2); font-size: 14px; margin: 0 0 14px; }
+section { margin-top: 44px; }
+.hero { margin-top: 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.seg button { font: inherit; font-size: 14px; background: transparent; color: var(--ink-2); border: 0; padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chart { position: relative; min-height: 300px; }
+.chart svg { display: block; }
+.chart .tick text { fill: var(--ink-2); font-size: 12px; font-family: inherit; }
+.chart .tick line { stroke: var(--grid); }
+.chart .domain { stroke: var(--rule); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 14px; color: var(--ink-2); padding: 8px 0 4px; }
+.toggle { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 11px 3px 9px; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+.toggle[aria-pressed="false"] { color: var(--ink-2); background: transparent; border-style: dashed; }
+.toggle[aria-pressed="false"] .sw { opacity: .25; }
+.sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.sw.dash { background: none !important; border-top: 3px dashed currentColor; height: 0; }
+.tip { position: absolute; top: 8px; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); padding: 8px 10px; font-size: 13px; white-space: nowrap; z-index: 2; }
+.tip-date { color: var(--ink-2); margin-bottom: 4px; }
+.tip-grid { display: grid; grid-template-columns: auto auto; gap: 1px 14px; }
+.tip-grid .v { text-align: right; }
+.table-wrap { overflow-x: auto; }
+.table-scroll { max-height: 420px; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+thead th { color: var(--ink-2); font-weight: 500; background: var(--bg); position: sticky; top: 0; }
+td.mkt { font-weight: 600; }
+td.mkt small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; white-space: normal; min-width: 180px; max-width: 300px; }
+td.big { font-size: 20px; font-weight: 560; font-stretch: 104%; }
+.up { color: var(--s3); } .down { color: var(--s5); }
+.tabs { display: flex; gap: 4px; margin: 22px 0 0; border-bottom: 1px solid var(--rule); overflow-x: auto; }
+.tabs button { font: inherit; font-size: 15px; font-weight: 520; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--ink-2); padding: 8px 14px 9px; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.notes { color: var(--ink-2); font-size: 14px; padding-left: 18px; margin-top: 36px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 14px; }
+footer a { color: inherit; }
+.status { color: var(--ink-2); padding: 40px 0; }
+.compact .wrap { padding-top: 12px; padding-bottom: 12px; }
+.compact .full { display: none; }
+@media (max-width: 560px) {
+  .wrap { padding-top: 24px; }
+  .hero { padding: 12px 10px 8px; }
+  td.big { font-size: 17px; }
+}
+
+/* ---- commodity switcher (shared by all pages) ---- */
+.cnav { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 0 26px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.cnav-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.cnav .brand { min-width: 124px; }
+.cnav-row { max-width: 100%; } .cnav-links { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.cnav .brand { font-size: 13px; font-weight: 700; font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
+.cnav-links { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); }
+.cnav-links a { font-size: 15px; font-weight: 560; color: var(--ink-2); text-decoration: none; padding: 5px 16px; border-radius: 999px; white-space: nowrap; }
+.cnav-links a:hover { color: var(--ink); }
+.cnav-links a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.compact .cnav { margin-bottom: 12px; padding-bottom: 10px; }
+@media (max-width: 560px) { .cnav-links a { padding: 5px 12px; font-size: 14px; } }
+.stale { color: var(--s5); font-weight: 600; }
+.stale-note { display: block; font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+
+/* ---- energy balance page ---- */
+:root { --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; --c8:#ec4647; --grey:#9AA5AD; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263; --grey:#6B7A85; } }
+:root[data-theme="dark"] { --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263; --grey:#6B7A85; }
+.sw.blk { width: 10px; height: 10px; border-radius: 2px; }
+.legend > span { display: inline-flex; align-items: center; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 24px; }
+.kpi { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; }
+.kpi-l { color: var(--ink-2); font-size: 14px; }
+.kpi-v { font-size: 28px; font-weight: 600; font-stretch: 106%; line-height: 1.2; }
+.kpi-s { color: var(--ink-2); font-size: 12.5px; }
+.bar-controls { margin-top: 28px; }
+.unit-note { color: var(--ink-2); font-size: 14px; }
+section.first { margin-top: 18px; }
+.chart.small { min-height: 220px; }
+.linkbtn { font: inherit; font-size: 14px; color: var(--focus); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.muted { color: var(--ink-2); }
+.notes.plan { margin-top: 14px; }
+.notes li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="cnav" aria-label="Sections">
+    <div class="cnav-row">
+      <a class="brand" href="../">Commodities</a>
+      <div class="cnav-links">
+        <a href="../">Power</a>
+        <a href="../oil-gas/">Fuels</a>
+        <a href="../balance/" aria-current="page">Energy balance DE</a>
+        <a href="../metals/">Metals</a>
+        <a href="../agri/">Agriculture</a>
+      </div>
+    </div>
+    <div class="cnav-row">
+      <a class="brand" href="../batteries/">Batteries</a>
+      <div class="cnav-links">
+        <a href="../batteries/#bess">BESS revenues</a>
+        <a href="../batteries/#cremzow">Real asset: Cremzow</a>
+        <a href="../batteries/#mastr">New batteries (MaStR)</a>
+        <a href="../batteries/#news">News</a>
+      </div>
+    </div>
+    <div class="cnav-row">
+      <a class="brand" href="../upstream/">Oil &amp; Gas</a>
+      <div class="cnav-links">
+        <a href="../upstream/">Upstream News</a>
+      </div>
+    </div>
+    <div class="cnav-row">
+      <a class="brand" href="../mining/">Mining</a>
+      <div class="cnav-links">
+        <a href="../mining/">News</a>
+      </div>
+    </div>
+    <div class="cnav-row">
+      <a class="brand" href="../economics/">Economics</a>
+      <div class="cnav-links">
+        <a href="../economics/#fx" data-sec="fx">FX rates</a>
+        <a href="../economics/#inflation" data-sec="inflation">Inflation</a>
+        <a href="../economics/#construction" data-sec="construction">Construction</a>
+        <a href="../economics/#labour" data-sec="labour">Labour costs</a>
+        <a href="../economics/#freight" data-sec="freight">Freight</a>
+        <a href="../economics/#drilling" data-sec="drilling">Drilling</a>
+      </div>
+    </div>
+  </nav>
+  <header>
+    <h1>Germany energy balance: gas, oil and coal</h1>
+    <p class="sub full">Where Germany's fossil fuels come from and where they go: imports, exports, production, storage and consumption.</p>
+    <nav class="tabs" role="tablist" aria-label="Fuel">
+      <button type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="true">Natural gas (daily)</button>
+      <button type="button" role="tab" id="tab-oil" aria-controls="panel-oil" aria-selected="false" tabindex="-1">Oil</button>
+      <button type="button" role="tab" id="tab-coal" aria-controls="panel-coal" aria-selected="false" tabindex="-1">Coal</button>
+    </nav>
+  </header>
+
+  <div class="panel" id="panel-gas" role="tabpanel" aria-labelledby="tab-gas">
+    <p class="lede" data-lede>Loading the gas balance…</p>
+    <div class="kpis" data-kpis></div>
+
+    <div class="controls bar-controls">
+      <div class="seg" data-res role="group" aria-label="Resolution">
+        <button type="button" data-v="day" aria-pressed="true">Daily</button>
+        <button type="button" data-v="week" aria-pressed="false">Weekly</button>
+        <button type="button" data-v="month" aria-pressed="false">Monthly</button>
+      </div>
+      <div class="seg" data-range role="group" aria-label="Period">
+        <button type="button" data-v="90" aria-pressed="false">3 months</button>
+        <button type="button" data-v="365" aria-pressed="true">1 year</button>
+        <button type="button" data-v="1095" aria-pressed="false">3 years</button>
+        <button type="button" data-v="all" aria-pressed="false">All</button>
+      </div>
+      <span class="unit-note">GWh per gas day<span data-avg></span></span>
+    </div>
+
+    <section class="first">
+      <h2>Supply: where the gas comes from</h2>
+      <p class="sub">Pipeline imports, LNG terminals, German production and gas withdrawn from storage.</p>
+      <div class="hero"><div class="chart" data-chart="supply"></div><div class="legend" data-legend="supply"></div></div>
+    </section>
+
+    <section>
+      <h2>Use: where the gas goes</h2>
+      <p class="sub">Consumption in Germany, exports to neighbouring countries and gas injected into storage.</p>
+      <div class="hero"><div class="chart" data-chart="use"></div><div class="legend" data-legend="use"></div></div>
+    </section>
+
+    <section>
+      <h2>Pipeline imports by country of entry</h2>
+      <p class="sub">The country the pipeline crosses into Germany from, not necessarily where the gas was produced. Gas entering from the Netherlands or Belgium can be Norwegian, Dutch or regasified LNG.</p>
+      <div class="hero"><div class="chart" data-chart="imports"></div><div class="legend" data-legend="imports"></div></div>
+    </section>
+
+    <section>
+      <h2>Balance check: statistical difference</h2>
+      <p class="sub">Supply minus use, as a share of consumption. It covers line pack (gas held in the pipelines), compressor fuel, metering differences and any flow that is double-counted or missing in the published point data.</p>
+      <div class="hero"><div class="chart small" data-chart="diff"></div></div>
+    </section>
+
+    <section data-storage-sec hidden>
+      <h2>Gas in German storage</h2>
+      <p class="sub">Gas in storage at the end of each gas day (GIE AGSI+), against working gas volume.</p>
+      <div class="hero"><div class="chart small" data-chart="storage"></div><div class="legend" data-legend="storage"></div></div>
+    </section>
+
+    <section>
+      <h2>Monthly balance</h2>
+      <p class="sub">Totals per month in TWh. <button type="button" class="linkbtn" data-csv>Download daily data (CSV)</button></p>
+      <div class="table-wrap table-scroll"><table data-monthly></table></div>
+    </section>
+
+    <ul class="notes full">
+      <li><b>Imports, exports, LNG, production and storage flows:</b> daily physical flows at every German entry and exit point reported by the transmission system operators to the <a href="https://transparency.entsog.eu">ENTSOG Transparency Platform</a>. Values for the last weeks are provisional.</li>
+      <li><b>Consumption:</b> daily aggregated consumption of the German market area from <a href="https://www.tradinghub.eu">Trading Hub Europe</a>. "Households &amp; small business" are SLP customers (standard load profile), "Industry &amp; power" are metered RLM customers, which include gas-fired power plants. Recent days are preliminary and are replaced by final values about two months later.</li>
+      <li><b>Double counting:</b> the same flow is often reported more than once, by two operators sharing a pipeline, or as a virtual interconnection point (VIP) and again at the physical points behind it. The page counts each flow once: it drops pipe-in-pipe and double-reporting entries, takes one value per point, and uses the larger of the VIP and physical sums at each border. What remains shows up in the statistical difference, which is mostly within ±3% from 2023 on. During the 2022 transit period the overlaps were more complex and the difference is larger.</li>
+      <li><b>Imports and exports are gross.</b> Gas that leaves Germany at one border and re-enters at another (ring flows) counts in both, as on the Bundesnetzagentur's dashboard.</li>
+      <li>Gas day: 06:00 to 06:00 German time. Energy in GWh, gross calorific value. History from 1 October 2021, when Trading Hub Europe started.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="panel-oil" role="tabpanel" aria-labelledby="tab-oil" hidden>
+    <p class="lede">The oil balance comes next: a <b>monthly</b> balance of crude oil and oil products.</p>
+    <ul class="notes plan">
+      <li>Crude imports by country, refinery input and output, product imports and exports, and domestic sales by product, from BAFA's official monthly oil data (Amtliche Mineralöldaten).</li>
+      <li>Stocks, including the strategic reserve held by the EBV.</li>
+      <li>Published about two months after the month ends.</li>
+    </ul>
+  </div>
+
+  <div class="panel" id="panel-coal" role="tabpanel" aria-labelledby="tab-coal" hidden>
+    <p class="lede">The coal balance comes after oil: <b>monthly</b> hard coal and lignite.</p>
+    <ul class="notes plan">
+      <li>Hard coal and coke imports by country of origin from Destatis (GENESIS table 43511). All hard coal has been imported since the last German mines closed in 2018.</li>
+      <li>Lignite production, which almost all goes to power plants, from Statistik der Kohlenwirtschaft.</li>
+      <li>A daily estimate of coal burned in power plants from ENTSO-E generation data, to cover the months before the official figures are published.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p id="updated"></p>
+    <p class="full">Gas flows: ENTSOG Transparency Platform. Consumption: Trading Hub Europe. Storage: GIE AGSI+ (Gas Infrastructure Europe). Calculations by this site; updated daily.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('view') === 'compact') document.documentElement.classList.add('compact');
+  if (params.get('theme') === 'light' || params.get('theme') === 'dark') document.documentElement.dataset.theme = params.get('theme');
+
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmt0 = d3.format(',.0f'), fmt1 = d3.format(',.1f'), pct = d3.format('+.1%');
+  const dayFmt = d3.utcFormat('%-d %b %Y'), monFmt = d3.utcFormat('%b %Y'), wkFmt = (d) => 'Week of ' + d3.utcFormat('%-d %b %Y')(d);
+  const parse = d3.utcParse('%Y-%m-%d');
+
+  // series -> fixed categorical slot (the same entity keeps the same colour in every chart)
+  const SUPPLY = [
+    { k: 'NO', label: 'Norway', c: '--c1' },
+    { k: 'RU', label: 'Russia', c: '--c2' },
+    { k: 'pipe_other', label: 'Other pipelines', c: '--c3' },
+    { k: 'lng', label: 'LNG terminals', c: '--c4' },
+    { k: 'prod', label: 'German production', c: '--c5' },
+    { k: 'sto_out', label: 'Storage withdrawal', c: '--c6' },
+  ];
+  const USE = [
+    { k: 'slp', label: 'Households & small business', c: '--c7' },
+    { k: 'rlm', label: 'Industry & power', c: '--c8' },
+    { k: 'exp', label: 'Exports', c: '--c3' },
+    { k: 'sto_in', label: 'Storage injection', c: '--c6' },
+  ];
+  const NAMES = { NO: 'Norway', RU: 'Russia', NL: 'Netherlands', BE: 'Belgium', FR: 'France', LU: 'Luxembourg', CH: 'Switzerland', AT: 'Austria', CZ: 'Czechia', PL: 'Poland', DK: 'Denmark' };
+  const IMPORTS = [
+    { k: 'NO', label: 'Norway', c: '--c1' },
+    { k: 'RU', label: 'Russia', c: '--c2' },
+    { k: 'NL', label: 'Netherlands', c: '--c7' },
+    { k: 'BE', label: 'Belgium', c: '--c8' },
+    { k: 'imp_rest', label: 'Other countries', c: '--grey' },
+  ];
+
+  const panel = document.getElementById('panel-gas');
+  const state = { res: 'day', range: '365', hidden: {} };
+
+  function build(gb) {
+    const cols = gb.columns, ctry = gb.countries;
+    const rows = Object.entries(gb.days).map(([d, v]) => {
+      const r = Object.fromEntries(cols.map((c, i) => [c, +v[i] || 0]));
+      const o = { date: parse(d), day: d, final: !!r.the_final };
+      for (const c of ctry) { o['imp_' + c] = r['imp_' + c]; o['exp_' + c] = r['exp_' + c]; }
+      o.imp = d3.sum(ctry, (c) => r['imp_' + c]);
+      o.exp = d3.sum(ctry, (c) => r['exp_' + c]);
+      o.NO = r.imp_NO; o.RU = r.imp_RU; o.NL = r.imp_NL; o.BE = r.imp_BE;
+      o.pipe_other = o.imp - o.NO - o.RU;
+      o.imp_rest = o.imp - o.NO - o.RU - o.NL - o.BE;
+      o.lng = r.lng; o.prod = r.prod; o.sto_out = r.sto_out; o.sto_in = r.sto_in;
+      o.slp = r.slp; o.rlm = r.rlm; o.cons = r.slp + r.rlm;
+      o.supply = o.imp + o.lng + o.prod + o.sto_out;
+      o.use = o.cons + o.exp + o.sto_in;
+      o.diff = o.supply - o.use; o.diffPct = o.cons ? o.diff / o.cons : 0;
+      return o;
+    }).sort((a, b) => a.date - b.date);
+    return rows;
+  }
+
+  const KEYS = ['imp', 'exp', 'NO', 'RU', 'NL', 'BE', 'pipe_other', 'imp_rest', 'lng', 'prod', 'sto_out', 'sto_in', 'slp', 'rlm', 'cons', 'supply', 'use', 'diff'];
+  function aggregate(rows, res) {
+    if (res === 'day') return rows.map((r) => ({ ...r, n: 1 }));
+    const floor = res === 'week' ? d3.utcMonday.floor : d3.utcMonth.floor;
+    const groups = d3.groups(rows, (r) => +floor(r.date));
+    return groups.map(([t, g]) => {
+      const o = { date: new Date(t), n: g.length };
+      for (const k of KEYS) o[k] = d3.mean(g, (r) => r[k]);       // average GWh per day
+      o.diffPct = o.cons ? o.diff / o.cons : 0;
+      return o;
+    });
+  }
+  function inRange(rows) {
+    if (state.range === 'all' || !rows.length) return rows;
+    const last = rows[rows.length - 1].date;
+    const from = d3.utcDay.offset(last, -(+state.range));
+    return rows.filter((r) => r.date > from);
+  }
+
+  // ---------- one stacked chart (area for daily/weekly, bars for monthly) ----------
+  function stacked(el, legendEl, data, series, res, label) {
+    const on = series.filter((s) => !state.hidden[s.k]);
+    legendEl.innerHTML = '';
+    for (const s of series) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'toggle'; b.setAttribute('aria-pressed', String(!state.hidden[s.k]));
+      b.innerHTML = `<span class="sw blk" style="background:${css(s.c)}"></span>${s.label}`;
+      b.onclick = () => { state.hidden[s.k] = !state.hidden[s.k]; draw(); };
+      legendEl.appendChild(b);
+    }
+    const W = el.clientWidth || 800, H = el.classList.contains('small') ? 220 : 320;
+    const m = { t: 10, r: 12, b: 26, l: 56 };
+    el.innerHTML = '';
+    if (!data.length) { el.textContent = 'No data for this period.'; return; }
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    const stack = d3.stack().keys(on.map((s) => s.k)).value((d, k) => Math.max(0, d[k] || 0))(data);
+    const x = res === 'month'
+      ? d3.scaleBand().domain(data.map((d) => +d.date)).range([m.l, W - m.r]).paddingInner(0.18)
+      : d3.scaleUtc().domain(d3.extent(data, (d) => d.date)).range([m.l, W - m.r]);
+    const ymax = d3.max(stack.length ? stack[stack.length - 1] : [[0, 0]], (d) => d[1]) || 1;
+    const y = d3.scaleLinear().domain([0, ymax * 1.05]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(fmt0))
+      .call((g) => g.select('.domain').remove());
+    const xa = res === 'month'
+      ? d3.axisBottom(x).tickValues(x.domain().filter((d, i, a) => i % Math.ceil(a.length / 10) === 0)).tickFormat((d) => d3.utcFormat(data.length > 24 ? '%b %y' : '%b')(new Date(d)))
+      : d3.axisBottom(x).ticks(W / 90);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(xa.tickSizeOuter(0));
+    const surf = css('--surface');
+    stack.forEach((layer, i) => {
+      const col = css(on[i].c);
+      if (res === 'month') {
+        svg.append('g').selectAll('rect').data(layer).join('rect')
+          .attr('x', (d) => x(+d.data.date)).attr('width', x.bandwidth())
+          .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
+          .attr('fill', col).attr('stroke', surf).attr('stroke-width', 1);
+      } else {
+        svg.append('path').datum(layer).attr('fill', col).attr('stroke', surf).attr('stroke-width', 0.8)
+          .attr('d', d3.area().x((d) => x(d.data.date)).y0((d) => y(d[0])).y1((d) => y(d[1])).curve(d3.curveStepAfter));
+      }
+    });
+    hover(el, svg, data, x, res, W, H, m, (d) => [...on].reverse().map((s) => [s.label, d[s.k], css(s.c)]), label);
+  }
+
+  function hover(el, svg, data, x, res, W, H, m, linesFor, total) {
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.appendChild(tip);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', css('--ink-2')).attr('stroke-width', 1).attr('opacity', 0);
+    const pick = (px) => {
+      if (res === 'month') { const i = Math.floor((px - m.l) / ((W - m.l - m.r) / data.length)); return data[Math.max(0, Math.min(data.length - 1, i))]; }
+      const t = x.invert(px); const i = d3.bisector((d) => d.date).center(data, t); return data[i];
+    };
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const [px] = d3.pointer(e); const d = pick(px); if (!d) return;
+        const cx = res === 'month' ? x(+d.date) + x.bandwidth() / 2 : x(d.date);
+        rule.attr('x1', cx).attr('x2', cx).attr('opacity', 0.5);
+        const when = res === 'month' ? monFmt(d.date) : res === 'week' ? wkFmt(d.date) : dayFmt(d.date);
+        const lines = linesFor(d);
+        tip.innerHTML = `<div class="tip-date">${when}${res === 'day' ? '' : ' · average per day'}</div><div class="tip-grid">` +
+          lines.map(([l, v, c]) => `<span>${c ? `<span class="sw blk" style="background:${c}"></span>` : ''}${l}</span><span class="v">${typeof v === 'string' ? v : fmt0(v)}</span>`).join('') +
+          (total ? `<span><b>${total}</b></span><span class="v"><b>${fmt0(d3.sum(lines, (l) => (typeof l[1] === 'number' ? l[1] : 0)))}</b></span>` : '') + '</div>';
+        tip.hidden = false;
+        const tw = tip.offsetWidth; tip.style.left = Math.min(W - tw - 4, Math.max(0, cx + 12 + tw > W ? cx - tw - 12 : cx + 12)) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.attr('opacity', 0); });
+  }
+
+  function diffChart(el, data, res) {
+    const W = el.clientWidth || 800, H = 220, m = { t: 10, r: 12, b: 26, l: 56 };
+    el.innerHTML = '';
+    if (!data.length) return;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    const x = d3.scaleBand().domain(data.map((d) => +d.date)).range([m.l, W - m.r]).paddingInner(res === 'month' ? 0.18 : 0.05);
+    const ext = d3.max(data, (d) => Math.abs(d.diffPct)) || 0.05;
+    const y = d3.scaleLinear().domain([-ext, ext]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('+.0%')))
+      .call((g) => g.select('.domain').remove());
+    const tv = x.domain().filter((d, i, a) => i % Math.ceil(a.length / 8) === 0);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(tv).tickSizeOuter(0)
+      .tickFormat((d) => d3.utcFormat(res === 'month' ? '%b %y' : '%-d %b %y')(new Date(d))));
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (d) => x(+d.date)).attr('width', Math.max(1, x.bandwidth()))
+      .attr('y', (d) => y(Math.max(0, d.diffPct))).attr('height', (d) => Math.abs(y(d.diffPct) - y(0)))
+      .attr('fill', css('--c1'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--ink-2'));
+    hover(el, svg, data, Object.assign((v) => x(v), { bandwidth: x.bandwidth }), 'month', W, H, m,
+      (d) => [['Supply', d.supply], ['Use', d.use], ['Difference', d.diff], ['Share of consumption', pct(d.diffPct)]]);
+  }
+
+  function storageChart(el, legendEl, gs) {
+    const de = gs?.regions?.DE?.data; if (!de) return false;
+    const cols = gs.columns, iS = cols.indexOf('storage_twh'), iW = cols.indexOf('wgv_twh');
+    let rows = Object.entries(de).map(([d, v]) => ({ date: parse(d), s: v[iS], w: v[iW] })).filter((r) => r.s != null).sort((a, b) => a.date - b.date);
+    rows = inRange(rows);
+    const W = el.clientWidth || 800, H = 220, m = { t: 10, r: 12, b: 26, l: 56 };
+    el.innerHTML = '';
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.date)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => Math.max(d.s, d.w || 0)) * 1.05]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => v + ' TWh'))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W / 90).tickSizeOuter(0));
+    svg.append('path').datum(rows.filter((r) => r.w)).attr('fill', 'none').attr('stroke', css('--ink-2')).attr('stroke-width', 1.5).attr('stroke-dasharray', '5 4')
+      .attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.w)));
+    svg.append('path').datum(rows).attr('fill', 'none').attr('stroke', css('--c6')).attr('stroke-width', 2)
+      .attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.s)));
+    legendEl.innerHTML = `<span><span class="sw" style="background:${css('--c6')}"></span>Gas in storage</span><span><span class="sw dash"></span>Working gas volume (capacity)</span>`;
+    hover(el, svg, rows, x, 'day', W, H, m, (d) => [['Gas in storage (TWh)', fmt1(d.s)], ['Filling level', d.w ? d3.format('.1%')(d.s / d.w) : '–']]);
+    return true;
+  }
+
+  function kpis(rows) {
+    const last = rows[rows.length - 1];
+    const wk = rows.slice(-7);
+    const lyEnd = d3.utcDay.offset(last.date, -364);
+    const ly = rows.filter((r) => r.date > d3.utcDay.offset(lyEnd, -7) && r.date <= lyEnd);
+    const avg = (arr, k) => d3.mean(arr, (r) => r[k]);
+    const items = [
+      ['Consumption', 'cons'], ['Pipeline imports', 'imp'], ['LNG', 'lng'], ['Exports', 'exp'],
+      ['Storage, net withdrawal', null],
+    ];
+    const net = (arr) => d3.mean(arr, (r) => r.sto_out - r.sto_in);
+    const cell = (label, v7, vly, vday) => {
+      const ch = vly ? (v7 - vly) / Math.abs(vly) : null;
+      return `<div class="kpi"><div class="kpi-l">${label}</div><div class="kpi-v">${fmt0(v7)}</div>` +
+        `<div class="kpi-s">GWh/d, last 7 days${ch != null && isFinite(ch) ? ` · <span class="${ch >= 0 ? 'up' : 'down'}">${pct(ch)}</span> vs a year ago` : ''}</div>` +
+        `<div class="kpi-s">${dayFmt(last.date)}: ${fmt0(vday)}</div></div>`;
+    };
+    panel.querySelector('[data-kpis]').innerHTML = items.map(([l, k]) => k
+      ? cell(l, avg(wk, k), ly.length ? avg(ly, k) : null, last[k])
+      : cell(l, net(wk), ly.length ? net(ly) : null, last.sto_out - last.sto_in)).join('');
+    const share = (k) => d3.format('.0%')(d3.sum(wk, (r) => r[k]) / d3.sum(wk, (r) => r.supply));
+    panel.querySelector('[data-lede]').innerHTML =
+      `In the week to <b>${dayFmt(last.date)}</b> Germany used <b>${fmt1(avg(wk, 'cons') / 1000)} TWh</b> of gas a day. ` +
+      `Pipeline imports covered <b>${share('imp')}</b> of supply (Norway alone ${share('NO')}), LNG ${share('lng')}, ` +
+      `storage ${share('sto_out')} and German production ${share('prod')}.` +
+      (last.final ? '' : ' <span class="muted">Recent days are provisional.</span>');
+  }
+
+  function monthlyTable(rows) {
+    const g = d3.groups(rows, (r) => +d3.utcMonth.floor(r.date)).reverse();
+    const T = (arr, k) => d3.sum(arr, (r) => r[k]) / 1000;
+    const head = ['Month', 'Imports', 'of which Norway', 'LNG', 'Production', 'Storage, net', 'Exports', 'Consumption', 'Households', 'Industry & power', 'Difference'];
+    const body = g.map(([t, a]) => {
+      const cons = T(a, 'cons'), diff = T(a, 'diff');
+      const part = a.length < d3.utcDay.count(new Date(t), d3.utcMonth.offset(new Date(t), 1)) ? ' <small>(part)</small>' : '';
+      return `<tr><td>${monFmt(new Date(t))}${part}</td><td>${fmt1(T(a, 'imp'))}</td><td>${fmt1(T(a, 'NO'))}</td><td>${fmt1(T(a, 'lng'))}</td>` +
+        `<td>${fmt1(T(a, 'prod'))}</td><td>${fmt1(T(a, 'sto_out') - T(a, 'sto_in'))}</td><td>${fmt1(T(a, 'exp'))}</td>` +
+        `<td><b>${fmt1(cons)}</b></td><td>${fmt1(T(a, 'slp'))}</td><td>${fmt1(T(a, 'rlm'))}</td><td>${pct(cons ? diff / cons : 0)}</td></tr>`;
+    }).join('');
+    panel.querySelector('[data-monthly]').innerHTML = `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
+  }
+
+  function csv(gb, rows) {
+    const ctry = gb.countries;
+    const head = ['gas_day', ...ctry.map((c) => 'import_' + c), ...ctry.map((c) => 'export_' + c), 'lng', 'production', 'storage_withdrawal', 'storage_injection',
+      'consumption_slp', 'consumption_rlm', 'statistical_difference', 'consumption_final'];
+    const lines = rows.map((r) => [r.day, ...ctry.map((c) => r['imp_' + c]), ...ctry.map((c) => r['exp_' + c]), r.lng, r.prod, r.sto_out, r.sto_in, r.slp, r.rlm, r.diff.toFixed(1), r.final ? 1 : 0].join(','));
+    const blob = new Blob(['# GWh per gas day. Sources: ENTSOG, Trading Hub Europe\n' + head.join(',') + '\n' + lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'germany_gas_balance.csv'; a.click();
+  }
+
+  let ROWS = [], GS = null;
+  function draw() {
+    if (!ROWS.length || panel.hidden) return;
+    const data = aggregate(inRange(ROWS), state.res);
+    panel.querySelector('[data-avg]').textContent = state.res === 'day' ? '' : ', average per ' + state.res;
+    stacked(panel.querySelector('[data-chart=supply]'), panel.querySelector('[data-legend=supply]'), data, SUPPLY, state.res, 'Total supply');
+    stacked(panel.querySelector('[data-chart=use]'), panel.querySelector('[data-legend=use]'), data, USE, state.res, 'Total use');
+    stacked(panel.querySelector('[data-chart=imports]'), panel.querySelector('[data-legend=imports]'), data, IMPORTS, state.res, 'Total imports');
+    diffChart(panel.querySelector('[data-chart=diff]'), data, state.res);
+    if (GS) panel.querySelector('[data-storage-sec]').hidden = !storageChart(panel.querySelector('[data-chart=storage]'), panel.querySelector('[data-legend=storage]'), GS);
+  }
+  for (const [sel, key] of [['[data-res]', 'res'], ['[data-range]', 'range']]) {
+    panel.querySelectorAll(sel + ' button').forEach((b) => b.addEventListener('click', () => {
+      state[key] = b.dataset.v;
+      panel.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (key === 'range' && b.dataset.v !== '90' && state.res === 'day' && (b.dataset.v === 'all' || +b.dataset.v > 400)) {
+        state.res = 'week'; panel.querySelectorAll('[data-res] button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === 'week')));
+      }
+      draw();
+    }));
+  }
+
+  // ---------- tabs ----------
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    const key = tab.id.replace('tab-', '');
+    history.replaceState(null, '', key === 'gas' ? location.pathname + location.search : '#' + key);
+    draw();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
+    });
+  });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+
+  const getJson = (url) => fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+  Promise.all([getJson('../data/gas_balance.json'), getJson('../data/gas_storage.json').catch(() => null)])
+    .then(([gb, gs]) => {
+      GS = gs; ROWS = build(gb);
+      if (!ROWS.length) throw new Error('no days in the data file');
+      kpis(ROWS); monthlyTable(ROWS);
+      panel.querySelector('[data-csv]').onclick = () => csv(gb, ROWS);
+      document.getElementById('updated').textContent = `Data last updated ${d3.utcFormat('%-d %b %Y, %H:%M UTC')(new Date(gb.updated))}.`;
+      const want = params.get('tab') || location.hash.slice(1);
+      selectTab(tabs.find((t) => t.id === 'tab-' + want) || tabs[0]);
+    })
+    .catch((e) => {
+      panel.querySelector('[data-lede]').textContent = `The gas balance is not available yet (${e.message}). It appears after the first run of the "Update gas balance" workflow.`;
+      const want = params.get('tab') || location.hash.slice(1);
+      selectTab(tabs.find((t) => t.id === 'tab-' + want) || tabs[0]);
+    });
+})();
+</script>
+<script>
+// keep ?view=compact / ?theme=… when switching section
+(() => { const q = location.search; if (q) document.querySelectorAll('.cnav a').forEach((a) => { const [p, h] = a.getAttribute('href').split('#'); a.href = p + q + (h ? '#' + h : ''); }); })();
+(() => {
+  const bar = document.querySelector('.tabs'); if (!bar) return;
+  const show = () => { const t = bar.querySelector('[aria-selected=true]'); if (t) bar.scrollLeft = t.offsetLeft - bar.offsetLeft - 16; };
+  bar.addEventListener('click', show); addEventListener('load', show); setTimeout(show, 0);
+})();
+</script>
+</body>
+</html>
