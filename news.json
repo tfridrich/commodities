@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T06:07:51Z",
+"updated":"2026-12-17T13:26:47Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":2
+"kept":5
 },
 {
 "source":"Energy-Storage.news",
@@ -57,14 +57,14 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":11
+"kept":12
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":4
+"kept":3
 },
 {
 "source":"KfW",
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":2
 },
 {
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"Giga Storage",
@@ -147,8 +147,8 @@
 "source":"ju:niz Energy",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"SUNOTEC",
@@ -161,8 +161,8 @@
 "source":"NGEN",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"Obton",
@@ -196,8 +196,8 @@
 "source":"Akaysha",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"Dispatch",
@@ -231,7 +231,7 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -259,8 +259,8 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":5
+"found":9,
+"kept":7
 },
 {
 "source":"LEAG",
@@ -273,21 +273,21 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":12,
+"found":9,
 "kept":2
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":5
 },
 {
@@ -308,8 +308,8 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":3
+"found":6,
+"kept":2
 },
 {
 "source":"SWB Bremen",
@@ -329,29 +329,29 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":1
+"found":5,
+"kept":0
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":5
+"found":7,
+"kept":4
 },
 {
 "source":"Stadtwerke München",
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":1
 },
 {
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":3,
+"kept":3
 },
 {
 "source":"Next Kraftwerke",
@@ -428,7 +428,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":7
+"kept":8
 },
 {
 "source":"Elli",
@@ -441,7 +441,7 @@
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -456,7 +456,7 @@
 "kind":"entity",
 "ok":true,
 "found":3,
-"kept":0
+"kept":1
 },
 {
 "source":"DKB",
@@ -504,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":1
 },
 {
@@ -512,34 +512,34 @@
 "kind":"topic",
 "ok":true,
 "found":31,
-"kept":17
+"kept":16
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":8,
-"kept":7
+"found":9,
+"kept":9
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":23
+"found":28,
+"kept":26
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":39,
-"kept":20
+"kept":21
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":67,
+"found":68,
 "kept":37
 },
 {
@@ -550,6 +550,396 @@
 }
 ],
 "items":[
+{
+"id":"9bcf50a8c579",
+"title":"Luxcara is building a 600 MWh battery storage system in Lower Saxony",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZ2JVYXRDQVExVHY3eXlnakNCZTdNR0V0SThQNFRSd09UN2s4c2lzbjVNMHhPeHVBc3NZRFFIOEp0TjhDeE5wdjNOSmpsLTlOa3o1ZWVLWkxxYlZ6ejAwekl3bFZFVFgtdGx2T0VVTlp2VkNybE1Qa1kxdjVEbkRMSllac2tZa2VRWnRXaC01SzhPMGhWV1BLWUNLaFF3ZVM1Y215andjM3Q?oc=5",
+"source":"ESS News",
+"date":"2026-12-17T12:48:24Z",
+"first_seen":"2026-12-17T13:26:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"6eb2daca74cb",
+"title":"Banner-Kontron: Neustart für Varta Batteriespeicher in Nördlingen",
+"url":"https://www.solarserver.de/2026/12/17/banner-kontron-neustart-fuer-varta-batteriespeicher-in-noerdlingen/",
+"source":"Solarserver",
+"date":"2026-12-17T12:30:00Z",
+"first_seen":"2026-12-17T13:23:47Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"779a205d1b3b",
+"title":"EnBW to build 2.7 GWh battery storage system in Germany",
+"url":"https://news.google.com/rss/articles/CBMigAFBVV95cUxORGRKNE1yc3NEazVUNXV4WktoWHFTNGhVSnZrcmkwTWxZbDRMLVk3aWVTbkpOZ3BfbU50dmpxb0dBanVGc3dyalVRMGVxNEt4R2JQY1lUWmpyWFZLUmtGUGpaVFkyVXV3QXN6aW9Ebnp5eGg2WGVZTTNJSVlDV3pFSA?oc=5",
+"source":"Power Technology",
+"date":"2026-12-17T12:28:46Z",
+"first_seen":"2026-12-17T13:26:45Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
+"id":"5c3142eb4e1c",
+"title":"Esforin übernimmt Vermarktung der Zink-Halogenid-Batteriespeicher von Capac",
+"url":"https://www.pv-magazine.de/2026/12/17/esforin-uebernimmt-vermarktung-der-zink-halogenid-batteriespeicher-von-capac/",
+"source":"pv magazine",
+"date":"2026-12-17T12:20:00Z",
+"first_seen":"2026-12-17T13:23:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"ace632ceea3f",
+"title":"Luxcara advances 150 MW battery storage project named Hadrian in Lower Saxony",
+"url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxPR0l5TFlFUkpaZk5qT3d5RmdCSHRrZ0pFNkNWTk56TUZLR29FTHBhTTFaVExKMzJKSTRpTWVEM2VTd1dCMEFBQ21OTnRCZ1gwOG9rTEkyWFY5Wk1UaDRHTDg5cFB5TTBieUxjUkNXT2p5X1Jhb2lMcWJleGc5Q3JZdWRfWEtLWmJHQ3A2YkRCSm5YOXhjSG5RTnZ0VUN6ZzZMd2Y0M1VDM3c2WjNSS21OWGJZLW1tdEpvLXdSZWFHSHpOMGZEMUNCX1B3Zw?oc=5",
+"source":"Energy Global",
+"date":"2026-12-17T11:07:02Z",
+"first_seen":"2026-12-17T13:26:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"7e3335ee2ec5",
+"title":"EnBW is building a 2.7 GWh energy storage facility in Germany at former nuclear power plant",
+"url":"https://news.google.com/rss/articles/CBMixwFBVV95cUxNd1BTOUZuRWtGc0IwcV9SNGRyRS12QnhEeThsQVVDMG5LUTU5OUFoU0I3THA4MS1iQ1RjSnJrbFlnRnJaU0t1a1E5a3FmZFJtdVlwUXdxVmtjU0FXbUdwQ3ZjN1UxNmJRc1lWaTBiRVR5Z1RlOV9oTGYwMnVMTUwwNUNCaWl4S1dsaTBOTG1zZkdpOS1nSkFZZ1dnbVlsOVQzbHotZ2k2SFRzMVd5Q0hJVUM2NXdnU0t0WlUzNEM1b0NhY19sMmJz?oc=5",
+"source":"ESS News",
+"date":"2026-12-17T10:49:44Z",
+"first_seen":"2026-12-17T13:26:45Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
+"id":"febf95035a13",
+"title":"Großbatteriespeicher in Bühl könnte im Jahr 2029 in Betrieb gehen",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxOUGJDZ0g0TDdfVlptNHJ3RmJoZXo0NHktSWpoM09FYkx5amJZWlZJUTNGdnJ2Y3BNcC00UzR6b0o0N1drejJDdHYydlQ0Z1BkRW5FQy1KSGJ4WlRCcXRGLWdYcFhVaWlGcVBlRjB1QVRPVm9lM2RkRVB3S1FsdWdWaEtyY0tUb0l3dERqQ1BkSlp2bHl0d3E3S0ZXZDdnWkZlTUk0?oc=5",
+"source":"Badische Neueste Nachrichten",
+"date":"2026-12-17T10:45:39Z",
+"first_seen":"2026-12-17T13:24:57Z",
+"ttags":[],
+"qtags":[
+"Akaysha"
+],
+"cats0":[
+"Developer",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Akaysha"
+],
+"categories":[
+"Developer",
+"Market"
+]
+},
+{
+"id":"f544bcebb4e2",
+"title":"Vier Stunden Flexibilität für Lutherstadt Wittenberg: ju:niz Energy, TESVOLT und Envision bringen Batteriespeicherprojekt in die Umsetzung",
+"url":"https://news.google.com/rss/articles/CBMimwJBVV95cUxPRVFYMVoxY053UkxoUk1scTdrU3FSQ0VMb3lGS1dIYjY0UXVnQ3lHZHNKT20yTy00Y0ZEWHlTWkFsdlA1TzRPWEpjZjJDM3hrUlFENWVaVlR5Qm0tdGhQbW81N08ybm9DTk5QaXc5YXhvTExqb2lmeU5xbS1ZdzNLRjA4WE9kRGpoa3MzQmtMdEloUjdoNUt0OE1XaG9XTmxJUHZLcFFySlRZVzJXTFR3RzlSTmNyMUxhNnlNazNpTExySV9memxhSjNteVhmVG1RZnY1UlZkcjFGSkZyTUFJc09LbXp3TG1KLTBiWlBrVUJlcDdObTFUN1cxVHhZVTZWaTlGMWVzWU5rYjNxUGpsMHVvdTh2Y0ZadVZZ?oc=5",
+"source":"PR Newswire",
+"date":"2026-12-17T09:48:00Z",
+"first_seen":"2026-12-17T13:24:41Z",
+"ttags":[
+"ju:niz Energy"
+],
+"qtags":[
+"ju:niz Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ju:niz Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"3a203d3b1a21",
+"title":"EnBW baut 2,7 Gigawattstunden-Speicher auf ehemaliger AKW-Kühlturmfläche",
+"url":"https://www.pv-magazine.de/2026/12/17/enbw-baut-27-gigawattstunden-speicher-auf-ehemaliger-akw-kuehlturmflaeche/",
+"source":"pv magazine",
+"date":"2026-12-17T09:46:57Z",
+"first_seen":"2026-12-17T13:23:45Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Trade press",
+"Utility",
+"Bank"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Trade press",
+"Utility",
+"Bank"
+]
+},
+{
+"id":"32b72a0eaafc",
+"title":"Fenecon: Gewerbespeicher sorgen 2026 für Rekordumsatz",
+"url":"https://www.solarserver.de/2026/12/17/fenecon-gewerbespeicher-sorgen-2026-fuer-rekordumsatz/",
+"source":"Solarserver",
+"date":"2026-12-17T09:29:06Z",
+"first_seen":"2026-12-17T13:23:47Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"af7a8ab98929",
+"title":"Enervis-Batteriespeicher-Index: Erlöse sinken im November trotz weiterhin hoher Strompreise erneut deutlich",
+"url":"https://www.pv-magazine.de/2026/12/17/enervis-batteriespeicher-index-erloese-sinken-im-november-trotz-weiterhin-hoher-strompreise-erneut-deutlich/",
+"source":"pv magazine",
+"date":"2026-12-17T08:44:00Z",
+"first_seen":"2026-12-17T13:23:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press",
+"Bank"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[],
+"categories":[
+"Trade press",
+"Bank"
+]
+},
+{
+"id":"65401e6ac3dd",
+"title":"EnBW-Speicher",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWXgwQXVHMVJaVU4wb192aFM0N3VLbjJGa3BuYS04UDJIRlZfWmJFS1Bvb195cnFvRmo3eENjN01obWtWbU9wZVlUWkduYlRCcmxDWVh5UXRwTFA4c0xZOXF5cFg4dGE5QUhZbFhFNHBieWRLaTVQZFA4ZDVGLUNUVWxTTXhXMUsxaXBmMm5ybzBaQi1HVGVBODVjM2Z0UF9pTVBQZHNKMG1sck10MWtCMDcwcExrRHBNX2x5Rkc2eFc?oc=5",
+"source":"Windkraft-Journal",
+"date":"2026-12-17T08:43:41Z",
+"first_seen":"2026-12-17T13:25:16Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"75d3977c76e9",
+"title":"Luxcara baut 600 Megawattstunden-Batteriespeicher in Niedersachsen",
+"url":"https://www.pv-magazine.de/2026/12/17/luxcara-baut-600-megawattstunden-batteriespeicher-in-niedersachsen/",
+"source":"pv magazine",
+"date":"2026-12-17T08:26:00Z",
+"first_seen":"2026-12-17T13:23:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"17adb139d683",
+"title":"Großbatteriespeicher stützen zunehmend das deutsche Stromnetz",
+"url":"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZ2tZRXktUDdXNnNiU2dya3dYMDBWamVHcmVzWV80dXhEdWwtQTg4OTdHa2g4Z1NjU1QxOW5nSmwyM01xMm9rMkY3R2hiUVd6czBBbVNkTko2eUowR3JGWDF6NWw2MmJ6VWp5ZGVrMkV2Qm1FdTUwWkhvakdLdmFpTFVjMHRLWW9zY0pyQ0NFSERSTlBiVlVQdjBzb0xfX3p0M0hEZVNxSFh1Zw?oc=5",
+"source":"Dosya Haber",
+"date":"2026-12-17T08:18:00Z",
+"first_seen":"2026-12-17T13:26:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"8982c24995f6",
+"title":"Großbatteriespeicher: Wie sie das Stromnetz stützen",
+"url":"https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SMkc5eXE3dTdTbnFibWV0YjJXd0VFUzI4ZXA4cFBpamotX0NHeENQNEtZSDQ4Y2N3X0pXSXhDWWlWSGxPanp4RDdxMGJVa3d3YWozUUhtRk5KSGt1dms0RQ?oc=5",
+"source":"Cleanthinking",
+"date":"2026-12-17T08:00:00Z",
+"first_seen":"2026-12-17T13:26:38Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"c16ea1ddcf83",
+"title":"Vermarktungspartnerschaft für Batteriegroßspeicher: CAPAC Aktiengesellschaft und ...",
+"url":"https://news.google.com/rss/articles/CBMiWEFVX3lxTE9mbmhyeGlWRkdoX05pZVE4eUlZbGtxSVdvZmM4MDJmbzMxdG4yTXJ1U09EalBxSmlZckpsX28tdm1xbHM5M3dKcm1qc21TUzB0UGhiNlhPdlc?oc=5",
+"source":"Presseportal",
+"date":"2026-12-17T06:30:16Z",
+"first_seen":"2026-12-17T13:26:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"723e00475f83",
+"title":"Neue Solarparks nur noch mit Speicher",
+"url":"https://news.google.com/rss/articles/CBMiigFBVV95cUxQOW9IZkZXdmtoMlRRaVhGVUlPb1o2WjdZTnZvWXIwczB2X2Uwc09Tenl4dlFBa2xGX1BaRVpCWVF3bkxVZjFZQ3V1OEo5UlVNWG9KaUVPTGhWbTNrSEdqZWZremM4OE9mLTVmS0JSUkx2UlFSODZEamNDbl9WdmwzUHI1Umcwa2FYenc?oc=5",
+"source":"stadt+werk",
+"date":"2026-12-17T06:04:42Z",
+"first_seen":"2026-12-17T13:25:21Z",
+"ttags":[],
+"qtags":[
+"Trianel",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser",
+"Stadtwerke"
+]
+},
 {
 "id":"0c8dbfa4fd54",
 "title":"Batteriespeicher statt altem Kühlturm in Neckarwestheim: EnBW legt noch eine Gigawattstunde drauf",
@@ -752,7 +1142,8 @@
 "tags":[],
 "categories":[
 "Market"
-]
+],
+"dupe_of":"ace632ceea3f"
 },
 {
 "id":"e0a1374ed0f0",
@@ -1100,6 +1491,26 @@
 ]
 },
 {
+"id":"9d6d39345912",
+"title":"Batterien bekommen ein neues Symbol: Was dahintersteckt",
+"url":"https://news.google.com/rss/articles/CBMi2AFBVV95cUxNNXAtTjdNek94SlY2M2phdlV4aXBCZFpPU3Q3VF9IN2hqclV1NUpBZEhsMFR3bDJtX1huVkJWT1U2cjZpTFVFbnJtbEdKbGc0ZXk5MmRXX093WDJxTjN3MG15YzJWb2Y2bGI2RVBkVkdlcmNVVDhGUmpaa0ZVY2Y5MjgwRGNRdFBmNUI3Q2NxT1FPd1ZSWjZkYTBvNDM4OVBGV0kyYk5fTFN6SzJTRW5jOXBjRE1hV1dyaWUwVzU0ZGlEUTFqSlI4RGNRaEJjdGJtMS1OTVd4TWs?oc=5",
+"source":"CHIP",
+"date":"2026-12-15T05:35:00Z",
+"first_seen":"2026-12-17T13:26:43Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"36aa2d24ba85",
 "title":"SPC Energy baut Fertigung zylindrischer Natrium-Ionen-Batteriezellen in Deutschland auf",
 "url":"https://www.pv-magazine.de/2026/12/14/spc-energy-baut-fertigung-zylindrischer-natrium-ionen-batteriezellen-in-deutschland-auf/",
@@ -1181,7 +1592,8 @@
 "tags":[],
 "categories":[
 "Trade press"
-]
+],
+"dupe_of":"723e00475f83"
 },
 {
 "id":"fff938bb49b7",
@@ -1202,7 +1614,7 @@
 "categories":[
 "Trade press"
 ],
-"dupe_of":"2e32cc532ca6"
+"dupe_of":"723e00475f83"
 },
 {
 "id":"bfaaaaccd7e2",
@@ -4719,10 +5131,17 @@
 "date":"2026-12-02T08:00:00Z",
 "first_seen":"2026-12-17T06:07:40Z",
 "ttags":[],
-"qtags":[],
+"qtags":[
+"Eco Stor",
+"Thüga",
+"Flower"
+],
 "cats0":[
 "Stadtwerke",
-"Market"
+"Market",
+"Developer",
+"Utility",
+"Optimiser"
 ],
 "via":[
 "google"
@@ -4730,7 +5149,10 @@
 "tags":[],
 "categories":[
 "Stadtwerke",
-"Market"
+"Market",
+"Developer",
+"Utility",
+"Optimiser"
 ]
 },
 {
@@ -4974,6 +5396,30 @@
 "categories":[
 "Developer",
 "Market"
+]
+},
+{
+"id":"0c2d6c9cd46c",
+"title":"Reifegrad-Absagen: Juristen erwarten Klagewelle",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxPdDZUMlFMS0FsU2xtNnU3aVRmNEFwTmg2RGN5RmNYRnctY04yVFBsbDdFR1N2VVAtdmgwRlN4bmhWdGpfS2E5SVRiRjctQndLOGpqUFlzQ1BGMzZ0RmlYUnU1cTNqN0NaU0RQMkRZM2p5elF2a2JMMHdvdTEzT2hIMXA3ZE1RaU5GVDlJVzJ1b0xuM1lBdFU4?oc=5",
+"source":"energate messenger",
+"date":"2026-12-01T08:00:00Z",
+"first_seen":"2026-12-17T13:24:30Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
 ]
 },
 {
