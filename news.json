@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T13:26:47Z",
+"updated":"2026-12-17T19:50:33Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,14 +43,14 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":5
+"kept":7
 },
 {
 "source":"Energy-Storage.news",
 "kind":"feed",
 "ok":true,
 "found":300,
-"kept":11
+"kept":12
 },
 {
 "source":"Solarserver",
@@ -64,7 +64,7 @@
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":3
+"kept":4
 },
 {
 "source":"KfW",
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":6,
 "kept":2
 },
 {
@@ -210,8 +210,8 @@
 "source":"Harmony Energy",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Suncatcher",
@@ -259,15 +259,15 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":7
+"found":12,
+"kept":8
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"Trianel",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":13,
 "kept":2
 },
 {
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":0
 },
 {
@@ -343,7 +343,7 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -371,7 +371,7 @@
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":1
 },
 {
@@ -504,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":1
 },
 {
@@ -512,14 +512,14 @@
 "kind":"topic",
 "ok":true,
 "found":31,
-"kept":16
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":9
+"found":10,
+"kept":10
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":39,
-"kept":21
+"found":40,
+"kept":23
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":68,
-"kept":37
+"found":67,
+"kept":42
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,154 @@
 }
 ],
 "items":[
+{
+"id":"04f50c81b5e2",
+"title":"Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+"url":"https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
+"source":"Energy-Storage.news",
+"date":"2026-12-17T15:47:40Z",
+"first_seen":"2026-12-17T19:47:26Z",
+"ttags":[
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Trade press",
+"Market"
+],
+"via":[
+"esn",
+"google"
+],
+"tags":[
+"Flower"
+],
+"categories":[
+"Trade press",
+"Market",
+"Optimiser"
+]
+},
+{
+"id":"1de709003471",
+"title":"German battery revenue drops 38% in November as weak solar cuts spreads",
+"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbENfVmgxajAwUWs0TlVmSS12MDhfZFgxbkpmLVpZT0Q4TjlXc0JJcFhNWjFNZVhsSEwxN003ejRMQ2g2SXNqcHI3SHhKUUVRLXphVXEyWnpqMmF4XzZLc0ZzYl94ZS1BYjBuZ2tOZUxhY0hGUzUzTjdEdVUtNnpVTW9HeUNRTUhCRE5USXlmZTRSM1pVQmp0RUtQNUx4Vk41V1prUVFrNmw0bVk?oc=5",
+"source":"ESS News",
+"date":"2026-12-17T15:43:14Z",
+"first_seen":"2026-12-17T19:50:31Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"238a0d4af69d",
+"title":"Scale Energy: AgNes frisst Ersparnisse bei Netzentgelten für Industriespeicher fast auf – Stromhandel zur Kompensation nutzen",
+"url":"https://www.pv-magazine.de/2026/12/17/scale-energy-agnes-frisst-ersparnisse-bei-netzentgelten-fuer-industriespeicher-fast-auf-stromhandel-zur-kompensation-nutzen/",
+"source":"pv magazine",
+"date":"2026-12-17T14:55:30Z",
+"first_seen":"2026-12-17T19:47:26Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"7f19d2d8cc52",
+"title":"Kraftwerke überbewertet, Speicher kommen zu kurz: BNE kritisiert Versorgungssicherheitsmonitoring der Bundesnetzagentur",
+"url":"https://www.pv-magazine.de/2026/12/17/kraftwerke-ueberbewertet-speicher-kommen-zu-kurz-bne-kritisiert-versorgungssicherheitsmonitoring-der-bundesnetzagentur/",
+"source":"pv magazine",
+"date":"2026-12-17T14:31:00Z",
+"first_seen":"2026-12-17T19:47:26Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"fcd53f778dd9",
+"title":"Varta startet Batteriespeicher wieder unter neuer Gesellschaft",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/varta-startet-batteriespeicher-wieder-unter-neuer-gesellschaft",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-17T14:15:09Z",
+"first_seen":"2026-12-17T19:47:32Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"c199dbf97467",
+"title":"Mittelständischer Energiepool setzt auf Batteriespeicher in Co-Location mit Solarstrom und Ladeinfrastruktur",
+"url":"https://news.google.com/rss/articles/CBMikwJBVV95cUxPYXZVRnluVmhTVTlIMWZZeWxRbU1pbUVuWDFtYUZaRi1XVG9vSklUN0pXdkVvb3FRS3d6VEJwcU1pR3k3RXVaZXNSSE5WblJsN2ZoMWZXWEcxckNEZzhVUmRCOTJoR1hDcGM3QWt5VXZpWDNSeERMVTU0bFVaN3NFZ2NULXd3aFJkeDRINHlXSzhpMHU0RWlCcTY3UVVRODZHRDY0QVhkajlUSGRqdkQ5ZTRpeUUyQWpmY0NIdnFkYXFfUW5rSkthemV2X0V2N1ZLOVo1MjNhUEJBYnJyV0FaQ1o0M08ydFVsdlhLejZrdDIxSDNwMDBna3lPUG9sWlhybDFpcnE5ZlF0S1dZN1VfN3Bhdw?oc=5",
+"source":"PresseBox",
+"date":"2026-12-17T14:07:00Z",
+"first_seen":"2026-12-17T19:50:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"59149757259c",
+"title":"Neuausrichtung für Batteriespeichergeschäft von Varta",
+"url":"https://www.pv-magazine.de/2026/12/17/neuausrichtung-fuer-batteriespeichergeschaeft-von-varta/",
+"source":"pv magazine",
+"date":"2026-12-17T13:25:00Z",
+"first_seen":"2026-12-17T19:47:26Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
 {
 "id":"9bcf50a8c579",
 "title":"Luxcara is building a 600 MWh battery storage system in Lower Saxony",
@@ -568,6 +716,32 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"a05767fe96c6",
+"title":"EnBW und Luxcara treiben Bau großer Batteriespeicher voran",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOTdnMk9JTW5XeEZNZ3QyeC1laVlHZXlKbUpBd2hXYUM2WjQxUmNaTjlKa0xNei05cmFWcW9aSlNfa3ZaenR6dE1vX084cDlmTHROZWN6bDZjcEpLUUhZdDY4bi02b1p4eGs2ZGNKa214YzM3c2FMb21NTXAzLUltdnhfNFNHS0pVUW5UdHVpUDRPeWFCTkVCektQbGxTaHdJbWszNTJuMmw?oc=5",
+"source":"energate messenger",
+"date":"2026-12-17T12:31:00Z",
+"first_seen":"2026-12-17T19:48:30Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -1254,6 +1428,30 @@
 ]
 },
 {
+"id":"aee8d4b9be30",
+"title":"Solarwatt: Rückkontaktmodul liefert 490 Watt",
+"url":"https://news.google.com/rss/articles/CBMijwFBVV95cUxOMUlhc1JMT2oxLWJYSklHTlRHanhQcUJ6YlJVTTkxMkhaWDFyOF9kcS1FOC02b2dleFpLcUpoWWtldnE0MU1ocTd1N01sVFpFT3B1Y0dwRjF2SldZZ0lueE9PQlp1U3drVkVUejZ3WGs3ajh3b3NBdk5TNFBVYldwcmVJQnJqZTZxNC1QcVphZw?oc=5",
+"source":"Photovoltaik.eu",
+"date":"2026-12-16T08:00:07Z",
+"first_seen":"2026-12-17T19:48:23Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"d188a9afe9c7",
 "title":"Aksa-Enerji-Aktie: Kredit für Wind- und Speicherprojekt",
 "url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxNWW1mNVMzaHQtd0lPcVU5bFFNYzVmcHlQVnp0RDZWNzdMdEc2R2R0cG51S25SS09kQnpkeW4zdlBINl9hdEtOT0VycHp5a0NrZU1DRGFvTEtpTkRUVXpnRHFjWEl6S0d4RHN2UDhJeklTamN2ZVVPUmdWM3g4WkdHRzNaeHFTQ2lGZVNTZGI5a2dSZUpVQWVZVjlzTXR4dkxnNXZCdkF3X1NrdzlCQ0NIclVhVQ?oc=5",
@@ -1806,14 +2004,16 @@
 "ttags":[],
 "qtags":[],
 "cats0":[
-"Market"
+"Market",
+"Stadtwerke"
 ],
 "via":[
 "google"
 ],
 "tags":[],
 "categories":[
-"Market"
+"Market",
+"Stadtwerke"
 ]
 },
 {
@@ -5937,6 +6137,26 @@
 ]
 },
 {
+"id":"4a6d23882a95",
+"title":"Germany's Saxony clears 700-MW battery project",
+"url":"https://news.google.com/rss/articles/CBMijgFBVV95cUxQVTJUQ284bXUwbDBpaERFLUY2bHdIVGZtQ1Z5QlhVN2xmLUc1ZVBuZFg0Q1NRWGJoWDYzenVuR3ZEWkNxZDZFSG9zc2JHZ0FDWWx1dTZlQnRHM2ZFaGVEYWJVVFRtR0s4blFPbjVVZE5UNXhTcm5Sc29jQUY2ekpva2pHRjhWSzJhWGF2VGh3?oc=5",
+"source":"Renewables Now",
+"date":"2026-11-27T08:00:00Z",
+"first_seen":"2026-12-17T19:50:31Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"f7a02c77879c",
 "title":"Statistik Des Tages: Pumpspeicherkraftwerke in Deutschland",
 "url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxPUFdDNE9GSjJSUkpKNWJXd2xiN0lpeTNRckRHLTJnMGFIakFLaHVrSkxZbm1zTDgwOTBzNm9YbnNCVndFM0dWT29VcmJYQ29ZcWxBbGc5ZTd1NkJLdWVvRkxEMWd3MXh6dV95ZXppZXl5RmlxNDRZbFMtZHRGdTRDWmNsWnlBTE8yZUF5bEdiV3Z0ZkZiVWt6MThObnlDUHdPemhnYTQyZmNCMDJ4TmZuaHlVbFhQMGtMNnc?oc=5",
@@ -6622,6 +6842,26 @@
 "tags":[],
 "categories":[
 "Bank"
+]
+},
+{
+"id":"ec6f391bc521",
+"title":"GP JOULE und Solarparc starten Bau von PV-Park mit Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMiWEFVX3lxTFBRR19fcnIxX2dKVHdwRHpTZUI1NlFsNGI5Nm1KZU9EZ240X2VQN01OQlB2SWo1Rm1FMi1aekMxYXJwSktQeW9acTlCdEhKc2k1Smg2UTdYSGQ?oc=5",
+"source":"Presseportal",
+"date":"2026-11-23T08:00:00Z",
+"first_seen":"2026-12-17T19:50:21Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Stadtwerke"
 ]
 },
 {
