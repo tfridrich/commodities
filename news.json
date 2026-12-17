@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T00:22:30Z",
+"updated":"2026-12-17T06:07:51Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":7,
 "kept":2
 },
 {
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Voltworks",
@@ -252,22 +252,22 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":15,
+"found":16,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":2
+"found":8,
+"kept":5
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":5,
+"kept":4
 },
 {
 "source":"Trianel",
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":3
+"found":9,
+"kept":5
 },
 {
 "source":"Statkraft",
@@ -329,14 +329,14 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":0
+"found":6,
+"kept":1
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":4
 },
 {
@@ -428,7 +428,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":6
+"kept":7
 },
 {
 "source":"Elli",
@@ -483,7 +483,7 @@
 "source":"LBBW",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":2
 },
 {
@@ -504,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":1
 },
 {
@@ -512,7 +512,7 @@
 "kind":"topic",
 "ok":true,
 "found":31,
-"kept":16
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
@@ -525,22 +525,22 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":22
+"found":26,
+"kept":23
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":38,
-"kept":19
+"found":39,
+"kept":20
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":68,
-"kept":38
+"found":67,
+"kept":37
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,86 @@
 }
 ],
 "items":[
+{
+"id":"0c8dbfa4fd54",
+"title":"Batteriespeicher statt altem Kühlturm in Neckarwestheim: EnBW legt noch eine Gigawattstunde drauf",
+"url":"https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRTQwVWpfSDFnM0VzOFlmSUh3TzlsbmxBWi1XOEp6b0JvandkWjlYTnU5UXo3Q0xpbHR5eWxpT0d0UDRtZVgta05qbkNybWpFQS14bU9YNTluZndqYWxISGJKVzJJc1VtSU1udXJmSm1HYU5HMnU5ZXRaSE5oeXVya1BnU01WaDVid2xSYkJGMVRUVmQ3S09WNWZxVmhOcl9reVVoUXU4ZUxqOUk4eXFhWTF4V0o2TUItT3B6LVphNkl2QmY4LTJrTWduWk0zWUwtZ0JpeV9DUUtGMU81TG9veGZFaG1UaWU1SWdUWXFBWQ?oc=5",
+"source":"Ludwigsburger Kreiszeitung",
+"date":"2026-12-17T04:00:00Z",
+"first_seen":"2026-12-17T06:05:43Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[
+"ADS-TEC Energy",
+"EnBW"
+],
+"cats0":[
+"Developer",
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW",
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer",
+"Utility"
+]
+},
+{
+"id":"69437c6912e3",
+"title":"EnBW-Batteriespeicher: Ein Projekt mit Symbolcharakter für den technologischen Wandel",
+"url":"https://news.google.com/rss/articles/CBMihwJBVV95cUxOQlB1dEUtclFobG55TVN0RXMwRl9lYmJKRlFDTlVVVlNQcUtxaTd2WWM3aUJrbkl6VFhNOUwteUdpSmxseWIyeWFvTmxVTFAtLVpJbTl4M0dRNENiQ0RYWEhiOE5pamtpSGtQekZiUUF3VG9pdFdqRHhqUXh0VXI3UzVEbFk3Sy01QW5LYktBSlItWW5yRlNVem9LWldtR0dBLThWY1pWLUxmNUFfRlh0aUJ4ZDh2eWlTMGo5a1ZRZFo4NnFlT3ZSZ0N3ZERjVVBfZEZHSUd1N2VGVS1JcExUSXVDTHBhVTM1RmlnOTNfcy0tWWczWmV3dlROaVkyWldmSWVFSF94NA?oc=5",
+"source":"Stimme",
+"date":"2026-12-17T04:00:00Z",
+"first_seen":"2026-12-17T06:05:50Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"0d315d269dc1",
+"title":"EnBW baut ihren bislang größten Batteriespeicher auf GKN-Gelände",
+"url":"https://news.google.com/rss/articles/CBMilwJBVV95cUxOem9GVUlSMEZsZlR5ck1vYkNGdXBldHl4OEhpc2JjNzlzTzJ4LVhWMFpQVDlVOG9qT2M4NjN1c2dyOVZRR1NpSHh3eDZjVDBKd056SkUyU1hiUXl2MTV1eW5nak9KRGlnS19CM1FNcFhmV3RIQS0yQ3c2NUFhZ0phRUJJNnF6MEl4WV9FNXp0emtld21OSDFtU3lGaFlTQ0JseGphcTd0ZWNPVC1rRXlSUHNnZ1FDemFUanhLSDVmNHlCWlF5QUlUTWstLWdJTmFtUGI3eDZ2VEp2ZWFOVnF1aTg5R2djVml5dEZvdVJBY2ZObldUa1VvR1FDUjR2YlpWTXM0eXV1N1o4c0hnbkVzQUxxUFN4NzA?oc=5",
+"source":"Stimme",
+"date":"2026-12-17T04:00:00Z",
+"first_seen":"2026-12-17T06:05:50Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
 {
 "id":"ec23dbe26cdc",
 "title":"BESS Becomes Core Grid Infrastructure Across Poland, Germany, Hawaii",
@@ -4632,6 +4712,28 @@
 ]
 },
 {
+"id":"ad49e772302b",
+"title":"Großbatteriespeicher entsteht neben Kernkraftwerk",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxQVEpqVGJzWUlmYTNLMGp1bXM0YjVTbUZvRGhMSm1uaU1VYkRDWGxJWkhMTWtzS1hfQlZfSkdLdUJtdnZndEJVLXVqaHJnZ2dpZGh2cmVORTNHWUNsX1AybXQ2cEI3aVk4Qy1nUUpjLVhudVNxb0pzUWNxTDk4NVZiSGE2alByYWd6eUktMGNhRlZISUNlUHpIR3dZOA?oc=5",
+"source":"stadt+werk",
+"date":"2026-12-02T08:00:00Z",
+"first_seen":"2026-12-17T06:07:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Stadtwerke",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Stadtwerke",
+"Market"
+]
+},
+{
 "id":"afdcb855a5ee",
 "title":"Re-Twin holt 4,5 Mio. Euro für einen KI-Zwilling von Batteriespeichern",
 "url":"https://news.google.com/rss/articles/CBMieEFVX3lxTE5KMHUyeEljUS1lZ09OaFpheU1DNkhDLVA1Nlp4R1dXaXhVcjFBbHl2RGZGWi01cjFzVkNYQ2cwME5jX1RJSi1ZMWdEQldoVmZvU0FuYXpnU0ZjOElKQnJUOVVRRjA4YjNJc05hZnBCN1M0M0VIUmRWaQ?oc=5",
@@ -4844,6 +4946,34 @@
 "qtags":[],
 "cats0":[
 "Trade press"
+]
+},
+{
+"id":"da8c390736cd",
+"title":"NRW: Kyon Energy nimmt Großbatteriespeicher mit 100 Megawatt in Betrieb",
+"url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxQY2s2QTAwSjVJejlfM3I2YUhYVldPcnQzZmZLdzdBQTJvTGtUTWRwUGM1a2J6emp0VG9EVkIzU2NFdzhYY3Z3dUpsVHNpT2J0T21wdG92ckM0eHdhNkhCd1JxaVdHaklrSnVOOTBEYml1VHBveDdTQzUzaHIxQW9hR3NPXzl6WUc1S2p5ZkZpUXNOVGZwUTNWR3pPY0d2dUxlVm42dEVIWmtmMFJSWUZz?oc=5",
+"source":"Photovoltaik.eu",
+"date":"2026-12-01T08:00:00Z",
+"first_seen":"2026-12-17T06:05:01Z",
+"ttags":[
+"Kyon Energy"
+],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer",
+"Market"
 ]
 },
 {
@@ -5307,6 +5437,57 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"e9b333598588",
+"title":"Wasserstoff in 1.500 m Tiefe: Uniper testet neue Speichertechnik",
+"url":"https://news.google.com/rss/articles/CBMixAFBVV95cUxPZ3JpM18wekN0QVhZbnhudUwxSlNzNklXX2NnMHBjaVJ0ZzBQWUF4TUtsOXp3WkM2NDlsZzlpSFdQQUhRdW9ONzU0ZzEwSmJvTTYyRkN6NGhvNWo1QXk2S1VyMTlXWktyZ09BekR1dEdsamVvUDRfUmlYcGdoQ3R3OFJ6STdPMEkzcC1yUThqYUxwNktyaTF0U2lRVFpsaldzczhRcmNFal9pTDJQREhrSG5WZE9XNkRmMmNOQS1ZQWlOcjI0?oc=5",
+"source":"ingenieur.de",
+"date":"2026-11-27T08:00:00Z",
+"first_seen":"2026-12-17T06:06:31Z",
+"ttags":[
+"Uniper"
+],
+"qtags":[
+"Uniper"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper"
+],
+"categories":[
+"Utility"
+],
+"dupe_of":"b5b75139b83b"
+},
+{
+"id":"6b4f958a5cd3",
+"title":"Verbände: Speicherbranche will zügige Reformen",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxNaW96ZkRUS3lJMC1FNFUzNVV0OUNNTzZuLTF4N1V3WmxtUGd3Si15M1RWTzNiNmVBT1Y4Y2E5RzhKeVlUcVFCcHpPZW5zcDdLc1Z2RkJIRW5NanBxZGxyMVBvYzFickRFeUpEc3NhY2dwN2UxRFVzLUdKZjA1ZkhfY3k0ai0xLWVaWXlXNE10LTQ5V3gzZ2VxcjZ6UEtrQnVZT2xB?oc=5",
+"source":"Energie & Management",
+"date":"2026-11-27T08:00:00Z",
+"first_seen":"2026-12-17T06:06:42Z",
+"ttags":[],
+"qtags":[
+"MVV Energie"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"MVV Energie"
+],
+"categories":[
+"Utility"
 ]
 },
 {
