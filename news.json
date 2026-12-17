@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-16T17:25:55Z",
+"updated":"2026-12-17T00:22:30Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -91,8 +91,8 @@
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":4,
+"kept":4
 },
 {
 "source":"Eco Stor",
@@ -126,15 +126,15 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Giga Storage",
@@ -259,15 +259,15 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":3
+"found":7,
+"kept":2
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"Trianel",
@@ -280,22 +280,22 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":11,
+"found":12,
 "kept":2
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":6
+"found":9,
+"kept":5
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":5
+"found":7,
+"kept":3
 },
 {
 "source":"Statkraft",
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":3
 },
 {
@@ -329,14 +329,14 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":0
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":4
 },
 {
@@ -504,14 +504,14 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":1
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":30,
+"found":31,
 "kept":16
 },
 {
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":40,
+"found":38,
 "kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":67,
-"kept":36
+"found":68,
+"kept":38
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,70 @@
 }
 ],
 "items":[
+{
+"id":"ec23dbe26cdc",
+"title":"BESS Becomes Core Grid Infrastructure Across Poland, Germany, Hawaii",
+"url":"https://news.google.com/rss/articles/CBMivgFBVV95cUxQN0d6a2ZxZHpyT1JqOTZwR0J0UWZLWjhrNTVUUnVBbHNPYTYzQlJ2Y05HRy1HdnR2SDUycXE0aks4TWk4dVJzVkFMNGNJSTFqU2o5Q3NVRjhVZDhrMTJUVTVRdmI0bk1zUnhPY0ZlMG83cHZORXdmYXRMbGhxVGE4OGhPSEwxOW96bXdHa3ZWOExvY0pLTW1kSnJZbmZyaGYtcDVmSDl3SFlJNWVwSjBaWjZMaU1acUlHUVRIMy13?oc=5",
+"source":"Battery Technology",
+"date":"2026-12-16T18:24:49Z",
+"first_seen":"2026-12-17T00:22:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"9584655db08b",
+"title":"Mysteriöses Batteriespeicher-Projekt in Wenzenbach: Erstes Geheimnis ist gelüftet",
+"url":"https://news.google.com/rss/articles/CBMi5wFBVV95cUxPQ2pLY0wtb1BldFFFdElKTXBNc3ltaWlTbHFabGlWaTFPc2dsMjJ2bVJURk9uSVRxWkJIZnBfWDJoeFUxMlJnWElBSlJtSXBOUTBpakZxV0tVYmo0bVRfeEVSV0xhTGNvc3VWU2daSGFlb3lwd0pIbWVWYnBUTUl1OVZ3UVhvdUduaVFiaUZoLWtaS3J5SnhwaWF5VUlpcWsyZERCMmQ2b0dqNWdTWUR2bUJxX0NReldRWW9uMVNub0lTVE1JcHhDdllaOXFvcWNSRFl4SFRfamd2czE2Wk1kSTV6Y3BJd3M?oc=5",
+"source":"Mittelbayerische Zeitung",
+"date":"2026-12-16T18:04:17Z",
+"first_seen":"2026-12-17T00:18:35Z",
+"ttags":[],
+"qtags":[
+"Terra One"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Terra One"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"15947fff8aa7",
+"title":"Energiespeicher nach dem Prinzip „Pay as you save“: Gelo Holzwerke",
+"url":"https://news.google.com/rss/articles/CBMimAFBVV95cUxNMWhyMVNJYWM4TWJjZ2tnOHNXal9ERV9fQjZVaGhuWklmTVRMNzlFdjNINnYtVnVQLUdINVVZODJkTjZBSGJxMFA5dl9FM0Y4b3h6LVh2WUdtejluT1pFZXp1X0ZxVVd1eUx6MENnM2ZaRF9faHUyZWFOWEZZb2pZc0k0U3QxWGhPa0ZpcUVNQ2Jubm96enpRUA?oc=5",
+"source":"Siemens",
+"date":"2026-12-16T15:30:36Z",
+"first_seen":"2026-12-17T00:22:25Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
 {
 "id":"c172c1228499",
 "title":"Luxcara advances 150MW German battery project",
@@ -4976,6 +5040,30 @@
 ]
 },
 {
+"id":"866bb4f91885",
+"title":"Spatenstich für 400-Megawatt-Batteriespeicher in Stadorf",
+"url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxQSHg3NGc3ZDlfaDNfa3pKT3N2dU9wUXRLcDQwSzQwQzRyWUJfSmRocHZoRjhLbDdiMFA4b2UydjNMSFBwNGNEYURPQkQzaGhvMTJQOWZ3OHlRY3k3NTdDbElrZVZLeVBqa0VTMTNXOGI4TXpTUkV6WElXV0M4VVRFSEpPYXBZQTl1TnZmSHFHaFpPbU0xNTdmZ2phTDU?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-11-30T08:00:00Z",
+"first_seen":"2026-12-17T00:18:46Z",
+"ttags":[],
+"qtags":[
+"Elements Green"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Elements Green"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"27afaa1f383a",
 "title":"Batteriespeicher: Stadtwerke Menden setzen auf Partner",
 "url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxONlBpNTAxOURiZ0ZWcnkyRFUzcUp6dndMQ3R2TDVBMHo2LU1xWXJJZ2x5SzJtcHd6eWcxZUlXbnlaZm9weUJVRHNEdVNLZFQ0VV9JVDAzblV4VGJJeHFkQ3AtVTA3RjhmTjFrTDU1amE3S0tOV2dUTkcxUVBHVDlpNWRkQ0k5UnNHdmhnOUtwSWthQQ?oc=5",
@@ -5741,6 +5829,31 @@
 "Vattenfall"
 ],
 "cats0":[
+"Market",
+"Utility"
+]
+},
+{
+"id":"07f4cffa3887",
+"title":"Vattenfall to optimise 56-MW/125-MWh BESS for Voltwise in Germany",
+"url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxOUHBYMFhvTDVRbE1xRkRmcE9RMTFYeVdFSnNVM2s1UnlxOTdHd3ZwZTlNTm02dzhRcklnbm5oSndIN09Kd3BWWFpSZFptMEVaSlZRd1drZjNodUNfSEZqb3FBdTZXYWVHelBla29xc3ZEOTVjSE9uSGxsTG9rYjRhNHZzRUVQV1NESTZibTJUd3NCTS1FU052WFR2VWs4WjBVS1hmNEgwYw?oc=5",
+"source":"Renewables Now",
+"date":"2026-11-24T08:00:00Z",
+"first_seen":"2026-12-17T00:22:28Z",
+"ttags":[
+"Vattenfall"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Vattenfall"
+],
+"categories":[
 "Market",
 "Utility"
 ]
