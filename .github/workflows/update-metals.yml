@@ -72,12 +72,19 @@ jobs:
           pip install --quiet openpyxl   # reads the Baker Hughes rig count file
           python scripts/update_economics.py
 
+      - name: Crude tanker freight to China (Shanghai Shipping Exchange CTFI)
+        continue-on-error: true    # never hold back the other updates
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/update_ctfi.py
+
       - name: Save updated data to the repository
         run: |
           git config user.name "tb-spread-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/metals.json docs/data/metals_curves.json
           git add docs/data/economics.json 2>/dev/null || true
+          git add docs/data/ctfi.json 2>/dev/null || true
           git add docs/data/agri.json docs/data/agri_curves.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new data."
