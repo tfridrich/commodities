@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T19:50:33Z",
+"updated":"2026-12-18T00:48:16Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":9,
+"kept":9
 },
 {
 "source":"Kyon Energy",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Voltworks",
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":16,
+"found":17,
 "kept":2
 },
 {
@@ -280,8 +280,8 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":13,
-"kept":2
+"found":14,
+"kept":3
 },
 {
 "source":"Vattenfall",
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":5
+"found":8,
+"kept":3
 },
 {
 "source":"Statkraft",
@@ -308,8 +308,8 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":2
+"found":7,
+"kept":3
 },
 {
 "source":"SWB Bremen",
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":0
 },
 {
@@ -357,8 +357,8 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":0
+"found":3,
+"kept":1
 },
 {
 "source":"Mainova",
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":8
+"found":8,
+"kept":6
 },
 {
 "source":"Elli",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":1
 },
 {
@@ -504,8 +504,8 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":1
+"found":3,
+"kept":0
 },
 {
 "source":"Stadtwerke",
@@ -518,8 +518,8 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":10,
-"kept":10
+"found":11,
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
@@ -533,13 +533,13 @@
 "kind":"topic",
 "ok":true,
 "found":40,
-"kept":23
+"kept":21
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":67,
+"found":66,
 "kept":42
 },
 {
@@ -585,6 +585,26 @@
 "source":"ESS News",
 "date":"2026-12-17T15:43:14Z",
 "first_seen":"2026-12-17T19:50:31Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"b85001206194",
+"title":"German Solar Market Developments in 2026 Reveal Critical Opportunities Missed by BESS Buyers",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxQRjBReWVIZXhILTZjQlNQb0VVaENfbDBKQmJBQWdPMU1CSmp5ZXRLdjNvbGIwdjZDdzAwejZ5NlAxZVJiODByeXZ5bG5NaE9PdjE5VTFfSHRFUkNLSHVHWnVEcEhhOGdMck8wdTBQNnlaUEhWeHRhZkFnXzAxOFVSU3J5eDFHSUc2bTFqRzljRnZNZkhOb0NJ?oc=5",
+"source":"openPR.com",
+"date":"2026-12-17T14:56:06Z",
+"first_seen":"2026-12-18T00:48:13Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
@@ -729,19 +749,25 @@
 "EnBW"
 ],
 "qtags":[
-"EnBW"
+"EnBW",
+"Green Flexibility",
+"EWE"
 ],
 "cats0":[
-"Utility"
+"Utility",
+"Developer"
 ],
 "via":[
 "google"
 ],
 "tags":[
-"EnBW"
+"EnBW",
+"Green Flexibility",
+"EWE"
 ],
 "categories":[
-"Utility"
+"Utility",
+"Developer"
 ]
 },
 {
@@ -878,6 +904,30 @@
 "categories":[
 "Developer",
 "Market"
+]
+},
+{
+"id":"1c6f88ed1ebc",
+"title":"Stromflexibilität aus der Ammerseeregion: Bayernwerk Natur nimmt Batteriespeicher in Dießen in Betrieb",
+"url":"https://news.google.com/rss/articles/CBMi-gFBVV95cUxNWXlYa1otWWt4XzFyMG04Yk8xRU51OVIyc2FsNVRZaDJOSFBMbVhzd0NlbUNvTmFGN21xX0ZTT18yWWVqWGpFNkp6MS1aV0NmRnRNbTJKM1oxdFZNU2tNMXhsM09DQlBQVGpFOER4RWhpYW1lU2xKRFN2Vlh0clpsLVVvamc3Wjh5Ym5rUUYxT2k2OGs1Z1BkeXFwakJ2cU5nU1Y1dkVqUWVQMU9JbGpaZm9hUExEVm5yX3BmUEVqNzVwZ21HU0pBTE5vRU5paEJ3TG0waktCUThGSzVsalk4M3h0UVJ5VlY0ZGdHbVI0MW9MSkc3aTA0U3ZR?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-17T10:45:18Z",
+"first_seen":"2026-12-18T00:46:49Z",
+"ttags":[],
+"qtags":[
+"E.ON"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"E.ON"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -1099,7 +1149,8 @@
 "cats0":[
 "Utility",
 "Optimiser",
-"Stadtwerke"
+"Stadtwerke",
+"Market"
 ],
 "via":[
 "google"
@@ -1111,7 +1162,8 @@
 "categories":[
 "Utility",
 "Optimiser",
-"Stadtwerke"
+"Stadtwerke",
+"Market"
 ]
 },
 {
@@ -2401,6 +2453,32 @@
 "categories":[
 "Utility",
 "Optimiser"
+]
+},
+{
+"id":"238977099fe2",
+"title":"Fernwärme: Hettstedt setzt auf Wärmepumpen und Speicher",
+"url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxQTUZJYVZCUVBZTHIwVTloX3JlZDgzR3RKS3dpeVlZbnRFMTFhZmg1VDAwbU43YkxKWmhYX0lNWUhqZjZfWUQ1ZVFXZUZKQTMtNU9TUHJ2NGp5UnRNSUlfRXJ2VkhaTEhiOWRoSE9GY2tDVDE5MkhiNDhvbHpRNEtPNndlT0RiU1J3UGF5N01ySTZSVU1PSFdFMXdaUU1panBXNWc?oc=5",
+"source":"ZFK – Zeitung für kommunale Wirtschaft",
+"date":"2026-12-11T11:28:00Z",
+"first_seen":"2026-12-18T00:47:14Z",
+"ttags":[],
+"qtags":[
+"Stadtwerke München"
+],
+"cats0":[
+"Utility",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"Stadtwerke München"
+],
+"categories":[
+"Utility",
+"Stadtwerke"
 ]
 },
 {
@@ -5644,6 +5722,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"126d2b12e4a9",
+"title":"Baustein der Energiewende: Sadtwerke weihen GroÃŸbatteriespeicher ein | RTF.1 Mediathek",
+"url":"https://news.google.com/rss/articles/CBMiVEFVX3lxTE1hYWdOVElmZTVJRXptRTJTam42dXpJRF8xc1hCWmhGakR0cVU0S25vRVNmRmxxQXEtdU8tU3FBM3ZLUGRUVnBNMWVCaXJtTG5FYmotVQ?oc=5",
+"source":"RTF.1 Regionalfernsehen",
+"date":"2026-12-01T01:44:00Z",
+"first_seen":"2026-12-18T00:48:08Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
