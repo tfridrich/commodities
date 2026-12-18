@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T00:48:16Z",
+"updated":"2026-12-18T09:51:42Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":7
+"kept":6
 },
 {
 "source":"Energy-Storage.news",
@@ -77,29 +77,29 @@
 "source":"Mirai Power",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":4,
 "kept":2
 },
 {
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":8,
+"kept":8
 },
 {
 "source":"Kyon Energy",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":8,
+"kept":8
 },
 {
 "source":"Noveria Energy",
@@ -126,22 +126,22 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Giga Storage",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"ju:niz Energy",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":17,
+"found":16,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":12,
-"kept":8
+"found":13,
+"kept":10
 },
 {
 "source":"LEAG",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":14,
+"found":10,
 "kept":3
 },
 {
@@ -294,22 +294,22 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":3
+"found":7,
+"kept":2
 },
 {
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":3
+"found":5,
+"kept":1
 },
 {
 "source":"SWB Bremen",
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":7,
 "kept":0
 },
 {
@@ -350,7 +350,7 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":6,
 "kept":4
 },
 {
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":1
 },
 {
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":6
+"found":7,
+"kept":5
 },
 {
 "source":"Elli",
@@ -511,15 +511,15 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":31,
+"found":32,
 "kept":17
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":11,
-"kept":11
+"found":10,
+"kept":10
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":40,
-"kept":21
+"found":42,
+"kept":22
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
 "found":66,
-"kept":42
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,150 @@
 }
 ],
 "items":[
+{
+"id":"167b7d1a1055",
+"title":"BEO Batteriespeicher: 44 Mio. Euro für die Industrie",
+"url":"https://news.google.com/rss/articles/CBMibEFVX3lxTE80UEFrM1VORWpIM3RqNlRiU0NjVHRJVjFJNG9jMzNzMEJ5Nlp4UUhsZWlTbG5udlFCLWtoa0U0WHRxd2RBUUpUTGpZSjY1QkE5MnBBLUNSZmVBU2ZWb1otUWxXN09sbEhqVUNWQw?oc=5",
+"source":"Cleanthinking",
+"date":"2026-12-18T09:00:00Z",
+"first_seen":"2026-12-18T09:51:37Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"94e96f83fc8b",
+"title":"EnBW approves 535 MW battery storage project at German nuclear site",
+"url":"https://news.google.com/rss/articles/CBMiekFVX3lxTE5EcDdCTW1YM1lBb1Q1QjYtMjlYTG1CNU96NGZqYlpGVlpSbU8xbUxWOXBzVTJES1RYZU1OV2FZSmlhSDdVU0dyTVVlcUdtbEhBd3BPRUgwYWpYdkFQVVRqdVpVWHFiQ2IwVUFxNy04eUhoblV3LWw2M0h3?oc=5",
+"source":"Urban Acres",
+"date":"2026-12-18T08:52:36Z",
+"first_seen":"2026-12-18T09:51:39Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
+"id":"b0631d44a048",
+"title":"EnBW takes FID for 535 MW BESS in Germany",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMjZlVTk0d0t3eGJwLVlYWk0wSGttU3FxXzVpNXRLT3RNcXFKQkJBZmlYSjV5eHFPZFpHZFBCQllqNVR3M2tJYjlQUmNYbmJwOHpGT2UzNldJWEdzTGxqMkFIZjR1dmRpVDFpMUg0bDRja2dwb200OUVVQ09tYS02Zzl2ZUMySDhD?oc=5",
+"source":"Renewable Watch",
+"date":"2026-12-18T08:43:07Z",
+"first_seen":"2026-12-18T09:51:39Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
+"id":"507184d95da4",
+"title":"Batteriespeicher statt Kernkraft",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxPc1E5bWxuaWZicEtrTUxudWpaWW5mZmpzeWJ3QTFjM0YwR09ONGZuOVlWX1VBYzZsOXhSWG1pRkhpQzd5S2tYS0xTTHptMExPSTFUVVZ2QU93X0xuZTFEM1JhaXpMcjB5ajFMQUxwejVOUmJqWlpzdXJBaUdQOS1iQzE5RHI4MElNS3VzWDNDajBPSzVlc1F2NDZhdFNNVkRwcHVB?oc=5",
+"source":"Energie & Management",
+"date":"2026-12-18T08:10:00Z",
+"first_seen":"2026-12-18T09:49:39Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"17658b401569",
+"title":"Neckarwestheims Bürgermeister: Batteriespeicher als Investition in den Standort",
+"url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxPaUFTS0swTGtrMWdQaHJpTm52S1l6c0tzUUtPUnBBYWZFMlZINkhlc2R2Q0RvWlJ5OXNRZzUwUThZVnNLSG1xakhtMFljV1BqTFJqaDNyTlRWVEVlN09jc3BwLXV6ODJ4emk4a3lSRldOX1FjT3hCalpZV0liRlNsTkFnc0s2el92VzhaZlNoclV0VTljNV90djlmdU5xRkpoWk0tZVZJY2sxa2F4R3BxV2FIa2dmSmJxalh0LU5Vdi1XT0VGYVE?oc=5",
+"source":"Stimme",
+"date":"2026-12-18T05:08:00Z",
+"first_seen":"2026-12-18T09:49:39Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"42491d818acb",
+"title":"N-Ergie Netz lässt größten netzdienlichen Speicher Bayerns bauen: Standort steht nun fest",
+"url":"https://news.google.com/rss/articles/CBMi0wFBVV95cUxOd24yZGRuUzZpSXl5bDFRbHlscWNEMkNyb3JUVGR0TFBNU3o1N2Mwc1R5QTVoemN0bkl0dmVuUGE3QV9RNFIzLWNhOHJDS3VmWUN5OGt5aFAyMlIwZHBzNG5oVVNKY3BQM1dzYmpGdEVveVFKemVxZlRSdzN0dVNtdVpuOVdBTzdWcUtvODRqZjRyZmh1NjZBdE9RMWlPaHMzc3lJNnp1NFJBdnowOXJJOWUzNjFjcjBjbmctbWdRN2h6bk1GblYyRnJHTzhLZTlFUlQ0?oc=5",
+"source":"NN.de",
+"date":"2026-12-17T21:04:09Z",
+"first_seen":"2026-12-18T09:50:08Z",
+"ttags":[
+"N-ERGIE"
+],
+"qtags":[
+"N-ERGIE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"N-ERGIE"
+],
+"categories":[
+"Utility"
+]
+},
 {
 "id":"04f50c81b5e2",
 "title":"Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
@@ -5935,6 +6079,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"7ef5a19e230b",
+"title":"Windenergie-Anleihe und Batteriespeicher-Anleihe: reconcept bietet 7,25 % und 7,0 % Festzins p.a. für Energieinfrastruktur",
+"url":"https://news.google.com/rss/articles/CBMimAFBVV95cUxQdl95enRodWhFb0M2NXN5cDFrMTFRaE9rbk1jbTVHT3kzVXVUeFBLVXJHVFd6NTBNYW1VTUFaeWFRZFZFN1ZjTVNEWjJGdEdRZWZsZEFPZ3ZpZnlESzFVVm1pUzJRM3NyQlNKRmhha0d2MVBUQVZ4Tzc1SWJ0OUQyUWhpUEQ2a3hpYmxnQnhZSmN2N0VvWWlLcg?oc=5",
+"source":"Ariva",
+"date":"2026-11-30T07:21:00Z",
+"first_seen":"2026-12-18T09:51:37Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
