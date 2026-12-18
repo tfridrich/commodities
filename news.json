@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T17:48:08Z",
+"updated":"2026-12-18T22:12:19Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":13,
-"kept":12
+"found":14,
+"kept":14
 },
 {
 "source":"Voltworks",
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":18,
+"found":17,
 "kept":2
 },
 {
@@ -273,15 +273,15 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":3
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":2
+"found":9,
+"kept":3
 },
 {
 "source":"Vattenfall",
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":5
+"found":8,
+"kept":3
 },
 {
 "source":"Statkraft",
@@ -336,14 +336,14 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":2
 },
 {
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -511,8 +511,8 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":33,
-"kept":18
+"found":32,
+"kept":19
 },
 {
 "source":"Großbatteriespeicher",
@@ -525,7 +525,7 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":29,
+"found":28,
 "kept":26
 },
 {
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":62,
-"kept":42
+"found":64,
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,58 @@
 }
 ],
 "items":[
+{
+"id":"bc5640c24d3e",
+"title":"Bis zu eine Milliarde Euro: Einer der größten Batteriespeicher Europas soll im Kreis Ludwigsburg entstehen",
+"url":"https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNzYwRHI4cUJLYWdVV1gzbWpjbHBXeTM4eGpORVNlTDlKWVN2X01qd1ZZSm5ZclpHQ1RNSFZnSlpHTHYtX1hTMkNYRmlOQ3gyOXRYR256RHFvc1BnUW9JZThSTW5fbEdhZ01US0ZPZy11X3VvUDU5VUlmWW81MUxiaV9QMFhjcllDRERNbFQyd1V4WHItLTExQnJjTUxyY056VGhqdnVSM0E5bUtTUEhyWmt3ZnJpNkhfY0RnaVB2ZTlQUXZlRTJRbHk3UGRMX2hDSFBYcw?oc=5",
+"source":"LUDWIGSBURG24 | Online Nachrichten",
+"date":"2026-12-18T21:46:28Z",
+"first_seen":"2026-12-18T22:10:10Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer",
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer",
+"Bank"
+]
+},
+{
+"id":"a0632a522801",
+"title":"ADS-TEC Energy PLC erhält Baugenehmigung für Batteriespeicherkraftwerk in Markgröningen, Deutschland",
+"url":"https://news.google.com/rss/articles/CBMi2wJBVV95cUxPcVRBU2xmMmoyNE9sdEhTZU1NeXZKNWswWWh2RURfbHZKV2dUb1pFYktrajh5amlieUc2cVJnTnIyaFZKQ0V6cXBzdFVZTnVJV0JDVHpDOEg0R1lUYkEtbmFDTVlrNnQwVVlsMUlVU0o0Ymc2eE5uYzlMRnlLYTdrdXhWajl0blEybkZ1a2hYczEwVWw3MF9vLU9jTDRMVkw1N2tSUk9HUm1UWjN1X2xWQkRWRThuTDRpZ1dEN2h2aTNwbWJVN080NHEtMkRoenlvY1c5TTVsenBscUxvdERkQTB3RGhyalR5TUFWb1BNMDJQTGNfRWYzdVBnajliWkxYVW1nNkVrdGVzQldGb0NVYmo5RnZLOUdMb1hsazRONzQwRFl0eFJrU05sc3lKaEZEQXhaSEJMOEtiRk95MFRFOS1rZnR4OEtFZFJzWFNPSXhpSS01UXd0Y0hpVQ?oc=5",
+"source":"MarketScreener Deutschland",
+"date":"2026-12-18T18:05:48Z",
+"first_seen":"2026-12-18T22:10:10Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"dc96651976e9",
 "title":"Luxcara advances 150 MW battery project in Germany",
@@ -744,7 +796,8 @@
 ],
 "categories":[
 "Developer"
-]
+],
+"dupe_of":"a0632a522801"
 },
 {
 "id":"9cf8031f3c8f",
@@ -824,6 +877,31 @@
 ]
 },
 {
+"id":"9a8353837663",
+"title":"EQS-News: ADS-TEC Energy erhält formale Baugenehmigung für einen der größten Batteriespeicher Europas",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxOaWdDcHRhNGpnUnRfNFVIelNFWVNlLUxCMWtaZmp6VmZVMG8tY2JibEhlVFhnckVveTdCUEkwTTJsMm1WVzBvVkZIZlczWlBXUVYzU2FnTzN1bm0yU2M0bDNJd3hBaElIMFJMVEdwTkd2UGZyVG10UXJvVGFVZlJ3WXlKaWFxTEFacWI5M3BFeVV6RmNvbjhuNWlFVV9hWE95T1Y4cmRNMVBMWXBwQTNnNGhMdzlpQzB0VEw2NnFoOGpReXJaYzFxblllcGF1N05VOFAyU2JxYmxnQVRwMmxUVWE2RFpiVWJSM3JMYlRB?oc=5",
+"source":"finanzen.at",
+"date":"2026-12-18T13:30:03Z",
+"first_seen":"2026-12-18T22:12:08Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Stadtwerke",
+"Developer"
+]
+},
+{
 "id":"d71b3802388f",
 "title":"ADS-TEC Energy erhält formale Baugenehmigung für einen der größten Batteriespeicher Europas | Corporate",
 "url":"https://news.google.com/rss/articles/CBMiigJBVV95cUxNZERQc3JINjA1ME00OXYzTElpODhIZTZZLWZVN0ZjVXpTNHJ5TXdtUFRDZGwxdHpXR2xpaElrZEFXRDlGTlppcncwbU02dGxfTlVmdXZtY0FFQkRkaVVsenJ2RWRzUG1WTHBYWldjR0JfNktVeVJ2eTl6NWZaVDVlck5ET3MwbG9vQWFLSTFsYllxYUxfcENHbTA3VEQ5bkFvVm9WZWc5TFVrSHBqbEJFdGxUanJRR2doMDRfRXlrcmt5TlRDQnZzbHBaNVhydmFMTkRmWGF6RHNiSkJEUHlYc1hCYlNMTDduYmFVRWtkNXVoRXMyWVB0UG91U3FRZURaMHcyYVZIeHI4QQ?oc=5",
@@ -833,9 +911,12 @@
 "ttags":[
 "ADS-TEC Energy"
 ],
-"qtags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
 "cats0":[
-"Bank"
+"Bank",
+"Developer"
 ],
 "via":[
 "google"
@@ -846,7 +927,8 @@
 "categories":[
 "Bank",
 "Developer"
-]
+],
+"dupe_of":"9a8353837663"
 },
 {
 "id":"b02a96fc8109",
@@ -948,6 +1030,30 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"ef7db6d92da1",
+"title":"Intelligente Steuerung von Photovoltaik und Batteriespeichern: Bayernwerk Regio Energie bringt energieSmart auf den Markt",
+"url":"https://news.google.com/rss/articles/CBMikAJBVV95cUxOZ01NeHBPdmJSMEVWOVh1c1pQcGhxSU5jOEZ1ZDFzWnJCMzV3c0RHUWVqekoyUEVuY3RVSjlOOTlhd3d0Umt2cUppX3cxYzc2UGxMZlNlcjRpNG5KZTBRZ2x6RlVXbHJwN0x2MnFjaXlXeGRpUk80WEsxU3RINmFfRjNEb3VVRzVuV1RjU0p4RG5TSEFzSFpVYXFuZm5RUHU0djg3WW9DeEVtSy1wZEVXcGdtemJPVmw1UWo4U0c1MVo4NnpUaWlNa0RfMVkzMmVnWEZwaUgzaUFYbUdtUzBRS2h3RWxWUWF3VDJiN2E1WnZad2VHdGhwRDNBMFczSmljT1UwQXA3cUlHX2ZnN1JNLQ?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-18T11:15:03Z",
+"first_seen":"2026-12-18T22:10:24Z",
+"ttags":[],
+"qtags":[
+"E.ON"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"E.ON"
+],
+"categories":[
+"Utility"
 ]
 },
 {
