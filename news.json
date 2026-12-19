@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-19T05:28:03Z",
+"updated":"2026-12-19T12:30:41Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,15 +84,15 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":2
 },
 {
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"Eco Stor",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Noveria Energy",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":16,
-"kept":16
+"found":15,
+"kept":15
 },
 {
 "source":"Voltworks",
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":17,
+"found":15,
 "kept":2
 },
 {
@@ -267,7 +267,7 @@
 "kind":"entity",
 "ok":true,
 "found":5,
-"kept":4
+"kept":3
 },
 {
 "source":"Trianel",
@@ -280,22 +280,22 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":3
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":5
+"found":7,
+"kept":3
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":2
+"found":9,
+"kept":4
 },
 {
 "source":"Statkraft",
@@ -308,14 +308,14 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":1
 },
 {
 "source":"SWB Bremen",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -329,14 +329,14 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":0
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":2
 },
 {
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"Entrix",
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":3,
+"kept":3
 },
 {
 "source":"Next Kraftwerke",
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":7
+"found":8,
+"kept":6
 },
 {
 "source":"Elli",
@@ -448,14 +448,14 @@
 "source":"Santander",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":6,
 "kept":1
 },
 {
@@ -504,15 +504,15 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":0
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":32,
-"kept":18
+"found":30,
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
@@ -525,22 +525,22 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":28,
-"kept":26
+"found":26,
+"kept":24
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":37,
-"kept":22
+"kept":21
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
 "found":66,
-"kept":46
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,54 @@
 }
 ],
 "items":[
+{
+"id":"290393b168f0",
+"title":"Erneuerbare Energien: Batteriespeicher Tangerhütte ist am Netz",
+"url":"https://news.google.com/rss/articles/CBMimgFBVV95cUxOWkUwcWEtbFpJNU9jQ01fUThJX3JYTHdFOUlLT3NMdVVqNUJwNzVYRUUxRmpSQXotbm5iQ19ITC03XzRpQkg1SHhBX2NpbUJVc2syNjNUbmJybUhnZmdVNjNqckhnWHV1NFlGQy1ETmNoaXRkblI2Qk5oblRGQlFxN0hTa3ZKZEY0eU1NS1Jva19iQWpVYnBhMm9n?oc=5",
+"source":"Volksstimme",
+"date":"2026-12-19T11:00:00Z",
+"first_seen":"2026-12-19T12:28:17Z",
+"ttags":[],
+"qtags":[
+"Terra One"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Terra One"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"ec91ed96f08c",
+"title":"Drei Millionen Batteriespeicher, Zubau verdoppelt",
+"url":"https://news.google.com/rss/articles/CBMibkFVX3lxTE1rQmtyWnh0OWZma0E4NW56Z0dEQTBDWGd5OWlDUktaYmF4SFRWVlRmeTh1dTM5d1dUd1l2N1d3VzFrWDhDMm1tdUg2NWFuZm5VcXlHQXRLc1R4NXAwaTBNS3JycldjUllGOGZ1VTJn?oc=5",
+"source":"Cleanthinking",
+"date":"2026-12-19T09:36:37Z",
+"first_seen":"2026-12-19T12:28:19Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"36a55a23b965",
 "title":"Ads Tec Energy Aktie: Speicher-Orders sind hochgeschnellt!",
@@ -793,6 +841,30 @@
 ]
 },
 {
+"id":"6f735b76f925",
+"title":"Energie: Europas XXL-Batteriespeicher kommt nach Baden-Württemberg",
+"url":"https://news.google.com/rss/articles/CBMivgFBVV95cUxNQlZoc2xxazJIVjd0OUVWZnNBYzVGZkczNThCOThRVEhOMGFFYkpwaDNKZG1NUzU2ZG5ZaVFVcVhvT3poOXByMkxsall3UVFyVWxrTkkwZlZ6dm5QbjhqMm5fbUFSc1NBSEwzRzc4cHVCZU5LMVFtQ003YmZ5SFdaRVpCekNIOWNIN0Q1bENNZTdIXzdvX2ZHV1prQmpTWGtiSnBHbXc2dlpINFdSZXYwbmhIZ3VnREZGdUVoNGdB?oc=5",
+"source":"WirtschaftsWoche",
+"date":"2026-12-18T14:40:49Z",
+"first_seen":"2026-12-19T12:29:03Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"574fea1c4111",
 "title":"Deutschland plant Batteriespeicher mit der Leistung eines Atomkraftwerks",
 "url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxONERaWDlsVHZUSjVyN1RvWVdUV1lfSGZZNVVBMUtyMGFBT1cxcUxpa2pEMWVRcy1mWFBzT25OaVBRMGItNG5mZDVjOFg4M0paLW9PR0lSSVNqbGhhSXlMYU1fUmtiOXJwQXJsRDZ1SHB6NTVmWEZOWVNuTGIwSVFPc1AtUVQ2SnE5WnVkUXc3T05DVlB6Tm9N?oc=5",
@@ -960,7 +1032,8 @@
 ],
 "cats0":[
 "Bank",
-"Developer"
+"Developer",
+"Stadtwerke"
 ],
 "via":[
 "google"
@@ -970,7 +1043,8 @@
 ],
 "categories":[
 "Bank",
-"Developer"
+"Developer",
+"Stadtwerke"
 ],
 "dupe_of":"9a8353837663"
 },
@@ -5181,6 +5255,26 @@
 "qtags":[],
 "cats0":[
 "Bank"
+]
+},
+{
+"id":"a8901ec1e75b",
+"title":"Stromspeicher: Dritter Großbatteriespeicher für Boxberg",
+"url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxPalRPcng5cVRNeTZXdmVDMVNhRFhmVlltS084LWJKYXJ2TVRQZWtKNWN5SEtKWFRwQUc0OWFXMFNQdmhObTRQbDhybHhwTXUxckpEenNPbWFCOVNsNWRnVmRldV9Sblh5SHFOcjY4b0FCcnpzVHg4VFFKWmF4QUtTbjlnN09WRGtJTHRVdXR2RlBKXzRHZERRQm9hNTk3TkpnNHp5OWVBdGVzd2I1ZFlzNg?oc=5",
+"source":"Energie & Management",
+"date":"2026-12-07T08:00:00Z",
+"first_seen":"2026-12-19T12:30:31Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
