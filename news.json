@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-19T12:30:41Z",
+"updated":"2026-12-19T19:12:02Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":7,
 "kept":2
 },
 {
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":10,
+"kept":10
 },
 {
 "source":"Kyon Energy",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Noveria Energy",
@@ -231,7 +231,7 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -259,14 +259,14 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":11
+"found":16,
+"kept":12
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":4,
 "kept":3
 },
 {
@@ -274,13 +274,13 @@
 "kind":"entity",
 "ok":true,
 "found":5,
-"kept":4
+"kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":10,
 "kept":3
 },
 {
@@ -295,7 +295,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":4
+"kept":3
 },
 {
 "source":"Statkraft",
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":1
 },
 {
@@ -336,7 +336,7 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":2
 },
 {
@@ -357,14 +357,14 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":1
 },
 {
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":1
 },
 {
@@ -428,7 +428,7 @@
 "kind":"entity",
 "ok":true,
 "found":8,
-"kept":6
+"kept":5
 },
 {
 "source":"Elli",
@@ -441,7 +441,7 @@
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":7,
 "kept":1
 },
 {
@@ -511,15 +511,15 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":30,
-"kept":17
+"found":32,
+"kept":18
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":12,
-"kept":12
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
@@ -533,14 +533,14 @@
 "kind":"topic",
 "ok":true,
 "found":37,
-"kept":21
+"kept":22
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
 "found":66,
-"kept":44
+"kept":46
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,54 @@
 }
 ],
 "items":[
+{
+"id":"8729b3be3c8b",
+"title":"Baugenehmigung für Gigawatt-Batteriespeicher in Baden-Württemberg erteilt",
+"url":"https://news.google.com/rss/articles/CBMinwFBVV95cUxPZUFrV0JCUDBydjZUU3I1ZE5iX3Q3dW9CamppYnhpQjdmWUtzNjBka0lON1RiNnoxZE84cHdqTmplczVyWVNjMTdVRlZxNDdiVkY2UkwzUVREaEpDcHk3QjZfNkUtS3BBN0QxUThYbkxQSHB1TmJIRUJtQ0lYX3ZrYi1Ib0tCR3d1Y1NoLVl0b1hkUkpOekljZk1FRWNXOU0?oc=5",
+"source":"heise online",
+"date":"2026-12-19T16:54:00Z",
+"first_seen":"2026-12-19T19:10:24Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"818c0afb4153",
+"title":"Batteriespeicher Neckarwestheim mit 2,7 GWh geplant",
+"url":"https://news.google.com/rss/articles/CBMifkFVX3lxTE81RXFlRkxFVlE0YmJmRDd5NHQ1N3pzRGRxanJ3RS1KQ2g3SzB4bXNrM2FhMmZnYzhFeVc3dnZGWHhRMUQ0TFJPcmk4d0tQQVQ3WUdveC1ZaWNhaEp4T1o2VFZnR3VGQzNwckhuTnBNU1hicEdDZ1VXSWxMZTlSZw?oc=5",
+"source":"Netz Trends",
+"date":"2026-12-19T12:12:00Z",
+"first_seen":"2026-12-19T19:10:30Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
 {
 "id":"290393b168f0",
 "title":"Erneuerbare Energien: Batteriespeicher Tangerhütte ist am Netz",
@@ -813,6 +861,26 @@
 ]
 },
 {
+"id":"bda078fea1a1",
+"title":"ADSE Clears Permit for 1 GW German Battery Storage Plant",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxQNEprR0xaUXZuNVVnRkI0bGk4d1I4MUN0bW1PcC04cmthWVUyRlR6aUFySlVfbExqanRUN0VKcXQ2ajBIX0l2Qi1UVGk2a2wzMlgzRUx1R3EwLV9tcWtTRzZoOG1acTlUVnlFSzZqSGhmYzhxVHh0Vm1DS3VpRlVOd1JOUjhmOGZtMk9sVTd1LVU2bzFpVU5WTVBPdw?oc=5",
+"source":"GuruFocus",
+"date":"2026-12-18T14:51:30Z",
+"first_seen":"2026-12-19T19:12:00Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"73d1f8bd12ab",
 "title":"EnBW baut 535 MW / 2,7 GWh-Batteriespeicher am ehemaligen AKW-Standort Neckarwestheim",
 "url":"https://news.google.com/rss/articles/CBMisgFBVV95cUxPLUhkbFR3VTl2TGZmYXFSWFluWi1jUXYySndRMVZoYVE3VGJoUlRRWkFXdHEzeDdZaHZ0dUFCaWNZTU5QNTFReTBqV05IZzV4NEt6bVlvUTZORnY4cnJ1NkVJS0pLakJwMnM4elZLdEc2bjFwZUN2bkNVVmU5NEItWDA3MU9VdzIzYVhUaW9uUU45eTcwTUpXVHlRLWxPNlZxMHJNSjhTcWFHSlFyRnBDc2V3?oc=5",
@@ -967,6 +1035,32 @@
 ]
 },
 {
+"id":"7fa77e0ccdbb",
+"title":"ADS-TEC Energy (ADSE) Reports 2026 Orders Above €40M",
+"url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxNVHhoQmthdGRLeTJKb29fQUp3MXBsTmJMMlpQMWliZmlELVVRTk5Dbm1HY3dmNGQ5aGoxdkZRY2JxVlZLa2lMZXl5NWR6alp5aXRuWXJVbW14RlU5WUtzdVd1cHdJTm9aNEZvOXRHaGxUZmhieThYQlBoYzFTOUhYS3FSQUdpa3ZEblQ0bTB6R2ZWTFdiUDZPMGVNMWR5S2syRmpyOWdwbWd0cEIwcFM0?oc=5",
+"source":"TradingView",
+"date":"2026-12-18T13:38:00Z",
+"first_seen":"2026-12-19T19:10:24Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"a8e8793f948f",
 "title":"EQS-News: ADS-TEC Energy Secures Building Permit for One of Europe’s Largest Battery Storage Projects",
 "url":"https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNl9qcDFFeGI2VnF2WGd3cnA5VTFTSEZFT092ZVE5UEhwY2YwcTBLYkJ1dWNScDhsN3pVV2E5YWxIemMxbW9ab19mLVZHeEx1dEg1dkRlVVlscHZVSXZyN3NsSS1DTjZoVXFTRzdKR0ZRalQ5dmY0ZmlpemJPZ2RJNE40dXRIX3lZR1A3QVFETGp6T1E2dDhfSk50WVBVcUllZW9GejJlTFJtaGJlNlYzOFN5cXJCNW9uSzNCajlvM09tcnRIejV2RFFBSzRKNmxqbHRHZVMxNzE4aXBQZ3gyN1RzZFYyVmRO?oc=5",
@@ -1004,7 +1098,8 @@
 ],
 "qtags":[],
 "cats0":[
-"Stadtwerke"
+"Stadtwerke",
+"Bank"
 ],
 "via":[
 "google"
@@ -1014,6 +1109,7 @@
 ],
 "categories":[
 "Stadtwerke",
+"Bank",
 "Developer"
 ]
 },
@@ -4443,6 +4539,32 @@
 ]
 },
 {
+"id":"2f7950d60c06",
+"title":"Trianel verkauft Großspeicherprojekt",
+"url":"https://news.google.com/rss/articles/CBMiiwFBVV95cUxQQS1iZ0JldDJlcEhsNGVjNlRhVTg5MjAyUDhxak4tSDFlVXJaLTRlbmdyOF94UGZZZ1JMT1BxbHVHQ0hEZXRabFpOM01MT2RwZDBsa3BQSGhFMzVXVllxTTVmb1dzbnlROHBxODFvODNuamhvM080YVNZMEJVbE9iazZTXy12U3ZocWtr?oc=5",
+"source":"energate messenger",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2026-12-19T19:10:35Z",
+"ttags":[
+"Trianel"
+],
+"qtags":[
+"Trianel"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel"
+],
+"categories":[
+"Utility"
+]
+},
+{
 "id":"7bbbcb328f4f",
 "title":"Einspeisesteckdose: Wie eine bayerische Erfindung die Energiewende in ganz Deutschland vorantreiben könnte",
 "url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPYTlJbDBSTWhoeWN1VmYyOHh3R2xRX09yR1o5UHF3Y09EQndkd29tUE1CZHlBM1Y2MnJLTGI4R0Vaam40NWowTXVjVjNOR0NVT1h3Tzk0REtXXzZWSzkyYVlhR2xqMHZUYldRZFM4VlhYc3M5bXlBbEJpZU81Qm9LbzhwWTVobWpFYjZsbHkxcEJDYW1HY2dXeWxURXBWTEdNVnQ1czV4OFhhMzgycFQ0VkFUejVDb3g1aDFDX3lXM3RlQ19qOWN2ZXNib1lkUVhJNU84UUgtbGJOMFBuc0dR?oc=5",
@@ -6663,6 +6785,26 @@
 ]
 },
 {
+"id":"c356bedea539",
+"title":"Germany awards 12.4 GW of grid connections to large-scale batteries - Energy Storage",
+"url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxOaFA3dW9hb1RDWUhEUjhuNmVNMUxUSTZ2OXlOME5LclRHMnlxZUNzSDhmRDV2VjdyWTNvYnRGaXdDVUtiR3pwMTdtZDN2dVlmZ0gxeHpRbWhqa0NDdjRoRHVfR3JTVGJkcmhOWlVxZHlvaVNKRFAzSkw1M1lTWVZWS0YxanhyTHdPaFpPVXVHU3ZFT2c4b0lsRjdQOFVZS1VOdkpabVpqSQ?oc=5",
+"source":"ESS News",
+"date":"2026-12-01T08:00:00Z",
+"first_seen":"2026-12-19T19:12:00Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"6b6370c2f4ea",
 "title":"Dahlemer Batteriespeicher geht in die Testphase",
 "url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVnE2Q2dvTjg3dFlVSFdtVVE2MGNPdTBFMzh1ZF83dzUyR2pSU2lMcS1nMVQ5ekw5a01GMnlMSVNhZmg3T1JEYlB4S29Pc2JNOTNiQk9xNnhLdjRyLUlVLUZwQ01LSXNuTzZLal81QzltMWhDeW5nOW12REZsS3dESEhWNDEyT0lOTXo2NGFvZ1dWUDhxRFlLcmNFRFFOcnVIaURCSlMwYW4?oc=5",
@@ -7269,6 +7411,26 @@
 "source":"Engineering News",
 "date":"2026-11-26T22:00:00Z",
 "first_seen":"2026-12-13T01:19:15Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"9966e9cd395a",
+"title":"Pan-European Battery Storage (BESS) Investor Series: Germany",
+"url":"https://news.google.com/rss/articles/CBMizwFBVV95cUxOelJqTVpqUjF0ajZlZGJJa0tqNkJTY3ptcjB3VHJ5UXlGa0h6WlNPRk43R1ZHWFA1UUZCS0c0SU9wLWxXOGpGQnBhU1p5bTFWRk5lTXRHRGJnQTJJTlhaUXA2aEFrV1VoUWtkQWdZUXlIdlBYb3JYQnVQbjBTUTZXNnkxWm9YekFhbi0yWFZxRzhndm9wdzdSVkJ0cXpyY3dES1V2aFlYenZoTFhLbGhOcURBeEtVN0ZjRkQ1VXJ2MXVtZjNDdFZ5SkRrOWEyd1k?oc=5",
+"source":"Addleshaw Goddard",
+"date":"2026-11-26T18:11:09Z",
+"first_seen":"2026-12-19T19:12:00Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
