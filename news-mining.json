@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T21:24:48Z",
+"updated":"2026-12-19T02:38:19Z",
 "sources_ok":139,
 "sources_total":175,
 "status":[
@@ -34,21 +34,21 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":10
+"kept":7
 },
 {
 "source":"Newsfile",
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":10
+"kept":9
 },
 {
 "source":"Newsfile",
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":10
+"kept":9
 },
 {
 "source":"Rio Tinto",
@@ -69,42 +69,42 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":85
+"kept":84
 },
 {
 "source":"Glencore",
 "kind":"entity",
 "ok":true,
-"found":61,
-"kept":46
+"found":62,
+"kept":48
 },
 {
 "source":"Anglo American",
 "kind":"entity",
 "ok":true,
-"found":57,
-"kept":40
+"found":61,
+"kept":44
 },
 {
 "source":"Vale",
 "kind":"entity",
 "ok":true,
-"found":50,
-"kept":48
+"found":51,
+"kept":49
 },
 {
 "source":"Freeport-McMoRan",
 "kind":"entity",
 "ok":true,
 "found":42,
-"kept":22
+"kept":23
 },
 {
 "source":"Newmont",
 "kind":"entity",
 "ok":true,
 "found":49,
-"kept":27
+"kept":28
 },
 {
 "source":"Barrick",
@@ -117,50 +117,50 @@
 "source":"Agnico Eagle",
 "kind":"entity",
 "ok":true,
-"found":59,
-"kept":49
+"found":58,
+"kept":48
 },
 {
 "source":"Teck Resources",
 "kind":"entity",
 "ok":true,
-"found":38,
-"kept":34
+"found":37,
+"kept":33
 },
 {
 "source":"First Quantum",
 "kind":"entity",
 "ok":true,
 "found":49,
-"kept":42
+"kept":43
 },
 {
 "source":"Antofagasta",
 "kind":"entity",
 "ok":true,
-"found":61,
-"kept":51
+"found":62,
+"kept":52
 },
 {
 "source":"Codelco",
 "kind":"entity",
 "ok":true,
-"found":36,
+"found":35,
 "kept":28
 },
 {
 "source":"Southern Copper",
 "kind":"entity",
 "ok":true,
-"found":46,
-"kept":39
+"found":44,
+"kept":37
 },
 {
 "source":"Zijin Mining",
 "kind":"entity",
 "ok":true,
-"found":33,
-"kept":32
+"found":31,
+"kept":30
 },
 {
 "source":"CMOC",
@@ -180,35 +180,35 @@
 "source":"Ivanhoe Mines",
 "kind":"entity",
 "ok":true,
-"found":59,
+"found":58,
 "kept":53
 },
 {
 "source":"Lundin Mining",
 "kind":"entity",
 "ok":true,
-"found":51,
-"kept":47
+"found":52,
+"kept":48
 },
 {
 "source":"Boliden",
 "kind":"entity",
 "ok":true,
 "found":15,
-"kept":5
+"kept":4
 },
 {
 "source":"Albemarle",
 "kind":"entity",
 "ok":true,
-"found":61,
-"kept":35
+"found":65,
+"kept":36
 },
 {
 "source":"SQM",
 "kind":"entity",
 "ok":true,
-"found":58,
+"found":56,
 "kept":29
 },
 {
@@ -222,15 +222,15 @@
 "source":"Northern Star",
 "kind":"entity",
 "ok":true,
-"found":67,
-"kept":64
+"found":68,
+"kept":65
 },
 {
 "source":"Kinross",
 "kind":"entity",
 "ok":true,
-"found":45,
-"kept":32
+"found":46,
+"kept":33
 },
 {
 "source":"Gold Fields",
@@ -243,15 +243,15 @@
 "source":"AngloGold Ashanti",
 "kind":"entity",
 "ok":true,
-"found":50,
-"kept":45
+"found":51,
+"kept":46
 },
 {
 "source":"Sibanye-Stillwater",
 "kind":"entity",
 "ok":true,
-"found":43,
-"kept":36
+"found":42,
+"kept":34
 },
 {
 "source":"Nornickel",
@@ -264,15 +264,15 @@
 "source":"South32",
 "kind":"entity",
 "ok":true,
-"found":38,
-"kept":25
+"found":36,
+"kept":24
 },
 {
 "source":"Hudbay",
 "kind":"entity",
 "ok":true,
-"found":42,
-"kept":37
+"found":43,
+"kept":38
 },
 {
 "source":"MMG",
@@ -292,8 +292,8 @@
 "source":"Endeavour Mining",
 "kind":"entity",
 "ok":true,
-"found":55,
-"kept":55
+"found":62,
+"kept":62
 },
 {
 "source":"Lundin Gold",
@@ -313,22 +313,22 @@
 "source":"MP Materials",
 "kind":"entity",
 "ok":true,
-"found":51,
-"kept":26
+"found":52,
+"kept":27
 },
 {
 "source":"KoBold Metals",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":10,
+"kept":10
 },
 {
 "source":"Ivanhoe Electric",
 "kind":"entity",
 "ok":true,
-"found":21,
-"kept":21
+"found":20,
+"kept":20
 },
 {
 "source":"Arizona Sonoran",
@@ -341,8 +341,8 @@
 "source":"Hot Chili",
 "kind":"entity",
 "ok":true,
-"found":38,
-"kept":37
+"found":40,
+"kept":39
 },
 {
 "source":"Patriot Battery Metals",
@@ -362,8 +362,8 @@
 "source":"NGEx Minerals",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":14
+"found":13,
+"kept":13
 },
 {
 "source":"Los Andes Copper",
@@ -383,36 +383,36 @@
 "source":"Marimaca Copper",
 "kind":"entity",
 "ok":true,
-"found":26,
-"kept":26
+"found":27,
+"kept":27
 },
 {
 "source":"Chalice Mining",
 "kind":"entity",
 "ok":true,
-"found":17,
-"kept":16
+"found":16,
+"kept":15
 },
 {
 "source":"ioneer",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":9,
+"kept":9
 },
 {
 "source":"Liontown",
 "kind":"entity",
 "ok":true,
-"found":26,
+"found":25,
 "kept":23
 },
 {
 "source":"Snowline Gold",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":16,
+"kept":16
 },
 {
 "source":"G Mining Ventures",
@@ -432,29 +432,29 @@
 "source":"Western Copper",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":6,
+"kept":6
 },
 {
 "source":"Trilogy Metals",
 "kind":"entity",
 "ok":true,
-"found":29,
-"kept":29
+"found":28,
+"kept":28
 },
 {
 "source":"Talon Metals",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":14
+"found":15,
+"kept":15
 },
 {
 "source":"Lithium Americas",
 "kind":"entity",
 "ok":true,
-"found":16,
-"kept":14
+"found":18,
+"kept":16
 },
 {
 "source":"Standard Lithium",
@@ -474,21 +474,21 @@
 "source":"Sigma Lithium",
 "kind":"entity",
 "ok":true,
-"found":21,
-"kept":21
+"found":22,
+"kept":22
 },
 {
 "source":"Arafura",
 "kind":"entity",
 "ok":true,
-"found":14,
+"found":13,
 "kept":13
 },
 {
 "source":"Energy Fuels",
 "kind":"entity",
 "ok":true,
-"found":86,
+"found":87,
 "kept":55
 },
 {
@@ -502,42 +502,42 @@
 "source":"Denison Mines",
 "kind":"entity",
 "ok":true,
-"found":23,
-"kept":20
+"found":24,
+"kept":21
 },
 {
 "source":"Earth AI",
 "kind":"entity",
 "ok":true,
 "found":11,
-"kept":9
+"kept":10
 },
 {
 "source":"Ero Copper",
 "kind":"entity",
 "ok":true,
-"found":33,
-"kept":30
+"found":34,
+"kept":31
 },
 {
 "source":"Skeena",
 "kind":"entity",
 "ok":true,
-"found":22,
-"kept":14
+"found":24,
+"kept":16
 },
 {
 "source":"Artemis Gold",
 "kind":"entity",
 "ok":true,
-"found":40,
-"kept":36
+"found":34,
+"kept":31
 },
 {
 "source":"Perpetua Resources",
 "kind":"entity",
 "ok":true,
-"found":18,
+"found":19,
 "kept":17
 },
 {
@@ -565,8 +565,8 @@
 "source":"Major Drilling",
 "kind":"entity",
 "ok":true,
-"found":16,
-"kept":16
+"found":18,
+"kept":17
 },
 {
 "source":"Perenti",
@@ -579,50 +579,50 @@
 "source":"Orica",
 "kind":"entity",
 "ok":true,
-"found":19,
-"kept":11
+"found":18,
+"kept":10
 },
 {
 "source":"Metso",
 "kind":"entity",
 "ok":true,
-"found":21,
-"kept":20
+"found":20,
+"kept":19
 },
 {
 "source":"FLSmidth",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":7
 },
 {
 "source":"Weir Group",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":3
+"found":8,
+"kept":4
 },
 {
 "source":"Mineral Resources",
 "kind":"entity",
 "ok":true,
-"found":83,
-"kept":82
+"found":84,
+"kept":83
 },
 {
 "source":"Imdex",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":14
+"found":13,
+"kept":13
 },
 {
 "source":"ALS",
 "kind":"entity",
 "ok":true,
-"found":32,
-"kept":30
+"found":33,
+"kept":31
 },
 {
 "source":"Fleet Space",
@@ -635,22 +635,22 @@
 "source":"Caterpillar",
 "kind":"entity",
 "ok":true,
-"found":55,
-"kept":47
+"found":53,
+"kept":45
 },
 {
 "source":"Komatsu",
 "kind":"entity",
 "ok":true,
-"found":33,
+"found":34,
 "kept":26
 },
 {
 "source":"S&P Global",
 "kind":"entity",
 "ok":true,
-"found":62,
-"kept":51
+"found":64,
+"kept":50
 },
 {
 "source":"Wood Mackenzie",
@@ -678,13 +678,13 @@
 "kind":"entity",
 "ok":true,
 "found":26,
-"kept":19
+"kept":18
 },
 {
 "source":"BloombergNEF",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -705,22 +705,22 @@
 "source":"IEA",
 "kind":"entity",
 "ok":true,
-"found":57,
-"kept":50
+"found":63,
+"kept":54
 },
 {
 "source":"Franco-Nevada",
 "kind":"entity",
 "ok":true,
-"found":45,
-"kept":37
+"found":46,
+"kept":38
 },
 {
 "source":"Wheaton Precious Metals",
 "kind":"entity",
 "ok":true,
-"found":56,
-"kept":47
+"found":57,
+"kept":48
 },
 {
 "source":"Royal Gold",
@@ -733,14 +733,14 @@
 "source":"Osisko Gold Royalties",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":5,
+"kept":3
 },
 {
 "source":"Triple Flag",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":7
 },
 {
@@ -754,21 +754,21 @@
 "source":"Appian Capital",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":7
+"found":9,
+"kept":8
 },
 {
 "source":"Sprott",
 "kind":"entity",
 "ok":true,
-"found":57,
-"kept":52
+"found":60,
+"kept":53
 },
 {
 "source":"DFC",
 "kind":"entity",
 "ok":true,
-"found":72,
+"found":71,
 "kept":69
 },
 {
@@ -776,7 +776,7 @@
 "kind":"entity",
 "ok":true,
 "found":37,
-"kept":24
+"kept":25
 },
 {
 "source":"Critical minerals policy",
@@ -789,15 +789,15 @@
 "source":"Mining codes & licences",
 "kind":"topic",
 "ok":true,
-"found":49,
-"kept":47
+"found":48,
+"kept":46
 },
 {
 "source":"Exploration licences",
 "kind":"topic",
 "ok":true,
-"found":40,
-"kept":36
+"found":42,
+"kept":37
 },
 {
 "source":"Royalties & export bans",
@@ -810,8 +810,8 @@
 "source":"Permitting",
 "kind":"topic",
 "ok":true,
-"found":57,
-"kept":56
+"found":55,
+"kept":54
 },
 {
 "source":"Drill results",
@@ -831,15 +831,15 @@
 "source":"Studies",
 "kind":"topic",
 "ok":true,
-"found":50,
-"kept":50
+"found":49,
+"kept":49
 },
 {
 "source":"Construction & first production",
 "kind":"topic",
 "ok":true,
-"found":59,
-"kept":53
+"found":57,
+"kept":51
 },
 {
 "source":"Mining M&A",
@@ -852,15 +852,15 @@
 "source":"Streams, royalties & project finance",
 "kind":"topic",
 "ok":true,
-"found":89,
-"kept":83
+"found":88,
+"kept":82
 },
 {
 "source":"Exploration start-ups",
 "kind":"topic",
 "ok":true,
-"found":21,
-"kept":16
+"found":22,
+"kept":17
 },
 {
 "source":"BHP (sec)",
@@ -1195,6 +1195,427 @@
 ],
 "items":[
 {
+"id":"c5c149f16563",
+"title":"Bahia Metals Announces Appointment of Director",
+"url":"https://news.google.com/rss/articles/CBMizAFBVV95cUxOeDdETmhLQ2tBckJMcDNxVk9UdUpDdnUwWnBMYTVhaEw3M3NENFBYYlRjRVZ5MmsxVFpIaGNkUjZFVmVaSGNzVlVFZ2dXeC1rWDF3blAtTGlvcGhyaGpuNkFhcHdBMTB5aEJnXzMxS2lreVJlcjBpcFlJOUJpMjlsRTNhWkhtSktNWVhRN20yWkF6amtkS1RmQkYxdXB5SDhzTWVQejZIUVRHeE9NdTRwYUc0bi1QNG1GRG5OWWJLX2pkTE1BeV9DcVRqRC0?oc=5",
+"source":"The Globe and Mail",
+"date":"2026-12-19T00:44:16Z",
+"first_seen":"2026-12-19T02:36:52Z",
+"ttags":[],
+"qtags":[
+"Appian Capital"
+],
+"cats0":[
+"Finance"
+],
+"via":[
+"google"
+],
+"tags":[
+"Appian Capital"
+],
+"categories":[
+"Finance"
+]
+},
+{
+"id":"16a2559c12b2",
+"title":"Nexcel Announces Flow-Through Unit Private Placement",
+"url":"https://www.newsfilecorp.com/release/329441/Nexcel-Announces-FlowThrough-Unit-Private-Placement",
+"source":"Newsfile",
+"date":"2026-12-19T00:40:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"78a384558e53",
+"title":"Chile Forecast to Be South America's Weakest Economy in 2026 as Mining Contracts and Unemployment Hits 10%",
+"url":"https://news.google.com/rss/articles/CBMihgFBVV95cUxPYkVKZFpZU3F3aFQ2ZW5nQVFNYWJZR0oxd21QRE5kbTJoUkRSSzUwZlc5MklWdTFDRl9qNlF1S3RQNEJZR0xidThyNGtwcUk0NGl1SEZMX21LYWRjMXJ1dVRFWkdiTWEtcGd0NUZDWmFGMjNza3F5MGZlTzBqXzFUU2VyYndUUQ?oc=5",
+"source":"Latin Times",
+"date":"2026-12-19T00:10:37Z",
+"first_seen":"2026-12-19T02:32:24Z",
+"ttags":[],
+"qtags":[
+"Anglo American"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Anglo American"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"437ce6a1dba7",
+"title":"Sprott in Advanced Talks to Acquire Yellow Cake, Set to Create $10 Billion Physical Uranium Vehicle",
+"url":"https://news.google.com/rss/articles/CBMiygFBVV95cUxPamlQRms1Ry1hQk82Tm1TYnZUenJEdlc4THB1MHhxa3Q0YUN4eTcyUFlyTUlwZDNfQ1ZQamNsYUI2U3JQS3l4MHg2cERpcWRyaTBSOVdScTBteUJfb0FJU1hMQkwtSWozSElKWnZIT1lIaWVWbEZzZjZ6LTJ2NTJ1TC1ZTzY2SmQ3dy1lbUJqb3FUYmJ5QmNmNF9OVnZiaXA4emZxS0ZKU19YS3dZekdlNjNqZjJwN0V5Yl9lVXZxRG9QNkNpQXZIdjh3?oc=5",
+"source":"NAI500",
+"date":"2026-12-19T00:08:54Z",
+"first_seen":"2026-12-19T02:36:55Z",
+"ttags":[
+"Sprott"
+],
+"qtags":[
+"Sprott"
+],
+"cats0":[
+"Finance"
+],
+"via":[
+"google"
+],
+"tags":[
+"Sprott"
+],
+"categories":[
+"Finance"
+]
+},
+{
+"id":"7a6598d58859",
+"title":"West Red Lake Gold Announces Filing of Integrated Pre-Feasibility Study Technical Report",
+"url":"https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQm8zWjNtSnZjOWp4WTgxX1FLOVZGamhTNXc5V0VTaXdoMU12eUxIN0VsOXZURFpxQWJla1ZlVmN6R2VJVm1oc2kwRlpQWjFXSzNsYUwzS3F4NXNEV3RZanZKbWhBeC1BMnJ0YlZDU204NU1adm5QM2tlVjF3bTBKRGVLdHR4YzVJZDdVaVc0b25ra3VsVEtlUl96TkJNUXZHcDdTOGtuTEJNRURmbnJ1RXZLMG44ZGJZVy1MZVdKcWNNUDVuLUcwa3I0N0JaSDVlLTFoRGlmcm4xUQ?oc=5",
+"source":"OTC Markets",
+"date":"2026-12-19T00:07:16Z",
+"first_seen":"2026-12-19T02:37:24Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"4a6bf38bdf29",
+"title":"Phenom Extends Marketing Services Agreements with The Market Link and Kalkine Media",
+"url":"https://www.newsfilecorp.com/release/329429/Phenom-Extends-Marketing-Services-Agreements-with-The-Market-Link-and-Kalkine-Media",
+"source":"Newsfile",
+"date":"2026-12-18T23:56:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"b76cddb44676",
+"title":"Badlands Resources Adopts New Long-Term Incentive Plan",
+"url":"https://www.newsfilecorp.com/release/329402/Badlands-Resources-Adopts-New-LongTerm-Incentive-Plan",
+"source":"Newsfile",
+"date":"2026-12-18T23:30:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"8f9093a20b70",
+"title":"Barrick Mining Corporation Files Preliminary Economic Assessment Technical Report for Fourmile Project",
+"url":"https://news.google.com/rss/articles/CBMi0AFBVV95cUxQLVNENGw4WmRreFc2bEVJRWNHY2JNaXVsUVNqX0MxT0JCT2ZZa3MtMHp3LXRvekRTQVFLMDJCMFFFVDEyeWstYUVpcGdQU1dvTnZtc2Q4VEZ1aHA2QU1PMVltaWtUNEtJaFk3NWdZYVlZT0tTR2V6SFB4TVVJRk95SDNDalZCT29rUjF0NzRrR0ZKWVJjOGhoX0ljcEx1eE52dUVjZUNUQzBaWHdWMGJ2aERBRmNqWEdjMGJfUUVPSmp4WGFMdS0wVFlfQVpaOUFX?oc=5",
+"source":"Quiver Quantitative",
+"date":"2026-12-18T23:30:00Z",
+"first_seen":"2026-12-19T02:37:24Z",
+"ttags":[
+"Barrick"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Barrick"
+],
+"categories":[
+"Market",
+"Major"
+]
+},
+{
+"id":"d68a884fca79",
+"title":"Elton Announces Closing of Private Placement of Flow-Through Units",
+"url":"https://www.newsfilecorp.com/release/329413/Elton-Announces-Closing-of-Private-Placement-of-FlowThrough-Units",
+"source":"Newsfile",
+"date":"2026-12-18T23:00:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"de3134c1c6ea",
+"title":"Apex Announces Closing Flow-Through Non-Brokered Private Placement",
+"url":"https://www.newsfilecorp.com/release/329407/Apex-Announces-Closing-FlowThrough-NonBrokered-Private-Placement",
+"source":"Newsfile",
+"date":"2026-12-18T23:00:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"141ccd96ca4a",
+"title":"Trailbreaker Announces Amendment To Asset Purchase Agreement With Snowline Gold Corp.",
+"url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxQXzVRODBvN29XR29vZHF4UmJLUDZ5ODN1ak9hd3dteS1wS2lmMldZczVYX0daNFN6UFNyZkZ2d2xieGdIRUVDLTZUckpOLURUOVhJOFJtc0ZBN2VheWpXQTgxdDFMY0R6ZEVaTjNDN2NYU05mYmJYYUlKTWxRcHp1VDlqNUFZUVpOYXVlRG5QWXFzTk5ZMUNBMHNxZFZQamRzdzhUdUdMSU9MSjZuNGt3Ug?oc=5",
+"source":"Investing News Network",
+"date":"2026-12-18T22:53:40Z",
+"first_seen":"2026-12-19T02:34:36Z",
+"ttags":[
+"Snowline Gold"
+],
+"qtags":[
+"Snowline Gold"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Snowline Gold"
+],
+"categories":[
+"Junior"
+]
+},
+{
+"id":"d67a3f704390",
+"title":"State issues final permits for Oregon’s first cyanide-processed gold mining operation",
+"url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxQU295UXBCUy1zUlVSTWJ2N2ZCMXJlZm9HT1BGcGNXTXJhWGlGenhCdzlvdlQ1RmJ6Uk1YbnhNVndmSnU5ZndLYi1Vdk5VSHZ0ZHBkcktkcVNyQUZjZW9heTlQUkFtWmp0ZXc4OFZSX1l4b3lYbFViZUtLeElqeTUzcUxSTkdPYktlRVI4UjZCRlROUXRBUmlOY3dvNjE4bWIyQ0NVczZJWXJRLVUxS1FFcENPSjhxNHYyUWJhUmlnRWp5UGxZNGV2UXpsZw?oc=5",
+"source":"Oregon Capital Chronicle",
+"date":"2026-12-18T22:35:36Z",
+"first_seen":"2026-12-19T02:32:27Z",
+"ttags":[],
+"qtags":[
+"Vale"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Vale"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"772ea228e260",
+"title":"US Department of Energy awards UTEP $2.5 million grant to fund master’s in mining",
+"url":"https://news.google.com/rss/articles/CBMipgFBVV95cUxPMWVtTmdCVzg3OG44MzJqOXJMZktTQUtLTW1VYVlOZUpGQjRSRDFLcmluMG01MkNDZWtkTlhHMjdhTTdlNEowRGtLMUJ5MmN1TUF6elVsRGpPYVY1c2Q0cV9jUkFwQjV2MGNqWnBEanlXM1VzTEhXTzZqR3hHeENUcTUwOU96S1B3azJvdENMWXlhN3dLZVdra3NMb0dzdjFWSzRPZE9R?oc=5",
+"source":"Mining.com",
+"date":"2026-12-18T22:23:42Z",
+"first_seen":"2026-12-19T02:37:35Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Junior"
+]
+},
+{
+"id":"a5e111d69d4b",
+"title":"Metalero Closes First Tranche of Private Placement",
+"url":"https://www.newsfilecorp.com/release/329403/Metalero-Closes-First-Tranche-of-Private-Placement",
+"source":"Newsfile",
+"date":"2026-12-18T22:15:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"a2d2a5352b7f",
+"title":"F4 Uranium Announces Closing of Non-Brokered Private Placement for Gross Proceeds of C$1,602,445",
+"url":"https://www.newsfilecorp.com/release/329404/F4-Uranium-Announces-Closing-of-NonBrokered-Private-Placement-for-Gross-Proceeds-of-C1602445",
+"source":"Newsfile",
+"date":"2026-12-18T22:06:00Z",
+"first_seen":"2026-12-19T02:32:13Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-mining-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"caecd06f2e2a",
+"title":"Nations Royalty Announces AGSM Results",
+"url":"https://www.newsfilecorp.com/release/329348/Nations-Royalty-Announces-AGSM-Results",
+"source":"Newsfile",
+"date":"2026-12-18T22:00:00Z",
+"first_seen":"2026-12-19T02:32:14Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-precious-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"e34085bea5b3",
+"title":"TMQ: Trilogy Metals registers 28.75M shares for resale by one holder",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeXBFM0NxbEVXWDV3WGxYdXBrbnpmeVZabWRKc1NXTmRuc3ExbElBSENNQ1ZWOWl5RHJsdWRpcGpDSWUwZmVKYUlKbnJNSW1NdjhhT1dDeW43b1Z6X2RmTl96MmhSMVRvbGxENnVJdUlqSS1WUWJCaGU1OU0yMnFwOEtNRGRYaG8t?oc=5",
+"source":"Quantisnow",
+"date":"2026-12-18T21:51:29Z",
+"first_seen":"2026-12-19T02:34:47Z",
+"ttags":[
+"Trilogy Metals"
+],
+"qtags":[
+"Trilogy Metals"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trilogy Metals"
+],
+"categories":[
+"Junior"
+]
+},
+{
+"id":"43812cd1a78f",
+"title":"Gold Runner Exploration Announces Closing of Non-Brokered Private Placement Financing of Units",
+"url":"https://www.newsfilecorp.com/release/329398/Gold-Runner-Exploration-Announces-Closing-of-NonBrokered-Private-Placement-Financing-of-Units",
+"source":"Newsfile",
+"date":"2026-12-18T21:43:00Z",
+"first_seen":"2026-12-19T02:32:14Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Official"
+],
+"via":[
+"newsfile-precious-metals"
+],
+"tags":[],
+"categories":[
+"Official"
+]
+},
+{
+"id":"aece97d8a0fe",
+"title":"Denison Mines stock tied to 2.9 million Kindersley budget",
+"url":"https://news.google.com/rss/articles/CBMivAFBVV95cUxPRGZFTHg3LVc5UzZwSlFDSlp0bW94b2hDRUFya2F0ZW1tVTI1QWRtZVh1OURUTkw2VDRET3FYTU5rVnUwcVg3SkFFbUZZZm84dnJHdHlGTHFpVEpGYXZPXzU1ZGpMX1NMV1NiRXZqa0ZPeEE1ZlR5VUVJTFlQRGJFOUhQLVNkWU5YLXppdUFHSndfRW1pN0VhWVFabmpaX21Bb0EtYnhJQlJCUXVSZHg0R1pDMmF1LXJveVZMcw?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-18T21:18:56Z",
+"first_seen":"2026-12-19T02:35:12Z",
+"ttags":[
+"Denison Mines"
+],
+"qtags":[
+"Denison Mines"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Denison Mines"
+],
+"categories":[
+"Junior"
+]
+},
+{
 "id":"2cdc2d263d74",
 "title":"Longview Gold Corp. (Formerly Canoe Mining Ventures Corp.) Announces Filing of Amended and Restated Financial Statements",
 "url":"https://www.newsfilecorp.com/release/329358/Longview-Gold-Corp.-Formerly-Canoe-Mining-Ventures-Corp.-Announces-Filing-of-Amended-and-Restated-Financial-Statements",
@@ -1262,6 +1683,34 @@
 ]
 },
 {
+"id":"59f8119759a0",
+"title":"Anglo American/Teck Resources: SAMR Review Enters Final Stage as Negotiations Advance on Proposed Remedy",
+"url":"https://news.google.com/rss/articles/CBMikwFBVV95cUxNZG5wUVNoTXZsOERYd0NQNkl3aENLak5WNDJJM1MybVBxY1VHV2d3UXJUanM0cmE3bWItcVpOWUlYVVh3LXZIY001c0NRdjdPaG1rLVRCelVJVFQ3azVoeTlpVnV4YnVGSVpaaU5TYmp3YUY1SWUyd2J5MkM1Y2V4QjkyMmd1YUlQRjNiamk4UjhKSUk?oc=5",
+"source":"The Capitol Forum",
+"date":"2026-12-18T20:40:36Z",
+"first_seen":"2026-12-19T02:32:41Z",
+"ttags":[
+"Anglo American",
+"Teck Resources"
+],
+"qtags":[
+"Teck Resources"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Anglo American",
+"Teck Resources"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"457f2b92df87",
 "title":"Artemis Gold donates $60K to holiday food security initiatives in Blackwater Mine region",
 "url":"https://news.google.com/rss/articles/CBMi1AFBVV95cUxNMWx1WERaSDJhaVh2V1U1QUZ2ejZHZkQzOEROOG9lcFVESEVkYTIwekM2aDlQRzdUQUdueDRpTU5NT1NrS3dkWXp3dlpyd0ZzdFhab2VDMEdSRU9ZaFczOEI2aTQ2R2c4ekRBd1Fra1FTQmd1dmZXMHp2Z2tPb3hLdkNmU3hZQ2w5cC1iazJDbXRhU2lsQzkzRHc1ZVhobFMzd3NIc1lOb0VDLVdlZ216RjZuRndzRk9faWJIc3Q3azN1dDlxYW82N21BUzJtX3huYWFpVQ?oc=5",
@@ -1285,6 +1734,32 @@
 ],
 "categories":[
 "Junior"
+]
+},
+{
+"id":"ad462e0617f5",
+"title":"Agnico Eagle Mines (AEM:CA) How Gold’s Second Weekly Loss Effects the Stock",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxNWG81Y2FvUkpEaHdfWWRaYU05VUx0VnZjaWlseFFPbTA3akNxd3lYWFBoM3ltWUt1WXdVTUNUZjMtQnczbmNNUnlXUVFIeDE1TTc4LXZCWUtQMDdZb0g3NHU4R0Q2VGZ0alRBdFM5UzRwcWZvd2pwMDFXQzdMOE1MeW80dngxQlVzeXVKRlhDd3RtOVpSVEJ1VzJPSElteHhUQ0U4S1FiM19OXy0zZS1UYi1pV3luUzhiZ3dEa25vY21lMW8xS2dlMGlhQ0JvOTI1SzNsMlg2c3ZUQnV5cXZEbzl4RWJwRENPUThXaFNn?oc=5",
+"source":"The Globe and Mail",
+"date":"2026-12-18T20:20:19Z",
+"first_seen":"2026-12-19T02:32:38Z",
+"ttags":[
+"Agnico Eagle"
+],
+"qtags":[
+"Agnico Eagle"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Agnico Eagle"
+],
+"categories":[
+"Major"
 ]
 },
 {
@@ -1463,6 +1938,30 @@
 ],
 "categories":[
 "Finance"
+]
+},
+{
+"id":"824dc9825fd9",
+"title":"Identifying volatility drivers across critical metals markets",
+"url":"https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2FzSjEzREMxZVBVWEFBUDdtNldQaE1McmZxbFMzMHNrSnJZd3h4TzAwalhUWHZYSkNpSXZMQ0tRbHl6d2t4VzlpaEJ0WjJKVVRtU2RZS0M1dFlGdUd0eXBNZjNFTHp2NURXMjFvNEdpVkNFWDdVRDJ1NE12MjF2RllsTFV2QzFnU2JrVDNkUlFXUnZSYzRqUy1XWHdxQThTbnNlSFJsRXc2TE54YmpFcER5bWoxMkV3aGc1bFptdmItREJCUkdVa1JWNVBNRjNCVFBnbm1R?oc=5",
+"source":"CRU Group",
+"date":"2026-12-18T19:25:55Z",
+"first_seen":"2026-12-19T02:36:16Z",
+"ttags":[],
+"qtags":[
+"CRU"
+],
+"cats0":[
+"Intelligence"
+],
+"via":[
+"google"
+],
+"tags":[
+"CRU"
+],
+"categories":[
+"Intelligence"
 ]
 },
 {
@@ -1685,6 +2184,54 @@
 ],
 "categories":[
 "Finance"
+]
+},
+{
+"id":"f078304d5be9",
+"title":"A $71 Million Hole? One Gold Miner's Costly Timing",
+"url":"https://news.google.com/rss/articles/CBMic0FVX3lxTFBROWlwLVRabmVhWVM2dGdydXZad0c1VW5YckRCRGVqeEZUX1ZMS1NRMnpBa1pkQjVSeE8zbVh2N0xlR0Y5cUprQnRhanZwM213dlUyN1Jxa29na1BPc1ZpSnoyZ3R1U1ZWdXhvdHZ0S3VsNEk?oc=5",
+"source":"U.S. Gold Bureau",
+"date":"2026-12-18T17:41:37Z",
+"first_seen":"2026-12-19T02:33:24Z",
+"ttags":[],
+"qtags":[
+"Kinross"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kinross"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"43df88ac8afd",
+"title":"Energy Department Hands $70 Million to 16 Universities in Bid to Rebuild the U.S. Mining Workforce",
+"url":"https://news.google.com/rss/articles/CBMijAFBVV95cUxONXhOdXFKYnR0N3BMUTh1RWtrOFBlRVZGR1lQUDNUMDRtYXk3NTRfZkRrdkIyeHhjN3dkRzN0Q2M4bGU5WC05UEw3eFhVZTQ1TDFvOHNrM0V4M1hKYjUxQnBXc2xDemFyRlVhdUhCTldpSjRCNUxQblhLWHgwbE1rSE8wdFFxTFlpN0JLQQ?oc=5",
+"source":"Latin Times",
+"date":"2026-12-18T17:41:06Z",
+"first_seen":"2026-12-19T02:33:57Z",
+"ttags":[],
+"qtags":[
+"MP Materials"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"MP Materials"
+],
+"categories":[
+"Major"
 ]
 },
 {
@@ -2253,6 +2800,33 @@
 ]
 },
 {
+"id":"eb0a6ad250d7",
+"title":"DRC blocks Ivanhoe-Zijin copper expansion tender",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdzdHQ0hOVjNQdDhPTE5KUXBkSmRKMU1WLVc2WUZKeG1La3Bqb2x4UWpZQ3pEWWtGcGg1SnJQRlFhT1UzcGxkeHlaZWV2UGFGOUQ1RjhOdXVoM2FxMG5uS1VsbllEWV9abjZjcU9kejBJaVpnV0FCVEhLUElOcFVKZjhYRi1lSk5G?oc=5",
+"source":"MiningMX",
+"date":"2026-12-18T15:21:21Z",
+"first_seen":"2026-12-19T02:32:55Z",
+"ttags":[],
+"qtags":[
+"Zijin Mining",
+"Ivanhoe Mines"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Zijin Mining",
+"Ivanhoe Mines"
+],
+"categories":[
+"Major"
+],
+"dupe_of":"86aed520decd"
+},
+{
 "id":"1dd6ae3b94de",
 "title":"Copper Fox puts $913M value on Arizona project",
 "url":"https://www.northernminer.com/news/copper-fox-puts-913m-value-on-arizona-project/1003903681/",
@@ -2282,14 +2856,17 @@
 "ttags":[],
 "qtags":[],
 "cats0":[
-"Trade press"
+"Trade press",
+"Regulator"
 ],
 "via":[
-"northern-miner"
+"northern-miner",
+"google"
 ],
 "tags":[],
 "categories":[
-"Trade press"
+"Trade press",
+"Regulator"
 ]
 },
 {
@@ -4047,6 +4624,32 @@
 "dupe_of":"aaedd8f3dfe8"
 },
 {
+"id":"9316ae3639d4",
+"title":"Is Imdex (ASX:IMD) Still Underpriced On Future Cash Flow?",
+"url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ09oSFBoNWwyQ0pMVGMwSlRZRDQ3bEJ5TkdzYUNURGJnSmNSUHVvY1FVSU9YaWgtYWRHT2tFLTVOeDNwNjJ4YXpSaGxLS3VPM1BkNkFBSVFTc0h6X1lGSjhIbTh2S3ROV3dKZEt5bnpTMjYtM1h6NXVDOVNJSnZBbDJ2VXRab1luUXNib2lGcWExZ0pHZEo1ZE1WQnI?oc=5",
+"source":"Yahoo Finance",
+"date":"2026-12-18T08:14:11Z",
+"first_seen":"2026-12-19T02:35:56Z",
+"ttags":[
+"Imdex"
+],
+"qtags":[
+"Imdex"
+],
+"cats0":[
+"Service"
+],
+"via":[
+"google"
+],
+"tags":[
+"Imdex"
+],
+"categories":[
+"Service"
+]
+},
+{
 "id":"edf8cee25155",
 "title":"LibertyStream, Mercuria sign US lithium offtake agreement",
 "url":"https://www.mining-technology.com/news/libertystream-mercuria-sign-lithium-offtake-agreement/",
@@ -5489,6 +6092,32 @@
 "dupe_of":"a78e02529c72"
 },
 {
+"id":"266549ce7b9c",
+"title":"Northern Star asks for patience on KCGM ramp-up",
+"url":"https://news.google.com/rss/articles/CBMijAFBVV95cUxOZzhaRVh4WEt2Y1dDVF9IVk9CRWN2UWpIS09ZbEotUnVTWmFfWEVxM1hhcWFMWTZiQ3NtaDJDTzFPM3cwQkM2S2Y3OFdqaksxdXVtOG4wOTNiZHN2dFpVSnpic1JSTlo1VWZYeEFSNXNuY1k0cEU2VGhBbnhKNHRTSDVUa3FCQTk1cEFQdA?oc=5",
+"source":"Australian Mining",
+"date":"2026-12-18T00:16:16Z",
+"first_seen":"2026-12-19T02:33:21Z",
+"ttags":[
+"Northern Star"
+],
+"qtags":[
+"Northern Star"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Northern Star"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"6e858d812dd1",
 "title":"Data centers’ insatiable need for critical minerals mining is fueling river pollution around the world",
 "url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxNNVdXN2VRTDdUaU1KRUFtMlZLb1B6TVJpbTItSFF0ZXJRbGNCTTltWHZ3cTZqV0VkZFZ0YnMwZmJnQ2RhbXdiN0tac0VtdVN0endjYi1fU3ZnZGJuV1FXaUl5M1Jsalg3WWVpdEZwWGpEd3g5TmVrTWN6UHFvVkFBZFZaRGtNZTl1RVNKX0ZxV09sZUd1YVptQlBnbzc2Vjd2TDFldmxZcU41aFlJNEN5TWNDVjZFald0OXc1TS02V3VyaFp4TWc?oc=5",
@@ -5556,6 +6185,33 @@
 "categories":[
 "Major"
 ]
+},
+{
+"id":"a696a164e43c",
+"title":"Light mag. 3.2 earthquake - Antofagasta, Chile, on Friday, Dec 18, 2026, at 10:49 pm (Universal Time)",
+"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxNMEYyT1hYRUlkdHJpdXJ6MU5QTkF4bWJKSDR6eUJrUjZHTHFDemNxcEEzRm9tTVg4aC1RVnRCUF8yX01Hb1A3Tmt6SG0tTVNOdHVZNHo2d0RGZ0paWnBnMVJEQzVHWklya24xRWdKTVozazhoMC1ObUlkUG91dHN2aFFUMmYxWnlZOWZUODJsdmw2QUVNc2dlbl9pakpjMDBsaVVabUpEYVdfN21tUEE?oc=5",
+"source":"Volcano Discovery",
+"date":"2026-12-18T00:06:29Z",
+"first_seen":"2026-12-19T02:32:47Z",
+"ttags":[
+"Antofagasta"
+],
+"qtags":[
+"Antofagasta"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Antofagasta"
+],
+"categories":[
+"Major"
+],
+"dupe_of":"cbda34866559"
 },
 {
 "id":"5e32ae84804b",
@@ -5901,7 +6557,8 @@
 "tags":[],
 "categories":[
 "Official"
-]
+],
+"dupe_of":"d68a884fca79"
 },
 {
 "id":"af7331aa9526",
@@ -7119,6 +7776,32 @@
 ],
 "tags":[
 "Codelco"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"d20f92597dea",
+"title":"Lundin Mining Corporation (TSX:LUN) | S&P/TSX Composite and TSX Venture Composite outlook",
+"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxOay03ZWkzUGkxVmFaZW9oOG5jVEsxcW14d2c1MnNqcjdGak1YNnVwLWxyQUdrLXhBWHFTUWdBSGZDYmdnLUlBUHc0MzQyc2NmSHZSMzNBSEF0Smwta2U4M3pSWEVpMV9OcUhXb29xeDVRU3UxRnFXdGsweVF2dUNYandiY2Y4eUpabmZFaFpoby15Ujk0UjdTRXJjWkI5dHowMWIycFVONXpzU3E3UHd6ck9lRQ?oc=5",
+"source":"kalkine.ca",
+"date":"2026-12-17T16:42:00Z",
+"first_seen":"2026-12-19T02:33:07Z",
+"ttags":[
+"Lundin Mining"
+],
+"qtags":[
+"Lundin Mining"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Lundin Mining"
 ],
 "categories":[
 "Major"
@@ -8455,6 +9138,32 @@
 "tags":[],
 "categories":[
 "Official"
+]
+},
+{
+"id":"6fae8c0a3324",
+"title":"Sigma Lithium Upgrades Mining Fleet With 15 SANY Trucks",
+"url":"https://news.google.com/rss/articles/CBMitwFBVV95cUxNVG9ROFM0SkNRT3YzNEpaY2ZGM2VjMDZnbmhSVGlISVowZ3l4SDNsTjctdWQtc3JEc2dXM093WjAteVlMUnQ0d05MamJUWW9EMHVxY1BuRm9wcU9IR2ZteG13aFdoamtUYjlsUWV1dEdIQWw2MWdJOTdIbDV6RFJTcFI2S09YVUFOaG1HWWc3ckp1VXVUel9JMVdIbm9uUWw1cnhCemh5ZU5NazVEM0podGpTVFZxZUE?oc=5",
+"source":"StockTitan",
+"date":"2026-12-17T14:00:00Z",
+"first_seen":"2026-12-19T02:35:01Z",
+"ttags":[
+"Sigma Lithium"
+],
+"qtags":[
+"Sigma Lithium"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Sigma Lithium"
+],
+"categories":[
+"Junior"
 ]
 },
 {
@@ -10063,6 +10772,30 @@
 "dupe_of":"34c7abb4569d"
 },
 {
+"id":"b7dc68dd404b",
+"title":"Record radiation levels detected near DRC’s cobalt mines",
+"url":"https://news.google.com/rss/articles/CBMioAFBVV95cUxOQktxcG5JODVway1NLU0tSkZGSmY4dW9Nc0F0SVV4MTRVR2JNRURFNV81aS15NmV0SXNubHVzWDdZZmdKZG9WX0gyU1VObHZJREVjUDgzMVBpcENqdlYydF9fYUgydVlBekJtckNzY3FmY3RWZTMtdE12MDB3TGNXenl0M0J5OXdCcW5kTVZSLW9aNXJDZF80MzVvZ2x1WjND?oc=5",
+"source":"Semafor",
+"date":"2026-12-17T11:41:00Z",
+"first_seen":"2026-12-19T02:32:58Z",
+"ttags":[],
+"qtags":[
+"CMOC"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"CMOC"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"3156802bcbc4",
 "title":"Inflection Resources Provides Exploration Update",
 "url":"https://news.google.com/rss/articles/CBMizwFBVV95cUxOaUx2RHRhTG51U0loM3dINzFram5SQnVBMmFmUnBlM0xSbHFGZFhIZ3ItbVd0eXpXSy1PQ0VGT3pRaDJSdmpMdks3U0EyNmgwbzFsTlhUUk5GaDN4SHBCY204QmM5aDltZEIyY2t4aC1oSzNPSXNTdTlyNFFnRk9nWXk1VXhDaWY4N01qT1cycVl4NGt3T0kzMURmWjJTX2gxcWZVWGhYQTVfSE43UkVWYlBYWkZJRjZaQzRWTkhWUGZLZWg4ZnYycEJINFAtRDQ?oc=5",
@@ -11153,7 +11886,8 @@
 ],
 "categories":[
 "Junior"
-]
+],
+"dupe_of":"43812cd1a78f"
 },
 {
 "id":"060e72b9910a",
@@ -12427,6 +13161,30 @@
 ]
 },
 {
+"id":"3b33bb66b1b1",
+"title":"Replit Acquires Cline to Expand Enterprise AI Deployment Options",
+"url":"https://news.google.com/rss/articles/CBMijwFBVV95cUxOLWt0V1J4RVlOcXVkQzB5WHZqQzRVdjlvYlJCRk5FTTlFQ3ZHOVFGSUM4Rlo5aGtxaUljRmM1TFN0THFOLThWdHFvTUprU1FnckZHamZSTUZKZnBlcjQzOWtVa0dEQjdFNlBJZEZOVzZPcWlOXzlnMG5YNDVEUFlYVVpWZGFXd05Nbmhkck9wdw?oc=5",
+"source":"Unite.AI",
+"date":"2026-12-16T23:29:02Z",
+"first_seen":"2026-12-19T02:35:14Z",
+"ttags":[],
+"qtags":[
+"Earth AI"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Earth AI"
+],
+"categories":[
+"Junior"
+]
+},
+{
 "id":"cbd182c6bc15",
 "title":"PLS Group Shares Soar 8% As Morgan Stanley Short Covering And Chinese Lithium Futures Spark Sector Rally",
 "url":"https://news.google.com/rss/articles/CBMifEFVX3lxTE9DYmRGbHJ3bFh5NWEzanhNbVQ5R2Y4aEJKYXoxbEdtUUZ3SHVSWnJMdWZvalJVblF2YnRpSnBMQjNZZzM5aGQ5ZzEzdURTOW9FZ2pmZ3MxdVBETm1pYkdpczhiRkRrNVhyUndkQWJ1Wm5TanFXWFBTQXZ1aTQ?oc=5",
@@ -12660,6 +13418,26 @@
 "Official",
 "Junior",
 "Regulator"
+]
+},
+{
+"id":"9899a97b56b3",
+"title":"Pentagon backs US coal-to-graphite technology commercialization with $13 million",
+"url":"https://news.google.com/rss/articles/CBMipgFBVV95cUxNZC11TUFxclZRY08weWkxSU8yc2VtYkhISVdtV2JqY3IyX0psQVliWG1PYUUzdGJwQXVkRkZmaURzSWp2d0t0VlAyYUF4SkxKbnBRaFNMTGZYZ3FmUEdsbldyYmNMMEN0cS1mYm14NkdhbWdES0VuQk9rRXB1UHM1Um8ya1QtWFhMaEtmdFc2bnNBOG9pbkNJVExMWFgtaDlCVUlxWUpR?oc=5",
+"source":"Mining.com",
+"date":"2026-12-16T22:49:30Z",
+"first_seen":"2026-12-19T02:37:35Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Junior"
 ]
 },
 {
@@ -12936,7 +13714,7 @@
 "Official",
 "Junior"
 ],
-"dupe_of":"e9cdc42d1f51"
+"dupe_of":"43812cd1a78f"
 },
 {
 "id":"5215f1abc6e4",
@@ -13163,6 +13941,32 @@
 "tags":[],
 "categories":[
 "Regulator"
+]
+},
+{
+"id":"7bb096618541",
+"title":"Agnico Eagle Mines Limited (TSX: AEM) Share Price, AEM Stock News, AEM Share Price & Updates",
+"url":"https://news.google.com/rss/articles/CBMiS0FVX3lxTFBEVGo3eFFyZGk4eUNBUVA3WnRYell0a2hZOF9VbFlhT0N3LU5sNWpNa205RFFXbWg1WlQteFB5aWRHWi03NTNJVVh0OA?oc=5",
+"source":"kalkine.ca",
+"date":"2026-12-16T21:00:00Z",
+"first_seen":"2026-12-19T02:32:38Z",
+"ttags":[
+"Agnico Eagle"
+],
+"qtags":[
+"Agnico Eagle"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Agnico Eagle"
+],
+"categories":[
+"Major"
 ]
 },
 {
@@ -14286,6 +15090,32 @@
 ],
 "categories":[
 "Finance"
+]
+},
+{
+"id":"4e69384a37ce",
+"title":"S&P/TSX Composite Uranium Project Construction Becomes the Key Catalyst: Denison Mines Corp. (TSX:DML)",
+"url":"https://news.google.com/rss/articles/CBMixAFBVV95cUxNYTFDOE03d3dzWFV4Wk5GWlFfOHVtUXhITEsxNnRnNU9veFMteU5HeWZSdEs2Y1VXY1lpZUlxcENvX2xhQzNYekYxNVhOTTNVRWZrNjJmazB0STE1ekhNWTk5c0s2bm84OTVXR0lRVnB6ckRlZHRUQm9XY2RzZzE4MFZMbHRlYmI5LWtGeWRSS2pSR2FrZG9hZ0pzR0UwUWtHUzhMYV9jS3NqcGhVTkVhU05YUGh5WDJUeGFxZldqOWViNHFM?oc=5",
+"source":"kalkine.ca",
+"date":"2026-12-16T16:49:00Z",
+"first_seen":"2026-12-19T02:35:12Z",
+"ttags":[
+"Denison Mines"
+],
+"qtags":[
+"Denison Mines"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Denison Mines"
+],
+"categories":[
+"Junior"
 ]
 },
 {
@@ -16593,7 +17423,9 @@
 "ttags":[
 "Hot Chili"
 ],
-"qtags":[],
+"qtags":[
+"Hot Chili"
+],
 "cats0":[
 "Junior"
 ],
@@ -17951,6 +18783,26 @@
 ]
 },
 {
+"id":"e9aacd6de428",
+"title":"Supreme Court Dismisses Appeal Regarding Royalty on Limestone Due to Misinterpretation of 'Pit’s Head'. The court upheld that royalty fixation based on national averages is valid under Section 9(3) of the Mines and Minerals (Regulation and Development)",
+"url":"https://news.google.com/rss/articles/CBMiZkFVX3lxTE8wdWpDTkpfLTVRTEN2WHJ4YmdVaVQ5aTVOTjJIU2lQM0EtZVE5TDRZWE5CaFhGeHVFZmlEZDg5ZS1TSF9rWTZnM1VCZnF2aDNCd21yRVNPYlQwT3NYZGg4MkJmc2RlZw?oc=5",
+"source":"Lawtext",
+"date":"2026-12-16T08:00:00Z",
+"first_seen":"2026-12-19T02:37:32Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Finance"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Finance"
+]
+},
+{
 "id":"dde43adf71f7",
 "title":"Great Southern Copper appoints WSP to assess Mostaza development potential",
 "url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxPSDVJb081ZU5ybXFGZWhuVjFTVHByd2VHY2NoN1MyUy0zbWY0N2p6Mlp6VzFCZEFrRGF4aXJqSHFESWI2eGZ5NTV3bDBHTU9Na3BVb0Y3WXBZVU1KRy1Mc2wtRDFIM3ZuS1U5c01RMnNwY0RkMXFTX2hTNUlYOXBVb0dHeExVbzdpVUJQZWt2bHY0THhhMGpTM0stcTRfSWFjcUx1bmxweU9tMzlnNE5F?oc=5",
@@ -18673,6 +19525,32 @@
 "dupe_of":"97aec8ecda55"
 },
 {
+"id":"22abe9a57233",
+"title":"Sitka Gold: Could Record Drilling and AngloGold Ashanti’s Investment Unlock the Yukon’s Next Major Gold Mine?",
+"url":"https://news.google.com/rss/articles/CBMimgJBVV95cUxPRkozSjNvaG9Vd08tRFZLMm5ZOTVDYjZRcnpxMXZfbHRfOTJCcE85TTRiTXBiYUdUeUhlbzhXY29WbzFpWlpqZjg0VS1NZ1J4RVk2ckxya2ZUNWE5UUxMdURfSnJza3BQdFB1YVpibkVWWjNXVi1FclhJNWp5TzhuNkRObzJRa0lobUJVQUZ0UDFGNWhjMHFYXzBRNEJrRnEtMGdtX3RNYnJmWkJNVlpXQ3FISWlaYl9EZ1hRZ1pmN1VwdU5tT3poRjhwS1dHaE5HaUFSNU55TXAyTGs1ZktTSVlwUkFkYzZIbE5OZm1JZnhqWktYaGJjdWE3Q3BGVy1IenlWTlFPT091WVpxNUdnaGxiYVpnMVFuQnc?oc=5",
+"source":"The Globe and Mail",
+"date":"2026-12-16T05:23:09Z",
+"first_seen":"2026-12-19T02:33:29Z",
+"ttags":[
+"AngloGold Ashanti"
+],
+"qtags":[
+"AngloGold Ashanti"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"AngloGold Ashanti"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"38469eee85ac",
 "title":"Global Lithium receives works approval for Manna project",
 "url":"https://www.mining-technology.com/news/global-lithium-approval-manna-project/",
@@ -18819,6 +19697,26 @@
 ],
 "categories":[
 "Service"
+]
+},
+{
+"id":"17b0fa15d19f",
+"title":"Narryer Metals (ASX:NYM) Completes Acquisition of Redhill Copper Project in Chile's Magallanes Region from 29Metals",
+"url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxNVS03cjl6S0NMVGpDek9GZU83Wm55ejFBYnhnSFZQMU5sbFRzNDI5SWNEVkxIWWZYMjdlWExYVjJ4MjlTNzRFMjVFYjVZRmlWZkloRGxJeXdzQVlmNkVKc1JHaDhWRnF2dlN3LW1pN2NodzE4eFdlMGdkLXhKN1lpQ0JUSjFJMWJEX3p0dWgxc2lnQkJQM2M4bS1BZ1ZxMnBtdTd6bEhxUm94T3FzMEFnaERJcDNObXNIVEhUbVNiNGluTkpnNS1sQ2dMcUxQaUJROU4ya2lHUW9MWTJoTTAw?oc=5",
+"source":"Kalkine",
+"date":"2026-12-16T05:02:00Z",
+"first_seen":"2026-12-19T02:37:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Finance"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Finance"
 ]
 },
 {
@@ -19653,7 +20551,8 @@
 "tags":[],
 "categories":[
 "Official"
-]
+],
+"dupe_of":"d68a884fca79"
 },
 {
 "id":"6ae270f07a91",
@@ -20878,7 +21777,8 @@
 "categories":[
 "Official",
 "Junior"
-]
+],
+"dupe_of":"43812cd1a78f"
 },
 {
 "id":"c0e940ba5d5d",
@@ -25122,6 +26022,30 @@
 ]
 },
 {
+"id":"6d9dfe6c3ec3",
+"title":"Onyx Gold Caps Breakthrough Campaign at Munro-Croesus with Expanded Argus Gold System and Multiple New Targets",
+"url":"https://news.google.com/rss/articles/CBMigwJBVV95cUxOb1ota1hLV2xxYmx4YVJlWWVZUEswbVNLMUFaTnlBTkxiQW14N1hjb0phaktWd2poX0RBODBOQ1Y0dWhBaGFlTWRTOUFlMnhMUi1ZUXVzRExnTDNHSksyQmtlX0NkVjNxZXg4TW1XM0hSVEFfQzZVenlGNGFxQmtOMDhGd1FEVGNBN1N6V2FtOWRZYjhILWZRdzR6cjVOZXVPa1J1RlhONm9wU1ZvcE1OQ1dyYTdWZFBwMDNiZ3lBS3A5LWYwNm44VEFXUU5PbTVpQklfcDlIazRPbGxzX2dHcDE4NkJUcWZVbE1wTk5HQ0dLdktEMVVWNnl4UjZrOVJISmpv?oc=5",
+"source":"TradingView",
+"date":"2026-12-15T10:30:00Z",
+"first_seen":"2026-12-19T02:34:36Z",
+"ttags":[],
+"qtags":[
+"Snowline Gold"
+],
+"cats0":[
+"Junior"
+],
+"via":[
+"google"
+],
+"tags":[
+"Snowline Gold"
+],
+"categories":[
+"Junior"
+]
+},
+{
 "id":"b78d11e7e273",
 "title":"Quad Urged to Support India’s Critical Minerals Processing Industry",
 "url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxNcWtMMEVUM01rdERMQWNCNFpGSl9FZjdjVVQwU0tid0ZOazlJanJVbTh5bFBfYUsxanlRSldvOXQ0Yk01OHRNYVZ4Zm1CTUxNZHZFbUJTbWktV3hWXzk4eWphNUVlcEhDdzgyLTV1RXhOYVVzUkJuNFZhVk5IME9hMlR6RzlYZkNUNERPRUItSU1KeDMwUVgzcGoxQQ?oc=5",
@@ -26270,6 +27194,32 @@
 "tags":[],
 "categories":[
 "Regulator"
+]
+},
+{
+"id":"9b16987aff98",
+"title":"Wheaton Precious Metals (TSX:WPM) Stock Forecast & Analyst Predictions",
+"url":"https://news.google.com/rss/articles/CBMikAFBVV95cUxQNzVmTk52MXNjNUhvcGhjM3EzTWR6RE5IdHUtZHhXc1JjMlViRXl3TVRPS0kyOXlCVWJ3X09TYmthdG9SVFdNc0JNcndvdG1YT1ZqelhHMWVQOFZsMEFEdGFxbzVuWWlzbTB1cl9RVWdqTHNpNVI1X3dEeHBVU1FOQmtCYlJVRGFVV2h4cXAtZnI?oc=5",
+"source":"Simply Wall St",
+"date":"2026-12-15T08:00:00Z",
+"first_seen":"2026-12-19T02:36:38Z",
+"ttags":[
+"Wheaton Precious Metals"
+],
+"qtags":[
+"Wheaton Precious Metals"
+],
+"cats0":[
+"Finance"
+],
+"via":[
+"google"
+],
+"tags":[
+"Wheaton Precious Metals"
+],
+"categories":[
+"Finance"
 ]
 },
 {
@@ -36511,980 +37461,6 @@
 ],
 "categories":[
 "Finance"
-]
-},
-{
-"id":"ae074df7a10c",
-"title":"Jack Lifton on How Wall Street Could Undermine America’s Critical Minerals Independence",
-"url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxNdWJqekZGV3ZfR3lHOHB4OG5RcW9EVk1rRnMyV1B0VGRlSjRBYndnS0R2M0Z4bDdBSWVmMVh3UGJCSkhuekNUbjJjYW9kM05yWUk2Si1xYm1oSG93MV93dmRxeHc1aTNmTFBxeVZLRGJtNDNNUVI5eVJLZkR0UmdZalFtbkhmdUhMRXRpeHBLUVZCR2RaX2JuQUQxdUU2cWpjejBKa3l3dDBSalAzeHpKTkVJQXB0Y3J1dkNiNEdGY0RrNDB6Q0E?oc=5",
-"source":"InvestorNews",
-"date":"2026-12-13T20:07:40Z",
-"first_seen":"2026-12-14T02:43:59Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"b097b6bf8c90",
-"title":"Primer: Agnico Eagle Mines (AEM CN) - Dec 2026",
-"url":"https://news.google.com/rss/articles/CBMirAFBVV95cUxNSTNyQWQwMFJVc1R2cXFjaEx3dEhaRXEzRURUV2ZITW1kWGxwWXFuWXBSS2p2Q002M0xYWWx4YWZZVExtdEVKOFYxZE50ZU5hclFMSWJxYjFpeFV5THQ5UnpkWm00WEQ3QmV2alhFaW9ZYUJ4MGRBdEF6UmIxYlZUclp3bW9Vc0tBek5LQm41dnVaNFQ2YUFqd1hFQ3hiWG9hZ3BEMkc5aG1LaUdS?oc=5",
-"source":"Smartkarma",
-"date":"2026-12-13T20:05:51Z",
-"first_seen":"2026-12-14T02:38:27Z",
-"ttags":[
-"Agnico Eagle"
-],
-"qtags":[
-"Agnico Eagle"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Agnico Eagle"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"37bc75f9d864",
-"title":"Grid Metals’ Robin Dunbar on why Agnico Eagle’s Avenir is backing cesium in Manitoba",
-"url":"https://news.google.com/rss/articles/CBMi1AFBVV95cUxONU9USEcxQkg3Z1NTVUs5Zy1jRXRPbFhSRVdEN1ZJTHMzempTUVlVNEo1amJRdU5TNmFndG54NDUxUVBkNkctak9DYU55SEVPaUpocGlXMWJEeXEwRGtRS3FCcEFqcnFNSzJ3NFZWZEVaVGlXMFF3ZFBPaW04UGxkUVctM3p1RG9uYVV4VU1peFdHUXpkSTBpbXNUTURFc1U2VnpTM3hXZzR0WHN5bW5BNDE3RmdCNGlfbWJsOEdnLUpKVnR1TDBuMktqbjJZNVVPNE9TMA?oc=5",
-"source":"InvestorNews",
-"date":"2026-12-13T19:35:01Z",
-"first_seen":"2026-12-14T02:38:27Z",
-"ttags":[
-"Agnico Eagle"
-],
-"qtags":[
-"Agnico Eagle"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Agnico Eagle"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"07e0c22849b7",
-"title":"Canada Deploys $10.9 Billion Across 35 Critical Mineral Deals",
-"url":"https://news.google.com/rss/articles/CBMicEFVX3lxTE5tVkR1RTZ2Mnd4RW9nSmdZeTdRV1k4YnJLbGFxNVpJRVlQZWVEdUJFaHNxUmhqT2kxN1pIWHN1NE1CeWVpcEVzeUlveVJlSnQ5QUNzZzZJNnNzdE8tMENIRGp6cUFKTGJiWG45dGJGVzA?oc=5",
-"source":"ESG News",
-"date":"2026-12-13T19:31:26Z",
-"first_seen":"2026-12-14T02:43:59Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"14aab4df92e2",
-"title":"Critical minerals: India looks to Canada for a way out of China's mineral stranglehold",
-"url":"https://news.google.com/rss/articles/CBMihwJBVV95cUxPLThxZnA2aGpyWDNnYzVJeWlCSjhmQlYyazhmVkNjMm1OWlNMR2p0V3U1QUM0ZGl1RkpiaDlUSktSS0tPbDBOQzNfN2Z2RmJ3M2RmVXIzUm5CLThDRTRxZ01OenRWaVowUDBjN1piTlROc1ZTWDF0bVRidUxLbVZTRW1odmF4ZE1zaGFUVF9uSzVwRVQ1dXlSV1o4RWNHbTVnbmZyTXBGZmZsZ3p6bUZOTTF2cHJiWkpxZUVEcHBHaE9uczRzcjN5WnEyTFRLdXI1cU1pX2hkQUloaHhHOG1vTE9UZmZMelNLdmRqQ0ZaMHZZNTNSTm82SEhNVmRGaVlVQ1FVWFRFUdIBjAJBVV95cUxOTUFxVEN0bWlnb2JKYTVRYkRkbUR2WFJrbWR0VW5TNVJaNHJlSGhrWDNoczdsa0NhcHd0WFZvRFhvWVliaWNBYi1BTklnNmpqYUNxWUpkcXktLVBOX3VGN3ZvRTZCbkVPSV9oSXdqSnhsdkx0ODdQbm5PM3lDbXByMU5wOGZyT1ZNVW85NmdFVjNvOWNjNl9NR2lnZ0xEN0hQQU13alctbWxIVWdFUW5tLU5CSW9XaVIxYnpLa0dVdGhHdmxzbkVla0xxdEtjeTdDMmtMdzJTNnFOTmFOR2RxdXloLTh6eTlkeEtHc0NVQ3FYSWFzem1qRENwTzN0cHdFNjlaV3pYSi1Vbmty?oc=5",
-"source":"The Economic Times",
-"date":"2026-12-13T19:23:35Z",
-"first_seen":"2026-12-14T04:22:41Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"3726ab8afec2",
-"title":"Albemarle is said to weigh sale of Chinese lithium refineries amid price slump",
-"url":"https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOXF1N1d5U2ZfdEtwZ20zc3dWNEhTWWhGVTdCQzd0UnJiR19idmNZbm9MTlM1ejk0dzdGWDBDUmkxTXZ1WnAxTUNrREl3M0RqTFZSSC00c2RwTDFCV3FrWjhkbE5DSDRZZ0NGX1Rkb3MzQkN1MnRqdy10Um84Z0Zjc0E3bTlIT21Ha0N2OE1qc3NCTDlEcWpldUM0UGMxV3BpbEdqM2o5RkVsRk5ySWh3NGlSVTFPTFRrYUNjdktWVmxneFRWRC0xeTExbi01NmhpUE41aGQ1Q1k?oc=5",
-"source":"TradingView",
-"date":"2026-12-13T19:20:22Z",
-"first_seen":"2026-12-14T02:39:02Z",
-"ttags":[
-"Albemarle"
-],
-"qtags":[
-"Albemarle"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Albemarle"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"bdebbffc07e1",
-"title":"Albemarle is said to weigh sale of Chinese lithium refineries amid price slump (ALB)",
-"url":"https://news.google.com/rss/articles/CBMitwFBVV95cUxONmhlT0dwNHRlVnhoVmVVYkt6RmtiWXo5c25EcHAwbWV6bnVZTW8xOVdCS0ZQN0MzdEo1QjVnMGdRRFpJLWxiUWk1d29uT0JjeF9OaXVvNXVVTVU2eG5zZ0EtWUo3U2dWd2RtZHp1VzZ2RGRxZktuM0NNcHltVm1SUjNXZERLS25vRzFTRXROd2Q3dWtJUmxPeGtoSnNOXzFQS3RfM3FOdk5oTDlPaHp1bGZXb0FHVU0?oc=5",
-"source":"Seeking Alpha",
-"date":"2026-12-13T19:20:22Z",
-"first_seen":"2026-12-15T15:06:23Z",
-"ttags":[
-"Albemarle"
-],
-"qtags":[
-"Albemarle"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Albemarle"
-],
-"categories":[
-"Major"
-],
-"dupe_of":"3726ab8afec2"
-},
-{
-"id":"ca724ac67b80",
-"title":"Peru’s mining tax and royalty receipts rise 78.2% through September",
-"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEo4UUlJWWpFaTB6YW9mb2p4R1IzTTNocEQyeHNpd1NUeWFrXzY0ZWZKTFFJTWZjTjF1MTA1MEp6YmgwTlA5YVJRQ1FsbU1ncFliMnlmOGRIS1RHZzQtMWgwc3NMS1AwSXNxcndQVTBOcUFSdTBkekNOX0ZmLXlONlAwbHpHQ2stdmpRdjNVdzBxZUxP?oc=5",
-"source":"www.razonysaber.com",
-"date":"2026-12-13T18:06:36Z",
-"first_seen":"2026-12-14T18:03:53Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator",
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator",
-"Finance"
-]
-},
-{
-"id":"59989df2b1ab",
-"title":"2026-12-13 | KGC INVESTOR ALERT: Bronstein, Gewirtz and Grossman, LLC Announces that Kinross Gold Corporation Stockholders with Losses Have Opportunity to Lead Class Action Lawsuit! | TSX:K | Press Release",
-"url":"https://news.google.com/rss/articles/CBMiygFBVV95cUxOcDlfNVhPUmM2dFAza2xwWDRic0dlN3lyQ043WlF0dXVRcWswX2lhWFhRZE5hRHhxMTR0MjhKc0dGU2Jrdm5FNi1HeDlWNVpkSkIxRVpKT2N2Sm9FN0FxcU1VbVNCMEh0YlFZUGdmOURINmVKUy0wTno2Z1VGZThEVjQ0SGF4N3BGTVBjcFpqQllCNGFCWUt1NEd3ejk2YjlGVFdvbXJDcEFZTWo2MmZHdGJxdHJsZmdFZVBtdXlEU3JYSEF3eVJSamp3?oc=5",
-"source":"Stockhouse",
-"date":"2026-12-13T18:00:00Z",
-"first_seen":"2026-12-14T02:39:13Z",
-"ttags":[
-"Kinross"
-],
-"qtags":[
-"Kinross"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Kinross"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"24b641072e7b",
-"title":"India-Canada CEPA opens avenues for wider cooperation in critical minerals",
-"url":"https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaGtFSDZsd0xCVXdDTnBVWnU3RzZTNGRSdlQyOWtEaFpxekhSOTRzRF9tem10eDMwSFFBVENCQnh3RGp1VVRnejFsSFh1UjNVcC1JckRoRlFnMUhUR2pZRmtxZThvYlJmbUJvMGcyR0hyRGd5cFQwZ0FXbFV4Sl8tR2Vac185dTdDOXRwNnd3TmtnLVJZY0lQR296NF81RjdkU0szUXlaOWd2TmZxdG0weG9kR0M2dlVoekhYU05UVHktZHUtaXU0SVF5c3hjX2RES3QxR2pGMETSAd4BQVVfeXFMTVdYVkVxTGJZLTNzMHY2TzFtN1RYNm9aSFRGSGVWLUItQjdwSUFYRFNYSEVlQlV6RjQ0am1vV29LSmYyX1dfYjkzd3NMN19zeTNsT2FrZVZvd2JtZ1laLTRhdXFfejVfNnU3MF9PbjZvQzZmblRueDhJNWdiNGlEQVl3SW1vZDFZNExUYkFGRkhQUWI1eHluSWhuWGFxVWlVVzRYTUNZcEhPWFBIUHJQRVhVR2lVbEhES2QzNlJSTG95cXFmRVlheEkySVhjS1ltQ1RjbW50Vk9YWEhycFJR?oc=5",
-"source":"Business Standard",
-"date":"2026-12-13T17:50:00Z",
-"first_seen":"2026-12-14T02:43:59Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"4054ceeba9e7",
-"title":"Ohio mining bill could limit local control, advocates warn",
-"url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxNTHpzd3I5empBVV9rbWhYemlzZnV1Zk1iRUhGZ01meGxXVUVfZ2lsOU9ZdFNzY2Vvb2plNnZneDNuWF9MbzdmY0VvMjBiSUZwMm1ZQVZZakNTejczamFILVRFcExoakpFMFUwbjRicTJ4X0g3ek5vVVpKX0RKWUg0SkJYUnFuU2JJSF9ENGNGck1xUdIBkgFBVV95cUxNTHpzd3I5empBVV9rbWhYemlzZnV1Zk1iRUhGZ01meGxXVUVfZ2lsOU9ZdFNzY2Vvb2plNnZneDNuWF9MbzdmY0VvMjBiSUZwMm1ZQVZZakNTejczamFILVRFcExoakpFMFUwbjRicTJ4X0g3ek5vVVpKX0RKWUg0SkJYUnFuU2JJSF9ENGNGck1xUQ?oc=5",
-"source":"WTRF",
-"date":"2026-12-13T17:40:49Z",
-"first_seen":"2026-12-14T02:44:11Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"b74d01b75e16",
-"title":"Copper Just Had Its Worst Month Since 2011. Here's What Freeport-McMoRan Stock Is Assuming Copper Does Next.",
-"url":"https://news.google.com/rss/articles/CBMimgJBVV95cUxPc2J3SDF3ZC11SmFGaXZsUldtaG50OGRkN3d1czZmLXlSTk9CazNUUFRlT3JZWTQwTkNKU1U1cm1qNl9DQkwwZG51am9zVzYwWG5jVTBNT1ZSSEZRd1ktbmtvdC1xVVc3dFZJLXlFc0RlUmRFYjNNdVo1UUhFaW9vTWhQb25EUEdCcDlENWY5UkdMTjBERURGYmV5N0dMN09OeE9xdzItZ0o1UE5hYjFkeG8wUE5SV1FQUVlMWnUybkczQUxRMjlKYUFtV0djX1BaTHhqLXp3R1l3emFPN3RYSnNpWjZqUmlBU0cxZHhJQ3NETmE1cEZFVDBoT3ZVcUJQTXpqVVpzaXVIOXhmaU1pWW1LeWV6aWhaa3c?oc=5",
-"source":"The Globe and Mail",
-"date":"2026-12-13T17:38:22Z",
-"first_seen":"2026-12-14T02:38:18Z",
-"ttags":[
-"Freeport-McMoRan"
-],
-"qtags":[
-"Freeport-McMoRan"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Freeport-McMoRan"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"ea926de8eede",
-"title":"Franco-Nevada Bets $2.75 Billion on Rio Tinto's Utah Silver Stream",
-"url":"https://news.google.com/rss/articles/CBMixAFBVV95cUxOQUQtaWFUMTlDbTY1NmxjaktCblRuN0ZRUHhSUzVOV0thQ2MtcHlaOE9iZlhrMkxiN1J2elVnell1VzRqYmdmT1FtemhMcGY2UzB6WXpmQ0R2MElVb0NrUjlVSzRmNjAyY1RJLUpTeDl5T2JmeUxXRlkxdFVsR2RMcnA0NmM3azhYV3VLbGw5a3MyOVF1bjJvX0NMSzdiYzYzdGFEVmdmS2RhZVZCRkpaQmRMZzkwWVBBNGFMOXhBaVB5TTFw?oc=5",
-"source":"TradingView",
-"date":"2026-12-13T17:12:21Z",
-"first_seen":"2026-12-14T02:38:06Z",
-"ttags":[
-"Rio Tinto",
-"Franco-Nevada"
-],
-"qtags":[
-"Rio Tinto",
-"Franco-Nevada"
-],
-"cats0":[
-"Major",
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[
-"Rio Tinto",
-"Franco-Nevada"
-],
-"categories":[
-"Major",
-"Finance"
-]
-},
-{
-"id":"79eca1f3e667",
-"title":"Ilham Shaban on Azerbaijan and US deal on critical minerals center and aircraft leasing in Alat",
-"url":"https://news.google.com/rss/articles/CBMiU0FVX3lxTE1pUWthcHZ6cXF6WHBHcGpwcFZSc09QdndUNVFZcDE0UzlKLVJfUkdXczJwWDFwQnlNSE9yTkJqc3FpeVFzZU9CajlGU0R3NXBoalUw?oc=5",
-"source":"شبكة تواصل الإخبارية",
-"date":"2026-12-13T17:00:02Z",
-"first_seen":"2026-12-14T02:43:59Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"adb793b4a7ec",
-"title":"40 Cover Songs That Are Better Than the Originals",
-"url":"https://news.google.com/rss/articles/CBMilgFBVV95cUxNUUhESmFhdFNDNkRFSDU1ZkViR1FuSVdBLWJIRU1wY3VsNTlUUHJ5cWpjR1pBRGlqNjRSRTYxQjZicVRKSmI3bXdveUJDM0JybVdHT2VJNFpUY3JfZ3NOMTNIMm40VU0wSjRoLXR0OF9MeXY5SUttdHdsQVp5amFJMkJfQVlxWUdDNG40ODVlY3hVbVh2UUE?oc=5",
-"source":"That Eric Alper",
-"date":"2026-12-13T16:27:13Z",
-"first_seen":"2026-12-14T02:39:59Z",
-"ttags":[],
-"qtags":[
-"Hot Chili"
-],
-"cats0":[
-"Junior"
-],
-"via":[
-"google"
-],
-"tags":[
-"Hot Chili"
-],
-"categories":[
-"Junior"
-]
-},
-{
-"id":"b7ad1d1f7ea0",
-"title":"What Comeback Albums Can Teach You About Resilience, Reinvention and Starting Again",
-"url":"https://news.google.com/rss/articles/CBMiwgFBVV95cUxOU1dRSFNwWV9CT3dSbXV4ZHFMLW14MVJwNWxnZ0NMOFJQVHBMZXljY0EtbGdaTjNmZld5N29YMFFGU1J2LUlkeFVQT1ZoZXNJcWpjREFDc2U3QzM0TE1pNl8tcDdxQ1psMUpjcmhfTW53bFJiSVktbzVvZHdadDRKcE5zRGVPYl9hMlJDdFROYTdIVzdDYW5VdWllMG05VGhpSldZYkVxald6c0JERkZqcDd6bkpKWjJob3JZR00yRlA0dw?oc=5",
-"source":"That Eric Alper",
-"date":"2026-12-13T16:25:50Z",
-"first_seen":"2026-12-14T02:39:59Z",
-"ttags":[],
-"qtags":[
-"Hot Chili"
-],
-"cats0":[
-"Junior"
-],
-"via":[
-"google"
-],
-"tags":[
-"Hot Chili"
-],
-"categories":[
-"Junior"
-]
-},
-{
-"id":"57a936181711",
-"title":"Light mag. 3.2 earthquake - Provincia de El Loa, Region de Antofagasta, Chile, on Sunday, Dec 13, 2026, at 01:04 pm (GMT -3)",
-"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxNTVdGalJ0cnZicTFNRmlGNVZUTEJoMC1oNmhyZXRIalc1ODlpSURWOG15bzVhcmhGaUFsRzZlMGczdEM5VUtKczIzcE5ham40Q3Y5WENMV3lvRDNmSWRvV2tRejJ5VE55MnVsSmd3STExcFlNQ29DZk9UWkRFWnhEMC0ySkpRaVVxRHRLM2ZORjN2a1ZxNVNGeWgwckNhbEVrOFZXUFp4YURFeEE5MWc?oc=5",
-"source":"Volcano Discovery",
-"date":"2026-12-13T16:19:24Z",
-"first_seen":"2026-12-14T02:38:36Z",
-"ttags":[
-"Antofagasta"
-],
-"qtags":[
-"Antofagasta"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Antofagasta"
-],
-"categories":[
-"Major"
-],
-"dupe_of":"4435863c55cd"
-},
-{
-"id":"072eebefe076",
-"title":"Is Hudbay Minerals (TSX:HBM) Undervalued After Breaking Ground On Copper World?",
-"url":"https://news.google.com/rss/articles/CBMi0wFBVV95cUxPeHZpbnpfcERGZkNsX3FyblBrWTNwNHhVM0hDSHhOckxadWNEejRTTEMxTVpsZE1pYkEteWlhbElrU1JVSFZtNFZNRWM1SzBrNE8xNUstMTFoZ3ItRlpkRmN3aDZLOFpnaVRJOWQ0V3QxN2ZINk5PR2VRMnJ3OU41WGtLRFptVEFoS1BPY3IzS3dwUkgyOVRjOXZBdVZqM2ExdmVkUTEyN3k3SlJ6MGVpV19ReGRWanN0ZXFic0N3WXRnamw4RGxnYmdkbUxUZnF4cTNj0gHYAUFVX3lxTFBPWV9RVVdDcm11V0xyb29Ec29vMTY3cjJVb0pVT1dfLU1RQzYxOFN3YnBQLWF4XzlvYnpQdExEZ05ZdjRrNXZzQ1FzRlJUYW5BbUp4RzIzOWZtOEZyTFl3aHlLUjhOWW05dzNLNm9vR1R6cXBOaEYzNE5QMGhTY1JISlNXUmZrUnRFdVJ6ZTFxNlY2TEZtWUxpb0dDR1lWWFNNanQzOWFidG5McnRZSzhYcHhZaHlfY1VTRnFrSVlXTzAtczVYLUZ1Y0N0WGk0UmpjRG5PdFBrVA?oc=5",
-"source":"Simply Wall St",
-"date":"2026-12-13T16:10:11Z",
-"first_seen":"2026-12-16T08:10:08Z",
-"ttags":[
-"Hudbay"
-],
-"qtags":[
-"Hudbay"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Hudbay"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"77e18c6cb588",
-"title":"Weak mag. 2.7 earthquake - 117 km north of Calama, Provincia de El Loa, Region de Antofagasta, Chile, on Sunday, Dec 13, 2026, at 07:09 am (GMT -3)",
-"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxOQlNIOTh1OVhMbGM0Yms4eDg0Ml9FRlJoRVhBbWQtVnIxdWJkbDA2aDgyVVhWZHZxeUtOU0RFMHN5cVhXMElxR1EwclA4c3R3bGtkY08ta1g5a2xVZUljQzhmUXh5emk5aTNOQzdxb01XcFNvMXU5Q3BrMjJXbVlUOHYtcEo3M1hJU0ZiVUZ4OTgtcjBFYWRfdXY0MjFBSTIzZDRXVE5qSzhxSUhmQXc?oc=5",
-"source":"Volcano Discovery",
-"date":"2026-12-13T16:03:32Z",
-"first_seen":"2026-12-17T17:19:34Z",
-"ttags":[
-"Antofagasta"
-],
-"qtags":[
-"Antofagasta"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Antofagasta"
-],
-"categories":[
-"Major"
-],
-"dupe_of":"4435863c55cd"
-},
-{
-"id":"2a5a40c7702f",
-"title":"Are These 3 Gold and Silver Mining ETFs Worth Buying After the 2026 Sell-Off?",
-"url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxPc1F0Qml3N3Z4WkZvZXlLS2dMZkV2SEJPN3hISG5id04xY1RtRVRXZFl2SUV4RW1DX1hHTFBuRGhXaDhqXzExR1c2bHBNSy1nUlFId1NJX0xzUWE5c1ZfR1hkOFVEc0lEdW9KQklOcnozVUVzVElpb1dReEs5SXRjendOOUZUaU1URExmcGwwWTVhY3dCbVlUYy1PYUJIeVhpdHc?oc=5",
-"source":"Nasdaq",
-"date":"2026-12-13T14:55:00Z",
-"first_seen":"2026-12-14T02:43:33Z",
-"ttags":[],
-"qtags":[
-"Wheaton Precious Metals"
-],
-"cats0":[
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[
-"Wheaton Precious Metals"
-],
-"categories":[
-"Finance"
-]
-},
-{
-"id":"5effaa7e20d3",
-"title":"Lundin Mining Corp (GXD.HM) interactive stock chart",
-"url":"https://news.google.com/rss/articles/CBMiXEFVX3lxTFBvWHNyaE5FdkJkb3RzQzQzbnBWVEhmZzZvc3h5aVdQem9veGRGYWJVYVBBYk9KamlObkhPeGxNT3RRS1VnekxMb09WY1hNaWRreHBhOS1OelIzWkxs?oc=5",
-"source":"Yahoo Finance UK",
-"date":"2026-12-13T14:17:44Z",
-"first_seen":"2026-12-18T16:54:53Z",
-"ttags":[
-"Lundin Mining"
-],
-"qtags":[
-"Lundin Mining"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Lundin Mining"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"26e6c8ae3fce",
-"title":"South African Mining Output Falls 7.3% in October as Diamond Production Drops 74.5%",
-"url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxPRWs3b1Nkei05d2F3b0J0VzUxblJ1TExSQ0Vqc1dXM2ZCRGlfQzA5N3c2RGp1cl93ZEwtUEt3RHlvZFlsT29rYm9WZENVb3BHaFhYdlpUT1VzUVZmZXJWaEZuNUstTDg3QWtNX3IycEF2WXJLNUtjNVJHODRSNGdhRTQxQkNjaUVQb0g1XzRkckVlQQ?oc=5",
-"source":"Wisevoter",
-"date":"2026-12-13T13:58:00Z",
-"first_seen":"2026-12-14T02:44:22Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Market"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Market"
-]
-},
-{
-"id":"ea31d86b5dc5",
-"title":"Fox Tungsten identifies new high-grade zone ahead of 2027 resource update – ICYMI",
-"url":"https://news.google.com/rss/articles/CBMi5AFBVV95cUxOaGZNcTJwNDhyRHBtLTJBQnBKUnJxOWhvX1RzNUgxajJNVWFjQkVKbDhnb0ViLTJRZGdCWmlxVU45b29vbXVWdmhTY3NSaHpKRVphNEkxVW1SczRHNkxaVlRuR1RyeGJybmhUVlMzVjVkbkp0LThJRkFjUkNLWHBDQ2xjS1Y3bFJnZ0V4ZTNlbGh3WTEwU3NWZS1sSjljYXhxWHI4bF9IeU1oaXowVFFmU1lIZWRid0JMNzNMNDhnMnVxU2pwRkxUemlPOUx0cHZmUHlQWE9iN09IU09PUnQ0bWZ1SHM?oc=5",
-"source":"Proactive financial news",
-"date":"2026-12-13T13:32:00Z",
-"first_seen":"2026-12-14T02:44:16Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Market"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Market"
-]
-},
-{
-"id":"c23f8fb90036",
-"title":"Nevada Copper gets final decree after liquidation; unsecured creditors of two debtors share $250,000 cash pool",
-"url":"https://news.google.com/rss/articles/CBMiakFVX3lxTE5sTGJSaHlZRURscXlIWVRrV2JLSjQ0Und5LTZhWGYwM3FhWmRJQ1RackxSUWVnbmxEdEFPWVhVNURoNXloSHhWVmlmTE8tWWt2TFhfM1Z0TmdpdUV4eC10NFNFeDdWSlFkVnc?oc=5",
-"source":"ElevenFlo",
-"date":"2026-12-13T13:23:32Z",
-"first_seen":"2026-12-18T11:39:04Z",
-"ttags":[],
-"qtags":[
-"Triple Flag"
-],
-"cats0":[
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[
-"Triple Flag"
-],
-"categories":[
-"Finance"
-]
-},
-{
-"id":"658dfb4a50a7",
-"title":"Letter: The long struggle against Energy Fuels’ uranium mill in Utah needs your support",
-"url":"https://news.google.com/rss/articles/CBMihgFBVV95cUxOUlR6Q3Q0NzBJN0VrT3NMU1JRa0YycXR3RldBNVVHekktRFNHbk9mMm9MRlNna2pPQlpTem52WlFkVG9NelAwbmZTMEJUNERMM2xtWURaeFg0cmZtakdLSDJXZHVRcm5hc2s4Q2pOVTMzTjI4RlQ2TXZwS0lqNmt1alMzWS1Kdw?oc=5",
-"source":"The Salt Lake Tribune",
-"date":"2026-12-13T13:04:19Z",
-"first_seen":"2026-12-14T02:41:29Z",
-"ttags":[
-"Energy Fuels"
-],
-"qtags":[
-"Energy Fuels"
-],
-"cats0":[
-"Junior"
-],
-"via":[
-"google"
-],
-"tags":[
-"Energy Fuels"
-],
-"categories":[
-"Junior"
-]
-},
-{
-"id":"c79e9d3856a1",
-"title":"Light mag. 3.4 earthquake - Provincia de El Loa, Region de Antofagasta, Chile, on Sunday, Dec 13, 2026, at 09:51 am (GMT -3)",
-"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxOc3NrWjQwQjdtMWJYZmt0SmpWZDlNSUxTZWdvVXpSVHN5M2I3N0NQNzhBTHRUdjd4OFdxdWZUTWlvYVZSZjVTME5ycUxOZ1JYbzJxdC0zd3RxZmZ0Z1ZSWGVYYUVhajBUMTN6WmNja2VTeTNYR283R2JlbmJXQXZiQy1wYWgzMWtpTFpHUHF6OUtKZTh0aE9feWVGdGxQSUxjUkdsU29pdzl6Sjh2VWc?oc=5",
-"source":"Volcano Discovery",
-"date":"2026-12-13T13:03:44Z",
-"first_seen":"2026-12-14T02:38:36Z",
-"ttags":[
-"Antofagasta"
-],
-"qtags":[
-"Antofagasta"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Antofagasta"
-],
-"categories":[
-"Major"
-],
-"dupe_of":"4435863c55cd"
-},
-{
-"id":"dd147c025932",
-"title":"AngloGold Ashanti's Earnings Will Depend On The Price Of Gold Through 2030 (Rating Downgrade)",
-"url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxPc0hhSGRDa2JQX2l3Wk1fbzlqOWVpVGU1NEtQck9tVlpHRVpaRWJtbG9DM2IySV9Ia2EyZEZMR0ZsVURsZmZ1Qk5Bek96dlItd09JT2xsS0NFdGt5T0FkUDFELVhNYWotdUtnRk93TWlJLTU2NFV3bWtuRU8xM0kwU2htNEUzTjZEWjZGQ0NzU1dHTGtJcGVRUHpMRG1SWUtmdFlYakthLV9LTmdObkVkM2Y1bGY?oc=5",
-"source":"Seeking Alpha",
-"date":"2026-12-13T12:46:02Z",
-"first_seen":"2026-12-14T02:39:19Z",
-"ttags":[
-"AngloGold Ashanti"
-],
-"qtags":[
-"AngloGold Ashanti"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"AngloGold Ashanti"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"5e3c8d25797d",
-"title":"Largest gold mine in the world guide to five listed miners",
-"url":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1nRFBXUmpyX0dZQkZKejhDNUhCQ09JRDQyY1VSMXZBY01TUHZHZkF1UkluaUFIUFpFYk4zS0J4QWpZbnowZFdib1lEckVVQXg2anhuYm5NVllXSGRVV0FJOWVHUlg?oc=5",
-"source":"Mugglehead Investment Magazine",
-"date":"2026-12-13T12:22:06Z",
-"first_seen":"2026-12-14T02:38:18Z",
-"ttags":[],
-"qtags":[
-"Freeport-McMoRan",
-"Barrick",
-"AngloGold Ashanti"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Major"
-]
-},
-{
-"id":"2f0a74f2eafa",
-"title":"Largest gold mine in the world guide covers five listed owners from Barrick to AngloGold",
-"url":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1nRFBXUmpyX0dZQkZKejhDNUhCQ09JRDQyY1VSMXZBY01TUHZHZkF1UkluaUFIUFpFYk4zS0J4QWpZbnowZFdib1lEckVVQXg2anhuYm5NVllXSGRVV0FJOWVHUlg?oc=5",
-"source":"Mugglehead Investment Magazine",
-"date":"2026-12-13T12:22:06Z",
-"first_seen":"2026-12-14T17:58:03Z",
-"ttags":[
-"Barrick",
-"AngloGold Ashanti"
-],
-"qtags":[
-"Freeport-McMoRan",
-"Barrick",
-"AngloGold Ashanti"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Barrick",
-"AngloGold Ashanti",
-"Freeport-McMoRan"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"5bf32172a36d",
-"title":"How Is South32 Limited (ASX:S32) Balancing Base Metals Growth With Shareholder Returns?",
-"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxQQlJlUmk0bnEzZFU3WUlRbUpjQnc5OEdLZWdqQ1l6UHdXdXdTbTlORUlHSFpRN3VRY3lyTmY3SGVtMlBUdjE2NkQ4WkRYbzlxRzA1Ym9QZk1HQmVmcVFYZGxEQ2czVUlRN2FoUlR5dkE4ZTRETFhkSmlrVzdzZDV4aXNFOGJJNEl2dDZqVGRNT3BwQUxRaG9MME5oTXhPRG9Sd0VUSDd3OHYxNW1HSi1PNlpHcTZzTm41ZFE?oc=5",
-"source":"Kalkine",
-"date":"2026-12-13T12:21:00Z",
-"first_seen":"2026-12-14T02:39:28Z",
-"ttags":[
-"South32"
-],
-"qtags":[
-"South32"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"South32"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"c51b9b64b8bb",
-"title":"Sand mining allegations trigger Congress-BJP clash in Minister Vakiti Srihari’s constituency",
-"url":"https://news.google.com/rss/articles/CBMimgFBVV95cUxNTHdqN3hRSm5jVXNJVDF5VS1Wa3BkMHFya0lBeVd6bHlRLXBxanZXREVJd1g5T1lYY1c2TVp6MDJ1ZTFldHlIMkpKbkdnakRjb29uUzBSeUdUaXFDZXF2MFlxMFdwU29OXzJFSEczXzVPWmJSUjhNUm9YRGtmTzVzSFJ0VGhtN0dVWHMtaEJ3UnFRSnBPLXh1NUNB?oc=5",
-"source":"Telangana Today",
-"date":"2026-12-13T11:30:16Z",
-"first_seen":"2026-12-14T02:44:28Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Finance"
-]
-},
-{
-"id":"db047651e97c",
-"title":"Zimbabwe Overhauls Lithium Taxes",
-"url":"https://news.google.com/rss/articles/CBMiggFBVV95cUxOaGF5YWFZOUVMMjFUN0pJd0Y2R2t2anRYXzd2UVFSVmo2Ym1UVE1jaU96NDFaZ3dDVFoxRy1vUHowekNRLXRyV2Z1YkRJck9CeXF6dG4zeGlPYm10aGJpTGV0YXNneENNVzRJVExETTg4RDhUVEFjSUp1RTQ0eE9aRHJB?oc=5",
-"source":"The Villager Newspaper",
-"date":"2026-12-13T10:51:04Z",
-"first_seen":"2026-12-14T02:43:13Z",
-"ttags":[],
-"qtags":[
-"Benchmark Mineral Intelligence"
-],
-"cats0":[
-"Intelligence"
-],
-"via":[
-"google"
-],
-"tags":[
-"Benchmark Mineral Intelligence"
-],
-"categories":[
-"Intelligence"
-]
-},
-{
-"id":"d02661027768",
-"title":"G Mining Ventures Corp. (GMINF) stock price, news, quote and history",
-"url":"https://news.google.com/rss/articles/CBMiU0FVX3lxTE5RSE40MTh6ZnZ6LXhaMjNvZl9SdlBsRGJaZGtIN1IyQWRrd1ZuV19GcFY0dWpCOU5hV2Q3eXFwazhHdzlpSWIzVkJwcUZLNGhBd1pZ?oc=5",
-"source":"Yahoo Finance Singapore",
-"date":"2026-12-13T10:17:32Z",
-"first_seen":"2026-12-14T02:41:00Z",
-"ttags":[
-"G Mining Ventures"
-],
-"qtags":[
-"G Mining Ventures"
-],
-"cats0":[
-"Junior"
-],
-"via":[
-"google"
-],
-"tags":[
-"G Mining Ventures"
-],
-"categories":[
-"Junior"
-],
-"dupe_of":"41c276288fed"
-},
-{
-"id":"6d6b3ec28582",
-"title":"Weak mag. 2.7 earthquake - 79 km northeast of Calama, Provincia de El Loa, Region de Antofagasta, Chile, on Sunday, Dec 13, 2026, at 01:07 am (GMT -3)",
-"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxOdmp4bko0akdNZ2xUQzdTQVhIM0tzYkgxOEk4NW1DNTdDTnRJdW1wNkVIQ0owbnRrY1BCWUc5NEM5dE5Db2lnbnh6NFR4SFJBWktQbjJmMXVQalYtR19NbGJYRjgyYUhKSHJ3eElYb1lTWlkyMFRpMG4xVUdvclQ2aWtxTFMtakRIN3FFcmpnREppbHhkaWxIVW4yOFJPdFY3cDJIVFVSamM4QUZ5SWc?oc=5",
-"source":"Volcano Discovery",
-"date":"2026-12-13T09:15:54Z",
-"first_seen":"2026-12-17T17:19:34Z",
-"ttags":[
-"Antofagasta"
-],
-"qtags":[
-"Antofagasta"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Antofagasta"
-],
-"categories":[
-"Major"
-],
-"dupe_of":"4435863c55cd"
-},
-{
-"id":"c1c369c8946c",
-"title":"US permitting overhaul could open new chapter for mining",
-"url":"https://news.google.com/rss/articles/CBMid0FVX3lxTFBaSUVSMFNSaWw3b0ZsZzAxT09icEZadzlvemRNcm82TUtlMnYtZGVRMnp3VGRob2gtLWRyRXR0bERqMG8wZVhzek1MelVwdlFIbzVmWU85c2lZbDFXU1g0a2V5WlFDdDF1WEFKeE01YUxCUVFUVS1F?oc=5",
-"source":"Mining.com.au",
-"date":"2026-12-13T09:11:15Z",
-"first_seen":"2026-12-13T10:17:46Z",
-"ttags":[],
-"qtags":[
-"S&P Global"
-],
-"cats0":[
-"Intelligence"
-],
-"via":[
-"google"
-],
-"tags":[
-"S&P Global"
-],
-"categories":[
-"Intelligence"
-]
-},
-{
-"id":"4007955a629b",
-"title":"Agnico Eagle Mines Limited (AEM) Stock Price, News, Quote & History",
-"url":"https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Id3hGZkc3WFNYWUlmY0FxSFAxdXBUREFKYUxXZENyQVRJckpfY0h5cU1VMHF6TTdxLVBPX2RadFJMTFk5UzhaNzFVM0o1Ql82?oc=5",
-"source":"Yahoo! Finance Canada",
-"date":"2026-12-13T08:52:24Z",
-"first_seen":"2026-12-15T15:05:50Z",
-"ttags":[
-"Agnico Eagle"
-],
-"qtags":[
-"Agnico Eagle"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Agnico Eagle"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"9c58e9b093f7",
-"title":"Ministry defends groundwater drilling survey",
-"url":"https://news.google.com/rss/articles/CBMigwFBVV95cUxQTk56TDVLdkxtdFlsUkVWUHgxd0dYa3FpUnYzQmZrRzJsckFJOUctWmkxNGJTYlNOSnl1VE9HOU9fQ3BYZkUyRVFMYmItZHBBdHJIem9OOHVPSUV5dTR4X2IwMGVRZ1RXeXE3MWdUVU1oRXhSd2R4aDYxRm8zTUx4RGtIWQ?oc=5",
-"source":"FBC News",
-"date":"2026-12-13T08:36:59Z",
-"first_seen":"2026-12-13T10:17:29Z",
-"ttags":[],
-"qtags":[
-"Mineral Resources"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Mineral Resources"
-],
-"categories":[
-"Service"
-]
-},
-{
-"id":"af2390b38bb4",
-"title":"Nagaland Assembly backs resumption of Changpang-Tsori oil production under Article 371A",
-"url":"https://news.google.com/rss/articles/CBMi-AFBVV95cUxQaHFCd2liVWxNWVpZS2lOLW9KRW9GSE5OU19iRlFNb2lkekp2RWdrXy1wbzdhZXV2NGctYlNDSDRCOG5PVzNTUzl2MWdyUmpScVY5SU8xekJkcG9lWU9EcWZ0ckstVXE3T1lhbHpBd2Z4eU9rdU1ITTIwMFZRRWJiSUdMcVZpdjRnR29QVHhXX0g0UFdlbnpBWG5iQnp5VUlmQ3dLUUtQcHRFZ3d6ZzRkVmx4TUt1bWJ6Z0tSc1d4SEM1YlkzMlM1TTFMR3ZGNGtxS2hnZ3FwbVZOYmVURVNvMXE3aDRjVlh0dkh4cW5WTUpNU1FHaHI2UdIB_gFBVV95cUxPbVktbTFBSWtwWERCNjA5ZWZYYXcwc0hOX1k5Mkdxb3kzZ1hlM1pBNk1xTnpIdEhRTnQzMVpGU0tUcmVsVmVhNzh6akxsWjl6Q1dHZHZqY21Uajk0bU9fNXRSMUxlazhVNmc2QW96NEFRSmlobWtCcFl3d1FQcFZTbENQWW1sRTdYaGp2MEJXOTlNaHRZNlhWSy1vVGVubl9qT19QTVlqWjUxS0VldWNhS3FCTXZHcnVmQVZDMDZGdG81Y0ZSNmkzN1VmSVpZVURmdmZYdmZrMFo5dnlla2lnVHRQRWIyT1NqX0FmSHg3NHg0c2hJWEhDN1RJYzNOQQ?oc=5",
-"source":"The Economic Times",
-"date":"2026-12-13T08:34:51Z",
-"first_seen":"2026-12-13T10:17:29Z",
-"ttags":[],
-"qtags":[
-"Mineral Resources"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Mineral Resources"
-],
-"categories":[
-"Service"
-]
-},
-{
-"id":"37c17de02beb",
-"title":"Ethiopia Gives Mining Licence Holders One Month to Start Fieldwork as Operators Dispute Assessment",
-"url":"https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQWc0VWhFM1d3MUJNdWJueXg5Wl9FY2J0WmN4bkN1MkNCTGx4OC1vOGpnMDhtaWp1bXl1VVFVZl9zV1dndURUdW9oZmJ1OTdEcjRUVm5FQ3B1Si1ERXgyQkN4aWxPM0hxbXpFdmtFYkNRXzVwU0hXTVAxTDdKTzRMcEdNeENOTG10Ml9oUkJYemEwTnhEQkYwQThOU2RnamlXc1NZdFc4ejlBcEU0MmFXSUk1dHlyd0xmNUo2VmZBeUVLcE0?oc=5",
-"source":"ethiopiatoday.net",
-"date":"2026-12-13T08:03:41Z",
-"first_seen":"2026-12-13T10:18:43Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Regulator"
-]
-},
-{
-"id":"d40eb1cd717e",
-"title":"Freeport-McMoRan (NYSE:FCX) Gains Rating Upgrade Despite Lower Valuation Target",
-"url":"https://news.google.com/rss/articles/CBMixwFBVV95cUxNeDB5MlhvZDJJOHpyRlBXeW8tSUJzaVF6NjJKMWphWU4wblFPYlo4SG16Q3hIY3R6WU1wcDAtZ0Y4cUc5YmozODc2SkNNQUlKNlFhNHVlVjdyOVI2Q0pxV3FteEdJYnZ0bVlFNVhKOS1KOEFBN01NbGxvZzgxRDJidlFVSW5ZSWZ0RHZ1OWczZTdtT2FUdlBxbmxoUzlzcWZLQ1dyTFViZjRyY1lNb0RjZ0xWV2FYS3BnUDZuUkxQR0IxWHpGR18w?oc=5",
-"source":"Kalkine Media",
-"date":"2026-12-13T08:00:00Z",
-"first_seen":"2026-12-13T10:13:31Z",
-"ttags":[
-"Freeport-McMoRan"
-],
-"qtags":[
-"Freeport-McMoRan"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Freeport-McMoRan"
-],
-"categories":[
-"Major"
 ]
 }
 ]
