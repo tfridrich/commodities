@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T22:12:19Z",
+"updated":"2026-12-19T05:28:03Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":2
 },
 {
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":9,
+"kept":9
 },
 {
 "source":"Kyon Energy",
@@ -126,8 +126,8 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"BW ESS",
@@ -224,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":3,
+"kept":3
 },
 {
 "source":"Enertrag",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":14
+"found":16,
+"kept":16
 },
 {
 "source":"Voltworks",
@@ -259,7 +259,7 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":14,
+"found":15,
 "kept":11
 },
 {
@@ -273,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":5,
+"kept":4
 },
 {
 "source":"E.ON",
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":3
+"found":7,
+"kept":2
 },
 {
 "source":"Statkraft",
@@ -315,7 +315,7 @@
 "source":"SWB Bremen",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -329,21 +329,21 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":0
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":2
 },
 {
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":1
 },
 {
@@ -504,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":0
 },
 {
@@ -512,7 +512,7 @@
 "kind":"topic",
 "ok":true,
 "found":32,
-"kept":19
+"kept":18
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":39,
-"kept":24
+"found":37,
+"kept":22
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":64,
-"kept":44
+"found":66,
+"kept":46
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,50 @@
 }
 ],
 "items":[
+{
+"id":"36a55a23b965",
+"title":"Ads Tec Energy Aktie: Speicher-Orders sind hochgeschnellt!",
+"url":"https://news.google.com/rss/articles/CBMirAFBVV95cUxPQ2FPVlhfTHlMd3JGSmdmamthb09uWXlMRTUwdHBLTWROemFaZGt1NjI2ZnVvcF9kYXQzbmp5ZzJrMVh4MldSQnNJc2ZMZE5CcjBGVjRMTHV5VXNPVVJvcThIeVlVSHhyOUQyWDh3dktkS2ExNV84RzczQXF6UElOMEw4TDd4N1hDbFJ6ZEJxa3g3el9UMkk2SUpuTFVoWlBCSURIU3AyUGpRSVZM?oc=5",
+"source":"Börse Express",
+"date":"2026-12-19T04:55:06Z",
+"first_seen":"2026-12-19T05:26:21Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"dfc9d8d2c720",
+"title":"Signal für nächste 3.500 Windturbinen, den Süden, mehr Beteiligung und Speicher",
+"url":"https://www.erneuerbareenergien.de/energiemarkt/energierecht/signal-fuer-naechste-3500-windturbinen-den-sueden-mehr-beteiligung-und-speicher",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-18T22:24:04Z",
+"first_seen":"2026-12-19T05:25:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
 {
 "id":"bc5640c24d3e",
 "title":"Bis zu eine Milliarde Euro: Einer der größten Batteriespeicher Europas soll im Kreis Ludwigsburg entstehen",
@@ -931,6 +975,32 @@
 "dupe_of":"9a8353837663"
 },
 {
+"id":"9db7571cea24",
+"title":"ADS-TEC Energy steigert Auftragseingang für Batteriespeicher um mehr als 300 Prozent",
+"url":"https://news.google.com/rss/articles/CBMi5gFBVV95cUxOWXlXOVVONDJpT2dFMTlIYnRIdlZjUk9FeXllRnN6NmF1TFJQazlobl9udDRFbWk1OFJZaVB5Y2prQkhBNGlELUt1czBORW05YW51VmVZTEFIRDRxOHg2VEpPQnZvWjNxbjN5enBac0V0bmdlcUF4dUZoNVItNWNnN2E5TW1lSF8xQ1JFMFJrOXg5eGZmbXFCRDJiNkFHMjdQWFlqMWlnVEh4X3prdlE2LVV2bUV3M3I3bUZzYnl1Z2Q0SDJQeWxsRV84M21WaHFheWFkbUxQT3ctY3FUQ0VPOXdjMmluZw?oc=5",
+"source":"MarketScreener Deutschland",
+"date":"2026-12-18T13:03:03Z",
+"first_seen":"2026-12-19T05:26:21Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"b02a96fc8109",
 "title":"EQS-News: ADS-TEC Energy GmbH: ADS-TEC Energy steigert Auftragseingang für Batteriespeicher um mehr als 300 Prozent",
 "url":"https://news.google.com/rss/articles/CBMikgJBVV95cUxQaUpPZEJxT1hscDVYVkhRVFF0RWtyS1REdEpVckRwa2l1UV9ReDY0UWE1TlphNXBweWJ4cDdTVlIwOV9LbjVMbTFyOTFuMnB1M0JJWUNYeHJCdXVyZ1Fmd0R6REdscTRKSS1mTDJLZWU5bWJOVW85ZHlKTU1GSGNwcXJzQmVQaGp3d2FZbHVhQWpHMll6LWVOYUlHSWhibE1TQi01RW5IZDFFclUxV3hWY0w1WXZUSjdRem9zRmJOcFZuUkhPYm1lb3NKczdTei1JeTItOEEtVmRMQ1ZrT09Ka3JFbHBibnJZS3FfYVluVHVlc3pPTkNQaXdQUGU2NDNUNzMtY1k0NFNUWVlDVWdtUnRn?oc=5",
@@ -954,7 +1024,8 @@
 ],
 "categories":[
 "Developer"
-]
+],
+"dupe_of":"9db7571cea24"
 },
 {
 "id":"7984c576f804",
@@ -1006,7 +1077,33 @@
 "Stadtwerke",
 "Developer"
 ],
-"dupe_of":"b02a96fc8109"
+"dupe_of":"9db7571cea24"
+},
+{
+"id":"2d0018f005bb",
+"title":"ADS-TEC Energy plc",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPY0lZb19XMk4wR3MyZHNYeFZINjdXbldPZndTR1JwRnI1TGRTZ0ZZc1hGMk9zWGJONXZtb2lIQ1pmREZlYXRUREZkLTJPQ2VXNWNfcHJyVkZDd0VhT1pxQ2N3ZjNJSjNzUUlQWFBJWWY1TGVrVkFmMjBhMTNhTGMtUXM5QVZXWEQt?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-18T12:58:11Z",
+"first_seen":"2026-12-19T05:26:21Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
 },
 {
 "id":"599bbd3c0d06",
