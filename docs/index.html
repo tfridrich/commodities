@@ -229,6 +229,7 @@ td.tot, th.tot { font-weight: 600; }
       <button type="button" role="tab" id="tab-imb" aria-controls="panel-imb" aria-selected="false" tabindex="-1">Imbalance</button>
       <button type="button" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1">Generation</button>
       <button type="button" role="tab" id="tab-rl" aria-controls="panel-rl" aria-selected="false" tabindex="-1">Residual load</button>
+      <button type="button" role="tab" id="tab-hy" aria-controls="panel-hy" aria-selected="false" tabindex="-1">Hydro storage</button>
       <button type="button" role="tab" id="tab-mw" aria-controls="panel-mw" aria-selected="false" tabindex="-1">Marktwerte</button>
     </nav>
   </header>
@@ -661,6 +662,30 @@ td.tot, th.tot { font-weight: 600; }
     </ul>
   </div>
 
+  <div class="panel" id="panel-hy" role="tabpanel" aria-labelledby="tab-hy" hidden>
+    <p class="lede" id="hy-lede">Loading the hydro reservoir levels…</p>
+    <section class="first">
+      <h2>Energy stored in hydro reservoirs</h2>
+      <p class="sub">Electricity that the water in the reservoirs and hydro storage plants could still generate, GWh, one value per week. Low levels before winter usually mean higher prices in the Nordics and the Alps, and less hydro power to export to Germany.</p>
+      <div class="hero">
+        <div class="controls" id="hy-controls"></div>
+        <div class="chart" id="hy-chart"></div>
+        <div class="legend" id="hy-legend"></div>
+      </div>
+    </section>
+    <section class="full">
+      <h2>Latest week</h2>
+      <p class="sub">Stored energy at the start of the latest reported week, GWh. The 5-year average and range are the same calendar week of the five previous years; the record low and high cover all years on file.</p>
+      <div class="table-wrap table-scroll"><table id="hy-latest"></table></div>
+    </section>
+    <ul class="notes">
+      <li>Data: ENTSO-E Transparency Platform, "Aggregated filling rate of water reservoirs and hydro storage plants" (article 16.1.D of Regulation (EU) 543/2013). The transmission system operators report, per bidding zone and week, the energy that the stored water could produce, in MWh, not the water level in metres. The value is dated by the Monday that starts the reporting week; the TSOs publish it a few days later.</li>
+      <li>Germany (DE-LU), Poland, Czechia, Denmark and the Benelux report nothing under this item, so no German figure can be shown. Germany's pumped storage plants hold only a few dozen GWh in total and are filled and emptied within a day or a few days; the large seasonal reservoirs that matter for German prices are in Austria, Switzerland, France and the Nordics.</li>
+      <li>Norway and Sweden are the sums of their bidding zones (NO1–NO5, SE1–SE4); the Nordic total adds Finland. A total is shown only for weeks in which every zone reported. Italy North holds most of Italy's Alpine reservoirs.</li>
+      <li>National statistics can differ: Norway's NVE and Sweden's Energiföretagen publish their own weekly filling levels, in % of a reservoir capacity of about 87 TWh and 33.7 TWh. ENTSO-E publishes no capacity, so the levels here are in GWh.</li>
+    </ul>
+  </div>
+
   <div class="panel" id="panel-mw" role="tabpanel" aria-labelledby="tab-mw" hidden>
     <p class="lede" id="mw-lede">Loading the market values…</p>
     <section class="first">
@@ -710,7 +735,7 @@ td.tot, th.tot { font-weight: 600; }
 
   <footer id="power-foot">
     <p id="updated"></p>
-    <p class="full">Data from the <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a>: the SDAC day-ahead auction for the AT and DE-LU bidding zones, actual generation per production type, and the balancing data of the Austrian and German grid operators. Official German market values from <a href="https://www.netztransparenz.de/">Netztransparenz.de</a> (the four German transmission system operators); the Austrian Referenzmarktwerte are published by <a href="https://www.e-control.at/referenzmarktwert">E-Control</a>. Day-ahead days that ENTSO-E has not published are filled from <a href="https://www.smard.de/">SMARD.de</a> or <a href="https://energy-charts.info/">Energy-Charts</a> (Fraunhofer ISE), data © Bundesnetzagentur | SMARD.de, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Delivery days follow Central European time; daylight-saving days have 23 or 25 hours.</p>
+    <p class="full">Data from the <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a>: the SDAC day-ahead auction for the AT and DE-LU bidding zones, actual generation per production type, the weekly filling of hydro reservoirs, and the balancing data of the Austrian and German grid operators. Official German market values from <a href="https://www.netztransparenz.de/">Netztransparenz.de</a> (the four German transmission system operators); the Austrian Referenzmarktwerte are published by <a href="https://www.e-control.at/referenzmarktwert">E-Control</a>. Day-ahead days that ENTSO-E has not published are filled from <a href="https://www.smard.de/">SMARD.de</a> or <a href="https://energy-charts.info/">Energy-Charts</a> (Fraunhofer ISE), data © Bundesnetzagentur | SMARD.de, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Delivery days follow Central European time; daylight-saving days have 23 or 25 hours.</p>
   </footer>
 </div>
 
@@ -1778,6 +1803,148 @@ td.tot, th.tot { font-weight: 600; }
     }
   }
 
+  // ---------- hydro reservoir storage (ENTSO-E 16.1.D) ----------
+  let drawHy = null;
+  function setupHy(store) {
+    const R = store.regions || {};
+    const ORDER = ['NORDIC', 'NO', 'SE', 'FI', 'AT', 'CH', 'FR', 'IT_NORD', 'ES', 'PT', 'NO_1', 'NO_2', 'NO_3', 'NO_4', 'NO_5', 'SE_1', 'SE_2', 'SE_3', 'SE_4'];
+    const keys = ORDER.filter((k) => R[k] && Object.keys(R[k].weeks || {}).length);
+    const L = document.getElementById('hy-lede');
+    if (!keys.length) { L.textContent = 'No hydro storage data yet - they appear after the next update.'; return; }
+    const reg = Object.fromEntries(keys.map((k) => { const w = R[k].weeks; return [k, { name: R[k].name, w, days: Object.keys(w).sort() }]; }));
+    const isoWeek = (d) => Number(d3.utcFormat('%V')(toDate(d))), isoYear = (d) => Number(d3.utcFormat('%G')(toDate(d)));
+    const byYw = (k) => { const m = new Map(); for (const d of reg[k].days) m.set(isoYear(d) + '-' + isoWeek(d), d); return m; };
+    const idx = Object.fromEntries(keys.map((k) => [k, byYw(k)]));
+    const at = (k, y, wk) => { const d = idx[k].get(y + '-' + wk); return d ? reg[k].w[d] : null; };
+    const prev5 = (k, d) => { const y = isoYear(d), wk = isoWeek(d); const v = [1, 2, 3, 4, 5].map((i) => at(k, y - i, wk) ?? at(k, y - i, wk - 1)).filter((x) => x != null); return v.length >= 4 ? v : null; };
+    const g0 = (v) => (v == null || !Number.isFinite(v) ? '—' : d3.format(',.0f')(v));
+    const pct = (v) => (v == null || !Number.isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('.0f')(Math.abs(v)) + '%');
+    const twh = (v) => d3.format(',.1f')(v / 1000) + ' TWh';
+
+    // lede: the big storage regions against their 5-year average
+    {
+      L.replaceChildren();
+      const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
+      const show = ['NORDIC', 'NO', 'SE', 'AT', 'CH', 'FR'].filter((k) => reg[k]);
+      const d0 = reg[show[0]].days.at(-1);
+      L.append(`Hydro reservoirs in the week of ${dayFmt(toDate(d0))}: `);
+      show.forEach((k, i) => {
+        const d = reg[k].days.at(-1), v = reg[k].w[d], p = prev5(k, d), dev = p ? (v / d3.mean(p) - 1) * 100 : null;
+        L.append(i ? (i === show.length - 1 ? ' and ' : ', ') : '', `${reg[k].name.replace(' (NO, SE, FI)', '')} `, b(v >= 1000 ? twh(v) : g0(v) + ' GWh'),
+          dev == null ? '' : ` (${pct(dev)}${i ? '' : ' against the 5-year average for the week'})`);
+      });
+      L.append('. Germany publishes no reservoir data.');
+    }
+
+    // controls
+    const st = { region: 'NORDIC' in reg ? 'NORDIC' : keys[0], view: 'season', range: 'all' };
+    const ctr = document.getElementById('hy-controls'); ctr.replaceChildren();
+    const sel = document.createElement('select'); sel.className = 'cmp-select'; sel.setAttribute('aria-label', 'Region');
+    const groups = [['Totals', ['NORDIC', 'NO', 'SE']], ['Countries', ['FI', 'AT', 'CH', 'FR', 'IT_NORD', 'ES', 'PT']], ['Norwegian bidding zones', ['NO_1', 'NO_2', 'NO_3', 'NO_4', 'NO_5']], ['Swedish bidding zones', ['SE_1', 'SE_2', 'SE_3', 'SE_4']]];
+    for (const [lab, ks] of groups) {
+      const og = document.createElement('optgroup'); og.label = lab;
+      for (const k of ks.filter((x) => reg[x])) og.append(new Option(reg[k].name, k, false, k === st.region));
+      if (og.children.length) sel.append(og);
+    }
+    sel.addEventListener('change', () => { st.region = sel.value; draw(); });
+    const wrapSel = document.createElement('div'); wrapSel.className = 'seg'; wrapSel.append(sel);
+    const rangeSeg = seg('Time range', [['1095', '3 years'], ['1826', '5 years'], ['all', 'All']], st.range, (v) => { st.range = v; draw(); });
+    ctr.append(wrapSel, seg('View', [['season', 'Compare years'], ['history', 'History']], st.view, (v) => { st.view = v; rangeSeg.hidden = v === 'season'; draw(); }), rangeSeg);
+    rangeSeg.hidden = true;
+
+    const el = document.getElementById('hy-chart'), lg = document.getElementById('hy-legend');
+    function legendItems(items) {
+      lg.replaceChildren(...items.map((it) => {
+        const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw' + (it.band ? ' band' : '');
+        sw.style.background = it.band ? css(it.color) : it.dash ? `repeating-linear-gradient(90deg, ${css(it.color)} 0 5px, transparent 5px 8px)` : css(it.color);
+        sp.append(sw, it.label); return sp;
+      }));
+    }
+    function draw() {
+      if (document.getElementById('panel-hy').hidden) return;
+      el.replaceChildren();
+      const k = st.region, R0 = reg[k];
+      const W = Math.max(300, el.clientWidth), H = el.clientWidth < 520 ? 270 : 340, ml = 56, mb = 26;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `Hydro reservoir storage, ${R0.name}, ${st.view === 'season' ? 'by year' : 'history'}, GWh`);
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+      let lines = [], band = null, x;
+      const last = R0.days.at(-1), lastYear = isoYear(last);
+      if (st.view === 'season') {
+        x = d3.scaleLinear().domain([1, 53]).range([ml + 4, W - 10]);
+        const yearRows = (y) => R0.days.filter((d) => isoYear(d) === y).map((d) => ({ x: isoWeek(d), d, v: R0.w[d] }));
+        const prevYears = [1, 2, 3, 4, 5].map((i) => lastYear - i);
+        const byWk = new Map();
+        for (const y of prevYears) for (const r of yearRows(y)) { if (!byWk.has(r.x)) byWk.set(r.x, []); byWk.get(r.x).push(r.v); }
+        const rows = [...byWk].filter(([, v]) => v.length >= 4).sort((a, b) => a[0] - b[0]).map(([wk, v]) => ({ x: wk, lo: d3.min(v), hi: d3.max(v), avg: d3.mean(v) }));
+        if (rows.length) band = { rows, label: `${prevYears.at(-1)}–${prevYears[0]} range` };
+        lines = [
+          { key: String(lastYear), rows: yearRows(lastYear), color: '--tb1', width: 2.6 },
+          { key: String(lastYear - 1), rows: yearRows(lastYear - 1), color: '--tb2', width: 1.6 },
+          { key: String(lastYear - 2), rows: yearRows(lastYear - 2), color: '--tb4', width: 1.3, dash: '5 3' },
+        ].filter((l) => l.rows.length);
+        if (band) lines.push({ key: `${prevYears.at(-1)}–${prevYears[0]} average`, rows: band.rows.map((r) => ({ x: r.x, v: r.avg })), color: '--ink-2', width: 1.3, dash: '2 3' });
+      } else {
+        const cut = st.range === 'all' ? '' : d3.utcFormat('%Y-%m-%d')(new Date(toDate(last).getTime() - Number(st.range) * 86400000));
+        lines = [{ key: R0.name, rows: R0.days.filter((d) => d >= cut).map((d) => ({ x: toDate(d), d, v: R0.w[d] })), color: '--tb1', width: 2 }];
+        x = d3.scaleUtc().domain(d3.extent(lines[0].rows, (r) => r.x)).range([ml + 4, W - 10]);
+      }
+      const vals = [...lines.flatMap((l) => l.rows.map((r) => r.v)), ...(band ? band.rows.flatMap((r) => [r.lo, r.hi]) : [])];
+      const y = d3.scaleLinear().domain([0, d3.max(vals) * 1.05]).nice().range([H - mb, 8]);
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - ml - 10)).tickFormat(d3.format(',.0f')))
+        .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', css('--grid')));
+      const xAxis = st.view === 'season'
+        ? d3.axisBottom(x).tickValues(d3.range(12).filter((m) => W >= 560 || m % 2 === 0).map((m) => 1 + d3.utcDay.count(new Date(Date.UTC(2021, 0, 1)), new Date(Date.UTC(2021, m, 1))) / 7))
+          .tickFormat((wk) => d3.utcFormat('%b')(new Date(Date.UTC(2021, 0, 1 + Math.round((wk - 1) * 7)))))
+        : d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90)));
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(xAxis.tickSizeOuter(0));
+      if (band) svg.append('path').datum(band.rows).attr('fill', css('--ink-2')).attr('fill-opacity', 0.13)
+        .attr('d', d3.area().x((r) => x(r.x)).y0((r) => y(r.lo)).y1((r) => y(r.hi)));
+      for (const l of lines.slice().reverse()) svg.append('path').datum(l.rows).attr('fill', 'none').attr('stroke', css(l.color)).attr('stroke-width', l.width)
+        .attr('stroke-dasharray', l.dash || null).attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.v)));
+      legendItems([...lines.map((l) => ({ label: l.key, color: l.color, dash: l.dash })), ...(band ? [{ label: band.label, color: '--ink-2', band: true }] : [])]);
+      // hover
+      const key = (r) => (st.view === 'season' ? r.x : r.x.getTime());
+      const guide = svg.append('line').attr('y1', 8).attr('y2', H - mb).attr('stroke', css('--ink-2')).attr('stroke-dasharray', '2 3').attr('opacity', 0);
+      const maps = lines.map((l) => new Map(l.rows.map((r) => [key(r), r])));
+      const bandMap = band ? new Map(band.rows.map((r) => [r.x, r])) : null;
+      const xs = [...new Set(lines.flatMap((l) => l.rows.map(key)))].sort((a, b) => a - b);
+      const show = (ev) => {
+        const [mx] = d3.pointer(ev, svg.node());
+        const inv = st.view === 'season' ? x.invert(mx) : x.invert(mx).getTime();
+        const tx = xs[Math.max(0, Math.min(xs.length - 1, d3.bisectCenter(xs, inv)))];
+        const px = st.view === 'season' ? x(tx) : x(new Date(tx));
+        guide.attr('x1', px).attr('x2', px).attr('opacity', 1);
+        tip.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'tip-date';
+        hd.textContent = (st.view === 'season' ? `Week ${tx}` : 'Week of ' + dayFmt(new Date(tx))) + ' · GWh'; tip.append(hd);
+        const g = document.createElement('div'); g.className = 'tip-grid cols2';
+        lines.forEach((l, i) => { const r = maps[i].get(tx); if (!r) return; const a = document.createElement('div'); a.textContent = r.d && st.view === 'season' ? `${l.key} (${d3.utcFormat('%-d %b')(toDate(r.d))})` : l.key; const v = document.createElement('div'); v.className = 'v'; v.textContent = g0(r.v); g.append(a, v); });
+        const br = bandMap?.get(tx); if (br) { const a = document.createElement('div'); a.textContent = band.label; const v = document.createElement('div'); v.className = 'v'; v.textContent = `${g0(br.lo)}–${g0(br.hi)}`; g.append(a, v); }
+        tip.append(g); tip.hidden = false;
+        const tw = tip.offsetWidth; tip.style.left = (px + 14 + tw > W ? Math.max(0, px - tw - 14) : px + 14) + 'px';
+      };
+      svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    }
+
+    // latest-week table
+    {
+      const t = document.getElementById('hy-latest'); t.replaceChildren();
+      const head = ['Region', 'Week of', 'Stored, GWh', '1 week', 'A year earlier', '5-year average', 'vs average', '5-year range', 'Record low', 'Record high'];
+      const tr0 = t.createTHead().insertRow(); head.forEach((h) => { const c = document.createElement('th'); c.textContent = h; tr0.append(c); });
+      const tb = t.createTBody();
+      for (const k of keys) {
+        const R0 = reg[k], d = R0.days.at(-1), v = R0.w[d], pw = R0.days.at(-2), y = isoYear(d), wk = isoWeek(d);
+        const ly = at(k, y - 1, wk), p = prev5(k, d), all = R0.days.map((x) => R0.w[x]);
+        const cells = [R0.name, d3.utcFormat('%-d %b %Y')(toDate(d)), g0(v), pw ? (v - R0.w[pw] > 0 ? '+' : '') + g0(v - R0.w[pw]) : '—', g0(ly),
+          p ? g0(d3.mean(p)) : '—', p ? pct((v / d3.mean(p) - 1) * 100) : '—', p ? `${g0(d3.min(p))}–${g0(d3.max(p))}` : '—', g0(d3.min(all)), g0(d3.max(all))];
+        const tr = tb.insertRow(); cells.forEach((c) => { tr.insertCell().textContent = c; });
+      }
+    }
+    drawHy = draw;
+  }
+
   // ---------- residual load ----------
   let drawRl = [];
   const MK_NAME = { DE_LU: 'Germany', AT: 'Austria' };
@@ -2534,8 +2701,9 @@ td.tot, th.tot { font-weight: 600; }
     if (key === 'gen') { drawGen && drawGen(); }
     if (key === 'imb') drawImb.forEach((f) => f());
     if (key === 'rl') drawRl.forEach((f) => f());
+    if (key === 'hy') drawHy && drawHy();
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); redraw('rl'); }, 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { redraw('tb'); redraw('da'); redraw('bal'); redraw('mw'); redraw('gen'); redraw('imb'); redraw('rl'); redraw('hy'); }, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw('tb'); redraw('da'); redraw('bal'); });
 
   const get = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); });
@@ -2551,6 +2719,8 @@ td.tot, th.tot { font-weight: 600; }
     .catch(() => { const el = document.getElementById('act-recent'); if (el) el.textContent = 'No activation data yet - they appear after the next update.'; });
   get('residual_load.json').then((d) => { setupRl(d); redraw('rl'); })
     .catch((e) => { document.getElementById('rl-lede').textContent = `The residual load could not be loaded (${e.message}).`; });
+  get('hydro_storage.json').then((d) => { setupHy(d); redraw('hy'); })
+    .catch((e) => { document.getElementById('hy-lede').textContent = `The hydro storage data could not be loaded (${e.message}).`; });
   get('generation.json').then((d) => { setupGen(d); redraw('gen'); })
     .catch((e) => { document.getElementById('gen-lede').textContent = `The generation data could not be loaded (${e.message}).`; });
   get('tb_durations.json').then((d) => { setupDur(d); redraw('tb'); })
