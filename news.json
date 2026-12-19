@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-19T19:12:02Z",
+"updated":"2026-12-19T23:57:48Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":9,
 "kept":2
 },
 {
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":15,
+"found":16,
 "kept":2
 },
 {
@@ -266,8 +266,8 @@
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":5,
+"kept":4
 },
 {
 "source":"Trianel",
@@ -280,22 +280,22 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":3
+"found":9,
+"kept":2
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":3
+"found":8,
+"kept":4
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":3
+"kept":4
 },
 {
 "source":"Statkraft",
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":1
 },
 {
@@ -322,7 +322,7 @@
 "source":"STEAG / Iqony",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -343,7 +343,7 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -357,21 +357,21 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":1
+"found":4,
+"kept":0
 },
 {
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":1
 },
 {
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":5
+"found":9,
+"kept":6
 },
 {
 "source":"Elli",
@@ -441,7 +441,7 @@
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -518,15 +518,15 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":12,
+"found":11,
 "kept":11
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":24
+"found":28,
+"kept":26
 },
 {
 "source":"Finance",
@@ -551,6 +551,66 @@
 ],
 "items":[
 {
+"id":"9422fb1310da",
+"title":"Batterie in Pulverdingen mit rund 4 GWh genehmigt",
+"url":"https://news.google.com/rss/articles/CBMicEFVX3lxTFBUa1JtZWVHX1pqLWpRWVpzWHNjMUExdk9qbHduSTNfbW5EUXJoUmQ0Sm5hMzFDQzk1aFhMcjFxX2NmQnRvMzV6Q3NVazdSQ01BYlZxaEwwaUlUOTU3cEVpdC1lWTNBWG5lRVF5bjFSYjI?oc=5",
+"source":"Netz Trends",
+"date":"2026-12-19T23:16:00Z",
+"first_seen":"2026-12-19T23:57:43Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"617f101e088f",
+"title":"Germany approves major grid-scale battery storage project",
+"url":"https://news.google.com/rss/articles/CBMivAFBVV95cUxQRGpybzZKRy1JcmVXVTg1WlFCNHlwQ2VYYjZ0VWFjQ21INzFxTXptTnk5VG9uWkNuUXh5S1VvYzRIdzk5RzFEbDhJUUQ0eEpsVDljMmJNTFlLT2R5Ti1KVnNsRFBBRWxYRkduOFFoMWlOeXlNUVBYc2RkMVZpOTQyV01Bb1Y3UzlTUDlsQXRnNTNzY3A2STlrUmJvcHgyUUFMeGhucXhCWDJ6c0RueDFtMG5xTGlzYUFBcXNDYQ?oc=5",
+"source":"KarloBag.eu",
+"date":"2026-12-19T22:07:28Z",
+"first_seen":"2026-12-19T23:57:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"94e1f85e2b59",
+"title":"AVG nimmt ersten Großbatteriespeicher an der Obernburger Straße in Betrieb",
+"url":"https://news.google.com/rss/articles/CBMikAJBVV95cUxPY2Z5RXNDNEYwaGd5bXZDLUZpWFFiMUllYmJFTzIwWEZHb2FlR2dhYm8zRHZjQ0paQmNVbmZMZVVDT0tQRUhwUzRTNE1lNzBwY3A2NDk2V2kwT21HYWtVRjBDVFRXMWFIOVNIaVFzX3dQT0ltZUNDRURBQU1URV9TNlVqUjBhei1vN210RUg3QlplX1RBVHhKZE8tNXBsT0dJNVNMcURRWUg5UGhOZ05HckFRZF9QYzZseUhNaHF1eXlxbUF6R2pXMHNpaXFRWmY2OExPbWlKZG9ScVFmQ2FxTGF0YXZRNGZKZDRlaGExMVpEd0lqY21wMGRScC1RMFFFdjc1TkUyMDExREpJeEM0cQ?oc=5",
+"source":"aschaffenburg.news",
+"date":"2026-12-19T21:27:23Z",
+"first_seen":"2026-12-19T23:57:38Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"8729b3be3c8b",
 "title":"Baugenehmigung für Gigawatt-Batteriespeicher in Baden-Württemberg erteilt",
 "url":"https://news.google.com/rss/articles/CBMinwFBVV95cUxPZUFrV0JCUDBydjZUU3I1ZE5iX3Q3dW9CamppYnhpQjdmWUtzNjBka0lON1RiNnoxZE84cHdqTmplczVyWVNjMTdVRlZxNDdiVkY2UkwzUVREaEpDcHk3QjZfNkUtS3BBN0QxUThYbkxQSHB1TmJIRUJtQ0lYX3ZrYi1Ib0tCR3d1Y1NoLVl0b1hkUkpOekljZk1FRWNXOU0?oc=5",
@@ -559,19 +619,23 @@
 "first_seen":"2026-12-19T19:10:24Z",
 "ttags":[],
 "qtags":[
-"ADS-TEC Energy"
+"ADS-TEC Energy",
+"Vattenfall"
 ],
 "cats0":[
-"Developer"
+"Developer",
+"Utility"
 ],
 "via":[
 "google"
 ],
 "tags":[
-"ADS-TEC Energy"
+"ADS-TEC Energy",
+"Vattenfall"
 ],
 "categories":[
-"Developer"
+"Developer",
+"Utility"
 ]
 },
 {
@@ -6495,6 +6559,30 @@
 "Developer",
 "Utility",
 "Optimiser"
+]
+},
+{
+"id":"225515044039",
+"title":"Enerparc: Total Energies übernimmt Solarparks und Handel",
+"url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxPM2hWUnlXM05zT0tJNkFobUxKWUhfdGRwYmJLSU1aODZkeUJmUFlSYkdPSWxYcjZKYl9JenNfYmFHckJOUHlhcUV4WEo0WVREbHpEVjMtdFdWTm1wVVNUX0pvbFg3SjhMaFR1QmZjTGZjRno3RHd3WmlaaXppcENBeXdLRFBNSmpVRlBJUkIzcnF0QQ?oc=5",
+"source":"ZFK – Zeitung für kommunale Wirtschaft",
+"date":"2026-12-02T08:00:00Z",
+"first_seen":"2026-12-19T23:55:28Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
 ]
 },
 {
