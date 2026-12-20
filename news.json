@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-20T12:37:13Z",
+"updated":"2026-12-20T19:26:20Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":9,
+"kept":9
 },
 {
 "source":"Kyon Energy",
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":4,
+"kept":4
 },
 {
 "source":"Giga Storage",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":17,
-"kept":17
+"found":20,
+"kept":20
 },
 {
 "source":"Voltworks",
@@ -252,14 +252,14 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":17,
+"found":16,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":18,
+"found":17,
 "kept":13
 },
 {
@@ -273,7 +273,7 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":5
 },
 {
@@ -281,7 +281,7 @@
 "kind":"entity",
 "ok":true,
 "found":8,
-"kept":2
+"kept":3
 },
 {
 "source":"Vattenfall",
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":4
+"found":9,
+"kept":5
 },
 {
 "source":"Statkraft",
@@ -350,14 +350,14 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":5
 },
 {
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":0
 },
 {
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"Entrix",
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":6
+"found":10,
+"kept":7
 },
 {
 "source":"Elli",
@@ -511,15 +511,15 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":31,
-"kept":17
+"found":32,
+"kept":18
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":11,
-"kept":10
+"found":12,
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,7 +532,7 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":38,
+"found":37,
 "kept":21
 },
 {
@@ -540,7 +540,7 @@
 "kind":"topic",
 "ok":true,
 "found":65,
-"kept":45
+"kept":43
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,88 @@
 }
 ],
 "items":[
+{
+"id":"e3a993cdc37c",
+"title":"ADS-TEC darf den Batteriespeicher Pulverdingen mit vier Gigawattstunden bauen",
+"url":"https://news.google.com/rss/articles/CBMidkFVX3lxTFBEVy1ObWhLM2gxMWdaM1Y1RFJ4eTViUTJjLUdDOEVucDlyc0ZWZjBwTW05SGVFaVcxYW9ucVNiWWFPYUJiR1BLYXFQREE4MXNQZ3paX0Z0QkpZMlRjd0pVRHpJdFhCVllSTmZwMUpza1NqVnpKR3c?oc=5",
+"source":"Cleanthinking",
+"date":"2026-12-20T17:00:00Z",
+"first_seen":"2026-12-20T19:24:08Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"BW ESS",
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy",
+"BW ESS"
+],
+"categories":[
+"Developer",
+"Stadtwerke"
+]
+},
+{
+"id":"6fc786baf13b",
+"title":"4-GWh-Batteriespeicher: ADS-TEC Energy erhält Genehmigung",
+"url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxNTUg2R0N1U05VY0YtSHFBUWZRYWhXU1lNZXJBbUMweS1nMmp2eEJmdml3YjFPNGRiTkV5WVJnT2htcUtUZklfZHRwS2lxVzJBTzBBVkhnZ2IyQ2xENjh2bjZmVmVhaUxLUmJmYmM3bzdvcEFPYzIzZDBtV2ZVRW92UjB2dlYwNmVDS3oyNWdZY0tENUtTRllPb1JqT08wZ2FEQUE?oc=5",
+"source":"Dosya Haber",
+"date":"2026-12-20T14:01:31Z",
+"first_seen":"2026-12-20T19:24:41Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"95ae8a92f995",
+"title":"Batteriespeicher: ADS-TEC darf 4-GWh-Großspeicher bauen",
+"url":"https://news.google.com/rss/articles/CBMipAFBVV95cUxNU1ZBdFRRa29aQUVvNXBhRUJtb0hiQW9fblR5MUp1NHl5V1VMZkZVOWxrSURQaHFUZ3M5NTJGbllTbVVESEpDQm1rdXgyM0gwVGV0WXN1Q2lYc1JyeC1lRTNVM09HZXJyUmh2TFBlZW1jNEdieWZRR1hDcC02a0lqYjJpZDdTdFg1ODdnSGliZkxvc3JGQUZCZjZhdk0xZk10RUVncw?oc=5",
+"source":"Golem.de",
+"date":"2026-12-20T13:21:01Z",
+"first_seen":"2026-12-20T19:24:41Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"1274b1c4e9d2",
 "title":"ADS-TEC: Über 40 Mio. Euro Aufträge – Mega-Speicher erhält Genehmigung",
@@ -871,6 +953,31 @@
 "ADS-TEC Energy"
 ],
 "categories":[
+"Developer"
+]
+},
+{
+"id":"6d85ca403e68",
+"title":"ADS-TEC Energy PLC Secures Building Permit for Battery Storage Power Plant in Markgröningen, Germany",
+"url":"https://news.google.com/rss/articles/CBMi4AJBVV95cUxORFVEUFliNVFMM0NhN3dBQUtpdzQ1cjZtUW1PdldmY19WR1VpT1h2ZWpvblRCdkY2cUh6THJHLUs4THNtc3EweXg2el9oS2hJN0ZJSkkya2E3T0lFTjFqWUxUNnN4Qk1Fc3M2Z0N2VzZDTWRMWDd6dVVqSXlYb242cUdFRjh4QzJuQ3BCc3RtVURHeVg1TmQtMEpRZ09ybGoyZFY0dU1VWnR6d2ZXRXVES2JhWGdlSDYzbWoyN3VqaHU2VU52N3JOanlodWRtUW1ldjlfTGVLLUtFUFA0el9aY0RJenZkSlpjR0d0VmF4djJzYXFuWU5nVWNMajI1a2hsZTVKQTZ3cXV2aE1mVEVJT0xLdEtVQWkzRjdQb3VWcjUxNG01UzBNTndDTE5ZclVSR0F1YWt1ZkFwQTNfbWhDSXNvemEzdGpMalBSWTRfRTA3Z08ydDRJNXgzTW83M2N6?oc=5",
+"source":"www.marketscreener.com",
+"date":"2026-12-18T18:05:48Z",
+"first_seen":"2026-12-20T19:26:17Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Market",
 "Developer"
 ]
 },
