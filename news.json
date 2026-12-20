@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-19T23:57:48Z",
+"updated":"2026-12-20T05:18:45Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":2
 },
 {
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":15
+"found":16,
+"kept":16
 },
 {
 "source":"Voltworks",
@@ -252,22 +252,22 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":16,
+"found":17,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":16,
-"kept":12
+"found":17,
+"kept":13
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":4,
+"kept":3
 },
 {
 "source":"Trianel",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":2
 },
 {
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":4
+"found":10,
+"kept":5
 },
 {
 "source":"Statkraft",
@@ -329,8 +329,8 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":0
+"found":8,
+"kept":1
 },
 {
 "source":"Thüga",
@@ -371,7 +371,7 @@
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -428,7 +428,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":6
+"kept":7
 },
 {
 "source":"Elli",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":1
 },
 {
@@ -504,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":0
 },
 {
@@ -525,8 +525,8 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":28,
-"kept":26
+"found":27,
+"kept":25
 },
 {
 "source":"Finance",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":66,
-"kept":46
+"found":67,
+"kept":47
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -569,6 +569,27 @@
 "categories":[
 "Bank"
 ]
+},
+{
+"id":"7cf473a4761f",
+"title":"Batterie in Pulverdingen mit rund 4 Gigawattstunden genehmigt",
+"url":"https://news.google.com/rss/articles/CBMicEFVX3lxTFBUa1JtZWVHX1pqLWpRWVpzWHNjMUExdk9qbHduSTNfbW5EUXJoUmQ0Sm5hMzFDQzk1aFhMcjFxX2NmQnRvMzV6Q3NVazdSQ01BYlZxaEwwaUlUOTU3cEVpdC1lWTNBWG5lRVF5bjFSYjI?oc=5",
+"source":"Netz Trends",
+"date":"2026-12-19T23:16:00Z",
+"first_seen":"2026-12-20T05:18:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+],
+"dupe_of":"9422fb1310da"
 },
 {
 "id":"617f101e088f",
@@ -1205,6 +1226,33 @@
 "Bank",
 "Developer",
 "Stadtwerke"
+],
+"dupe_of":"9a8353837663"
+},
+{
+"id":"d3c850f25b77",
+"title":"ADS-TEC Energy erhält formale Baugenehmigung für einen der größten Batteriespeicher Europas",
+"url":"https://news.google.com/rss/articles/CBMi8wFBVV95cUxPLXczNWI0TFpnaEtkZ1pQNjVzc1hZcHJLcWR5QWl5R2FHUl9TelYyUXpLeVZndFBvempGTDJlSm9DeDVLNXQ2Vm1wZ3pqVkZBS0xBbndQZUZUQ3FyS3lTbVlVdE5KaGZEa2ZyVXdHNEtCY3owVTA2TVgtUjZnX1N0OUYtQ2xBckR2RktQVWVpZ0x0TXllMjA3ZXgyRVIxOVBfeTVwWWhYazB0YmJ1NTJ1VENJTmRfeVpoZkJNTjFkNk00cm9jN3l1dFdkUkN5ZVBvdVBRemFIRDM5SEs2M0Jtc2NTZXJfbWxPbXI0TTYxRTR3VkU?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-18T13:30:00Z",
+"first_seen":"2026-12-20T05:17:07Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
 ],
 "dupe_of":"9a8353837663"
 },
@@ -2100,6 +2148,32 @@
 "date":"2026-12-17T08:43:41Z",
 "first_seen":"2026-12-17T13:25:16Z",
 "ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"dccba4b3b1a1",
+"title":"Batteriespeicher Neckarwestheim: EnBW gibt grünes Licht",
+"url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxQNnZZam9GVW9SbjVsemJWampsTzlHMktVclB5N1h6ZGxGVU0wTHFfZFFYNVI3UHpOVFNhUFZUYVZ5SXlpalJ4RHFNUGRLNGpadUl5SGQyUUlrZHZOUVp1WVk0R2d3MXE0ZmZxQ05UX1JGZm11WGlFakU4aXB5d2ZHbExBZndWTGV1MmYtMFZjSzRhb0VaOXlTeE9nVkc?oc=5",
+"source":"EnBW",
+"date":"2026-12-17T08:29:00Z",
+"first_seen":"2026-12-20T05:17:13Z",
+"ttags":[
+"EnBW"
+],
 "qtags":[
 "EnBW"
 ],
@@ -7127,6 +7201,30 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"b0bdf8565aa4",
+"title":"Genossenschaft Elektra: Neues Förderprogramm für Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMikAFBVV95cUxPVVNpclMtQU00cWpEUHZOWERjZ0dMZXBJeU5LUlpUb1NXQ0ZuRnREbGFEdmdwUEx2NUVsdVhtY0lZWndWaEVWSHBsTUQtXy1Xc1Eyb2wyYzZpaERESVo1WlFpenVINXpGVkkyakVxVHNUbmZ5NE01S3lQclBKWmFveDYyYWV5RUdoZnBSZ0hTSGI?oc=5",
+"source":"ee-news.ch",
+"date":"2026-11-30T08:00:00Z",
+"first_seen":"2026-12-20T05:17:36Z",
+"ttags":[],
+"qtags":[
+"MVV Energie"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"MVV Energie"
+],
+"categories":[
+"Utility"
 ]
 },
 {
