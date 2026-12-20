@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-20T18:07:49Z",
+"updated":"2026-12-20T23:01:31Z",
 "sources_ok":142,
 "sources_total":177,
 "status":[
@@ -48,83 +48,83 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":82
+"kept":81
 },
 {
 "source":"Chevron",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":80
+"kept":81
 },
 {
 "source":"Shell",
 "kind":"entity",
 "ok":true,
-"found":71,
-"kept":62
+"found":74,
+"kept":65
 },
 {
 "source":"BP",
 "kind":"entity",
 "ok":true,
-"found":93,
-"kept":51
+"found":90,
+"kept":50
 },
 {
 "source":"TotalEnergies",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":55
+"kept":54
 },
 {
 "source":"Eni",
 "kind":"entity",
 "ok":true,
-"found":58,
-"kept":49
+"found":57,
+"kept":48
 },
 {
 "source":"Equinor",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":80
+"kept":81
 },
 {
 "source":"ConocoPhillips",
 "kind":"entity",
 "ok":true,
-"found":69,
-"kept":25
+"found":67,
+"kept":24
 },
 {
 "source":"Petrobras",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":64
+"kept":63
 },
 {
 "source":"Saudi Aramco",
 "kind":"entity",
 "ok":true,
 "found":60,
-"kept":36
+"kept":35
 },
 {
 "source":"ADNOC",
 "kind":"entity",
 "ok":true,
-"found":53,
-"kept":38
+"found":56,
+"kept":41
 },
 {
 "source":"QatarEnergy",
 "kind":"entity",
 "ok":true,
-"found":60,
+"found":59,
 "kept":52
 },
 {
@@ -139,7 +139,7 @@
 "kind":"entity",
 "ok":true,
 "found":44,
-"kept":27
+"kept":28
 },
 {
 "source":"PetroChina",
@@ -159,15 +159,15 @@
 "source":"Woodside",
 "kind":"entity",
 "ok":true,
-"found":67,
+"found":66,
 "kept":46
 },
 {
 "source":"Santos",
 "kind":"entity",
 "ok":true,
-"found":62,
-"kept":42
+"found":63,
+"kept":44
 },
 {
 "source":"Repsol",
@@ -195,21 +195,21 @@
 "kind":"entity",
 "ok":true,
 "found":30,
-"kept":15
+"kept":14
 },
 {
 "source":"Vår Energi",
 "kind":"entity",
 "ok":true,
-"found":53,
-"kept":28
+"found":54,
+"kept":29
 },
 {
 "source":"Occidental",
 "kind":"entity",
 "ok":true,
 "found":60,
-"kept":38
+"kept":37
 },
 {
 "source":"EOG Resources",
@@ -223,20 +223,20 @@
 "kind":"entity",
 "ok":true,
 "found":7,
-"kept":3
+"kept":2
 },
 {
 "source":"Inpex",
 "kind":"entity",
 "ok":true,
-"found":28,
-"kept":22
+"found":29,
+"kept":23
 },
 {
 "source":"Pemex",
 "kind":"entity",
 "ok":true,
-"found":33,
+"found":34,
 "kept":21
 },
 {
@@ -244,14 +244,14 @@
 "kind":"entity",
 "ok":true,
 "found":45,
-"kept":40
+"kept":41
 },
 {
 "source":"Ecopetrol",
 "kind":"entity",
 "ok":true,
-"found":29,
-"kept":18
+"found":27,
+"kept":15
 },
 {
 "source":"Sonatrach",
@@ -265,7 +265,7 @@
 "kind":"entity",
 "ok":true,
 "found":97,
-"kept":53
+"kept":52
 },
 {
 "source":"ONGC",
@@ -278,8 +278,8 @@
 "source":"PTTEP",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":11
+"found":13,
+"kept":10
 },
 {
 "source":"Galp",
@@ -293,7 +293,7 @@
 "kind":"entity",
 "ok":true,
 "found":10,
-"kept":9
+"kept":8
 },
 {
 "source":"Kosmos Energy",
@@ -306,29 +306,29 @@
 "source":"Tullow Oil",
 "kind":"entity",
 "ok":true,
-"found":44,
-"kept":38
+"found":45,
+"kept":39
 },
 {
 "source":"Africa Oil",
 "kind":"entity",
 "ok":true,
-"found":45,
-"kept":44
+"found":46,
+"kept":45
 },
 {
 "source":"ReconAfrica",
 "kind":"entity",
 "ok":true,
-"found":52,
-"kept":48
+"found":50,
+"kept":45
 },
 {
 "source":"Eco Atlantic",
 "kind":"entity",
 "ok":true,
-"found":42,
-"kept":40
+"found":43,
+"kept":41
 },
 {
 "source":"Pantheon Resources",
@@ -348,15 +348,15 @@
 "source":"Invictus Energy",
 "kind":"entity",
 "ok":true,
-"found":51,
+"found":50,
 "kept":40
 },
 {
 "source":"Sintana Energy",
 "kind":"entity",
 "ok":true,
-"found":41,
-"kept":40
+"found":42,
+"kept":41
 },
 {
 "source":"Chariot",
@@ -397,8 +397,8 @@
 "source":"Vaalco",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":7
+"found":7,
+"kept":6
 },
 {
 "source":"Talos Energy",
@@ -411,8 +411,8 @@
 "source":"Energean",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":14
+"found":17,
+"kept":15
 },
 {
 "source":"Kistos",
@@ -446,8 +446,8 @@
 "source":"Genel Energy",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":15
+"found":16,
+"kept":16
 },
 {
 "source":"Gulf Keystone",
@@ -467,8 +467,8 @@
 "source":"GeoPark",
 "kind":"entity",
 "ok":true,
-"found":40,
-"kept":40
+"found":39,
+"kept":39
 },
 {
 "source":"Frontera Energy",
@@ -488,8 +488,8 @@
 "source":"Arrow Exploration",
 "kind":"entity",
 "ok":true,
-"found":11,
-"kept":9
+"found":12,
+"kept":10
 },
 {
 "source":"Rhino Resources",
@@ -516,7 +516,7 @@
 "source":"Halliburton",
 "kind":"entity",
 "ok":true,
-"found":38,
+"found":39,
 "kept":22
 },
 {
@@ -524,14 +524,14 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":84
+"kept":83
 },
 {
 "source":"Weatherford",
 "kind":"entity",
 "ok":true,
-"found":59,
-"kept":33
+"found":58,
+"kept":32
 },
 {
 "source":"TechnipFMC",
@@ -544,29 +544,29 @@
 "source":"Subsea7",
 "kind":"entity",
 "ok":true,
-"found":27,
-"kept":27
+"found":26,
+"kept":26
 },
 {
 "source":"Saipem",
 "kind":"entity",
 "ok":true,
 "found":56,
-"kept":51
+"kept":52
 },
 {
 "source":"Transocean",
 "kind":"entity",
 "ok":true,
-"found":54,
-"kept":34
+"found":55,
+"kept":35
 },
 {
 "source":"Valaris",
 "kind":"entity",
 "ok":true,
-"found":35,
-"kept":24
+"found":37,
+"kept":26
 },
 {
 "source":"Noble Corp",
@@ -586,8 +586,8 @@
 "source":"Borr Drilling",
 "kind":"entity",
 "ok":true,
-"found":52,
-"kept":49
+"found":51,
+"kept":48
 },
 {
 "source":"Shelf Drilling",
@@ -600,8 +600,8 @@
 "source":"TGS",
 "kind":"entity",
 "ok":true,
-"found":38,
-"kept":36
+"found":35,
+"kept":34
 },
 {
 "source":"Viridien",
@@ -628,14 +628,14 @@
 "source":"Expro",
 "kind":"entity",
 "ok":true,
-"found":59,
-"kept":52
+"found":58,
+"kept":51
 },
 {
 "source":"Oceaneering",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":9,
 "kept":0
 },
 {
@@ -643,7 +643,7 @@
 "kind":"entity",
 "ok":true,
 "found":43,
-"kept":13
+"kept":11
 },
 {
 "source":"Helmerich & Payne",
@@ -670,14 +670,14 @@
 "source":"MODEC",
 "kind":"entity",
 "ok":true,
-"found":11,
-"kept":8
+"found":12,
+"kept":9
 },
 {
 "source":"Bumi Armada",
 "kind":"entity",
 "ok":true,
-"found":12,
+"found":13,
 "kept":6
 },
 {
@@ -691,29 +691,29 @@
 "source":"Petrofac",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":6
+"found":9,
+"kept":5
 },
 {
 "source":"Wood Mackenzie",
 "kind":"entity",
 "ok":true,
-"found":49,
+"found":48,
 "kept":26
 },
 {
 "source":"Rystad Energy",
 "kind":"entity",
 "ok":true,
-"found":53,
-"kept":29
+"found":52,
+"kept":28
 },
 {
 "source":"S&P Global",
 "kind":"entity",
 "ok":true,
-"found":69,
-"kept":15
+"found":66,
+"kept":14
 },
 {
 "source":"Enverus",
@@ -733,28 +733,28 @@
 "source":"IEA",
 "kind":"entity",
 "ok":true,
-"found":48,
-"kept":37
+"found":49,
+"kept":38
 },
 {
 "source":"OPEC",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":59
+"kept":58
 },
 {
 "source":"EIA",
 "kind":"entity",
 "ok":true,
-"found":61,
-"kept":46
+"found":60,
+"kept":48
 },
 {
 "source":"GlobalData",
 "kind":"entity",
 "ok":true,
-"found":57,
+"found":56,
 "kept":10
 },
 {
@@ -769,7 +769,7 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":80
+"kept":81
 },
 {
 "source":"Norwegian Offshore Directorate",
@@ -783,14 +783,14 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":67
+"kept":65
 },
 {
 "source":"ANP Brazil",
 "kind":"entity",
 "ok":true,
-"found":26,
-"kept":22
+"found":27,
+"kept":23
 },
 {
 "source":"NUPRC",
@@ -824,8 +824,8 @@
 "source":"Malaysia Petroleum Management",
 "kind":"entity",
 "ok":true,
-"found":45,
-"kept":45
+"found":46,
+"kept":46
 },
 {
 "source":"EGAS / EGPC",
@@ -839,7 +839,7 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":96
+"kept":95
 },
 {
 "source":"Petroleum Commission Ghana",
@@ -852,15 +852,15 @@
 "source":"Standard Bank",
 "kind":"entity",
 "ok":true,
-"found":69,
-"kept":18
+"found":68,
+"kept":17
 },
 {
 "source":"Afreximbank",
 "kind":"entity",
 "ok":true,
-"found":39,
-"kept":17
+"found":40,
+"kept":18
 },
 {
 "source":"Bidding rounds",
@@ -894,15 +894,15 @@
 "source":"Exploration wells",
 "kind":"topic",
 "ok":true,
-"found":71,
-"kept":70
+"found":70,
+"kept":69
 },
 {
 "source":"FIDs",
 "kind":"topic",
 "ok":true,
-"found":97,
-"kept":91
+"found":100,
+"kept":93
 },
 {
 "source":"First oil & gas",
@@ -922,8 +922,8 @@
 "source":"Farm-ins",
 "kind":"topic",
 "ok":true,
-"found":70,
-"kept":53
+"found":69,
+"kept":51
 },
 {
 "source":"Reserve-based lending",
@@ -936,22 +936,22 @@
 "source":"Start-ups",
 "kind":"topic",
 "ok":true,
-"found":43,
-"kept":17
+"found":38,
+"kept":16
 },
 {
 "source":"Seismic",
 "kind":"topic",
 "ok":true,
-"found":50,
+"found":49,
 "kept":45
 },
 {
 "source":"Rig contracts",
 "kind":"topic",
 "ok":true,
-"found":60,
-"kept":53
+"found":59,
+"kept":52
 },
 {
 "source":"ExxonMobil (sec)",
@@ -1093,8 +1093,8 @@
 "source":"Amplitude Energy (asx)",
 "kind":"asx",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"GeoPark (sec)",
@@ -1210,6 +1210,140 @@
 ],
 "items":[
 {
+"id":"9c5c976db6ec",
+"title":"Amplitude Energy: Nestor-1 well completed, confirming high-quality reservoir",
+"url":"https://www.asx.com.au/markets/trade-our-cash-market/announcements.ael",
+"source":"ASX announcement (price sensitive)",
+"date":"2026-12-20T21:30:26Z",
+"first_seen":"2026-12-20T23:01:12Z",
+"ttags":[
+"Amplitude Energy"
+],
+"qtags":[
+"Amplitude Energy"
+],
+"cats0":[
+"Official"
+],
+"via":[
+"asx"
+],
+"tags":[
+"Amplitude Energy"
+],
+"categories":[
+"Official",
+"Independent"
+]
+},
+{
+"id":"c92415a7f859",
+"title":"Beyond the FTSE 100: Serica Energy (LSE:SQZ) BP North Sea Deal and FTSE 250 Entry Shine",
+"url":"https://news.google.com/rss/articles/CBMixAFBVV95cUxQYUVRU3NNY0tMd1N6cmJPdkdEb0dEZk92Q3pEajctTFZ0NUY4TV9LTFBFRkdlMi0wTXowaEVjdHJ4bFdPZnlUaWtwazJFTVpLdEY5UV9taU9XMUVDeUJFeXZVQTF5cWplcnBiSWdhenI3anh0SGRSbjdFYjZiMzh1cHRRRGR2aDNCSzRNUHd5NGhvOThhbEdYRC1uT0ZjLXQ2WlBFaHZYbkNjZ0RoX2FySDAyZG5XQ2JrME54aWZyRVJQY0s2?oc=5",
+"source":"Kalkine Media",
+"date":"2026-12-20T20:02:00Z",
+"first_seen":"2026-12-20T22:57:12Z",
+"ttags":[
+"BP",
+"Serica Energy"
+],
+"qtags":[
+"Serica Energy"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"BP",
+"Serica Energy"
+],
+"categories":[
+"Independent",
+"Major"
+]
+},
+{
+"id":"6fa2116dd559",
+"title":"Inside Uruguay’s Offshore Oil Court Judgment: Shell Subsidiary Challenged Environmental Evidence as Judge Invoked Whale Sanctuary Protection",
+"url":"https://news.google.com/rss/articles/CBMijgJBVV95cUxQTm9jNWJfRmttNXZ5VmhxczFNWFoweDJoYlB4TW1nN2h0cWxlSTkzMHczSURQcHBRaGkyMFptZWNqZXJicGdLQmJ2TW9QU29NR3JlMzNkWG9KaVFsMlpmRklQdFJoQXVfNnVZbTNVVzV1Y08wRGcwdWN5eUM2Nzd4RWlXZDJ3SnhtVXFHeHJDdnRDbEZJNFRZUU9XdjRuYlFhZ2hYZUtTRnFZcHQtM3VYMzMxNHpiRlZYbU9RYUVnQkUyTnZQNmoydWpTRFN3MFEySWpiRzRWM1ZxSUwxWmNBRUsydFp2SXkyREozT1RsRTlQQ05YeXNFdC0zNEwwOF9UbG5HY1FHTWRBM0o0M3c?oc=5",
+"source":"Royal Dutch Shell Plc .com",
+"date":"2026-12-20T19:59:33Z",
+"first_seen":"2026-12-20T22:55:01Z",
+"ttags":[
+"Shell"
+],
+"qtags":[
+"Shell"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Shell"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"ce344626039c",
+"title":"TotalEnergies and ConocoPhillips CEOs return to Baghdad for oil investment talks",
+"url":"https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGVXX2NIaWpMUUd4Z251NUVIc3d6M3R1TFVmNHBaOU1fd25ILWZ4SzhoS0FEQjdzT3JfaTZaYXpGRzRDWVZqZ1Jsb0JuWXAyUkNkYTBMaGhmdTZ3Rk0xYWxCQ3R1a2YyVXJ3aU1JcEZUQXpVb1A3NUFoWWNRU1dFdW1aTWNlYzhNOXJaOHZUS3BOTUFUSjdoRjJEemtVM1BNUUlVcnowbEd0QTBwa0xycXhR?oc=5",
+"source":"IraqiNews",
+"date":"2026-12-20T18:55:35Z",
+"first_seen":"2026-12-20T22:55:16Z",
+"ttags":[
+"TotalEnergies",
+"ConocoPhillips"
+],
+"qtags":[
+"ConocoPhillips"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"TotalEnergies",
+"ConocoPhillips"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"3c29aae6cd77",
+"title":"Uganda's first oil cargo ships from Tanzania's Tanga Port in April 2027",
+"url":"https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVzhxNHNnM1VCdVFMVkFicWRjT3RrN0tENGc4V0JkakVnN2JQLWpzR29HWERjUDl3dEplazJabXFOdFhVNVh6UENOeUU4ZnpUdEctamV3U3FoelF6allXLWh3dkxMOGIzU1pkVmdUb1UwTFk1RWtKNi01a0hlNUlMaE5jS3N2d2ZZU3cxSnA0N244TUEtMWpmRmpnaGk1RkxYN3RoamlWYUxUR2VIRGFRZ1IzY0tGd3Zj?oc=5",
+"source":"The Tanzania Times",
+"date":"2026-12-20T18:33:36Z",
+"first_seen":"2026-12-20T22:55:33Z",
+"ttags":[],
+"qtags":[
+"CNOOC"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"CNOOC"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"c938389e508b",
 "title":"TGS and NAMCOR launch 4,050 sq mile multi-client 3D seismic survey in Namibia's Walvis Basin",
 "url":"https://news.google.com/rss/articles/CBMib0FVX3lxTE91bmtEb3NrMWdhUnVCNVEzcGNkX1dFLV9tVk91MDZPa2FNdXIycjZXM1FvdVNrSXZSakV1eUJETTFpbHFhbVhQS2RzVXJISEd0ajhzankyLVRkdlZiWm5vZnhGbzVWSnd5WG00MXh6SQ?oc=5",
@@ -1233,6 +1367,58 @@
 ],
 "categories":[
 "Service"
+]
+},
+{
+"id":"b64c4e6c8bc6",
+"title":"Jadestone Energy (LSE:JSE) Updates Its Guidance",
+"url":"https://news.google.com/rss/articles/CBMikAFBVV95cUxNeXZYdXVLMXQySTVlWnJRYzJvZ2p1M29TWG1hUzluSVBwWXZvdmN0X2p2cDhPcmxjSWVGY0dBRE5nWnhIVk5oNlpiQWl4OHA0S3o3RzVnRjRCT3ZLTnpkN0w0dURsTWVaWXdIbDhVMDBRcjk0cEtnX3ZjTVV4SEc4TlV3Z05LOHg2YTBJQUNhYVQ?oc=5",
+"source":"Kalkine Media",
+"date":"2026-12-20T13:54:00Z",
+"first_seen":"2026-12-20T22:57:09Z",
+"ttags":[
+"Jadestone Energy"
+],
+"qtags":[
+"Jadestone Energy"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"Jadestone Energy"
+],
+"categories":[
+"Independent"
+]
+},
+{
+"id":"0ced20807851",
+"title":"Energean (LSE:ENOG) Confirms Its Israel FPSO Is Fully Operational",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaDlSNEdXbVcycGZlN1pWVmg3TTVKRDZWLUc5bXJ2YUZzSUFRajJUbmtDRlJYUVpqbGczNlBwaGxKS19UX0tfU3VqVklaUFN2ck11c0NtN2Jjd2RMUUFCUWJfSHoxS2NwMThRMjQ0Mm5DeERRejYzWDZWX2paVDJ2RFkzUmxCMm8xMTFnLVBzbk53TjRWaW5ER2x6ekpZX3hhYW5fQVdaME4?oc=5",
+"source":"Kalkine Media",
+"date":"2026-12-20T13:54:00Z",
+"first_seen":"2026-12-20T22:57:23Z",
+"ttags":[
+"Energean"
+],
+"qtags":[
+"Energean"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"Energean"
+],
+"categories":[
+"Independent"
 ]
 },
 {
@@ -5542,6 +5728,26 @@
 ]
 },
 {
+"id":"8dd523196d7b",
+"title":"Timor GAP makes another move to control Timor-Leste gas assets",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPRGhhdjd4eE90Y3RzMkdWWk5xSUh3X1VBWmg2UlVnYXRyVnhjTWZfU3E1bklQYVZVVVdYVG1IbTNpNk1yck1mam90MHZrcEdYanQ2eE4wMUwzOGVVdXhvdzBwQ3pBRFMwUmljb0RhTW5KTXprZzQ1VU5uS3RBZmpfVnk5RnBDZWVGQjJaalBxS085dndISW5NNzJKQ2tON2xBaDNkeFl6UFdOVGE5amQ0T2ZDLUZKRXh4VTNndGxqZWU?oc=5",
+"source":"Upstream Online",
+"date":"2026-12-18T09:40:24Z",
+"first_seen":"2026-12-20T23:00:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"53386c973d50",
 "title":"PTTEP targets 2028 start for first of five Malaysian gas fields",
 "url":"https://news.google.com/rss/articles/CBMijwFBVV95cUxPaThhb0hkVUdSZVhZNUpJTVpVbWNvRTl4R0FGWUlTMzJXUTdETWh5TmthR2dJblZOMXBVelNkbGRQNVZnWEJRamNqN2VCN0ZwXzlHUjBORHRYVFBraE1aT1pyRFo0eWphRnNPdm9YV0I1dy1iMW9FRllMOFozclpwLXhVTWhqZzNVYW5fVjBwaw?oc=5",
@@ -5964,6 +6170,30 @@
 "tags":[],
 "categories":[
 "Finance"
+]
+},
+{
+"id":"3cdec13ebb77",
+"title":"Wisting partners choose FPSO concept, target FID by end-2027",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxNZGIxbFd0NnNsUTRmWHJJbjdJbEJJbXItY014R2JFc185MlB5c2d6UHBxWlVacUNNRWF3UDNxNllranc3ak1sTGRkZVNSTi1KSXdKOXpZa08tWE9aaU5GUmpqbjRJZ1RtcHlkLWZKSnFtRjBfTFpqUHQtWUptQXZ5aGcxaktTbTd4UGNpQUpheDdGcVM5LWgzSHpnMUEtWGNLOEFV?oc=5",
+"source":"World Oil",
+"date":"2026-12-18T08:00:00Z",
+"first_seen":"2026-12-20T22:55:13Z",
+"ttags":[],
+"qtags":[
+"Equinor"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Equinor"
+],
+"categories":[
+"Major"
 ]
 },
 {
@@ -6600,16 +6830,22 @@
 "date":"2026-12-18T03:35:08Z",
 "first_seen":"2026-12-18T07:28:24Z",
 "ttags":[],
-"qtags":[],
+"qtags":[
+"Inpex"
+],
 "cats0":[
-"Service"
+"Service",
+"Major"
 ],
 "via":[
 "google"
 ],
-"tags":[],
+"tags":[
+"Inpex"
+],
 "categories":[
-"Service"
+"Service",
+"Major"
 ]
 },
 {
@@ -7206,6 +7442,32 @@
 "tags":[],
 "categories":[
 "Trade press"
+]
+},
+{
+"id":"4223546b737e",
+"title":"Petrobras Stock And 2 Latin American Oil Producers Back In Focus",
+"url":"https://news.google.com/rss/articles/CBMikwFBVV95cUxNOWUtam15V042ek1BUmJlOHdBVnB3bW1Sd2ZxcHROMDR3bV83NnpicDd2dEM5Y0laQ0Y0R25kVkJ4NWlYa0NTWkFXeUw4dVlFTXhvYTZpZEhOVGJISDJHcUZfZ1FiZ3NEejVpQWZTUkhNSUJPc253V0M2M2dBeDF0LUFiYWlUeXFob3VoVzF4TUUxaGs?oc=5",
+"source":"Yahoo Finance",
+"date":"2026-12-17T22:13:24Z",
+"first_seen":"2026-12-20T22:55:19Z",
+"ttags":[
+"Petrobras"
+],
+"qtags":[
+"Petrobras"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Petrobras"
+],
+"categories":[
+"Major"
 ]
 },
 {
@@ -7909,6 +8171,35 @@
 ]
 },
 {
+"id":"06a0f186c44e",
+"title":"BP Exits North Sea After Six Decades, Selling Oil and Gas Portfolio to Serica in Deal Worth Up to $3.6 Billion",
+"url":"https://news.google.com/rss/articles/CBMidkFVX3lxTE9MdWJMbjJTOXpadmlQQ1dqZnVJcHFRd1ZCQVJzSFMxdTFVTXAzVEE1QXA4eVRncUxmRmF3dHM1Mk5pSWoyMTFYeHNPOVJMYVVSb0Z1NkRsM1VFa0NQRU5rUjNCQmU3ekdORmZKc3FEX05JV3o4VlE?oc=5",
+"source":"BigGo Finance",
+"date":"2026-12-17T19:28:25Z",
+"first_seen":"2026-12-20T22:55:04Z",
+"ttags":[
+"BP",
+"Serica Energy"
+],
+"qtags":[
+"BP"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"BP",
+"Serica Energy"
+],
+"categories":[
+"Major",
+"Independent"
+]
+},
+{
 "id":"1a5c9e24b259",
 "title":"ExxonMobil (NYSE:XOM) Stock Edges Up Today as Papua LNG Final Investment Decision Meets a Rebound in Oil",
 "url":"https://news.google.com/rss/articles/CBMizgFBVV95cUxQdTZBVlBHOVRTS0RjZEc4S0I3dm1zVEE1aXdadmtBNzA3OGhTQXpTUUloTEJWT1I2S2xWUW92dDFpNllJbVh2LUJYWk5YR0RlZFhJV0M2Qi16VHFGWmRydmhlaV9FeG52WGtiZnMtODBqX3Q2MEJYZF81bHNBYjh5RDFFYUR3S1Ffb0JtZzNDZU9ZaUwteENnT1FkTklWWFpLck4wa2FibGpxR3ZPQXZITTVUZjhsY0hTLXkySWpxNmx2UjJFZ0JJeHlQTmlmdw?oc=5",
@@ -8378,7 +8669,8 @@
 "IEA"
 ],
 "qtags":[
-"S&P Global"
+"S&P Global",
+"IEA"
 ],
 "cats0":[
 "Intelligence"
@@ -11350,6 +11642,32 @@
 ]
 },
 {
+"id":"bb642e7bd640",
+"title":"Venture Global and PetroChina announce 20-year LNG SPA",
+"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxPdC1xZ3hkcWdPZnlGTlNlclBTcEU2NVJON2ZOaUFrNzJPRFE5QzBXZjNMVlBaczFDMWdma1pNYkVVWWZVQWg2SlJCNl9FRGVUUW9OVGk3N2xkNzN6OXFGYXNuWUd0Y0s0T3hjZFJzZHNqeE1vRDZBY2ZCYk5sQXdZb0JsekhzRkpSMnEwaEJIdm5KRmM2Qzh6ZUZuVldqMlRTVktMVGpKbmUxVUVZYVl5LThsOXRzMkREa0E?oc=5",
+"source":"Hydrocarbon Engineering",
+"date":"2026-12-17T10:07:36Z",
+"first_seen":"2026-12-20T22:55:36Z",
+"ttags":[
+"PetroChina"
+],
+"qtags":[
+"PetroChina"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"PetroChina"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"708fce245844",
 "title":"Neptun Deep Advances Toward 2027 Start as Drilling Wraps Up in Black Sea",
 "url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxNUzB2aU4ySjNOVTI3TWNfMVV6Nk55ejNEeXQxWWQzMy1fVEZ0U0hwbnhBc2NRNVpyb08yanMteXp3UHlzUm14OFJOWnllUG8zWHBwSUtxcTBZRE1SNW9kaVdjMlY2NjZ5UXg2LVRvLW13R2Q1bUFjZWNEbDM1YUJ2dEZaSVRXdmI2SlhJNVVMQWU5ZGFyejBadmF2OVpQTVBsbjJjbllRb3dnTUpoSXRR?oc=5",
@@ -12770,6 +13088,35 @@
 ],
 "categories":[
 "Service"
+]
+},
+{
+"id":"e54b8bf28673",
+"title":"Saipem books two offshore contracts with Aramco for $650m",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZmpDbG9kbXJ0YW1JVTlCX191OERobC00U3QtV010dkFxX2J3NjhlU3l5Sk5jN0JVM0o3Z0FacDNvZzlpaFp4a2xOTDlXTE5XVGhfQ0J3UF9GREVJbm95a3lhVFoyR200aUc5SFd2OVhkYlpCcGE3R0ZLVm1SSkZ1TXVValo2U0dLVmp4NjI3N25tMlJXd2RvYUFxTVByZUx1VVBkMWtlOFY?oc=5",
+"source":"Shipping Telegraph",
+"date":"2026-12-17T08:00:00Z",
+"first_seen":"2026-12-20T22:58:19Z",
+"ttags":[
+"Saudi Aramco",
+"Saipem"
+],
+"qtags":[
+"Saipem"
+],
+"cats0":[
+"Service"
+],
+"via":[
+"google"
+],
+"tags":[
+"Saudi Aramco",
+"Saipem"
+],
+"categories":[
+"Service",
+"Major"
 ]
 },
 {
@@ -18934,6 +19281,30 @@
 ],
 "tags":[
 "ExxonMobil"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"64a8f0b7609d",
+"title":"Offshore blade break not caused by manufacturing problem, Vestas says",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVVBYS3BTMTl5YS13ZENYSWpZdjBJeU9GaWhvN0E2MDZhODZydjVnSXlRNW5yS01mam8yWWs1VXVSYlNIWkg2UnJGZGR2VU5SZ3BwbTdfdXRBTkJKaE54cjVtR1RlS1lWZFRvcEFrd1BCWkZTLXBFSWF6azJjWlJFZjV6U1JvU2twV2FRRE03YUdRMkZMSWtyaUwyaWc4Q0NkTktoN1M5VnF1SjdldVRNam9UWjJqdXVOMG1XeUQwTEM?oc=5",
+"source":"Recharge News",
+"date":"2026-12-16T12:32:29Z",
+"first_seen":"2026-12-20T22:55:07Z",
+"ttags":[],
+"qtags":[
+"TotalEnergies"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"TotalEnergies"
 ],
 "categories":[
 "Major"
@@ -25933,7 +26304,8 @@
 ],
 "categories":[
 "Major"
-]
+],
+"dupe_of":"bb642e7bd640"
 },
 {
 "id":"6b62107d85ad",
@@ -26007,6 +26379,26 @@
 ],
 "categories":[
 "Intelligence"
+]
+},
+{
+"id":"3f011fa31aec",
+"title":"Kazakh state players step up new exploration drive",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUjZZMElhcnFiaHlUYWNPaklYTW1idDBHd3VhSUFtdTRMQ1BMVXVuTFBZZzRtV1pJM293T01xdk9ScHAyaXdFT0NDUXJ1enh0YjRlTy1feVA4R2JYZGFtVDREY2Y3WTFyWXJJZ3JNZlBoY0g2SWdCd3JuOGtlYk1fOVQ1U01DdmtfaVVBREU2MG93dWk5Y3lPZ0VNc0RUb1lsSnE3a01vd2c?oc=5",
+"source":"Upstream Online",
+"date":"2026-12-15T12:46:09Z",
+"first_seen":"2026-12-20T23:00:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Regulator"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Regulator"
 ]
 },
 {
@@ -26398,7 +26790,8 @@
 ],
 "categories":[
 "Major"
-]
+],
+"dupe_of":"bb642e7bd640"
 },
 {
 "id":"3f9f35f5bf14",
@@ -39850,431 +40243,6 @@
 ],
 "categories":[
 "Independent"
-]
-},
-{
-"id":"6bccd10ae6eb",
-"title":"General Secretary and President To Lam receives leaders of Jadestone Energy and Carlyle Aviation Partners in the United States.",
-"url":"https://news.google.com/rss/articles/CBMi0wFBVV95cUxOUzQ2UGJVSzRGamtWMTlIUmJnQWRIV3Rhc0ZSTTVzZmpsbTd1aEkxckRCaTBwYjgxci1menpuQ19XOTRieWYyUm0teEliclFSOFZSblRXNERGRzY0T25zNWNHWkk1NW4tUXhTcjlIaTRWTm5wcmFaZG9RVW1kNTB3NXBOLXNTeTZFZnA5blhBYjRyWkpHdGowcVh3SWVYbFlyemg2QkNYM2xVRVFsVk1hVE9VQVp4RENud19CTkNJTTdoOFlObmhvRlRjOTNBUkY1NjRr?oc=5",
-"source":"Vietnam.vn",
-"date":"2026-12-14T03:15:14Z",
-"first_seen":"2026-12-17T01:11:20Z",
-"ttags":[
-"Jadestone Energy"
-],
-"qtags":[
-"Jadestone Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"Jadestone Energy"
-],
-"categories":[
-"Independent"
-]
-},
-{
-"id":"97ac798e0796",
-"title":"Baker Hughes to Sell Subsea and Flexibles Business to Expro in $3.5 Billion Deal",
-"url":"https://news.google.com/rss/articles/CBMixwFBVV95cUxNLTBVbEZIZWYza0FOajZIOXQ4SWdrZG80d1ZMdURmUE9BZVBDem9MdTNwaDYxUVNFT2pSYUpQam5Sc0VURkFMRGRldVBWd296WmxjZWZzNVROVWFQd3dVbGtpVFFickZJTEdtWDUwMWRZNElIUnJoWFlDWk8wZm9PYjBnTzlTNDdQWnVPeDRPZ3FlRG1ua2RlOWRGaW5OSkpqMWREUTYzUDlKYUVGeDlrTVQybm50REYySWpYSk16d2gzNHRTa0JZ?oc=5",
-"source":"WSJ",
-"date":"2026-12-14T02:49:00Z",
-"first_seen":"2026-12-14T04:21:34Z",
-"ttags":[
-"Baker Hughes",
-"Expro"
-],
-"qtags":[
-"Baker Hughes",
-"Expro"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Baker Hughes",
-"Expro"
-],
-"categories":[
-"Service"
-],
-"dupe_of":"65023589b3bf"
-},
-{
-"id":"87f1bb505fe1",
-"title":"Expro Agrees to Buy Baker Hughes’ Subsea Pressure Unit for About $3.5 Billion",
-"url":"https://news.google.com/rss/articles/CBMiWEFVX3lxTE5QckF1d2VTUzFTdUFfV0pIS2hfb2FLQjBSZV9rYXlUQTRLM3JMSDRSblhsX19ydXhENmVnTmhQTkVCdnlMeGpaUHpoSmY0NkdWQjFtaTdkX3A?oc=5",
-"source":"www.tokenpost.com",
-"date":"2026-12-14T02:40:00Z",
-"first_seen":"2026-12-14T04:21:34Z",
-"ttags":[
-"Baker Hughes",
-"Expro"
-],
-"qtags":[
-"Baker Hughes",
-"Expro"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Baker Hughes",
-"Expro"
-],
-"categories":[
-"Service"
-],
-"dupe_of":"9d539f1e034c"
-},
-{
-"id":"1061a0d8c055",
-"title":"Invictus Energy: New Options - Top 20 Report and Distribution Schedule",
-"url":"https://www.asx.com.au/markets/trade-our-cash-market/announcements.ivz",
-"source":"ASX announcement",
-"date":"2026-12-14T02:39:42Z",
-"first_seen":"2026-12-14T04:24:37Z",
-"ttags":[
-"Invictus Energy"
-],
-"qtags":[
-"Invictus Energy"
-],
-"cats0":[
-"Official"
-],
-"via":[
-"asx"
-],
-"tags":[
-"Invictus Energy"
-],
-"categories":[
-"Official",
-"Independent"
-]
-},
-{
-"id":"6e44b7a66974",
-"title":"Oil market pricing in supply normalisation over geopolitical risk — PublicInvest",
-"url":"https://news.google.com/rss/articles/CBMiUEFVX3lxTFBNSzA5emZkWDhzR09ULTk4ZmdEZnp2d09hRy1lbjhPRVZqNlRsd0drQ0E1UVhQcGx5OUpxWThUNXRBTFh1UUZhOXJaN2g2QlRs?oc=5",
-"source":"The Edge Malaysia",
-"date":"2026-12-14T02:34:55Z",
-"first_seen":"2026-12-17T01:13:19Z",
-"ttags":[],
-"qtags":[
-"Bumi Armada"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Bumi Armada"
-],
-"categories":[
-"Service"
-]
-},
-{
-"id":"734a39d78738",
-"title":"Baker Hughes agrees to sell subsea business to Expro for $3.5 billion",
-"url":"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcnQ0UnBMblVzcUtmZU1YSkl6QXZxbnlTMDN3a2ZNUFRHXzdGZC1zNG1GMEY0N3BBUktvaUNITk5Sa2QtNXNJem5QaVRYSDhVeEltT21zNDdUMUpyNTh6Uldic3lOckpLSkM0YXVULVJoRjRrTU96VnJwN2hDYnlLOVFfeEtKWVRVRTl2bVpkLTFwSkR0NkxNYmRWc29tTTFMTDVLMGdQNmF1VDk1RzZ0M29vU3oxQlk2azJr?oc=5",
-"source":"Hollister Co.",
-"date":"2026-12-14T02:24:43Z",
-"first_seen":"2026-12-17T14:45:36Z",
-"ttags":[
-"Baker Hughes",
-"Expro"
-],
-"qtags":[
-"Expro"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Baker Hughes",
-"Expro"
-],
-"categories":[
-"Service"
-],
-"dupe_of":"65023589b3bf"
-},
-{
-"id":"75cc9087cac7",
-"title":"bp agrees to sell North Sea business to Serica Energy for up to $3.6 billion",
-"url":"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQU1ocjBBUFFnTVY0bzlCMG44SmtEN3kwN0FpNklUN1Y0MnEzYnRWYTc3cDE4X3ZVb0NPNFRkWkFhSnRuS2xtcmpyZWxoamlaNzhuT1hKQ21VWG9OQl9zdmt4dDJHTlVjV1VuWlVLYUlVZU5MV0d4cm5wUzhlMUpJYzNHR0RqLXl4RU9GbXdFMFBUa1A2V2FfNE12TDU1MmRjcmRqcm9IY21JTElyNVhmQVJOZXF5RmJh?oc=5",
-"source":"World Oil",
-"date":"2026-12-14T02:12:45Z",
-"first_seen":"2026-12-14T02:17:35Z",
-"ttags":[
-"Serica Energy"
-],
-"qtags":[
-"Serica Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"Serica Energy"
-],
-"categories":[
-"Independent"
-],
-"dupe_of":"f1c85f23d57d"
-},
-{
-"id":"999e7d22a5b6",
-"title":"BP agrees to sell UK North Sea business to Serica Energy for up to $3.6 billion",
-"url":"https://news.google.com/rss/articles/CBMid0FVX3lxTE9uX2YwTUpBTFVDZ1dDM25WR1U1VmY3R3Y0c3NFTXQ2S3k3R0MwSDJzZ3Y4LUtyQnlHSFN1U2xYeXhvX0U2UzJ6bVQ0Q2RjWmQ4WGZ1YnQ4alBRV2dRa3pKLU9fYjJ3NFdRQlVUelFRTU5laVl4UEZJ?oc=5",
-"source":"Inquisitr",
-"date":"2026-12-14T02:06:53Z",
-"first_seen":"2026-12-14T02:17:35Z",
-"ttags":[
-"BP",
-"Serica Energy"
-],
-"qtags":[
-"Serica Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"BP",
-"Serica Energy"
-],
-"categories":[
-"Independent",
-"Major"
-],
-"dupe_of":"f1c85f23d57d"
-},
-{
-"id":"a4004b45253c",
-"title":"Expro to buy Baker Hughes subsea unit for $3.5 billion",
-"url":"https://news.google.com/rss/articles/CBMibkFVX3lxTE9QM2k5elVVcjFqRmk3Zk1pNHR5Mkh1d0paQVk1SFZMbWc3Y1BTN1UzbGVJdFhwdEVodjVnR211aXRiSE1FaUYya2U3Wkc3LUFJNndPemx6MlpTQUFnOXdWZmtSRzdKaF9XVUVVbGx3?oc=5",
-"source":"Inquisitr",
-"date":"2026-12-14T02:04:25Z",
-"first_seen":"2026-12-14T02:18:31Z",
-"ttags":[
-"Baker Hughes",
-"Expro"
-],
-"qtags":[
-"Baker Hughes",
-"Expro"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Baker Hughes",
-"Expro"
-],
-"categories":[
-"Service"
-],
-"dupe_of":"65023589b3bf"
-},
-{
-"id":"d38249f6c8bb",
-"title":"Baker Hughes agrees $3.5 billion sale of subsea business to Expro",
-"url":"https://news.google.com/rss/articles/CBMitgFBVV95cUxQd2xJS2xEQkZaRC1ycDJTMFpGZnVlbmNVNGFKSUJ6di05NG8yd1RqQXZzaG0zOTh5NjAtRl8yNDRiWEJKVm5rb2poemtWU19pVUNJazJJYzhMUTdBOVRzRFY0YWlscDRLNnNSaW5uMUNNQkwzWWZYdWJKWWFDbjdNRXkyUnhmN0tURzBFNUtqczBQbjJsVkZhaGloSEZGRjY4OFdqb1RNYk44d2xfcVBET3NoM0hzdw?oc=5",
-"source":"Upstream Online",
-"date":"2026-12-14T02:01:14Z",
-"first_seen":"2026-12-14T02:19:13Z",
-"ttags":[
-"Baker Hughes",
-"Expro"
-],
-"qtags":[
-"Expro"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Baker Hughes",
-"Expro"
-],
-"categories":[
-"Service"
-],
-"dupe_of":"65023589b3bf"
-},
-{
-"id":"b1dc52ed890b",
-"title":"BP to Sell North Sea Business to Serica Energy for Up to $3.6 Billion",
-"url":"https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVXZuWDZ3MGZtTlp6bFpUUS0zQVhoZktqUkszTDV5S0YzdzZpYXl0NFAwRE94dUhhcUtUMnlXQ0VrbUViTXZCSUxZeG5GN0QybEs1NmRVZDFvbHpGckV4Z3d0RkJtZXplcWxJMlZCeDh4ZVF5RU1RM1FsdWtsYUxMZWg5dVliNUNnaW80?oc=5",
-"source":"Yahoo Finance",
-"date":"2026-12-14T02:01:00Z",
-"first_seen":"2026-12-14T02:17:35Z",
-"ttags":[
-"BP",
-"Serica Energy"
-],
-"qtags":[
-"Serica Energy",
-"BP"
-],
-"cats0":[
-"Independent",
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"BP",
-"Serica Energy"
-],
-"categories":[
-"Independent",
-"Major"
-],
-"dupe_of":"f1c85f23d57d"
-},
-{
-"id":"6fbfe01582fe",
-"title":"BP sells UK North Sea business to Serica for up to $3.6 billion, ending a six-decade run",
-"url":"https://news.google.com/rss/articles/CBMivAFBVV95cUxQaGE0SWNYY0VTaWhtYTM0UVI4VU1na0ZyVUg0djE3SmhwdUpOTEctQUw2d1ZEVXljam9SMkxXbklGWkZIWk5VVnlOdFRoYlk2bHNISmZCWFNYNV9IOHRBWkdZNXQ2TDlLVURZcTVMdEk2aGlLYW5hdjJzSDg1aUVsbS1sN2xHVU1yOFU3aS1mbTV0T2dzMHhoSjFSbDlSazdkQ0xUYUVBajRHdk81OVdma2poMThVT3pEUl83cQ?oc=5",
-"source":"investingLive",
-"date":"2026-12-14T02:00:15Z",
-"first_seen":"2026-12-14T02:17:35Z",
-"ttags":[
-"BP",
-"Serica Energy"
-],
-"qtags":[
-"Serica Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"BP",
-"Serica Energy"
-],
-"categories":[
-"Independent",
-"Major"
-]
-},
-{
-"id":"d0df26df8bf5",
-"title":"CORPORATE WINDOW: Paradigm shift in global oil market",
-"url":"https://news.google.com/rss/articles/CBMiSEFVX3lxTE9SX2UyRV9TdlZkcVJtOFNpWG9CM0R6TWVhRWEteDEyeVR0UThFbFFzemtqXzJteUdLM2tFWXV3YmctRFl3RkdZWA?oc=5",
-"source":"Dawn",
-"date":"2026-12-14T01:58:51Z",
-"first_seen":"2026-12-14T21:50:13Z",
-"ttags":[],
-"qtags":[
-"OPEC"
-],
-"cats0":[
-"Intelligence"
-],
-"via":[
-"google"
-],
-"tags":[
-"OPEC"
-],
-"categories":[
-"Intelligence"
-]
-},
-{
-"id":"b377e53e7830",
-"title":"BP to sell U.K. North Sea business to Serica Energy in deal worth up to $3.6B (BP:NYSE)",
-"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxOODNiS0xSQUJUY25qTGpRWlZlWWFjSmhvckRzdjNXM05nMldXb1JhbTJVYWdlQ1hMS3hGYVBvenFOTzBBSXoxSG5aUi15RDNYTkNxYmRHUFRFTEhJQkR4NlY2UVVJQmpHdUFUa3NoanY1dGJNQzdMTHZnRE1fNmlVUXk5MHVGQ2g2WVNFX25RcXdhMm1odFl3c0VsRnJxTGtfOWNiUDhPLUhLUzNDRFBVNHVYOA?oc=5",
-"source":"Seeking Alpha",
-"date":"2026-12-14T01:56:29Z",
-"first_seen":"2026-12-14T04:20:08Z",
-"ttags":[
-"BP",
-"Serica Energy"
-],
-"qtags":[
-"Serica Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"BP",
-"Serica Energy"
-],
-"categories":[
-"Independent",
-"Major"
-],
-"dupe_of":"f1c85f23d57d"
-},
-{
-"id":"a2b077dcf96c",
-"title":"BP to Sell North Sea Business for Up to $3.6 Billion as Debt-Cutting Transition Enters Critical Phase",
-"url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxOTnRyWnFPREw2OUVIWGJCa29qSkc3bXR4RGpfYmFhbWVnOGE3ejZZR3RaOGVRelVLeVVYb0NWQUdIVGozZmpwcF80ZXBzblAzYTZyYVB6VTQ1WFdiYzJhRndpdHVVNEFjckZGUGxoMkZnZGVjX29nNDJscDNGOTNEOUlBOUNHSXFId2N0R2ltcWxaQXFjcktqbi15N240Y1BLd01ueFZBMlVGVWlTcnR4Rg?oc=5",
-"source":"TradingKey",
-"date":"2026-12-14T01:56:21Z",
-"first_seen":"2026-12-14T02:17:35Z",
-"ttags":[
-"BP"
-],
-"qtags":[
-"Serica Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"BP",
-"Serica Energy"
-],
-"categories":[
-"Independent",
-"Major"
 ]
 }
 ]
