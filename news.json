@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-20T05:18:45Z",
+"updated":"2026-12-20T12:37:13Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Noveria Energy",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":16,
-"kept":16
+"found":17,
+"kept":17
 },
 {
 "source":"Voltworks",
@@ -259,7 +259,7 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":17,
+"found":18,
 "kept":13
 },
 {
@@ -280,14 +280,14 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":8,
 "kept":2
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":9,
 "kept":4
 },
 {
@@ -295,7 +295,7 @@
 "kind":"entity",
 "ok":true,
 "found":10,
-"kept":5
+"kept":4
 },
 {
 "source":"Statkraft",
@@ -350,8 +350,8 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":8,
+"kept":5
 },
 {
 "source":"Stadtwerke München",
@@ -371,7 +371,7 @@
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":4,
+"kept":4
 },
 {
 "source":"Next Kraftwerke",
@@ -428,7 +428,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":7
+"kept":6
 },
 {
 "source":"Elli",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":1
 },
 {
@@ -504,43 +504,43 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":0
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":32,
-"kept":18
+"found":31,
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":11,
-"kept":11
+"kept":10
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":27,
-"kept":25
+"found":29,
+"kept":27
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":37,
-"kept":22
+"found":38,
+"kept":21
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":67,
-"kept":47
+"found":65,
+"kept":45
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,32 @@
 }
 ],
 "items":[
+{
+"id":"1274b1c4e9d2",
+"title":"ADS-TEC: Über 40 Mio. Euro Aufträge – Mega-Speicher erhält Genehmigung",
+"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxQZXdrRHJfZlktR2c0Y0p2TFI3SmplNUJEdW5LOVllX0xPR3hCS25aam1nZGJrcXpDd2p6VnJjY2tWZ2lYekE3Sk80SnF3MTJHYUg2UW9yQS1Ba0lpVkhzdTl4MjRNVnBhT1BIS2lWQklvcC1iNEg3WXdKQkV0TFg5VW4xQUFPc3dXaV9Oc2VHZ0JLNWMyaDgtb2x3THZYS1VldC1jamI4a2ItZ3JYQVdDQ3hrTQ?oc=5",
+"source":"wallstreetONLINE",
+"date":"2026-12-20T06:46:45Z",
+"first_seen":"2026-12-20T12:35:33Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"9422fb1310da",
 "title":"Batterie in Pulverdingen mit rund 4 GWh genehmigt",
@@ -630,6 +656,27 @@
 "categories":[
 "Market"
 ]
+},
+{
+"id":"9df32ada1075",
+"title":"Aschaffenburg: AVG nimmt ersten Großbatteriespeicher an der Obernburger Straße in Betrieb",
+"url":"https://news.google.com/rss/articles/CBMikAJBVV95cUxPY2Z5RXNDNEYwaGd5bXZDLUZpWFFiMUllYmJFTzIwWEZHb2FlR2dhYm8zRHZjQ0paQmNVbmZMZVVDT0tQRUhwUzRTNE1lNzBwY3A2NDk2V2kwT21HYWtVRjBDVFRXMWFIOVNIaVFzX3dQT0ltZUNDRURBQU1URV9TNlVqUjBhei1vN210RUg3QlplX1RBVHhKZE8tNXBsT0dJNVNMcURRWUg5UGhOZ05HckFRZF9QYzZseUhNaHF1eXlxbUF6R2pXMHNpaXFRWmY2OExPbWlKZG9ScVFmQ2FxTGF0YXZRNGZKZDRlaGExMVpEd0lqY21wMGRScC1RMFFFdjc1TkUyMDExREpJeEM0cQ?oc=5",
+"source":"Aschaffenburg News",
+"date":"2026-12-19T21:27:23Z",
+"first_seen":"2026-12-20T12:37:03Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+],
+"dupe_of":"94e1f85e2b59"
 },
 {
 "id":"8729b3be3c8b",
