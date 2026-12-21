@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-20T19:26:20Z",
+"updated":"2026-12-21T00:32:45Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":10,
+"kept":10
 },
 {
 "source":"Kyon Energy",
@@ -231,8 +231,8 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":0
+"found":4,
+"kept":1
 },
 {
 "source":"ADS-TEC Energy",
@@ -252,29 +252,29 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":16,
+"found":17,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":17,
-"kept":13
+"found":18,
+"kept":14
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":3,
+"kept":2
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":5,
+"kept":4
 },
 {
 "source":"E.ON",
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"Entrix",
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":7
+"found":11,
+"kept":8
 },
 {
 "source":"Elli",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":65,
-"kept":43
+"found":67,
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,54 @@
 }
 ],
 "items":[
+{
+"id":"92f486a33e5e",
+"title":"Vom AKW zum Batteriespeicher: Bilder zeigen Geschichte des GKN Neckarwestheim",
+"url":"https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNFktRWdrakhsTThGaHYzM3pBanI2UmpVak9MTm42MDc5VHNtQ3lMeFRMdUhxOTFpT3FucEo3aUNHWDhrRDV4cFdfOXBnbzAzQU5XTEpnU0lJSDIwZU43cFE3WHg3OVI1emhBTEpUZ212YmMxRU1fMnBwU0otbXZrTUw4dHhLbEpUWkpCQXBnOVJDVk5jZmgzSzBmWlY5dzJiS0loRUdmRXAxMWtRWGJYRWlaNmItdjRlclRINW94V2IwVERrTERfQk13eUUyYzZHZDM2bnRhTHF5aWNvbHhhbkdEYm8wMDR2UGpwa0Q0b0NsUQ?oc=5",
+"source":"Stimme",
+"date":"2026-12-20T19:27:00Z",
+"first_seen":"2026-12-21T00:30:12Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"4540230c487f",
+"title":"Markgröningen erhält Genehmigung für Gigawatt-Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMirAFBVV95cUxPMFNtVzZwVnhGQVlFaUFxc1BCNVdQU3lEaHRnSU1qNmRjYk5ZTVJySXBJY2ZVM3FjRGx3QUJJSUJWVzF0Z1lKTENBMFNNLXdyZjlGSklJUVYxbVpKc0FsTWJaVjY2TGpkYXgxU3Y5ZzJsVWIxYklpaEVQbnVUZUNaRkpyMkczbHhxNV9RMkN4VTdBZk9vaGQ1QjVtODdSNHVhaWFNbkFCXzhqZVBr?oc=5",
+"source":"Dosya Haber",
+"date":"2026-12-20T17:18:00Z",
+"first_seen":"2026-12-21T00:30:05Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"e3a993cdc37c",
 "title":"ADS-TEC darf den Batteriespeicher Pulverdingen mit vier Gigawattstunden bauen",
@@ -591,19 +639,23 @@
 "ADS-TEC Energy"
 ],
 "qtags":[
-"ADS-TEC Energy"
+"ADS-TEC Energy",
+"Flower"
 ],
 "cats0":[
-"Developer"
+"Developer",
+"Optimiser"
 ],
 "via":[
 "google"
 ],
 "tags":[
-"ADS-TEC Energy"
+"ADS-TEC Energy",
+"Flower"
 ],
 "categories":[
-"Developer"
+"Developer",
+"Optimiser"
 ]
 },
 {
@@ -6116,6 +6168,30 @@
 ],
 "tags":[
 "Eco Stor"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"9df9e48f64b3",
+"title":"Transformation﻿ - Stabile Erlöse durch Speicher",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxQSF9MaDF2UTJFTGJNODRVVXZZS0h4UzZuS2ViWGttYkg5M1hUeE9jV2JVWTI0TGF6MVRFRXJicmRnbnJydFcxZzRUUHZLMXVBUldiNmlZTWt1RkhUSDZaWGNvUlJDRVRzOUkwbDlucVFMeFNYbl94RUZYSEhRYTVuTGZHQUhnWU5LTVlsUlZ0c1VuNmk1QWc0?oc=5",
+"source":"www.erneuerbareenergien.de",
+"date":"2026-12-04T08:00:00Z",
+"first_seen":"2026-12-21T00:30:03Z",
+"ttags":[],
+"qtags":[
+"Enertrag"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Enertrag"
 ],
 "categories":[
 "Developer"
