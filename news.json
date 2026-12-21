@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-21T10:53:25Z",
+"updated":"2026-12-21T21:12:52Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,21 +43,21 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":3
+"kept":5
 },
 {
 "source":"Energy-Storage.news",
 "kind":"feed",
 "ok":true,
 "found":300,
-"kept":13
+"kept":14
 },
 {
 "source":"Solarserver",
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":12
+"kept":13
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
@@ -84,8 +84,8 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":3
+"found":8,
+"kept":2
 },
 {
 "source":"Terra One",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":6,
+"kept":6
 },
 {
 "source":"Noveria Energy",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":23,
-"kept":22
+"found":21,
+"kept":21
 },
 {
 "source":"Voltworks",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":16,
+"found":17,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":18,
-"kept":14
+"found":17,
+"kept":13
 },
 {
 "source":"LEAG",
@@ -273,15 +273,15 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":4
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":2
+"found":7,
+"kept":1
 },
 {
 "source":"Vattenfall",
@@ -295,7 +295,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":6
+"kept":5
 },
 {
 "source":"Statkraft",
@@ -309,7 +309,7 @@
 "kind":"entity",
 "ok":true,
 "found":6,
-"kept":1
+"kept":2
 },
 {
 "source":"SWB Bremen",
@@ -322,21 +322,21 @@
 "source":"STEAG / Iqony",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":1
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":1
 },
 {
@@ -357,21 +357,21 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":1
 },
 {
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":3,
+"kept":3
 },
 {
 "source":"Next Kraftwerke",
@@ -427,14 +427,14 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":7
+"found":9,
+"kept":6
 },
 {
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":2
 },
 {
@@ -455,8 +455,8 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":1
+"found":9,
+"kept":2
 },
 {
 "source":"DKB",
@@ -511,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":34,
-"kept":17
+"found":35,
+"kept":18
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":12,
-"kept":11
+"found":11,
+"kept":10
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":28,
-"kept":25
+"found":29,
+"kept":28
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":39,
-"kept":23
+"kept":21
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":68,
-"kept":48
+"found":71,
+"kept":51
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,242 @@
 }
 ],
 "items":[
+{
+"id":"15d31c8314aa",
+"title":"Large-scale storage on track to set a new record: Germany has more than 3 million battery storage units connected to the grid",
+"url":"https://news.google.com/rss/articles/CBMi4wFBVV95cUxQREcwdk9ybVlsVUEzM0lzcGtaTDdTRWMtRUJ3dEMyd2wwajdRVkV3LWcxNGwwZGxxcV9oZGRCVngwa0UwcWs1RWgzd0ZCRXBWSElXU2JTbU10OUNrUGczQVp5b0JXNWVaU1NiS2NjZXF2OVBIMzdMaHNKRlBnc0pfOFlnd3BZSVZtZ3BLX2NSMG1TUFNjaUZKdWRXWUhDdl9QY2kzZE1KTm1xNFU1UmV3OGdkQURiaFdkS3FOV1prSVBKRHhBOGxoRHlJTVYybUU5THd3R2UzYnRjaHNfLWVib2lsaw?oc=5",
+"source":"ASSETPHYSICS",
+"date":"2026-12-21T18:56:06Z",
+"first_seen":"2026-12-21T21:12:49Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"585e248465b2",
+"title":"Drei Millionen Batteriespeicher: Folgen für den Strompreis",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSVktV09aY1BVakNpTFNqWWZwa3RTeHpKajBhUXZ3WUJPVmVaelpiZHB2YmdoSlVBMVA4blNHUnE3bUVQNTM3WTFPMjFLTFNnbTFBTG5fT09JZUZvZFJrUm5xX0hUblNBdDJTRzE1NWRsbjltdjA1anF2NUctVWtxbmR3dUxENm9p?oc=5",
+"source":"HouseControllers",
+"date":"2026-12-21T15:54:55Z",
+"first_seen":"2026-12-21T21:12:22Z",
+"ttags":[],
+"qtags":[
+"KfW"
+],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"KfW"
+],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"baa958fb5afc",
+"title":"Was 15 Monate Großspeicher-Betriebsdaten zeigen",
+"url":"https://www.pv-magazine.de/2026/12/21/was-15-monate-grossspeicher-betriebsdaten-zeigen/",
+"source":"pv magazine",
+"date":"2026-12-21T15:39:28Z",
+"first_seen":"2026-12-21T21:09:18Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"29c141c7a0fc",
+"title":"LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
+"url":"https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/",
+"source":"Energy-Storage.news",
+"date":"2026-12-21T14:44:28Z",
+"first_seen":"2026-12-21T21:09:18Z",
+"ttags":[
+"LEAG"
+],
+"qtags":[],
+"cats0":[
+"Trade press",
+"Market"
+],
+"via":[
+"esn",
+"google"
+],
+"tags":[
+"LEAG"
+],
+"categories":[
+"Trade press",
+"Market",
+"Utility"
+]
+},
+{
+"id":"f9a9a2bfc2a3",
+"title":"German battery storage capacity exceeds 38GWh",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxPMUhqLUMtVG0xbVQ0Q1k0WkxObzFEZkk3MWJwWk1uTlBlTVRPV3N2T2sxdUdKUnFuRXlvUU5yQjd0eGo1cjFPN0Nnb2V2SU9yX0taV3l4SkpkNXl6WUN5Zy1oOHNMcVlOcHRYRnh0bHlSUzN4T1lqMmplVE9XX3hPWmZhb3NDMWM1c2ljWFZfVk9Md2Z2NmYwZk5GTQ?oc=5",
+"source":"reNEWS",
+"date":"2026-12-21T13:56:35Z",
+"first_seen":"2026-12-21T21:12:49Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"b8433daeb22b",
+"title":"Zelestra and BKW sign financial tolling agreement for Thunder battery storage project in Mecklenburg-Vorpommern",
+"url":"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVkNYaTNSdWM3aGtXZ1l2YWh4LW5UWlRNaVhXRXQxSVV1c2VBell0clNuck41R2ZBbVBoaXItZjFqUndGUGpVZnRZdmVydUJSd2swM3VvMEE3R1dvaFJrQmFWTlM2dUFWTFZaN1FhRFhNOUdORXg3NFdSbFZjdGROenBJZWp2azZpUEp1cHlkQ0tuR1Y1QVZ3WFh4NWUwSkZ2TlJtV3NPemxRZw?oc=5",
+"source":"Renewable Energy Magazine",
+"date":"2026-12-21T13:09:45Z",
+"first_seen":"2026-12-21T21:12:49Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"79b1c95735c6",
+"title":"Eisen und Zink ersetzen Nickel in Salzbatterie",
+"url":"https://www.solarserver.de/2026/12/21/eisen-und-zink-ersetzen-nickel-in-salzbatterie/",
+"source":"Solarserver",
+"date":"2026-12-21T13:06:04Z",
+"first_seen":"2026-12-21T21:09:19Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"b86b817c5671",
+"title":"Drei Millionen Batteriespeicher in Deutschland installiert",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/drei-millionen-batteriespeicher-deutschland-installiert",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-21T13:00:08Z",
+"first_seen":"2026-12-21T21:09:20Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"446f363c5254",
+"title":"Deutschland: Mehr als drei Millionen Batteriespeicher installiert",
+"url":"https://www.solarserver.de/2026/12/21/deutschland-mehr-als-drei-millionen-batteriespeicher-installiert/",
+"source":"Solarserver",
+"date":"2026-12-21T12:04:41Z",
+"first_seen":"2026-12-21T21:09:19Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+],
+"dupe_of":"b86b817c5671"
+},
+{
+"id":"8b9553694e8a",
+"title":"Zelestra und BKW schließen 7-jährige Tolling-Vereinbarung für Großspeicher-Projekt in Deutschland",
+"url":"https://www.pv-magazine.de/2026/12/21/zelestra-und-bkw-schliessen-7-jaehrige-tolling-vereinbarung-fuer-grossspeicher-projekt-in-deutschland/",
+"source":"pv magazine",
+"date":"2026-12-21T12:00:30Z",
+"first_seen":"2026-12-21T21:09:18Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press",
+"Bank"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[],
+"categories":[
+"Trade press",
+"Bank"
+]
+},
+{
+"id":"b8e7551f28e9",
+"title":"Germany’s Battery Storage Additions Double In 2026",
+"url":"https://news.google.com/rss/articles/CBMihAFBVV95cUxQRjl2MWt5RUlRYTBVcFY5TjI5eUVKQURnU3FaMDlwM0V1UDBucVdqRFdNLXlFd1BrYlRBMTdwaklOblRDZ0pqWjlzX2JRVjlOdkU0Q1hUaTNRT2QxT05LNGpLVHpwU2hUemc1c2NKa2VrYzlnbDk1T1A1dWJYemJ0MXc3SkM?oc=5",
+"source":"TaiyangNews",
+"date":"2026-12-21T10:59:24Z",
+"first_seen":"2026-12-21T21:12:49Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"e4e9f88c3799",
 "title":"Schluchseewerk AG baut Pumpspeicher aus",
@@ -637,6 +873,31 @@
 ]
 },
 {
+"id":"9bec54e90d3f",
+"title":"EnBW Approves 2.7 GWh Battery Storage Project In Germany",
+"url":"https://news.google.com/rss/articles/CBMikwFBVV95cUxNb3p3dkRyZk00NDl0bzVfUlVsWF9fc3hQLTdyTUhJc1RETFZ5NC16UGdaa2x1TE5ZX3Z3MjZMVGhyQ0pDaUE2V1FqNnRGXzlMMndEbXR4RmZWUW91UEg3X0IzdWY0YWh4QVEyT0s5NU8xYzAyMXhkUGU3TXJIbVpiUW5TcW1FbEpOR2cxT1N6Y0Q2b28?oc=5",
+"source":"TaiyangNews",
+"date":"2026-12-21T09:45:00Z",
+"first_seen":"2026-12-21T21:12:49Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
 "id":"832ef569dd22",
 "title":"Hohenbrunn: Batteriegroßspeicher mit 360 Megawattstunden geplant – eine der größten Anlagen in Bayern",
 "url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxNZzFNaTJmMk8wR3pzRlZQZzQ2R01PSVRnZ3c2Q3RCSFRxSXNIRXhRTW9PdjhmWjA2Q2ozcUlDMk52Y2pTQXVJa3FpVUpieVVPWE5mQi1JdnBuZm03bTBHRVU4eDVHYUhYLTFRUThXM0J1QWVyTU9OeGxHcS0tSVpYdU9hQTFQaHU5eUJFY1VSMVhwUGxwQklqclJlcXZoLUlPb2pjWTJoejhWcnFoY0xyVm12eDVyVUw4bzNyU1JJNm1mbXZsMFE?oc=5",
@@ -683,6 +944,50 @@
 ]
 },
 {
+"id":"ac4230fa4c18",
+"title":"Zelestra and BKW ink German battery deal",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxOVWNjbHZvUGZfUEVYUW83b3IzaTdld2hId0xIWDh3dW9sb2hlRlJKa01JRHg2QloyelcyS1A2aHh5VXhyNXRUY3haalh3bEJfV2pRRUxZSjVwNXNnTDAtM0hqaEVFeEEtM05JcUVHcmhYQkR0NWFoYS1rSnhqOXE4RkY2TjJlOGtUd3RkSFBYdFlFN1Mz?oc=5",
+"source":"reNEWS",
+"date":"2026-12-21T09:10:27Z",
+"first_seen":"2026-12-21T21:12:49Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"263555c2786c",
+"title":"TÜV-Verband: Was 2027 neu kommt - Führerschein, Schnelllader, Batteriepass",
+"url":"https://news.google.com/rss/articles/CBMitgFBVV95cUxPZmpwR0ZoZmRBNDhlTW56UUNGT21WYUZYWUV2Nm5qZlR2TWZNNlRMUjRobEdCNUhiN2h3WU5uVUxXQXRnUHBZSkcwTTJNeER0dFVhNUF5TThDWU52blJJNVNZYVdLc3N6Zk9nNXR0TkZ2OU1FME9Tbm1GWDh1RFNmTEpwbUtqaDJPUmlXYzJJQlk5YXZJdWpKTVA3TkxCZlI5WTRYRmhfM1Q2ZzZxaGQ5QXh5dDN4Zw?oc=5",
+"source":"vision-mobility.de",
+"date":"2026-12-21T09:08:00Z",
+"first_seen":"2026-12-21T21:11:05Z",
+"ttags":[],
+"qtags":[
+"EWE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EWE"
+],
+"categories":[
+"Utility"
+]
+},
+{
 "id":"f6ef29c817a7",
 "title":"Forscher erproben Salzbatterie mit Eisen und Zink statt Nickel",
 "url":"https://www.pv-magazine.de/2026/12/21/forscher-erproben-salzbatterie-mit-eisen-und-zink-statt-nickel/",
@@ -726,6 +1031,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"e10b0f6219ce",
+"title":"ADS Tec Energy erhält Baugenehmigung für einen der größten Batteriespeicher Europas bei Ludwigsburg",
+"url":"https://news.google.com/rss/articles/CBMi4AFBVV95cUxPazhrS3dtMWJkNnZnMndZUDRGTjEtY0ViSlluOU9PNkJHQ2VCVTlIc092Mnplc2F2RnBCNFBXRWFvWDNxMmQ2N1ZoeHhoSllJX2lVXzExTTVvNzFfaFNRLWMwbmpJU3Yza2JLTHNVOGlhY2V6Y2FZbmtfUWljUWdrOVBucnVKem5XYU9jN1liUy1oRXo3VEtOb1Y0QWoxcmEyUHNaX3FoOTZIenZyTjJ4LXAzY1Jtc0gxMFhRancyUjlMUWxON19uU3NVLV9zUEVZRDRXNVBnLVlCNzJtQzNUTw?oc=5",
+"source":"vision-mobility.de",
+"date":"2026-12-21T08:44:00Z",
+"first_seen":"2026-12-21T21:12:47Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -1611,7 +1936,8 @@
 "Stadtwerke",
 "Bank",
 "Developer"
-]
+],
+"dupe_of":"e10b0f6219ce"
 },
 {
 "id":"d71b3802388f",
@@ -1642,7 +1968,7 @@
 "Developer",
 "Stadtwerke"
 ],
-"dupe_of":"9a8353837663"
+"dupe_of":"e10b0f6219ce"
 },
 {
 "id":"d3c850f25b77",
@@ -1671,7 +1997,7 @@
 "Developer",
 "Bank"
 ],
-"dupe_of":"9a8353837663"
+"dupe_of":"e10b0f6219ce"
 },
 {
 "id":"9db7571cea24",
@@ -3879,6 +4205,34 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"b644240b8ee8",
+"title":"Unternehmen: Uniper sichert sich knapp 100 MW Batterieflexibilität",
+"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxNaFpyVXNacHdZSUl6YTRvRDdYSkxGY2tCUUN1QTZuTC02TFdXeGRSWUZvRllGSlh1WllIaDJWaGppekowZl9GcndEcW90dTZSLUFEUXVvNmF1SXprNEhKTmcwNDE4X1ZUR0ItdTJFRVNacXVFdUpONUJOYnI0a05Fc052TExYb3l5QjZoMjYzakhPTldETlFuTGpuUjRtV1dqcVZUQ2EzTnpCZmdaRzgxSV9vb1JzOVpDbEE?oc=5",
+"source":"Energie & Management",
+"date":"2026-12-11T15:36:00Z",
+"first_seen":"2026-12-21T21:12:13Z",
+"ttags":[
+"Uniper"
+],
+"qtags":[
+"Flower"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Optimiser",
+"Utility"
 ]
 },
 {
@@ -7400,6 +7754,26 @@
 "source":"ESS News",
 "date":"2026-12-01T08:00:00Z",
 "first_seen":"2026-12-19T19:12:00Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"558666ab6451",
+"title":"Großbatteriespeicher: Stadtwerke sprechen mit Anbieter - Germersheim",
+"url":"https://news.google.com/rss/articles/CBMi0gFBVV95cUxOVFQwRUVXaEVFeDdPZDhkajFnLXpWbEtTR2NuNXNkOExnSHJuRmM4THVEZVdJVUZISXctVlFDWnM5TXdPN1g2M1VQMExBaHJkdFFRcVZncTVmRlM2M2JKVU82TzAwTXdILWhRVUlfVEREZVlHVzFOclFDdEt3OVppdXZUWWdVQk9DY3V6SXR3eC1XUjh6bFhQYVNLUUNreHpnUmwwc3FaLWRzZzNLZmR3MS1pR293VkVfakhTSmNTYlVfR01yNG9uOXA5MXV5Y0ZuZXc?oc=5",
+"source":"Die Rheinpfalz",
+"date":"2026-12-01T08:00:00Z",
+"first_seen":"2026-12-21T21:12:44Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
