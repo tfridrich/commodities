@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-22T02:47:05Z",
+"updated":"2026-12-22T10:29:56Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -15,7 +15,7 @@
 "kind":"feed",
 "ok":true,
 "found":50,
-"kept":3
+"kept":2
 },
 {
 "source":"BNetzA Große Beschlusskammer Energie",
@@ -57,14 +57,14 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":13
+"kept":12
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":4
+"kept":3
 },
 {
 "source":"KfW",
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":9,
+"kept":9
 },
 {
 "source":"Kyon Energy",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":5,
+"kept":5
 },
 {
 "source":"Noveria Energy",
@@ -189,7 +189,7 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":4
 },
 {
@@ -231,15 +231,15 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":3,
 "kept":1
 },
 {
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":24,
-"kept":23
+"found":26,
+"kept":25
 },
 {
 "source":"Voltworks",
@@ -273,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":7,
+"kept":5
 },
 {
 "source":"E.ON",
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":6,
 "kept":1
 },
 {
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"Entrix",
@@ -435,7 +435,7 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":2
+"kept":1
 },
 {
 "source":"NORD/LB",
@@ -511,22 +511,22 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":34,
-"kept":16
+"found":35,
+"kept":19
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":12,
-"kept":12
+"found":11,
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":30,
-"kept":27
+"kept":28
 },
 {
 "source":"Finance",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":73,
-"kept":51
+"found":69,
+"kept":48
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,157 @@
 }
 ],
 "items":[
+{
+"id":"04b30f954994",
+"title":"EQS-News: Firmengruppe Appl setzt auf Batteriespeicher von ADS-TEC Energy für effizientere Energienutzung",
+"url":"https://news.google.com/rss/articles/CBMi6wFBVV95cUxOVDg4TTVGSS02SjYzWUxGVFY3Q2ZGb19vRmFwZUxaWnBYR09pVTBGOU9yb0swclZ5bXRMS2JQdXo0eWNiZ3JjcHBwODV4MnVQMlhLdWlSRE5ieEg4YV9Ob0lnQ3JfM0ZUM1NKcWE2N1RLYW9LX2NGS0VQazBYZVNWakI0OVBHVnhLU3R4aHRpN0hnS2c2ZXNmUFNBMFFrVWlsQzZnSV9RdlVITmY0ai1tb1ZKdDIzRUJKODBmVlBLRElrZWJueElMajFxRk9KdUEydkRZT2w2Yko5dHowOUVQaXl1TG9ERUxsRV9R?oc=5",
+"source":"Finanzen.net",
+"date":"2026-12-22T09:01:43Z",
+"first_seen":"2026-12-22T10:27:47Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"09dcbcff4ffe",
+"title":"Firmengruppe Appl setzt auf Batteriespeicher von ADS-TEC Energy für effizientere Energienutzung | Corporate",
+"url":"https://news.google.com/rss/articles/CBMiiwJBVV95cUxQdkdidGNSMmZzVzV4WHVSVjFXMEI1TFVlZDd4UEZKd1VPWF9VVWVvTkkzWGNUbXdEYUp0YkRWM0JZbU03R09Xb3hsLW8zeFJYaW85R1Z5elNWMUQzTHlqdzFEakI0Uk5USjJSLTZWblFmNG9CbDBYME50NUw5aVE1dUI5VkJDWlZyVkd4Q2dGMXN1MFhzTWZDR0pHNTFuWk5vY1dYNGVLNUZNdTZTeDNkNzdiV2k3MGVxT3FscGFvUi1OaUFQOFNvUGlOSzhkRm5YcGNPa0NuS21vMHlOc04wRGJZcGhhMV9Rd19fWkppU3BWLVY5RzNEZXZxbEMxX2txVmExRy1vQXlwU3c?oc=5",
+"source":"EQS News",
+"date":"2026-12-22T09:01:00Z",
+"first_seen":"2026-12-22T10:29:45Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Stadtwerke",
+"Developer"
+],
+"dupe_of":"04b30f954994"
+},
+{
+"id":"4e7384a4d302",
+"title":"Winterliche Marktbedingungen: Batterieerlöse im November",
+"url":"https://www.pv-magazine.de/2026/12/22/winterliche-marktbedingungen-batterieerloese-im-november/",
+"source":"pv magazine",
+"date":"2026-12-22T08:31:00Z",
+"first_seen":"2026-12-22T10:26:53Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Trade press",
+"Optimiser"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Trade press",
+"Optimiser"
+]
+},
+{
+"id":"0469a78ba4b2",
+"title":"Umfrage zur Photovoltaik- und Batteriespeicherförderung in Österreich: Für 43 Prozent ist Verlässlichkeit am wichtigsten",
+"url":"https://www.pv-magazine.de/2026/12/22/umfrage-zur-photovoltaik-und-batteriespeicherfoerderung-in-oesterreich-fuer-43-prozent-ist-verlaesslichkeit-am-wichtigsten/",
+"source":"pv magazine",
+"date":"2026-12-22T08:10:00Z",
+"first_seen":"2026-12-22T10:26:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"f88f4741ec06",
+"title":"Großspeicher auf der Brache",
+"url":"https://news.google.com/rss/articles/CBMifkFVX3lxTFBWR3oxTkVmWl8wQ3h4X3A0NWtRbUl4ZTd4S3liSjQwbFg3eS0ya2Jsa1F1cUd1clBoLTRacjRFdVlSWG41YXlZV2tLeXBYSWRINjFmVjUtaTNFWWRGNkZOaWRUbmp3cHd5eDBxaDJqVU0yUEViMVpPcHprbFljdw?oc=5",
+"source":"stadt+werk",
+"date":"2026-12-22T08:05:57Z",
+"first_seen":"2026-12-22T10:27:58Z",
+"ttags":[],
+"qtags":[
+"Trianel",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser",
+"Stadtwerke",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser",
+"Stadtwerke",
+"Market"
+]
+},
+{
+"id":"75c6f1da4706",
+"title":"FP Lux acquires 60-MWh BESS project duo in Germany",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQUWR0R2dscEg2OHZ2REwxRTIxaW9TQ1h2Wkg3TWF3TndDc3VFZVBvbGlmOUIwVkpKclBMeFpzaHBta2VGNVpjRmM1RGJObUl2dHVwVk8xWGJYRlh0bFJGR0ZSNnBRdUVqcGVoSGRzQ1RoOWNxQ2dhQXpGaFY5QVpBNkY3LVZKWUhxR3ZZMHdSVmJUa2du?oc=5",
+"source":"Renewables Now",
+"date":"2026-12-22T05:32:21Z",
+"first_seen":"2026-12-22T10:29:54Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"978e0180e365",
 "title":"Ads Tec Energy Aktie: Druckerei Appl setzt auf 5 MWh Speicher",
@@ -601,6 +752,30 @@
 "source":"HouseControllers",
 "date":"2026-12-21T15:54:55Z",
 "first_seen":"2026-12-21T21:12:22Z",
+"ttags":[],
+"qtags":[
+"KfW"
+],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"KfW"
+],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"5048a346ab19",
+"title":"Drei Millionen Batteriespeicher: Preise mehr als halbiert – was heißt das für den Strompreis?",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSVktV09aY1BVakNpTFNqWWZwa3RTeHpKajBhUXZ3WUJPVmVaelpiZHB2YmdoSlVBMVA4blNHUnE3bUVQNTM3WTFPMjFLTFNnbTFBTG5fT09JZUZvZFJrUm5xX0hUblNBdDJTRzE1NWRsbjltdjA1anF2NUctVWtxbmR3dUxENm9p?oc=5",
+"source":"HouseControllers",
+"date":"2026-12-21T15:54:55Z",
+"first_seen":"2026-12-22T10:28:56Z",
 "ttags":[],
 "qtags":[
 "KfW"
@@ -735,7 +910,8 @@
 ],
 "categories":[
 "Developer"
-]
+],
+"dupe_of":"04b30f954994"
 },
 {
 "id":"b8433daeb22b",
@@ -5551,6 +5727,26 @@
 ]
 },
 {
+"id":"1c8211ea69d6",
+"title":"Batteriespeicher im Unternehmen: Lage, Stromherkunft, Fahrplan und Finanzierung entscheiden über die Wirtschaftlichkeit, BB ASCON Energie GmbH, Story",
+"url":"https://news.google.com/rss/articles/CBMingJBVV95cUxQZWRWMzFKd0poRk82V19NdXotVTJQSENleWIzakNkYXlPdDVmaHZrcnRwWUxHRnMwdDlocE1fQ2dlaEZiWUtEdTBIWjlWSmxld3BnODlXLUw2WmxMS09sRHc4WTFoYmpsZk1sSTYwN2VnTnVaYjZtei1hV2JYbEZOaDAzRkRTZ0F3eFpCTlU1cFFSM05pUzRPeVdVdzFWd2RSVGRXZ2hfOWdLUmNERmh3c3RHLWZOU2l4V2pmYi1LVVd6NlZhZG1pMm9LeEFXQnpuOVBWaEc2UEhFbFpPa29lREJKTWRYLUNTT0xYWlVwOXVObEQ0d1pScEtRNGpGSlFsRDFTYWJMTDZqZlNpeXoxUFpTcGJsVmlPSFlKelZn?oc=5",
+"source":"PresseBox",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2026-12-22T10:29:51Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"7bbbcb328f4f",
 "title":"Einspeisesteckdose: Wie eine bayerische Erfindung die Energiewende in ganz Deutschland vorantreiben könnte",
 "url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPYTlJbDBSTWhoeWN1VmYyOHh3R2xRX09yR1o5UHF3Y09EQndkd29tUE1CZHlBM1Y2MnJLTGI4R0Vaam40NWowTXVjVjNOR0NVT1h3Tzk0REtXXzZWSzkyYVlhR2xqMHZUYldRZFM4VlhYc3M5bXlBbEJpZU81Qm9LbzhwWTVobWpFYjZsbHkxcEJDYW1HY2dXeWxURXBWTEdNVnQ1czV4OFhhMzgycFQ0VkFUejVDb3g1aDFDX3lXM3RlQ19qOWN2ZXNib1lkUVhJNU84UUgtbGJOMFBuc0dR?oc=5",
@@ -7852,14 +8048,16 @@
 "ttags":[],
 "qtags":[],
 "cats0":[
-"Market"
+"Market",
+"Stadtwerke"
 ],
 "via":[
 "google"
 ],
 "tags":[],
 "categories":[
-"Market"
+"Market",
+"Stadtwerke"
 ]
 },
 {
