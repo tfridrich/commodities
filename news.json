@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-22T10:29:56Z",
+"updated":"2026-12-22T19:28:35Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":5
+"kept":3
 },
 {
 "source":"Energy-Storage.news",
@@ -84,15 +84,15 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":2
 },
 {
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Eco Stor",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":26,
-"kept":25
+"found":33,
+"kept":33
 },
 {
 "source":"Voltworks",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":17,
+"found":18,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":18,
-"kept":14
+"found":17,
+"kept":13
 },
 {
 "source":"LEAG",
@@ -273,14 +273,14 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":5
+"found":6,
+"kept":4
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":1
 },
 {
@@ -350,14 +350,14 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":5
 },
 {
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -511,22 +511,22 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":35,
-"kept":19
+"found":34,
+"kept":20
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":11,
-"kept":11
+"found":14,
+"kept":14
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":30,
-"kept":28
+"kept":29
 },
 {
 "source":"Finance",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":69,
-"kept":48
+"found":79,
+"kept":53
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -551,12 +551,370 @@
 ],
 "items":[
 {
+"id":"51cd937ec09c",
+"title":"XXL-Powerbank: Alpiq plant riesigen Batteriespeicher in Gösgen",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYlNtVDBQLVRwMnJmRHBhSUtpMXVQSVNqZS1vNE5lMnRfNnhSWjJiNTNXSGdTaDB5NDRqN245dUlxMmFOUjY1dXhoSm1rdjBVWlhpV1FPbHd1ZzVVQ21DX1lkTzc3MjNjS2lPdzZwdWF3YUI5cV8tUHdjb2d5ajZVd2lROWpJanh0MXpRT3ZqY3VPaGpiaVZ4TFFjRlEtX29lb1JyZUpFci1teUVFN3Y1ajBkVUhIWFI5OTk3RFAzN2c?oc=5",
+"source":"Hochparterre.ch",
+"date":"2026-12-22T17:02:34Z",
+"first_seen":"2026-12-22T19:26:42Z",
+"ttags":[
+"Alpiq"
+],
+"qtags":[
+"Alpiq"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Alpiq"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"b1c300f8959f",
+"title":"Germany Passes Three Million Battery Storage Systems – Large-Scale Storage Heading for Record",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxOdnJwNmJ4Rm12MlppZGNtbGp2emhCa2I0OWMtTzZwdHRoUnB4eDV5QlQ1T3ZwRkQtalV0UEpfWTNPdENRUC1XaEF5N01lVUtPdU1MOWtITDZlNDRnczRNT1k0SDNZdEh0ZnlyM29WczEwQ2cxX3lRUkhiZG5JcGtZSHBJeC1qZklORHBRam05RldJTmpmZjY3UDRBOG5ZNHVhVlJCMWQ4eHJXWEJvOEZncDFWRklHVlM3OEhGVVhyXzh3d3lqUGw3Sm5GdUZBVk4xYk9KeEstSWVTV244RzZVM0VvNW1GYmN2SDRMUVhn?oc=5",
+"source":"www.renewable-energy-industry.com",
+"date":"2026-12-22T15:51:18Z",
+"first_seen":"2026-12-22T19:28:33Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"325313a0fe3d",
+"title":"Delivery of an ADS-TEC Energy BESS5000 Battery Storage System to a Solar Farm in Austria. A Comparable Application Is Planned in Meeder, Germany, With Battery Storage and Solar Generation at a Single Site (Co-Location).",
+"url":"https://news.google.com/rss/articles/CBMi4gJBVV95cUxQS0JoM2ZzNmJVUzh0X0pjUTRKbHNJOXZWdTdsbkpJQzRHRjNFYkczMldMY3k5VF9IemdGRGp0TXJpV2txdjZqLTJmenBuc281TFRCQ1ByMUx3VUNabmpTaUJmODR3ZTBQZmxlUjVYeVhIYlNvY3B1SHpSdnU4Qkd6c2U1b2VNQWxvN0ExMlZEejVCY3JiZjNZeFBVbXp1WDJxWkpYX3lRZGwzWUgwVjBybmJvTHhhSVlsRnFVbzlhekpxU2N2UlhnQkZNMENZY2w3U3ExeWFDd3FWWjQ0YVdDMWxDQVFSMm15Y3pnVkpZcWVHR2tZRTlUZm5ieVMyRWpTa1lMQ29wMXk0UkVkTnE1dE1QVFhPQjFsLXpzMGpDR3ZzRDlsb21Db1lWYmRFY0VlN1hha2lzQlVnc3Y0NlFRRWdxSTNXSjh5THA3SVpqcEV4ZlRjWHdwdzZyNjdYM0lKVnc?oc=5",
+"source":"www.marketscreener.com",
+"date":"2026-12-22T14:47:03Z",
+"first_seen":"2026-12-22T19:28:33Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Market",
+"Developer"
+]
+},
+{
+"id":"b39e973d1976",
+"title":"Ads Tec Energy Aktie: Druckerei will Lastspitzen kappen!",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxPdFJSUkowTkdtZXF6el9GS0Ruc1hvT1F3YmF1RDNiYUF0Uy1ucUZiWENMUUxNQzRUdzlDbUxWMzZaOGRBWnhXX25fX2RTNUhudy1sWGI2N1BPR2JBbkJMSFFxdnBaWkVWMWUtQ2xZbGhXTnZKVkFuR21fR2dyYVVyUlF5UDNwRERlcWU4anR2MzhlVFdn?oc=5",
+"source":"Börse Global",
+"date":"2026-12-22T14:15:20Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"e1255820f4b4",
+"title":"ADS-TEC Energy Lands Major Battery Storage Deal for Bavarian Solar Farm",
+"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTEk3bUdlM2ZTQXdGUFluRFB6aWcxZ2o4M21WYjY2VWN0R0RjQ2hoM2hhaXhRTU5nLTBxd1lrWWpseHJkckF5Q2pNV1Y1RHZ3b3AyS3h2VG9CZ2VxMFhYdGNfaWhXZ3AxTjZMRmlDckR0WFJYeldUWHVSbHRTdEdrcG12TGpWaEFrQWwxWEQwU0c2VDVyYU1Ldi1udW04OEVia0wweDhHVG5zdVlzU0wtNER0OXRUMjdTSFhEakRNMEU?oc=5",
+"source":"wallstreetONLINE",
+"date":"2026-12-22T13:30:21Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"2abfe2a42f56",
+"title":"ADS-TEC Energy to Supply Large-Scale Battery Storage System for Solar Farm in Northern Bavaria | Corporate",
+"url":"https://news.google.com/rss/articles/CBMihAJBVV95cUxPUUNmR0FFS3l0NklzRGhxS2doOVp4MFVqWnhLdjdvRkZ1TVhvNUNxWW9PZVRrR01pal9ucEVEaHR3cUVjMEsyV0RSMC1tSVIyUU9qT0I0OXU3MVRldUVhaFgzTmlhRlZWZnlVaDNtcWZ3RXJweG1lSmN2dHVyNXJuR3VWZWFYT0JMSnp2ZnZXRzRNUG5HSnJ1SE1teUFWUVhfZ243WGdqcDhRcXZZWUtGX215SjJSazdmaHE1RnhEamVGVWdlNDZINk9VZVlPOXlrY3JOdXZVN2N1QjVIQ3lKTWw3ckppdF9lQ0NlN2Y3STNvZ3Z4NmdLWF9UUzgydGNzREE1WA?oc=5",
+"source":"EQS News",
+"date":"2026-12-22T13:28:53Z",
+"first_seen":"2026-12-22T19:28:33Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Market",
+"Developer"
+]
+},
+{
+"id":"eabb1999cda7",
+"title":"ADS-TEC Energy liefert Großbatteriespeicher für Solarpark in Oberfranken",
+"url":"https://news.google.com/rss/articles/CBMiuwJBVV95cUxOUElqRWluXy1GSlN4RGhiRG4zaWFPa21jdHh2QXpMS2J1eFdzVGNxVlRZV2JIWUxxMDhwd09aek9tSHJ1TDhNV09xTFVONjRSc0NnbWF0cmpjVVN1OTYzSXFpOFlIZEc3TzFTcHNmS2tNanlJa3dhWi1Sb3FwM0xtMHdnQ0NJdi1Mc055UjhWWjBYWmxVZmJrbkFNY2I3SW9qeGQ4MVNvVmx2YldqenZRa3l3dVpYVkJMblRZZTAyd0dWeW5Nemcxb3ktQ0UxV0FYZHR4RUpSTzBKTThvUmFhMUV2eGVJa0FXdmVvY2NNekp4ay1tX2NxMWZYbGdEOWhYRzBHZGczNDJGeFBqMmJCT1hFRFdnenNfaU5KUFN1dFJoenJKTm9qeEVoZk1qZ1JydXI2T2VEWVFUWWc?oc=5",
+"source":"MarketScreener Deutschland",
+"date":"2026-12-22T13:26:04Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer",
+"Market"
+]
+},
+{
+"id":"00a02fc25191",
+"title":"EQS-News: ADS-TEC Energy liefert Großbatteriespeicher für Solarpark in Oberfranken",
+"url":"https://news.google.com/rss/articles/CBMizAFBVV95cUxNLVd6VFhwT1hVdXFCbi1WVEJ5cmE0ekkzNGl0MWNvNmxKdUF4VjAwZlg3LWE3T1R3dkdieDd6ZTQwek1NYUF2TnZTLU8tMWx1U2Z3cHY3Ty1DaVI0NFZHS0ZZLTk2dDk0OC1iZWtSd0drMnZNVW8wdENkY1FSRWViOW9aZGhfc3NLd2lxVE05UFlaMDZMV2FHWkZpXzJEWS1rMXdOQkdxRURlN0VsMk44N3BIUzY5OHhHY3M0c281cHIxTWZ0dVNPNXRXT0s?oc=5",
+"source":"Finanzen.net",
+"date":"2026-12-22T13:25:03Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer",
+"Market"
+],
+"dupe_of":"eabb1999cda7"
+},
+{
+"id":"dab165d1f47e",
+"title":"EQS-News: ADS-TEC Energy to Supply Large-Scale Battery Storage System for Solar Farm in Northern Bavaria",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxPMHNMRDJUYmZWeEZsU3NhU21nYzQwWmxyUlI0LXJBZnpZaUZwbnZrRWpkX1p6ZGM1NHFPMVVUTHk5NHZVYmpYWUgwQU00RmpkZER2TlVvNmNwejZWVWd4TXZHWC1nVE0taXJFVXRmc3p1UVdpSlMtaGRGNkdOSUMteUFiemJud1d5RklUX3M0eThrQmw4cEdObS1lSWd5UkEyeTYzNjNRVkwxN0YtdDZCX0dBcVM5c196bVp5LWhycXlTRHFsWkl5MHFhT2lIMDFWci1TalRhMlFJbnU0VXFCRGY4Ym9EVUJpWTA0R2dn?oc=5",
+"source":"finanzen.ch",
+"date":"2026-12-22T13:25:03Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+],
+"dupe_of":"2abfe2a42f56"
+},
+{
+"id":"624a1f8851dc",
+"title":"ADS-TEC Energy to Supply Large-Scale Battery Storage System for Solar Farm in Northern Bavaria",
+"url":"https://news.google.com/rss/articles/CBMi4gFBVV95cUxNSXVYWVA4aTJTWjRuaDNUNHVhWUtVdi1zU2xuNW5nT0lxZnp3WTB2cFI4NjQ5bEpUaUZTb0tZSVp0SzNGdXp4eWVWbFp5aDRkMDhheVdjVXhCN3E5YTNnU1d3VTNfeGRMLXFZRWIzMjRRLUpJdEFtdFN2c29xcDZxbkhEY3F0OGtobDlwUHZrM0VncTIwR1pNVFdPbURqZTFyeWtsR3R2Y3lRS2VXaUFFNmtBU1h1b1ZhaC11VEFFRXlBTlN3VlRJTmNLVTRGVVpqa1cwLWJpZ0tmVzluOTc0MzBB?oc=5",
+"source":"TradingView",
+"date":"2026-12-22T13:25:03Z",
+"first_seen":"2026-12-22T19:28:33Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Market",
+"Developer"
+],
+"dupe_of":"2abfe2a42f56"
+},
+{
+"id":"6381e14b7d00",
+"title":"ADS-TEC Energy liefert Großbatteriespeicher für Solarpark in Oberfranken | Corporate",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZnpHb0ZqRXU1ZEk0eVF5aDdRTXJkb25aQ0sxNzNHVm9rZGJtZGQyaWdFOWtNemVVLUt4aHJPYWoxSUVCOEFuSlJhQTJIWHFzbDNPWlBNV1VEaWVnZEl5SkhUdFg5SXdVMHdxTDJNWXpUeFA4cU1JMmd0a0dFek9sdHg5Yk9PWERCTjlXVk5nWkFqZTZYU1VfSVRtVDNIMzZjc2pIZTRHVlgtb05nalhtRGc4cklJVGNtV2FBcW9SeF9vaGwxamtzSGFvV1FvVUNjcmh6ODZJMXhhSFI3TmZmejltOUYxZlJfUWJ0cFRR?oc=5",
+"source":"EQS News",
+"date":"2026-12-22T13:25:00Z",
+"first_seen":"2026-12-22T19:28:23Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Stadtwerke",
+"Developer"
+],
+"dupe_of":"eabb1999cda7"
+},
+{
+"id":"15be27d0cdf5",
+"title":"Gleiss Lutz berät ADS-TEC Energy bei Genehmigung eines der größten Batteriespeicher Europas",
+"url":"https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYUlrVjZJVXo4ZGRseDRVNTFOUXdJWW9aNkd5V0JJcmxwTklmNjhqbnFBaF9YMDRLN2MzckhYa2RhZnplM25QTHdzUmU2N2hYeWpEcVlBMDE3VFBQRHVDa0NKUmtFblJVYzVzSlJ0QTBfbjhxNnRwZUtrcjFtNFNQYVNCY1VWTmwyZVJGRE5XaFJtNUEtVHcxOXdXcHg5Q1BQOXR4emVNRVp3RmpwNDIzTEdDZXVWLUVWZU9UVWpvMENnT3RCRUo3OFl4TENBU0dhVkhRTFhtcEhFRjFEZVE?oc=5",
+"source":"Gleiss Lutz",
+"date":"2026-12-22T12:00:00Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"6718ce42f7eb",
+"title":"Ads Tec Energy Aktie: Solarstrom für die Nachtschicht",
+"url":"https://news.google.com/rss/articles/CBMiwwFBVV95cUxPR0dpQVlTLUJ5SUdXUHZ0SFlRQjdRZzhrTVcwSnBTMjAzOHh1WW9SZkJWQzdUNk5JZ0xjaXVDSGY1VEpVYVA5VVJfYS05dHZ6MG0yQWVWX2xueENRRnJRRndUenZ5Y2NoQUttRk5JUFhYX1VPdXZDbi1lOGRPNWJ6c0xacWg1OTNiRnhEVHIwUUxCMHVEcVlsMXNScElSNXd3TTI3Q1lkNFB0X190SEpSNGxFSnBTVVoxNEVYc0llYURiVVk?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-22T10:40:02Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"04b30f954994",
 "title":"EQS-News: Firmengruppe Appl setzt auf Batteriespeicher von ADS-TEC Energy für effizientere Energienutzung",
 "url":"https://news.google.com/rss/articles/CBMi6wFBVV95cUxOVDg4TTVGSS02SjYzWUxGVFY3Q2ZGb19vRmFwZUxaWnBYR09pVTBGOU9yb0swclZ5bXRMS2JQdXo0eWNiZ3JjcHBwODV4MnVQMlhLdWlSRE5ieEg4YV9Ob0lnQ3JfM0ZUM1NKcWE2N1RLYW9LX2NGS0VQazBYZVNWakI0OVBHVnhLU3R4aHRpN0hnS2c2ZXNmUFNBMFFrVWlsQzZnSV9RdlVITmY0ai1tb1ZKdDIzRUJKODBmVlBLRElrZWJueElMajFxRk9KdUEydkRZT2w2Yko5dHowOUVQaXl1TG9ERUxsRV9R?oc=5",
 "source":"Finanzen.net",
 "date":"2026-12-22T09:01:43Z",
 "first_seen":"2026-12-22T10:27:47Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"db9ff1c36472",
+"title":"EQS-News: Appl Group orders 5 MWh battery from ADS-TEC Energy to power night shifts with solar energy",
+"url":"https://news.google.com/rss/articles/CBMi6gFBVV95cUxPNlM4YXhSRWZDblVwUFNpMm9MdDZIeGFLQWJBUUN6TGgyQ2h3Nmoza3hkbnZNRkFLaFZER0tvT1pvMFdMOGQ4eDJiTFRINWdIVS1QRHNwS3lXZkowOF9kUlhBdV9NcWJtWGEwZDR0SGNyYWl4dWpEWEo1VjRGcDVqV1UxeG50Y3Y5MDkxMmpPa3VXWWFzdl90Q0dnYlE3dlp3V24zRHU0WmZsWHpBVmUwbUlodW5OSml6Vk40YkJKRkYwLTg3THVtVHFFLVI5ODVuV2RuVzNjVUtBV3M1Mmh3NEluNkJaQ1p5VWc?oc=5",
+"source":"finanzen.ch",
+"date":"2026-12-22T09:01:43Z",
+"first_seen":"2026-12-22T19:26:57Z",
 "ttags":[
 "ADS-TEC Energy"
 ],
@@ -1302,6 +1660,30 @@
 "tags":[],
 "categories":[
 "Bank"
+]
+},
+{
+"id":"fb99ef653101",
+"title":"ADS Tec Energy receives building permit for one of Europe’s largest battery storage facilities near Ludwigsburg",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxPYTlvUHhiSVBJS0RnX0hEWW5ISjBnZnZYcTBOLVZDc0FqMFNXWVZuNG8yOUFzRWF2cXBkTXh0YkNJY2ZFTnozX0Jqd3BYM2MzWE5kUVlocFFfN0lqUWsxRUN2c0NER3g1NmVwRjZGdEt4OFl5SUJYdm5ZSGdnSmxQVkNLQVQtYlhVdmpvSVY2QVh1c3k1c1BJam9tU09VYXBxUUxHMGprS2E1QjFyZG41SnZaWWROQnZtMGtNb3hVZzNwejJqTkVoTnAzeFBjWndpUzhzc052TTFiMElMVF9zLThUUFg4X25abmpkemx3?oc=5",
+"source":"vision-mobility.de",
+"date":"2026-12-21T08:44:00Z",
+"first_seen":"2026-12-22T19:26:57Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
 ]
 },
 {
