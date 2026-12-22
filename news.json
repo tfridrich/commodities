@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-21T21:12:52Z",
+"updated":"2026-12-22T02:47:05Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Noveria Energy",
@@ -231,15 +231,15 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":1
 },
 {
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":21,
-"kept":21
+"found":24,
+"kept":23
 },
 {
 "source":"Voltworks",
@@ -259,8 +259,8 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":17,
-"kept":13
+"found":18,
+"kept":14
 },
 {
 "source":"LEAG",
@@ -273,7 +273,7 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":4
 },
 {
@@ -322,7 +322,7 @@
 "source":"STEAG / Iqony",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":1
 },
 {
@@ -441,7 +441,7 @@
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":2
 },
 {
@@ -511,35 +511,35 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":35,
-"kept":18
+"found":34,
+"kept":16
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":11,
-"kept":10
+"found":12,
+"kept":12
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":29,
-"kept":28
+"found":30,
+"kept":27
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":39,
-"kept":21
+"kept":22
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":71,
+"found":73,
 "kept":51
 },
 {
@@ -550,6 +550,30 @@
 }
 ],
 "items":[
+{
+"id":"978e0180e365",
+"title":"Ads Tec Energy Aktie: Druckerei Appl setzt auf 5 MWh Speicher",
+"url":"https://news.google.com/rss/articles/CBMisgFBVV95cUxOdXYzQ3k1X19YelhmdzFMbExsY0JZWGNWZkNYRjUtSlM5RWtUVXJrS0NOMTFreldFNTR1WV9iSl9QTko5cmY5amNuS1Vpc09rUklaQ1BiclpoaTFJX25Nd0lOeXFsVHVZaFI3ZktJZ0ZLNk03YjlhVnl1cEVJUFp1TWdoNlZ1ajAtNzVvTTdRTHlFaWJVNXJER0UtRjFMMF9kVTVYUTF5MTNLYk9OTlEzaThR?oc=5",
+"source":"Börse Express",
+"date":"2026-12-22T02:37:08Z",
+"first_seen":"2026-12-22T02:44:26Z",
+"ttags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"15d31c8314aa",
 "title":"Large-scale storage on track to set a new record: Germany has more than 3 million battery storage units connected to the grid",
@@ -643,6 +667,31 @@
 ]
 },
 {
+"id":"abe20ca29472",
+"title":"Terra One Connects 15 MW/30 MWh Battery System to Grid in Germany",
+"url":"https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaG1hZUFsMzRKY2Z0UUVkdHpncHNYR0xlYUthUU9lWGhOUlpoUGxIaHNZVDBnb3k2bDlQSWY2dXZjX2U2UUM2dzRLUHk0cWlGTURKSlZTRENoOWxqa3RpRG5KdlE4ZnBSX25LNmNfbHJHWVpUT0VtNWdRNmFHZ1h1Q3BaeTMyaFFVOGo5U3Fva3ltZ0ZJNkNSVFl1Y3JzQ0pyb09Ga3p5c19jY2hMR2pjei05VVhvNVZ3SDRIWE5YYklSVS1LZmpzcEZYZU9FWVNFWEtocGhYWHZRUQ?oc=5",
+"source":"Solarbytes",
+"date":"2026-12-21T14:06:48Z",
+"first_seen":"2026-12-22T02:47:03Z",
+"ttags":[
+"Terra One"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Terra One"
+],
+"categories":[
+"Market",
+"Developer"
+]
+},
+{
 "id":"f9a9a2bfc2a3",
 "title":"German battery storage capacity exceeds 38GWh",
 "url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxPMUhqLUMtVG0xbVQ0Q1k0WkxObzFEZkk3MWJwWk1uTlBlTVRPV3N2T2sxdUdKUnFuRXlvUU5yQjd0eGo1cjFPN0Nnb2V2SU9yX0taV3l4SkpkNXl6WUN5Zy1oOHNMcVlOcHRYRnh0bHlSUzN4T1lqMmplVE9XX3hPWmZhb3NDMWM1c2ljWFZfVk9Md2Z2NmYwZk5GTQ?oc=5",
@@ -660,6 +709,32 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"a5d410f1a656",
+"title":"Firmengruppe Appl setzt auf Batteriespeicher von ADS-TEC Energy für effizientere Energienutzung",
+"url":"https://news.google.com/rss/articles/CBMi9AFBVV95cUxQck5PWHM0ckkxZnFIekFaQmhCZGxNcTlnakxKSmd1Q1Q5bzljNHZ0T2JwZlpEUjRhWW5nUkg3SjBncE4wZ0VUb0RGSnNKazk5ZE9VSHFjdXc4MEhGdWVFYTB4MUJ5V3Iwb2p5Z0I5SGZKeXA2bmRzMVVwTUc1ZEVTMmxaRWo4X042em15UkQ4aEdycEtfcXpocUZEZlR6X3ZJaU4wdDFoS0lVVmg3YmZWbzFXalNrWS1PWVJJSF8wWHlSMGtCb1NDODNsSHhFbXdkQndoOUZSMDRVNEVXdG9ZSHRzRFVaZjZodjI4V3dQcEhDQThP?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-21T13:30:00Z",
+"first_seen":"2026-12-22T02:44:26Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -8254,7 +8329,8 @@
 "cats0":[
 "Optimiser",
 "Bank",
-"Stadtwerke"
+"Stadtwerke",
+"Market"
 ],
 "via":[
 "google"
@@ -8266,7 +8342,8 @@
 "categories":[
 "Optimiser",
 "Bank",
-"Stadtwerke"
+"Stadtwerke",
+"Market"
 ]
 },
 {
@@ -9001,6 +9078,26 @@
 "categories":[
 "Market",
 "Utility"
+]
+},
+{
+"id":"c0403d466b57",
+"title":"Ausbau von Stromspeichern: Das Problem mit der Ente",
+"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxNRjJ1UU11QWJncS1McXRIZVRtVjd3ZGhJNGtDQ1E4aHlrVnFBY1BUb293czd4OE9XdHJCTlRNUnlHWTJmZnBLYU9OU1d2T2J6WjBXZDhHdnhPUDdTQnNqa2VHdXRzWnh1VzM2TDVUOUlVbnFHOXQtQTQxVUxNdFNUMmVacUVFeFE3REx3SXEwbFE4bUt2SThPelVPcThJVWVYaDI0allpRkx5NTFvakE?oc=5",
+"source":"Lausitzer Rundschau",
+"date":"2026-11-24T04:00:00Z",
+"first_seen":"2026-12-22T02:46:58Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
