@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-23T01:31:06Z",
+"updated":"2026-12-23T10:25:26Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -8,14 +8,14 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":0
+"kept":1
 },
 {
 "source":"Bundesnetzagentur",
 "kind":"feed",
 "ok":true,
 "found":50,
-"kept":2
+"kept":3
 },
 {
 "source":"BNetzA Große Beschlusskammer Energie",
@@ -84,15 +84,15 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":2
+"found":7,
+"kept":1
 },
 {
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":6,
+"kept":6
 },
 {
 "source":"Eco Stor",
@@ -182,8 +182,8 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":4,
+"kept":3
 },
 {
 "source":"Alpiq",
@@ -224,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"Enertrag",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":34,
-"kept":34
+"found":32,
+"kept":32
 },
 {
 "source":"Voltworks",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":18,
 "kept":2
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":17,
-"kept":13
+"found":19,
+"kept":15
 },
 {
 "source":"LEAG",
@@ -273,22 +273,22 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":7,
+"kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":10,
 "kept":1
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":4
+"found":8,
+"kept":2
 },
 {
 "source":"Uniper",
@@ -350,14 +350,14 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":5
+"found":7,
+"kept":4
 },
 {
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":6
+"found":10,
+"kept":7
 },
 {
 "source":"Elli",
@@ -441,7 +441,7 @@
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -511,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":34,
-"kept":20
+"found":35,
+"kept":22
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":12,
-"kept":12
+"found":11,
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":29,
-"kept":28
+"found":30,
+"kept":29
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":40,
+"found":41,
 "kept":23
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":81,
-"kept":53
+"found":77,
+"kept":54
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,97 @@
 }
 ],
 "items":[
+{
+"id":"898c05e0b62c",
+"title":"Bundesnetzagentur legt die Allgemeine Netzentgeltsystematik Strom („AgNes“) fest",
+"url":"http://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html",
+"source":"Bundesnetzagentur",
+"date":"2026-12-23T12:00:00Z",
+"first_seen":"2026-12-23T10:22:20Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Regulator"
+],
+"via":[
+"bnetza-pm",
+"bnetza-aktuelles"
+],
+"tags":[],
+"categories":[
+"Regulator"
+]
+},
+{
+"id":"6bf5971a63a0",
+"title":"Developer re.venture sells 240-MWh BESS project in Germany",
+"url":"https://news.google.com/rss/articles/CBMinwFBVV95cUxNX1ZmWHA4Z0JEOWEwUklDNEdxMDdWenRUZ0kxc290Q0VMbVlpYUs1bG0zQWNqNWJ1OWtnRHdOaDl0aDBERXpzSno3NlhheXB3MjAwcFJtbXNoVTJrVnJZdkk4WkgyQWhnb0tkQ0Fmdl9wM3FnSnpIYnFpNzFRN3FvSS00Z3NUQkpqcWd2cmpOR1lhQjdTb1gtX0NMMmpLeUU?oc=5",
+"source":"Renewables Now",
+"date":"2026-12-23T09:41:04Z",
+"first_seen":"2026-12-23T10:25:24Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"5d5bee7212c5",
+"title":"Grünes Licht für 2,7-Gigawattstunden-Speicher",
+"url":"https://news.google.com/rss/articles/CBMilgFBVV95cUxOa0JiNDVHWVJYRm82LTZyQU5BaFpSYVdCNC1rOVFmek16aUo2R0hWdVZqRVFlY25Pd1NKVU1sUjFDanJINTRTNlFUNmRLOHp5Q3RwMkNTaGNxRF9qd1p4UGxza1JBc2JaTDBHSHdvdF9KUXhyckt5dTZ4UDExSVhoNHhLTWhpNHUwZ3ZXVE9zdVB4QXJpLUE?oc=5",
+"source":"stadt+werk",
+"date":"2026-12-23T06:05:46Z",
+"first_seen":"2026-12-23T10:23:55Z",
+"ttags":[],
+"qtags":[
+"EnBW",
+"Trianel",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser",
+"Stadtwerke",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Utility",
+"Optimiser",
+"Stadtwerke",
+"Market"
+]
+},
+{
+"id":"f2facf7c1588",
+"title":"Axpo buys 500-MWh German BESS project from Hansa",
+"url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxON1M2N3p3aXRGRzFxM3oyb0VoUkFUUnZaQUNrYmk2WTFmT1ZaT0xnYzFHQm5wb1Rvc1JYbXFtTzIxMGJsM3ZWZi1EZUd6b1NzdXpQNWxjTzNUMVViWWxIbHI2eVR2amRvcVJkaWs0dDh1MW16UFQzb3c0c3hDd1pLYU13VzRpZVE1WDNYMjE2NGxEQQ?oc=5",
+"source":"Renewables Now",
+"date":"2026-12-23T05:36:11Z",
+"first_seen":"2026-12-23T10:25:24Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"51cd937ec09c",
 "title":"XXL-Powerbank: Alpiq plant riesigen Batteriespeicher in Gösgen",
@@ -833,6 +924,30 @@
 "dupe_of":"eabb1999cda7"
 },
 {
+"id":"f201a6bd56a4",
+"title":"EDP überträgt MET Group die Vermarktungsrechte für zwei polnische Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxPWl9Nc0dXZzlmUlU2TURlbW80TlVGSDdUWnlyT1dmb202Y3NCcGZjemdWb19aV2FjU1ZVNmNxdUY4Y3pBU2psMHpWNTJtdUpQMC14aGFRM3l1QWR3MzRHMEtnNW1uZVIxcXF6SDRubkVzd3J4NmZEb29CWjU5YkRGdS1OeWRSQUg3NHpPTWJ2WUFMbWRCODgwRDZtc0UxRm5TdVEzaFhsTE9seXhUS2JqdA?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-22T13:02:06Z",
+"first_seen":"2026-12-23T10:23:31Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"15be27d0cdf5",
 "title":"Gleiss Lutz berät ADS-TEC Energy bei Genehmigung eines der größten Batteriespeicher Europas",
 "url":"https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYUlrVjZJVXo4ZGRseDRVNTFOUXdJWW9aNkd5V0JJcmxwTklmNjhqbnFBaF9YMDRLN2MzckhYa2RhZnplM25QTHdzUmU2N2hYeWpEcVlBMDE3VFBQRHVDa0NKUmtFblJVYzVzSlJ0QTBfbjhxNnRwZUtrcjFtNFNQYVNCY1VWTmwyZVJGRE5XaFJtNUEtVHcxOXdXcHg5Q1BQOXR4emVNRVp3RmpwNDIzTEdDZXVWLUVWZU9UVWpvMENnT3RCRUo3OFl4TENBU0dhVkhRTFhtcEhFRjFEZVE?oc=5",
@@ -1040,6 +1155,26 @@
 ]
 },
 {
+"id":"50a6a7e58c32",
+"title":"Germany Surpasses 3 Million Battery Storage Systems as Installed Capacity Exceeds 36 GWh",
+"url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxQU0JhSFpIQTZIVXZoY1RBWDlnQUtTZ2VKWmNiOHpXaEtJdDd6aGZiWG9hMlM3YUF3NWxhV1JUZ20yUnRwcWk5OWVMWUxlZm1lSUVNamZJTjZTanpGNTdlZDB2RFJGbE1PWldIcGhKeGhHLUk4U1VsZ01LSkdjVTlERmFMRFJZcWRuZU5wZzVCV3hKZTIzYWNtcGIzMFJ1bW5VYWZmRExsZWV5MUdnU3plNy1MNV9HZHJqdDMtT2hnRVJNd0d6UXFDTnA1TQ?oc=5",
+"source":"news.brgbuildingsolutions.com",
+"date":"2026-12-22T05:53:23Z",
+"first_seen":"2026-12-23T10:25:24Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
 "id":"75c6f1da4706",
 "title":"FP Lux acquires 60-MWh BESS project duo in Germany",
 "url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQUWR0R2dscEg2OHZ2REwxRTIxaW9TQ1h2Wkg3TWF3TndDc3VFZVBvbGlmOUIwVkpKclBMeFpzaHBta2VGNVpjRmM1RGJObUl2dHVwVk8xWGJYRlh0bFJGR0ZSNnBRdUVqcGVoSGRzQ1RoOWNxQ2dhQXpGaFY5QVpBNkY3LVZKWUhxR3ZZMHdSVmJUa2du?oc=5",
@@ -1081,6 +1216,36 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"aaf20718277b",
+"title":"EnBW beschließt Bau eines 535-MW-Speichers in Neckarwestheim",
+"url":"https://news.google.com/rss/articles/CBMikAFBVV95cUxPRUdXMDV3VHFUcWRrWnFsTnFuQmhwdHNKa00zQmtVY2E3amdrdGQ2dF9fOHBLaUhBLWxsREpPbXBwZURGTnF6OVktOExIeVN0eVVObGdTamFVTThsaC1tWVJhdGo4UE9FT2tGLUk2aHdlV2dSQ1lOaGlPbE5kNnZSRHd3YktmWm9oMU50T1RjS00?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-22T01:01:59Z",
+"first_seen":"2026-12-23T10:23:31Z",
+"ttags":[
+"EnBW"
+],
+"qtags":[
+"Prime Capital",
+"EnBW"
+],
+"cats0":[
+"Developer",
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW",
+"Prime Capital"
+],
+"categories":[
+"Developer",
+"Utility"
 ]
 },
 {
@@ -1570,7 +1735,8 @@
 "tags":[],
 "categories":[
 "Market"
-]
+],
+"dupe_of":"50a6a7e58c32"
 },
 {
 "id":"ac4230fa4c18",
@@ -4276,6 +4442,32 @@
 ]
 },
 {
+"id":"d46a69b51e98",
+"title":"Scatec schließt Finanzierung für südafrikanische Batterieanlage Haru mit 123 MW ab",
+"url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxNajUxcjlvRHN5aTVMMkFtOWVEWExvUWR5Q3I4OHZJa1Z0ZGJoWVNQMkxqaVN0ZjRTZDR6WmZDZHJaZXNEUDdSbkNWMTdxOWVQUkhEaElzZE16TWVTaFlUYmluaWVSemN3OXV3RlVxUW92b3RlOEtQOEI0TlJlRHhhcDhJUTB0Vl8tZkw1bUtvY2U3N0txWEd6ZUFNQ2xId2t2LVZZSXMyN3JtYnRlQnJ4bg?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-15T06:01:48Z",
+"first_seen":"2026-12-23T10:23:31Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer",
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer",
+"Bank"
+]
+},
+{
 "id":"9d6d39345912",
 "title":"Batterien bekommen ein neues Symbol: Was dahintersteckt",
 "url":"https://news.google.com/rss/articles/CBMi2AFBVV95cUxNNXAtTjdNek94SlY2M2phdlV4aXBCZFpPU3Q3VF9IN2hqclV1NUpBZEhsMFR3bDJtX1huVkJWT1U2cjZpTFVFbnJtbEdKbGc0ZXk5MmRXX093WDJxTjN3MG15YzJWb2Y2bGI2RVBkVkdlcmNVVDhGUmpaa0ZVY2Y5MjgwRGNRdFBmNUI3Q2NxT1FPd1ZSWjZkYTBvNDM4OVBGV0kyYk5fTFN6SzJTRW5jOXBjRE1hV1dyaWUwVzU0ZGlEUTFqSlI4RGNRaEJjdGJtMS1OTVd4TWs?oc=5",
@@ -6150,6 +6342,31 @@
 ]
 },
 {
+"id":"d071ccec5658",
+"title":"FP Lux acquires 309-MWh German BESS project from Trianel | Energy Storage News",
+"url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlU1MmlialBDRENsZHpHMlNXeWZnUzlFdDJpYkprVmdlUWtnVE0tNV83bHNYWU54a0ZxM2hsS08wWnl1Sm9WbldHX0xVUGtCX0RJMHNUREF4cm9iRmVIWWMwYllwbDdyVzNNVnduQXhYYzR5b0hrN3pTN3RNcjJGYURtSGdtUDE1X2RYU2dEeVRIdExIYXJfamRGVkw?oc=5",
+"source":"Renewables Now",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2026-12-23T10:25:24Z",
+"ttags":[
+"Trianel"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel"
+],
+"categories":[
+"Market",
+"Utility"
+]
+},
+{
 "id":"7bbbcb328f4f",
 "title":"Einspeisesteckdose: Wie eine bayerische Erfindung die Energiewende in ganz Deutschland vorantreiben könnte",
 "url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPYTlJbDBSTWhoeWN1VmYyOHh3R2xRX09yR1o5UHF3Y09EQndkd29tUE1CZHlBM1Y2MnJLTGI4R0Vaam40NWowTXVjVjNOR0NVT1h3Tzk0REtXXzZWSzkyYVlhR2xqMHZUYldRZFM4VlhYc3M5bXlBbEJpZU81Qm9LbzhwWTVobWpFYjZsbHkxcEJDYW1HY2dXeWxURXBWTEdNVnQ1czV4OFhhMzgycFQ0VkFUejVDb3g1aDFDX3lXM3RlQ19qOWN2ZXNib1lkUVhJNU84UUgtbGJOMFBuc0dR?oc=5",
@@ -6251,7 +6468,8 @@
 "qtags":[],
 "cats0":[
 "Market"
-]
+],
+"dupe_of":"d071ccec5658"
 },
 {
 "id":"9f12bb63b43d",
@@ -7441,6 +7659,33 @@
 "Developer",
 "Utility"
 ]
+},
+{
+"id":"413893ca9522",
+"title":"Leag will mit Sungrow weiteren Großspeicher in Boxberg bauen",
+"url":"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR0NtaGkxZGM4bzF4bl9Rb1p3QU9MQjR3VnBxaVNxdHYxa0VQbkF5czNxdWw2T083bFJjQTk2ZFNtZ0tIWkJLZ0Z3Sm1kVnhCaW5zdzhtNEFyaEpIWHRwY2xyU1lmcDFsakFUUW1pQkN3eGJEVUs5Sy10UzFkOHhKS1FzNWZER0FGUzBWamtQVnhlR2tuWG5yZVE0djdqZFdtZlFNNF9XRHJWZw?oc=5",
+"source":"Die Sachsen News",
+"date":"2026-12-04T08:00:00Z",
+"first_seen":"2026-12-23T10:23:58Z",
+"ttags":[
+"LEAG"
+],
+"qtags":[
+"LEAG"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"LEAG"
+],
+"categories":[
+"Utility"
+],
+"dupe_of":"723a5d93e0cf"
 },
 {
 "id":"48893ab7fbeb",
