@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-23T10:25:26Z",
+"updated":"2026-12-23T19:08:40Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":3
+"kept":2
 },
 {
 "source":"Energy-Storage.news",
@@ -91,8 +91,8 @@
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Eco Stor",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"Noveria Energy",
@@ -182,14 +182,14 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":10,
+"kept":8
 },
 {
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":4
 },
 {
@@ -253,21 +253,21 @@
 "kind":"entity",
 "ok":true,
 "found":18,
-"kept":2
+"kept":3
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
 "found":19,
-"kept":15
+"kept":14
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":2
+"found":4,
+"kept":3
 },
 {
 "source":"Trianel",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":11,
 "kept":1
 },
 {
@@ -294,21 +294,21 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":5
 },
 {
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":2
 },
 {
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":4,
 "kept":0
 },
 {
@@ -350,7 +350,7 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":4
 },
 {
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":3
+"found":2,
+"kept":2
 },
 {
 "source":"Next Kraftwerke",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":9,
 "kept":2
 },
 {
@@ -511,8 +511,8 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":35,
-"kept":22
+"found":34,
+"kept":21
 },
 {
 "source":"Großbatteriespeicher",
@@ -525,22 +525,22 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":30,
-"kept":29
+"found":29,
+"kept":28
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":41,
-"kept":23
+"kept":21
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":77,
-"kept":54
+"found":80,
+"kept":57
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,163 @@
 }
 ],
 "items":[
+{
+"id":"772e0dc28d6c",
+"title":"Untersteinach: Solarpark nimmt nächste Hürde",
+"url":"https://news.google.com/rss/articles/CBMivgFBVV95cUxOaldaaFZyZE9RSkU5eElYTlFlYkhWaGJWVmd1bUhYR0t2X3RDZDc4TjNyd1kxSHl6QzJ5UWJuTnF1ZmFHSE10ZC1wTG9kY29CM1hrekxrM2V0cld3Mm9SZHlPUUx6ZmNoQXc1aWVqWTRHSTVMVlNvMFhHdVh1cWpvZXpBTDA0QmMtTHQwNzVMSlgyLTFna3ZVUjd4Q3A3b0hFalVLejFqUkRTR0J2VkprSGpyOTNjUmZxWkE0aVdB?oc=5",
+"source":"Frankenpost",
+"date":"2026-12-23T17:00:00Z",
+"first_seen":"2026-12-23T19:06:16Z",
+"ttags":[],
+"qtags":[
+"Terra One"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Terra One"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"fa4e7136324c",
+"title":"LEW-Netz bundesweit führend bei Großbatteriespeichern",
+"url":"https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYUo3WGR0WDVHZGFBUHllR19CWnltS01xbWVPZEtQV1VBNDhXRXppUG1wanNsNUYzZkhzWUktR0dvTnUzYXJCdHJMdEF1cHMzX0Z6UFBZc2x4UFpja21qbExPWk5WNmg4WndMOXc3QS1Ydzc5bV9PYnpTZ1BBdjlwa05jYlVTNG5QcHNR?oc=5",
+"source":"Presse Augsburg",
+"date":"2026-12-23T15:53:48Z",
+"first_seen":"2026-12-23T19:06:23Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"40f092db25e1",
+"title":"AgNes-Festlegung veröffentlicht – Bestandsschutz für Großspeicher nur noch bis 31.12.",
+"url":"https://www.pv-magazine.de/2026/12/23/agnes-festlegung-veroeffentlicht-bestandsschutz-fuer-grossspeicher-nur-noch-bis-31-12/",
+"source":"pv magazine",
+"date":"2026-12-23T15:27:07Z",
+"first_seen":"2026-12-23T19:06:08Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"5233ead7e5f7",
+"title":"Germany finalizes grid tariff reform, keeps battery storage deadline",
+"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNb2JaNlVhMGRadDlWS3NMS0l1dFI2Njl6M1RsaEpFRVZBWlI0T2FybXliZ184V3VYYlVERnNkZGIxV1VjdmtYSENDZkJqM3oxWll1b3NRTlRMeXBiVmwyRHR2X0dsUHpfQzhXSkNoMUlYNU1TMERrb25jb04wUzBOU0J6ZUtiX2lVa2lHN2xoNFNneDYyYUNyTkVkbmFMUHJCeFBIMVFWMDA4ckE?oc=5",
+"source":"pv magazine Global",
+"date":"2026-12-23T15:11:16Z",
+"first_seen":"2026-12-23T19:08:38Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"310fa83114da",
+"title":"PGE-Aktie: EIB finanziert Batteriespeicher mit 650 Mio. PLN",
+"url":"https://news.google.com/rss/articles/CBMivAFBVV95cUxPSVVHRmZKdy1acjd0OWNrSTRFT3VOQjBCS0dkRGJ3c0RHRndkWjh2eWRVVDQwMVpDSVBPRVhOU04yM1hrdXVMOEtmNG50S1BIdTRBWlhZUHI3ODRXRW4walh3cnF4X2RZeHRJeG5kSUhjYTRQR1JXMFZvaVM5aGhMTG03Wl95T1BoaGtRb2VJb2Q3ZTRkRVEtaWpYbW1wOHN1U2dCdWFMSFhjWjFENU5CSVUwWUo0X2VhSDdlZA?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-23T15:09:27Z",
+"first_seen":"2026-12-23T19:08:35Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"670132faaa76",
+"title":"Jahresrückblick 2026: Geheimpapier zur Kraftwerksstrategie – RWE drängte auf Hürden für Batteriespeicher und Privilegien für Gas",
+"url":"https://www.pv-magazine.de/2026/12/23/jahresrueckblick-2026-geheimpapier-zur-kraftwerksstrategie-rwe-draengte-auf-huerden-fuer-batteriespeicher-und-privilegien-fuer-gas/",
+"source":"pv magazine",
+"date":"2026-12-23T13:54:00Z",
+"first_seen":"2026-12-23T19:06:08Z",
+"ttags":[
+"RWE"
+],
+"qtags":[
+"RWE"
+],
+"cats0":[
+"Trade press",
+"Utility"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"RWE"
+],
+"categories":[
+"Trade press",
+"Utility"
+]
+},
+{
+"id":"cce1e22c018e",
+"title":"Spatenstich für neuen Batteriespeicher: Grafenschlag ist Vorreiter bei der Energiewende",
+"url":"https://news.google.com/rss/articles/CBMipAFBVV95cUxQVlBLWVFRWVJXZzQ0UWt0SWxvX1NiUm1pQUN5OEo1eEdTU2lyUjNrVTZNcDl6YUNNT1kwbVVoQVkyVXprSGNQZkUydjFQSzBtM2lOSThSOGJNSU1rV3hHQlQ5S2tpeUhFM0NwenhLM0lsa0NZT2FleTJjUDdzRm5LNnBlM3NuVllVazdadnZOSXQ2RUVocThGWk5rMlFrUGpvOHlTTQ?oc=5",
+"source":"MeinBezirk.at",
+"date":"2026-12-23T12:00:08Z",
+"first_seen":"2026-12-23T19:08:31Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"898c05e0b62c",
 "title":"Bundesnetzagentur legt die Allgemeine Netzentgeltsystematik Strom („AgNes“) fest",
@@ -639,6 +796,30 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"bfcb8828d063",
+"title":"AboitizPower nimmt 13-MW-Batteriespeicher auf den Philippinen in Betrieb",
+"url":"https://news.google.com/rss/articles/CBMinwFBVV95cUxNY0VlQlNqX3VFVTNxSjBjSVc1UDA4WGZWSFhCNDdOeHA1dURWR2tNUWk0MXlib0ZzVkIxZ2YwSkQ3UFlaRkxxa1ZiX0hndE1vZ1pPLUVRNDhkV0JlU3JiUG5XMVN0Ql85U2w0b0hkWjBzc3RlU1pCNzVILVFjZU5wNjhST2VoMzZUNzQ2X0Rnbm5pUXJ0MWJiNzduVk5pX0k?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-23T01:04:53Z",
+"first_seen":"2026-12-23T19:06:45Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -974,6 +1155,30 @@
 ]
 },
 {
+"id":"66f5e5a06c7e",
+"title":"Nama PWP startet drei Ausschreibungen für ein CO₂-Speicherpilotprojekt",
+"url":"https://news.google.com/rss/articles/CBMingFBVV95cUxOWGR3RWh5QllIYkZYYVlNbG1FVkZIYmpCcE1IME4tRnZJSm1CMElwaXNpeVZWM2d4S0pxRFNUYnRqTUE1YV95ZlVRdzI3RU9JRHVQS1p1Wm9Jc0ljQ2dCTXp6UTJqUWZydXF3UFk2ajBaVU4zaFFwUFRHeFdCZE96WDFDclBXX3JodUUzSVJFRUlMQ1p4ZVA5dGtUZWVXZw?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-22T10:47:04Z",
+"first_seen":"2026-12-23T19:06:45Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"6718ce42f7eb",
 "title":"Ads Tec Energy Aktie: Solarstrom für die Nachtschicht",
 "url":"https://news.google.com/rss/articles/CBMiwwFBVV95cUxPR0dpQVlTLUJ5SUdXUHZ0SFlRQjdRZzhrTVcwSnBTMjAzOHh1WW9SZkJWQzdUNk5JZ0xjaXVDSGY1VEpVYVA5VVJfYS05dHZ6MG0yQWVWX2xueENRRnJRRndUenZ5Y2NoQUttRk5JUFhYX1VPdXZDbi1lOGRPNWJ6c0xacWg1OTNiRnhEVHIwUUxCMHVEcVlsMXNScElSNXd3TTI3Q1lkNFB0X190SEpSNGxFSnBTVVoxNEVYc0llYURiVVk?oc=5",
@@ -1195,6 +1400,30 @@
 ]
 },
 {
+"id":"05e16a0db63d",
+"title":"Deutschland überschreitet die Marke von drei Millionen stationären Batterien mit mehr als 36 GWh installierter Kapazität",
+"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxPeEx1M0lGMFEtekVHRFNZcDJ5WmhKd2owbkRNRTVvVnc0SXN2R3ltSWVKQ2lSaGJ0U05LbE5mbll6NkY2SGxEY3FjanFKUFFpVjVmXzZsMnZwTG5hSEhhd3RnXzNTQ0lnWUh6dVN2V25QVnFLbkVmMEdMM3RMVzd2UWExUUt3RTAzOHl5RVo0WUVUc19OR202Z2stcjEzelFXdkVGbnNPZUVaZGFYckVCelgyOA?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-22T04:01:58Z",
+"first_seen":"2026-12-23T19:06:45Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"978e0180e365",
 "title":"Ads Tec Energy Aktie: Druckerei Appl setzt auf 5 MWh Speicher",
 "url":"https://news.google.com/rss/articles/CBMisgFBVV95cUxOdXYzQ3k1X19YelhmdzFMbExsY0JZWGNWZkNYRjUtSlM5RWtUVXJrS0NOMTFreldFNTR1WV9iSl9QTko5cmY5amNuS1Vpc09rUklaQ1BiclpoaTFJX25Nd0lOeXFsVHVZaFI3ZktJZ0ZLNk03YjlhVnl1cEVJUFp1TWdoNlZ1ajAtNzVvTTdRTHlFaWJVNXJER0UtRjFMMF9kVTVYUTF5MTNLYk9OTlEzaThR?oc=5",
@@ -1246,6 +1475,30 @@
 "categories":[
 "Developer",
 "Utility"
+]
+},
+{
+"id":"1202cbec57da",
+"title":"Eneco wählt Sungrow für eine 50-MWh-Batterie in Hoek van Holland",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxQQkdld3YzODEwRFNwVE5FVGJjX2ptS2VpVmRiMjhraUdVVV8wMFZ5bmE2TWlydS0yTWNGYUpYSjJPUmdockdFMEhxMUZQUlVpakdFa3oyZFBkS3ZOWFB4TnlEMGFOaFkzU3h6TGhWU2RLdG45V3IzNGlOXzRibWxUcy1FNU1IMDR6akFSVVRfdGN5Q1NMMThn?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-21T20:32:08Z",
+"first_seen":"2026-12-23T19:06:45Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -5569,6 +5822,30 @@
 ],
 "tags":[
 "Eco Stor"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"28bd9591a89e",
+"title":"Alight ergänzt finnischen Solarpark um 30-MW-Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMikgFBVV95cUxNOXR3UjlTRFpZTkZPVm9GY3Zwa1Z4UGx1eFZnZEdaTWMtcURVRC1sMGlYTzhkakJuVVRJRlZVYWwzWlpqZEs2bmttY0JxZmo4Yng5c1g2bmtXa2Y3SDVaZDJpaEtMdVRaZWloZmxQYTBuVjZhZ3NZenhjTGtCa0RLbklXbFVuOFFCSlpCSjhJXzJxdw?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-11T08:00:00Z",
+"first_seen":"2026-12-23T19:06:45Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
 ],
 "categories":[
 "Developer"
