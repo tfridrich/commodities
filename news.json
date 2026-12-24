@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-23T19:08:40Z",
+"updated":"2026-12-24T01:36:09Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Noveria Energy",
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"Giga Storage",
@@ -183,7 +183,7 @@
 "kind":"entity",
 "ok":true,
 "found":10,
-"kept":8
+"kept":9
 },
 {
 "source":"Alpiq",
@@ -253,7 +253,7 @@
 "kind":"entity",
 "ok":true,
 "found":18,
-"kept":3
+"kept":4
 },
 {
 "source":"EnBW",
@@ -273,14 +273,14 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":6,
 "kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":11,
+"found":12,
 "kept":1
 },
 {
@@ -301,7 +301,7 @@
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -343,7 +343,7 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -427,7 +427,7 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":7
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":2
 },
 {
@@ -511,7 +511,7 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":34,
+"found":33,
 "kept":21
 },
 {
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":41,
-"kept":21
+"found":42,
+"kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":80,
-"kept":57
+"found":82,
+"kept":59
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,46 @@
 }
 ],
 "items":[
+{
+"id":"5fa453771a09",
+"title":"Zelestra Locks In Fixed Revenue for a German Battery Project",
+"url":"https://news.google.com/rss/articles/CBMitgFBVV95cUxPZE5YM0poY1NuRlVVX051eDJEcXlpSlh6R3k0eVNyMVN2X0RLWDV1VXJ0VDhmRl85dWU4S01udlB5b2k1UVJ3M01mZWNtS1M1YzhPaDlNLWk2X3hrVk5uN2ZwbERRSzJwdWluZUdaTW1MckY2UmNVakp2bWNwdzZSOVpYaERoVkU0eWpZU1I2Q3FZbnY4THV5TV9fajl5TWdlZHQ2T0tWTGs0SzJaS3VYaGtNcGRIdw?oc=5",
+"source":"Environment+Energy Leader",
+"date":"2026-12-23T21:00:00Z",
+"first_seen":"2026-12-24T01:36:06Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"4f82b082d284",
+"title":"WFW advises re.venture on 60 MW German BESS project sale",
+"url":"https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd0o0Qy1tMWd0Z3ZsYTh1VWhtdUFuTGZTQnhCeWhZOHpKaDhZTFdXTDctVjY5VVNnQlkzVVpCa2hRdVpXT19NblBEVlJyUmlfdlUwbzJlR0QzNXcxc3gyemFHdmlhRlV3NkhzTDdGTFgwLXItQTdic015eHFwSFUxcWNESDJpbF9tUnRV?oc=5",
+"source":"Watson Farley & Williams",
+"date":"2026-12-23T17:54:47Z",
+"first_seen":"2026-12-24T01:36:06Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"772e0dc28d6c",
 "title":"Untersteinach: Solarpark nimmt nächste Hürde",
@@ -616,6 +656,30 @@
 "tags":[],
 "categories":[
 "Trade press"
+]
+},
+{
+"id":"1803573269bf",
+"title":"LEW Verteilnetz bundesweit führend bei der Integration von Batteriegroßspeichern",
+"url":"https://news.google.com/rss/articles/CBMi1AFBVV95cUxPU2JMRjI5bzQzemRXalFiT2JIbzhGcWVYLWh1OGJTTW1SN1YtSnF1YlhYOTNsUkxKTnd6NnlkbTRKeHRBU2puMXA2ZXhNdHpsSWNzTWJpeG8ycWFFZXMzQ3hPVjRkLUxxUEFoTkhnQ0JFclUxMUZSbW52VVVJODJwYU93QkJOQ1kwMlVUaVNyQjB2ZF9TU1dXa0JIazlVUWtfTTFCLTZDcUdqRHNfZFBub1ZPems3azVRRm5nSE1UaktySmVCaDdhWDRlb044S0hBejF6Tg?oc=5",
+"source":"Mynewsdesk",
+"date":"2026-12-23T15:23:47Z",
+"first_seen":"2026-12-24T01:33:50Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -1111,6 +1175,30 @@
 "source":"energynews.pro",
 "date":"2026-12-22T13:02:06Z",
 "first_seen":"2026-12-23T10:23:31Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"3e04a2a19e73",
+"title":"FP Lux kauft zwei Speicherprojekte mit 24 MW von Scale Energy",
+"url":"https://news.google.com/rss/articles/CBMikAFBVV95cUxPUTIwUTREby1DWTBRRXZ2UUU1T2NPWlJRS2taMHB6VkxPdEhNblpKM0FzOXVZcE1QbFVtU0NBcXcxbjFMNWEtbnBPRjZUb2hhYnIxSGoyQ01kMmU5TzNHSlFWTG5QNC1lUTdHTjhCUVBKWTVFclRPSEx3XzdfMi1DTmpyclhjUjhBaGZOd3BONTU?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-22T12:31:49Z",
+"first_seen":"2026-12-24T01:34:12Z",
 "ttags":[],
 "qtags":[
 "Prime Capital"
@@ -6165,6 +6253,30 @@
 ]
 },
 {
+"id":"222b8dbc78c6",
+"title":"Sonelgaz will 300 MW Batteriespeicher im Süden Algeriens installieren",
+"url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxPcTNMejFWMjNpaFNKbVEtUkpjUEJ6WkZnTlhhR1JDQVMzVWR3ZFpjUFVNSV84NllKdThGTEx0eTVHazU3ZjhEb2JzdkZmcW9rc3h3enEzQ1lXWWNYOFBVcjRsYkZIYnBEN3EyQjd0UERTeExSazZsMjliWmIxaDBlTHdEUXNtVmdyZEY2YV9UdUljb1BrcEhXQXJ5VHk?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-10T08:00:00Z",
+"first_seen":"2026-12-24T01:34:12Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"8e2525cfa4da",
 "title":"German firm offers support for battery storage projects in LESCO, MEPCO to tackle surplus solar power, grid constraints",
 "url":"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQU2NrdVBoaWNNZDVZUjJKbS12dnh0SndDblFCQ2MyNXBUNUdFY01EcTJKUERoYV94c0JBdnoxZEk2MUlFZ1lPaHJKTVZaOWlnUmtDcnZEaF83N2JITDRrZEJ3UjZsYkdOcENTaFFTa1dPTkg2QXJodkpWSEdRaFN2Y0prRzBqRWNxRnNSQVpxRlJIVDlpYnZiWVhCWW5VM3J6NldlT2xKUGhsMG9XQnJ2M2RCRGlrYXYtV0N1QUlVTVJqelFleW95c3dzTnFDVHM4NWg1N2NMZlVmTG1jQm54MVV6aGJSWHI1S1RDVDVXRzBFSHp5YU5r?oc=5",
@@ -6641,6 +6753,30 @@
 "categories":[
 "Market",
 "Utility"
+]
+},
+{
+"id":"a3ce095a2c6f",
+"title":"QUADRA energy und e.optimum unterzeichnen Windstrom-PPA über 50 GWh für 2027",
+"url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxQRlRIZlYwckhlam1KZVdMSzFIWHV5LUJieEtHUWRpbjFfcGtheWxtbFM4R1Z1bE1zbUZYa3dhcXlkNlRwQzFhN1lGeFpyM0plVEpfZktvOW9SNUNHZHBuRnRlNlZqSEotcGxZcDFuVFg5UjVIbHNGR2tncUQ4MmxFejhhY0UzbWQyUzJRVUhVb2NKQnMwYnRfN1NxR3o2NDNNYkUwUHVOZw?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2026-12-24T01:33:48Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -8206,6 +8342,30 @@
 ]
 },
 {
+"id":"ed9164be7c21",
+"title":"Preis für Lithium-Ionen-Batterien erreicht trotz Metallpreisen einen Tiefstand",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYjVRSkVvOUdoYk11LXgyWXF0X0MtRER1Uk5xUjkxZlMtQmhNTFJkblpHMkRtVVpqbUdzb0N5WHQ5QUdIMnhIX2ZSX2k4b0dtSzhNamVWWHE4aGtLRGpCQWVVLXU4enhWb1VkekxqeVR6cVFzZi10ckJiZFBscGJETk93VlFZb0tucWdJOFluVVlXQ2NJbzNadVJXd2ZUSUd1T2hRaGtRbUU?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-03T08:00:00Z",
+"first_seen":"2026-12-24T01:33:57Z",
+"ttags":[],
+"qtags":[
+"BW ESS"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"BW ESS"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"75c7d064a446",
 "title":"Großbatteriespeicher eingeweiht",
 "url":"https://news.google.com/rss/articles/CBMihgFBVV95cUxPbUltckcwaldtWm1uRGJZeGEtZEFxRkxMZ2ZfZURLb1RfdWdYQ01jOUlDbU1sNVROWTFUOWlnZHpPaHhSbHVCRnJTTW9QZG5jZUpla3VQWlpCSUNMTTlsVERzb3YwNFcwMERsSG05azVEYnF1bnZXSjVqMmNqMm01VWh1S09sUQ?oc=5",
@@ -9379,19 +9539,23 @@
 "first_seen":"2026-12-13T01:17:06Z",
 "ttags":[],
 "qtags":[
-"BW ESS"
+"BW ESS",
+"RWE"
 ],
 "cats0":[
-"Developer"
+"Developer",
+"Utility"
 ],
 "via":[
 "google"
 ],
 "tags":[
-"BW ESS"
+"BW ESS",
+"RWE"
 ],
 "categories":[
-"Developer"
+"Developer",
+"Utility"
 ]
 },
 {
