@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-24T01:36:09Z",
+"updated":"2026-12-24T10:39:55Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":2
+"kept":3
 },
 {
 "source":"Energy-Storage.news",
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":1
 },
 {
@@ -183,13 +183,13 @@
 "kind":"entity",
 "ok":true,
 "found":10,
-"kept":9
+"kept":8
 },
 {
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":4
 },
 {
@@ -231,7 +231,7 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":1
 },
 {
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":18,
+"found":19,
 "kept":4
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":19,
-"kept":14
+"found":17,
+"kept":13
 },
 {
 "source":"LEAG",
@@ -273,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":7,
+"kept":6
 },
 {
 "source":"E.ON",
@@ -287,8 +287,8 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":2
+"found":6,
+"kept":1
 },
 {
 "source":"Uniper",
@@ -322,14 +322,14 @@
 "source":"STEAG / Iqony",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":0
 },
 {
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Next Kraftwerke",
@@ -434,14 +434,14 @@
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":7,
 "kept":1
 },
 {
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":0,
 "kept":0
 },
 {
@@ -518,29 +518,29 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":11,
-"kept":11
+"found":10,
+"kept":10
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":29,
-"kept":28
+"found":27,
+"kept":26
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":42,
+"found":43,
 "kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":82,
-"kept":59
+"found":77,
+"kept":54
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,98 @@
 }
 ],
 "items":[
+{
+"id":"b33e010d6165",
+"title":"Jahresrückblick 2026: Insolvenzen in Photovoltaik- und Speicherbranche treffen immer größere Unternehmen",
+"url":"https://www.pv-magazine.de/2026/12/24/jahresrueckblick-2026-insolvenzen-in-photovoltaik-und-speicherbranche-treffen-immer-groessere-unternehmen/",
+"source":"pv magazine",
+"date":"2026-12-24T08:11:00Z",
+"first_seen":"2026-12-24T10:37:23Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"aa984ef29294",
+"title":"Stadtwerke Waltrop beteiligen sich am Batteriepark: Investition von 360.000 Euro",
+"url":"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOQW9kempTWHBrQS1WMXhkWkFQOEdGNE5Za3FySEdUVGhnODdWNGJPMVpMRHp1T0JUaFVOeTQyZXdDejVrWXpLcEplUjFaaWdxZGU4YXJSalN3SXU1MXdXWWtZUnhTdHV6VjNhcVZCcUdfMzJSdTBva3YxV0ZtLWZBUmlQX2NpLUd4djJpNHkxQmVOdkFDcWUtYV93QzNkQ3lhTHJqd1BUTkxCLWdXUlV0cnFtYnZETTBfX0hqUDM4UEhIS3otN0JyQg?oc=5",
+"source":"Waltroper Zeitung",
+"date":"2026-12-24T08:00:00Z",
+"first_seen":"2026-12-24T10:38:28Z",
+"ttags":[],
+"qtags":[
+"Trianel"
+],
+"cats0":[
+"Utility",
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel"
+],
+"categories":[
+"Utility",
+"Stadtwerke"
+]
+},
+{
+"id":"7341242e525b",
+"title":"ADS-TEC Energy: Speicher-Aufträge bringen 2026 über 40 Mio. Euro",
+"url":"https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGRXemZ1d29TdnRwazluZENoZ29pYWJHSzZQRmY5aTVsLW55Z19PdElRSUE4OGs0NmhXVXoyQUY4UGc1SkR6ZzU0aHJacFJFaVFkYjBsTUxLRHpwdHgyZGNjZlVMekNUYjlhdE9wXzZYSlpjUkt1elllNS1RVTQwRmhlQ2prWDJlYklZMXdNV2RzVFRVVUFWZXpuU1pKc2lmRGYwZw?oc=5",
+"source":"wallstreetONLINE",
+"date":"2026-12-24T07:09:46Z",
+"first_seen":"2026-12-24T10:38:17Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"1bee6bbbc3fd",
+"title":"re.venture sells 240 MWh battery storage project in Brandenburg",
+"url":"https://news.google.com/rss/articles/CBMijgFBVV95cUxOMk5PU2lBRFhXTHlKMUpwdXBwaVRUeGhDYTU5RFRMaHFmWmktRVliekRUaW56T1VGRHJ6dEl4UXotU0FkWms2RC1FcWJxeURpdFNjQlhDVUdQelBrRHNUODR3OVAzT0JrZjNMSUYwdzlRTzljYXdMbGlKb0E1Nk1TMldCRnhXbDhhUFBBejdB?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-24T04:05:02Z",
+"first_seen":"2026-12-24T10:39:52Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"5fa453771a09",
 "title":"Zelestra Locks In Fixed Revenue for a German Battery Project",
@@ -4163,6 +4255,26 @@
 "source":"Presseportal",
 "date":"2026-12-17T06:30:16Z",
 "first_seen":"2026-12-17T13:26:40Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"8e7f779faaf8",
+"title":"Vermarktungspartnerschaft für Batteriegroßspeicher: CAPAC Aktiengesellschaft und ESFORIN SE planen gemeinsam bis zu 2 GWh Speicherkapazität",
+"url":"https://news.google.com/rss/articles/CBMiWEFVX3lxTE9mbmhyeGlWRkdoX05pZVE4eUlZbGtxSVdvZmM4MDJmbzMxdG4yTXJ1U09EalBxSmlZckpsX28tdm1xbHM5M3dKcm1qc21TUzB0UGhiNlhPdlc?oc=5",
+"source":"Presseportal",
+"date":"2026-12-17T06:30:16Z",
+"first_seen":"2026-12-24T10:39:47Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
