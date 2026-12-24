@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-24T10:39:55Z",
+"updated":"2026-12-24T18:56:42Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Noveria Energy",
@@ -140,8 +140,8 @@
 "source":"Giga Storage",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"ju:niz Energy",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":32,
-"kept":32
+"found":31,
+"kept":31
 },
 {
 "source":"Voltworks",
@@ -252,35 +252,35 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":20,
 "kept":4
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":17,
-"kept":13
+"found":15,
+"kept":11
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":3
+"found":5,
+"kept":4
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":6,
+"kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":12,
+"found":11,
 "kept":1
 },
 {
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":2
 },
 {
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":7
+"found":10,
+"kept":8
 },
 {
 "source":"Elli",
@@ -511,7 +511,7 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":33,
+"found":34,
 "kept":21
 },
 {
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":43,
+"found":42,
 "kept":19
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":77,
-"kept":54
+"found":79,
+"kept":57
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,104 @@
 }
 ],
 "items":[
+{
+"id":"636e460696f1",
+"title":"ADS-TEC Energy to supply BESS for solar farm in Germany",
+"url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxPdVBQVF8zallXR2I2X0pkWlJhdGh3UE1nOXFydTI2RmdlR1VvT0thVDhhdGtra2k4R1lhVFhBMmxMbjhzUmxYdmJTVU50WlpNQnJ3LUpRNVFVaTczLWVZY2Y3cDA0SUVzZHpNOGlveHl4M056c2t5LUFWU1lUaUw2T2t5ckYwRDZtR1IzVW5DS2ZpTkZ3bnVZZ2F3WE9SV3pYOW1JM3JKTVVCX19JOTFj?oc=5",
+"source":"Energy Global",
+"date":"2026-12-24T15:07:35Z",
+"first_seen":"2026-12-24T18:56:39Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Market",
+"Developer"
+]
+},
+{
+"id":"dc378065092e",
+"title":"Batteriespeicher in Neuenkirchen: Baustart für 260-Millionen-Euro-Projekt Anfang 2027",
+"url":"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQT3M4b2I4OGU0cDM4TUFEYy1jRTJSbkF5TFZpQXM3YWw5VWpMNDVlR3VkaWRkZU8xYkJaRlJWUDU4RlNyLUphZnFZcDZMUlpycHZlSXpBMzl5ZDNWMHFyeVdUekFmRmlrRHN1T2NOUnZzZzV4YXVaeFFCZzhsa2QzMDVlaWpON1B4VWtzNnc4WU5vSzNhaUFqaEY3NFFyZ2hvR2J0U0hCOFN2blJZWWdmVE4xLWxMSWFw?oc=5",
+"source":"noz.de",
+"date":"2026-12-24T14:07:00Z",
+"first_seen":"2026-12-24T18:54:31Z",
+"ttags":[],
+"qtags":[
+"Giga Storage"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Giga Storage"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"e32df7ae4171",
+"title":"Global Battery Storage News Snippets: Germany Adds 12.77 GWh Battery Storage In 2026 & More",
+"url":"https://news.google.com/rss/articles/CBMimAFBVV95cUxPMmpuVVFaTm1vR1h0cXJGUDhLMWozZUxmRDFVeG5oTWpmaC05UnN1bjFaQ1Z5ZEt3Z2pEQXRpQlhHTC1BcnY2Qjdqa0pUd01peEFEUGN1NjRiVjh3eWp4Rm9mOFZMMzc5ZUR0ZVNXUDJPblpLWGxSQ2RSY1dKMUREbmFVblVaTjkxUWY5SnZVcTJsenV6ZjJzQw?oc=5",
+"source":"TaiyangNews",
+"date":"2026-12-24T12:13:37Z",
+"first_seen":"2026-12-24T18:56:39Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"61f3effe265f",
+"title":"Jahresrückblick 2026: Leag Clean Power und Sungrow realisieren 4000 Megawattstunden-Speicher in Boxberg",
+"url":"https://www.pv-magazine.de/2026/12/24/jahresrueckblick-2026-leag-clean-power-und-sungrow-realisieren-4000-megawattstunden-speicher-in-boxberg/",
+"source":"pv magazine",
+"date":"2026-12-24T11:34:00Z",
+"first_seen":"2026-12-24T18:54:08Z",
+"ttags":[
+"LEAG"
+],
+"qtags":[
+"LEAG"
+],
+"cats0":[
+"Trade press",
+"Utility"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"LEAG"
+],
+"categories":[
+"Trade press",
+"Utility"
+]
+},
 {
 "id":"b33e010d6165",
 "title":"Jahresrückblick 2026: Insolvenzen in Photovoltaik- und Speicherbranche treffen immer größere Unternehmen",
@@ -640,6 +738,30 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"84cfef6ae028",
+"title":"Axpo übernimmt 99-MW-Batterieprojekt von Entwickler Hansa Battery",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxObGdvUTJoTEhEOU0taU5Ed2tldUhzZVFlbDY5S0hXMWZEdE5La0FOMm4xZUJZTmhPUkpKWFpwd2hCTjBIUDBEbXNJam01NzN4M081Rlo2Y2JpdlRhY0VlekxYUTVBczYyRUVBUEJGZFUwWWNTajdtMDh2eldidUs0OXRxRWd6VnJDMkI3SzhiUTZTcWxLNzdr?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-24T00:05:04Z",
+"first_seen":"2026-12-24T18:54:22Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -1383,6 +1505,32 @@
 ]
 },
 {
+"id":"6fb8cf937cc4",
+"title":"EQS-News: ADS-TEC Energy GmbH: Firmengruppe Appl setzt auf Batteriespeicher von ADS-TEC Energy für effizientere Energienutzung",
+"url":"https://news.google.com/rss/articles/CBMioAJBVV95cUxPYmNOeG4tcVR5ZmppM3pxWGF5UVpEdC1RSXZsU1U3SC1vY1N2dFlGeVZfX0pOeENoQTI2Rk9QUGRJZnZ0YUkwcDNqbG1WaGVBa1dDWGdYdWJHaFFRcDJtaE9rY0o3NHFkX0hZb243MlhqLXMxTkw4bHRiSVNielk1R1lENGwxYXh6blUyS25sVkJvXzdaTUZWTWNId09ncmNISXpJcUM5bFBqbEFjQWtzdXlqdzY4czAtZFVEcVNHdjh2UE5OMHVwQ1ptWmc0RHRXZGxqd0FMU29PZE5EcFA5MXlLOWdZbm1nbkNmcmRTb2ZkUmhCek5lUnFJSE9DbGtuNEtPeC1temQtTUFkUjdxRXl6YU40Rk12SDBhaldCM3E?oc=5",
+"source":"FinanzNachrichten.de",
+"date":"2026-12-22T09:03:00Z",
+"first_seen":"2026-12-24T18:55:02Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"04b30f954994",
 "title":"EQS-News: Firmengruppe Appl setzt auf Batteriespeicher von ADS-TEC Energy für effizientere Energienutzung",
 "url":"https://news.google.com/rss/articles/CBMi6wFBVV95cUxOVDg4TTVGSS02SjYzWUxGVFY3Q2ZGb19vRmFwZUxaWnBYR09pVTBGOU9yb0swclZ5bXRMS2JQdXo0eWNiZ3JjcHBwODV4MnVQMlhLdWlSRE5ieEg4YV9Ob0lnQ3JfM0ZUM1NKcWE2N1RLYW9LX2NGS0VQazBYZVNWakI0OVBHVnhLU3R4aHRpN0hnS2c2ZXNmUFNBMFFrVWlsQzZnSV9RdlVITmY0ai1tb1ZKdDIzRUJKODBmVlBLRElrZWJueElMajFxRk9KdUEydkRZT2w2Yko5dHowOUVQaXl1TG9ERUxsRV9R?oc=5",
@@ -1406,7 +1554,8 @@
 ],
 "categories":[
 "Developer"
-]
+],
+"dupe_of":"6fb8cf937cc4"
 },
 {
 "id":"db9ff1c36472",
@@ -1458,7 +1607,7 @@
 "Stadtwerke",
 "Developer"
 ],
-"dupe_of":"04b30f954994"
+"dupe_of":"6fb8cf937cc4"
 },
 {
 "id":"4e7384a4d302",
@@ -1887,7 +2036,7 @@
 "categories":[
 "Developer"
 ],
-"dupe_of":"04b30f954994"
+"dupe_of":"6fb8cf937cc4"
 },
 {
 "id":"b8433daeb22b",
@@ -3341,9 +3490,12 @@
 "ttags":[
 "ADS-TEC Energy"
 ],
-"qtags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
 "cats0":[
-"Stadtwerke"
+"Stadtwerke",
+"Developer"
 ],
 "via":[
 "google"
@@ -8192,6 +8344,33 @@
 "source":"Die Sachsen News",
 "date":"2026-12-04T08:00:00Z",
 "first_seen":"2026-12-23T10:23:58Z",
+"ttags":[
+"LEAG"
+],
+"qtags":[
+"LEAG"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"LEAG"
+],
+"categories":[
+"Utility"
+],
+"dupe_of":"723a5d93e0cf"
+},
+{
+"id":"b2539ba320ec",
+"title":"Energie - Leag will mit Sungrow weiteren Großspeicher in Boxberg bauen - Wirtschaft - SZ.de",
+"url":"https://news.google.com/rss/articles/CBMi7gFBVV95cUxQbldwNkJWRmowZnVTTVFIMTliYV9kczN4Mm1TSjY4WjZsRnJ6NnhlcXQ0dmU5YmFqSUpYTnlIODB2WmhhdWRvb3Zjb2ZFaWpOcktWcUxQbWxkeEp5Zl92M1VGSW45MmR2TUVIT3otU2JMaTh0RnhxT3RqM0Y1QXlsa1Qyam55VWtqazNPZEpVa1ptMGZVZkFtbU8tYUI0RGlGSWc4bjh3TXhxMW5Rbno0OEVlMmcwUW1BVU9xZElUUjJIQ0tPNTZ1cGxSRjhtOE14TWhIWjEtZU5aZms5WlVUS1EzUzBrUlNURi1PWW5B?oc=5",
+"source":"SZ.de",
+"date":"2026-12-04T08:00:00Z",
+"first_seen":"2026-12-24T18:55:11Z",
 "ttags":[
 "LEAG"
 ],
