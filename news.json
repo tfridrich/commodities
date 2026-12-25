@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-25T01:28:27Z",
+"updated":"2026-12-25T10:49:45Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":1
 },
 {
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":33,
-"kept":33
+"found":24,
+"kept":24
 },
 {
 "source":"Voltworks",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":20,
+"found":19,
 "kept":4
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":11
+"found":14,
+"kept":10
 },
 {
 "source":"LEAG",
@@ -273,15 +273,15 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":8,
+"kept":7
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":1
+"found":8,
+"kept":0
 },
 {
 "source":"Vattenfall",
@@ -322,22 +322,22 @@
 "source":"STEAG / Iqony",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":0
 },
 {
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":1
+"found":3,
+"kept":2
 },
 {
 "source":"enercity",
@@ -350,8 +350,8 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":5
+"found":10,
+"kept":6
 },
 {
 "source":"Stadtwerke München",
@@ -364,8 +364,8 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":1
+"found":1,
+"kept":0
 },
 {
 "source":"RheinEnergie",
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":5,
+"kept":5
 },
 {
 "source":"Entrix",
@@ -434,14 +434,14 @@
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":1
+"found":4,
+"kept":0
 },
 {
 "source":"NORD/LB",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -504,15 +504,15 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":34,
-"kept":20
+"found":32,
+"kept":19
 },
 {
 "source":"Großbatteriespeicher",
@@ -525,21 +525,21 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":27,
-"kept":26
+"found":28,
+"kept":27
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":41,
-"kept":19
+"found":43,
+"kept":20
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":80,
+"found":82,
 "kept":57
 },
 {
@@ -550,6 +550,26 @@
 }
 ],
 "items":[
+{
+"id":"d5e35ca9196a",
+"title":"Jahresrückblick 2026: Netzanschlüsse für Batteriespeicher: 574 Gigawatt angefragt, 54 Gigawatt zugesagt",
+"url":"https://www.pv-magazine.de/2026/12/25/jahresrueckblick-2026-netzanschluesse-fuer-batteriespeicher-574-gigawatt-angefragt-54-gigawatt-zugesagt/",
+"source":"pv magazine",
+"date":"2026-12-25T09:44:00Z",
+"first_seen":"2026-12-25T10:45:36Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
 {
 "id":"636e460696f1",
 "title":"ADS-TEC Energy to supply BESS for solar farm in Germany",
@@ -1273,6 +1293,32 @@
 ]
 },
 {
+"id":"67a1c6181922",
+"title":"EQS-News: ADS-TEC Energy GmbH: ADS-TEC Energy liefert Großbatteriespeicher für Solarpark in Oberfranken",
+"url":"https://news.google.com/rss/articles/CBMigwJBVV95cUxOZktueVBiUGJlQ0M2Rm9PUXRpVHBCcGNNendzLTlkZV9sWEtXOUhKNjBzbF9ZY2F5WlNmQktGYUl5bUU2cFR3cDBFMGkwVXplTk9hdDdTVW5pVFFldWs4VVJ3bE5mWDNhekwtT0syeG5lekJoSkZQYVhqXzVTWGpESG13Mm5zRjF2Qkd1b2R2bHRnQU54YWI5TjFtdVlFX2wzdXdjQnVIWmV5VDBEOXR5RU9pcDhQS0JZc2JtYnB1SGFwU3libjl0OFdwajd6MGk3YXBnMTNvX2FsZmx6SmNuZm9nZjUyVG1zenpKc3Y2eUFRbTNSS2hLV2ozTG9KRUY4M3U4?oc=5",
+"source":"FinanzNachrichten.de",
+"date":"2026-12-22T13:27:00Z",
+"first_seen":"2026-12-25T10:47:03Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[
+"ADS-TEC Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"eabb1999cda7",
 "title":"ADS-TEC Energy liefert Großbatteriespeicher für Solarpark in Oberfranken",
 "url":"https://news.google.com/rss/articles/CBMiuwJBVV95cUxOUElqRWluXy1GSlN4RGhiRG4zaWFPa21jdHh2QXpMS2J1eFdzVGNxVlRZV2JIWUxxMDhwd09aek9tSHJ1TDhNV09xTFVONjRSc0NnbWF0cmpjVVN1OTYzSXFpOFlIZEc3TzFTcHNmS2tNanlJa3dhWi1Sb3FwM0xtMHdnQ0NJdi1Mc055UjhWWjBYWmxVZmJrbkFNY2I3SW9qeGQ4MVNvVmx2YldqenZRa3l3dVpYVkJMblRZZTAyd0dWeW5Nemcxb3ktQ0UxV0FYZHR4RUpSTzBKTThvUmFhMUV2eGVJa0FXdmVvY2NNekp4ay1tX2NxMWZYbGdEOWhYRzBHZGczNDJGeFBqMmJCT1hFRFdnenNfaU5KUFN1dFJoenJKTm9qeEVoZk1qZ1JydXI2T2VEWVFUWWc?oc=5",
@@ -1298,7 +1344,8 @@
 "categories":[
 "Developer",
 "Market"
-]
+],
+"dupe_of":"67a1c6181922"
 },
 {
 "id":"00a02fc25191",
@@ -1327,7 +1374,7 @@
 "Developer",
 "Market"
 ],
-"dupe_of":"eabb1999cda7"
+"dupe_of":"67a1c6181922"
 },
 {
 "id":"dab165d1f47e",
@@ -1406,7 +1453,7 @@
 "Stadtwerke",
 "Developer"
 ],
-"dupe_of":"eabb1999cda7"
+"dupe_of":"67a1c6181922"
 },
 {
 "id":"f201a6bd56a4",
@@ -8729,7 +8776,8 @@
 "qtags":[
 "Eco Stor",
 "Thüga",
-"Flower"
+"Flower",
+"Trianel"
 ],
 "cats0":[
 "Stadtwerke",
