@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-25T10:49:45Z",
+"updated":"2026-12-25T18:51:55Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":3
+"kept":2
 },
 {
 "source":"Energy-Storage.news",
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":10,
 "kept":1
 },
 {
@@ -224,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"Enertrag",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":24,
-"kept":24
+"found":23,
+"kept":23
 },
 {
 "source":"Voltworks",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":20,
 "kept":4
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":10
+"found":15,
+"kept":11
 },
 {
 "source":"LEAG",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":10,
 "kept":0
 },
 {
@@ -308,8 +308,8 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":2
+"found":5,
+"kept":1
 },
 {
 "source":"SWB Bremen",
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"Entrix",
@@ -427,7 +427,7 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":8
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":2
 },
 {
@@ -512,7 +512,7 @@
 "kind":"topic",
 "ok":true,
 "found":32,
-"kept":19
+"kept":20
 },
 {
 "source":"Großbatteriespeicher",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":82,
-"kept":57
+"found":78,
+"kept":52
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,26 @@
 }
 ],
 "items":[
+{
+"id":"311a2ae26c05",
+"title":"Jahresrückblick 2026: 54 neue Netzanschlüsse im ersten Reifegradverfahren der Übertragungsnetzbetreiber vergeben – davon 35 für große Batteriespeicher und 12 für Rechenzentren",
+"url":"https://www.pv-magazine.de/2026/12/25/jahresrueckblick-2026-54-neue-netzanschluesse-im-ersten-reifegradverfahren-der-uebertragungsnetzbetreiber-vergeben-davon-35-fuer-grosse-batteriespeicher-und-12-fuer-rechenzentren/",
+"source":"pv magazine",
+"date":"2026-12-25T15:24:00Z",
+"first_seen":"2026-12-25T18:48:49Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
 {
 "id":"d5e35ca9196a",
 "title":"Jahresrückblick 2026: Netzanschlüsse für Batteriespeicher: 574 Gigawatt angefragt, 54 Gigawatt zugesagt",
@@ -665,6 +685,30 @@
 ],
 "categories":[
 "Trade press",
+"Utility"
+]
+},
+{
+"id":"dc4fcd98333a",
+"title":"Sie haben das Atomkraftwerk abgeschaltet, jetzt bauen sie dort eine 2,7-GWh-Batterie.",
+"url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxPelNHMUlDOGpKUklsRFg5eXoxX1NZcGlvYmtrOFNSdW40U01LZzJMVzNqTTZsclNfeW9PbmdjQTlTMXVhQ3NZQkJpRjFzM1h4VTRjWUVTcXNtRjA2WmxMa0VubHF3S3IyWG50azdteDdjdDJBU3FNeUNmRkdIenFKa0w5WUY2Sy10NmNDYVFKNkQtN0Y5VGZ0cnB1S1J6UXBjTHotMTYyNWx0UEFtSHhocFozeGw?oc=5",
+"source":"Futuro Prossimo",
+"date":"2026-12-24T09:58:19Z",
+"first_seen":"2026-12-25T18:49:52Z",
+"ttags":[],
+"qtags":[
+"EnBW"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EnBW"
+],
+"categories":[
 "Utility"
 ]
 },
@@ -1390,7 +1434,8 @@
 "ADS-TEC Energy"
 ],
 "cats0":[
-"Developer"
+"Developer",
+"Market"
 ],
 "via":[
 "google"
@@ -1399,7 +1444,8 @@
 "ADS-TEC Energy"
 ],
 "categories":[
-"Developer"
+"Developer",
+"Market"
 ],
 "dupe_of":"2abfe2a42f56"
 },
