@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-26T17:46:53Z",
+"updated":"2026-12-26T22:03:24Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"Giga Storage",
@@ -238,7 +238,7 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":23,
+"found":22,
 "kept":22
 },
 {
@@ -273,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":6,
+"kept":5
 },
 {
 "source":"E.ON",
@@ -294,8 +294,8 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":5
+"found":7,
+"kept":4
 },
 {
 "source":"Statkraft",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":2
 },
 {
@@ -512,21 +512,21 @@
 "kind":"topic",
 "ok":true,
 "found":31,
-"kept":19
+"kept":18
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":9
+"found":8,
+"kept":8
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":28,
-"kept":26
+"found":26,
+"kept":25
 },
 {
 "source":"Finance",
@@ -540,7 +540,7 @@
 "kind":"topic",
 "ok":true,
 "found":69,
-"kept":45
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -1621,6 +1621,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"33bf6542137f",
+"title":"Zelestra, BKW Sign Seven-Year Toll for 412.5 MWh German Battery",
+"url":"https://news.google.com/rss/articles/CBMic0FVX3lxTE1EVE4zTDkyc3hIUlgzazhTZXZEaXJOYmREQjFkV3J2VjlIc3JodlM3RzBWVjBxbDVQejZycFhhVVl5cDVzQmVjSXlrWGIxX0lRSDQ0TE1uU1U4b3E3UXV1RmpXWGhRODJINHJvTVFaRnFJVXM?oc=5",
+"source":"ESG News",
+"date":"2026-12-22T11:21:06Z",
+"first_seen":"2026-12-26T22:03:22Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
 ]
 },
 {
