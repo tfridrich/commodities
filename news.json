@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-26T10:18:19Z",
+"updated":"2026-12-26T17:46:53Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":2
 },
 {
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":9
+"found":8,
+"kept":8
 },
 {
 "source":"Kyon Energy",
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"Giga Storage",
@@ -189,8 +189,8 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":2
+"found":2,
+"kept":1
 },
 {
 "source":"Akaysha",
@@ -224,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Enertrag",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":22,
-"kept":21
+"found":23,
+"kept":22
 },
 {
 "source":"Voltworks",
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":20,
 "kept":4
 },
 {
@@ -281,20 +281,20 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":0
+"kept":1
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":1
+"found":7,
+"kept":3
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":5
 },
 {
@@ -308,8 +308,8 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":1
+"found":6,
+"kept":2
 },
 {
 "source":"SWB Bremen",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":72,
-"kept":47
+"found":69,
+"kept":45
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,54 @@
 }
 ],
 "items":[
+{
+"id":"806e2db33957",
+"title":"Drei Millionen Batteriespeicher: Boom überholt alle Prognosen",
+"url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxPc0dvb2k0U2hDcWkyU1RBNFJCRC1HOVk0VVZCRHlyNTRVcnhSYmVCNWVOM2tuWTktSHhycFh2Z1NsSURIaGI3emZDV0lwWHJCUWptT2ZzZTZmUUdVSkJ6a2hRaE5wNnBuWUJsM2RCNFBsbFJuTEVDN1VsS0U5NnNOV1p2MkhkZW9Id040MlZSYm5uTUcwb2VWXzZsMWp5U2dWLVpYN0t5Yw?oc=5",
+"source":"Dosya Haber",
+"date":"2026-12-26T13:30:00Z",
+"first_seen":"2026-12-26T17:44:57Z",
+"ttags":[],
+"qtags":[
+"Vattenfall"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Vattenfall"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"93d98a09a345",
+"title":"Das Jahr der Speicher: Was 2026 passiert ist",
+"url":"https://news.google.com/rss/articles/CBMiYkFVX3lxTE5VZ1hVdzJKVUlwdXc2YnpNSV9OcE5icWU2NENKV3FxNWN0YldfQklqUThpV09mZTgxMnZVXzlFeUplNlpvR2lrdzl5dzNIc1hiM3BCOGxBLVk0d184eWQ0WVpn?oc=5",
+"source":"Cleanthinking",
+"date":"2026-12-26T11:00:00Z",
+"first_seen":"2026-12-26T17:44:57Z",
+"ttags":[],
+"qtags":[
+"Vattenfall"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Vattenfall"
+],
+"categories":[
+"Utility"
+]
+},
 {
 "id":"311a2ae26c05",
 "title":"Jahresrückblick 2026: 54 neue Netzanschlüsse im ersten Reifegradverfahren der Übertragungsnetzbetreiber vergeben – davon 35 für große Batteriespeicher und 12 für Rechenzentren",
