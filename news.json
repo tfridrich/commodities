@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-25T18:51:55Z",
+"updated":"2026-12-26T01:20:17Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -85,7 +85,7 @@
 "kind":"entity",
 "ok":true,
 "found":10,
-"kept":1
+"kept":2
 },
 {
 "source":"Terra One",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":23,
-"kept":23
+"found":21,
+"kept":21
 },
 {
 "source":"Voltworks",
@@ -259,8 +259,8 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":11
+"found":14,
+"kept":10
 },
 {
 "source":"LEAG",
@@ -294,7 +294,7 @@
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":5
 },
 {
@@ -371,7 +371,7 @@
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -427,7 +427,7 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":8
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":2
 },
 {
@@ -511,7 +511,7 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":32,
+"found":33,
 "kept":20
 },
 {
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":43,
-"kept":20
+"found":42,
+"kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":78,
-"kept":52
+"found":74,
+"kept":49
 },
 {
 "source":"ADS-TEC Energy (sec)",
