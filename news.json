@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-26T22:03:24Z",
+"updated":"2026-12-27T06:00:00Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":2
 },
 {
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Noveria Energy",
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"Giga Storage",
@@ -182,8 +182,8 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":8
+"found":9,
+"kept":7
 },
 {
 "source":"Alpiq",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":22,
-"kept":22
+"found":24,
+"kept":24
 },
 {
 "source":"Voltworks",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":1
 },
 {
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":2
 },
 {
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":5,
+"kept":5
 },
 {
 "source":"Entrix",
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":8
+"found":9,
+"kept":7
 },
 {
 "source":"Elli",
@@ -448,14 +448,14 @@
 "source":"Santander",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":2
 },
 {
@@ -518,8 +518,8 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":8,
-"kept":8
+"found":9,
+"kept":9
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":42,
-"kept":18
+"found":41,
+"kept":17
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":69,
-"kept":44
+"found":70,
+"kept":43
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -1328,6 +1328,30 @@
 ],
 "tags":[
 "ADS-TEC Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"a9454941697d",
+"title":"Balearen-Regierung stuft drei Solarparks und einen Speicher als strategisch ein",
+"url":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxQX3AxbG5yMURkUHQ2OXpaQnk0UVM1NXJRZnpJQnQtVThDUFZNSEpxNFRMNmxjNzR4QTh0M0g4UjFKUktFazBzamduOTAyWmRpZURjUHFoNFZlbXdWS0pHVk9GellJdTRabWxXMkQtWV9URWUwYk9CYlBZeUI2WUZKbFFndTNRVDY5Q2ZRZWFCNTdINUVHZEt3OVo0a0xrOFRBdGs5RDViclc?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-22T13:31:54Z",
+"first_seen":"2026-12-27T05:58:04Z",
+"ttags":[],
+"qtags":[
+"Prime Capital"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Prime Capital"
 ],
 "categories":[
 "Developer"
