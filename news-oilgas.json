@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-27T11:37:21Z",
+"updated":"2026-12-27T18:45:04Z",
 "sources_ok":142,
 "sources_total":177,
 "status":[
@@ -48,28 +48,28 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":77
+"kept":78
 },
 {
 "source":"Chevron",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":83
+"kept":86
 },
 {
 "source":"Shell",
 "kind":"entity",
 "ok":true,
-"found":96,
-"kept":85
+"found":93,
+"kept":82
 },
 {
 "source":"BP",
 "kind":"entity",
 "ok":true,
-"found":98,
-"kept":61
+"found":92,
+"kept":54
 },
 {
 "source":"TotalEnergies",
@@ -82,22 +82,22 @@
 "source":"Eni",
 "kind":"entity",
 "ok":true,
-"found":57,
-"kept":51
+"found":55,
+"kept":49
 },
 {
 "source":"Equinor",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":78
+"kept":77
 },
 {
 "source":"ConocoPhillips",
 "kind":"entity",
 "ok":true,
-"found":46,
-"kept":12
+"found":47,
+"kept":13
 },
 {
 "source":"Petrobras",
@@ -110,8 +110,8 @@
 "source":"Saudi Aramco",
 "kind":"entity",
 "ok":true,
-"found":46,
-"kept":23
+"found":49,
+"kept":25
 },
 {
 "source":"ADNOC",
@@ -124,8 +124,8 @@
 "source":"QatarEnergy",
 "kind":"entity",
 "ok":true,
-"found":60,
-"kept":53
+"found":61,
+"kept":54
 },
 {
 "source":"Petronas",
@@ -139,28 +139,28 @@
 "kind":"entity",
 "ok":true,
 "found":39,
-"kept":28
+"kept":29
 },
 {
 "source":"PetroChina",
 "kind":"entity",
 "ok":true,
-"found":40,
-"kept":29
+"found":43,
+"kept":33
 },
 {
 "source":"Sinopec",
 "kind":"entity",
 "ok":true,
 "found":33,
-"kept":18
+"kept":19
 },
 {
 "source":"Woodside",
 "kind":"entity",
 "ok":true,
-"found":89,
-"kept":70
+"found":87,
+"kept":66
 },
 {
 "source":"Santos",
@@ -173,21 +173,21 @@
 "source":"Repsol",
 "kind":"entity",
 "ok":true,
-"found":69,
-"kept":57
+"found":68,
+"kept":58
 },
 {
 "source":"OMV",
 "kind":"entity",
 "ok":true,
 "found":41,
-"kept":22
+"kept":21
 },
 {
 "source":"Harbour Energy",
 "kind":"entity",
 "ok":true,
-"found":45,
+"found":44,
 "kept":33
 },
 {
@@ -201,22 +201,22 @@
 "source":"Vår Energi",
 "kind":"entity",
 "ok":true,
-"found":20,
-"kept":15
+"found":21,
+"kept":16
 },
 {
 "source":"Occidental",
 "kind":"entity",
 "ok":true,
-"found":55,
-"kept":34
+"found":62,
+"kept":40
 },
 {
 "source":"EOG Resources",
 "kind":"entity",
 "ok":true,
-"found":27,
-"kept":7
+"found":26,
+"kept":6
 },
 {
 "source":"APA Corp",
@@ -236,8 +236,8 @@
 "source":"Pemex",
 "kind":"entity",
 "ok":true,
-"found":34,
-"kept":16
+"found":35,
+"kept":17
 },
 {
 "source":"YPF",
@@ -250,8 +250,8 @@
 "source":"Ecopetrol",
 "kind":"entity",
 "ok":true,
-"found":23,
-"kept":12
+"found":24,
+"kept":13
 },
 {
 "source":"Sonatrach",
@@ -265,7 +265,7 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":53
+"kept":54
 },
 {
 "source":"ONGC",
@@ -278,8 +278,8 @@
 "source":"PTTEP",
 "kind":"entity",
 "ok":true,
-"found":15,
-"kept":12
+"found":16,
+"kept":13
 },
 {
 "source":"Galp",
@@ -299,8 +299,8 @@
 "source":"Kosmos Energy",
 "kind":"entity",
 "ok":true,
-"found":27,
-"kept":26
+"found":30,
+"kept":29
 },
 {
 "source":"Tullow Oil",
@@ -320,29 +320,29 @@
 "source":"ReconAfrica",
 "kind":"entity",
 "ok":true,
-"found":46,
-"kept":43
+"found":45,
+"kept":42
 },
 {
 "source":"Eco Atlantic",
 "kind":"entity",
 "ok":true,
-"found":36,
-"kept":34
+"found":34,
+"kept":32
 },
 {
 "source":"Pantheon Resources",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":9,
+"kept":9
 },
 {
 "source":"88 Energy",
 "kind":"entity",
 "ok":true,
-"found":43,
-"kept":42
+"found":51,
+"kept":49
 },
 {
 "source":"Invictus Energy",
@@ -355,8 +355,8 @@
 "source":"Sintana Energy",
 "kind":"entity",
 "ok":true,
-"found":30,
-"kept":29
+"found":28,
+"kept":27
 },
 {
 "source":"Chariot",
@@ -376,15 +376,15 @@
 "source":"Jadestone Energy",
 "kind":"entity",
 "ok":true,
-"found":17,
+"found":18,
 "kept":17
 },
 {
 "source":"Serica Energy",
 "kind":"entity",
 "ok":true,
-"found":53,
-"kept":53
+"found":51,
+"kept":51
 },
 {
 "source":"Hibiscus Petroleum",
@@ -397,8 +397,8 @@
 "source":"Vaalco",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":14
+"found":13,
+"kept":13
 },
 {
 "source":"Talos Energy",
@@ -411,28 +411,28 @@
 "source":"Energean",
 "kind":"entity",
 "ok":true,
-"found":19,
-"kept":18
+"found":20,
+"kept":19
 },
 {
 "source":"Kistos",
 "kind":"entity",
 "ok":true,
-"found":26,
-"kept":26
+"found":25,
+"kept":25
 },
 {
 "source":"Amplitude Energy",
 "kind":"entity",
 "ok":true,
-"found":30,
-"kept":26
+"found":29,
+"kept":25
 },
 {
 "source":"Medco Energi",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":4,
 "kept":3
 },
 {
@@ -453,8 +453,8 @@
 "source":"Gulf Keystone",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":7
+"found":10,
+"kept":8
 },
 {
 "source":"Capricorn Energy",
@@ -474,7 +474,7 @@
 "source":"Frontera Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":2
 },
 {
@@ -502,35 +502,35 @@
 "source":"Petronor",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":0
+"found":2,
+"kept":1
 },
 {
 "source":"SLB",
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":83
+"kept":81
 },
 {
 "source":"Halliburton",
 "kind":"entity",
 "ok":true,
-"found":49,
+"found":48,
 "kept":16
 },
 {
 "source":"Baker Hughes",
 "kind":"entity",
 "ok":true,
-"found":83,
-"kept":69
+"found":81,
+"kept":67
 },
 {
 "source":"Weatherford",
 "kind":"entity",
 "ok":true,
-"found":49,
+"found":48,
 "kept":24
 },
 {
@@ -538,35 +538,35 @@
 "kind":"entity",
 "ok":true,
 "found":16,
-"kept":8
+"kept":6
 },
 {
 "source":"Subsea7",
 "kind":"entity",
 "ok":true,
-"found":27,
-"kept":27
+"found":26,
+"kept":26
 },
 {
 "source":"Saipem",
 "kind":"entity",
 "ok":true,
-"found":33,
-"kept":25
+"found":36,
+"kept":27
 },
 {
 "source":"Transocean",
 "kind":"entity",
 "ok":true,
-"found":54,
-"kept":34
+"found":50,
+"kept":31
 },
 {
 "source":"Valaris",
 "kind":"entity",
 "ok":true,
-"found":35,
-"kept":25
+"found":34,
+"kept":24
 },
 {
 "source":"Noble Corp",
@@ -580,7 +580,7 @@
 "kind":"entity",
 "ok":true,
 "found":8,
-"kept":6
+"kept":7
 },
 {
 "source":"Borr Drilling",
@@ -628,8 +628,8 @@
 "source":"Expro",
 "kind":"entity",
 "ok":true,
-"found":37,
-"kept":30
+"found":35,
+"kept":28
 },
 {
 "source":"Oceaneering",
@@ -656,15 +656,15 @@
 "source":"Odfjell Drilling",
 "kind":"entity",
 "ok":true,
-"found":11,
+"found":12,
 "kept":11
 },
 {
 "source":"SBM Offshore",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":9
+"found":11,
+"kept":10
 },
 {
 "source":"MODEC",
@@ -677,15 +677,15 @@
 "source":"Bumi Armada",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":18,
 "kept":7
 },
 {
 "source":"Yinson",
 "kind":"entity",
 "ok":true,
-"found":51,
-"kept":42
+"found":47,
+"kept":37
 },
 {
 "source":"Petrofac",
@@ -698,22 +698,22 @@
 "source":"Wood Mackenzie",
 "kind":"entity",
 "ok":true,
-"found":46,
+"found":45,
 "kept":23
 },
 {
 "source":"Rystad Energy",
 "kind":"entity",
 "ok":true,
-"found":52,
-"kept":31
+"found":51,
+"kept":30
 },
 {
 "source":"S&P Global",
 "kind":"entity",
 "ok":true,
 "found":65,
-"kept":12
+"kept":13
 },
 {
 "source":"Enverus",
@@ -733,8 +733,8 @@
 "source":"IEA",
 "kind":"entity",
 "ok":true,
-"found":50,
-"kept":43
+"found":51,
+"kept":45
 },
 {
 "source":"OPEC",
@@ -748,14 +748,14 @@
 "kind":"entity",
 "ok":true,
 "found":58,
-"kept":43
+"kept":42
 },
 {
 "source":"GlobalData",
 "kind":"entity",
 "ok":true,
-"found":50,
-"kept":11
+"found":49,
+"kept":9
 },
 {
 "source":"Welligence",
@@ -783,7 +783,7 @@
 "kind":"entity",
 "ok":true,
 "found":100,
-"kept":67
+"kept":66
 },
 {
 "source":"ANP Brazil",
@@ -803,22 +803,22 @@
 "source":"ANH Colombia",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":4
+"found":7,
+"kept":5
 },
 {
 "source":"SKK Migas",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"NOPTA",
 "kind":"entity",
 "ok":true,
 "found":14,
-"kept":11
+"kept":12
 },
 {
 "source":"Malaysia Petroleum Management",
@@ -846,28 +846,28 @@
 "kind":"entity",
 "ok":true,
 "found":9,
-"kept":8
+"kept":7
 },
 {
 "source":"Standard Bank",
 "kind":"entity",
 "ok":true,
 "found":72,
-"kept":13
+"kept":14
 },
 {
 "source":"Afreximbank",
 "kind":"entity",
 "ok":true,
-"found":43,
+"found":42,
 "kept":9
 },
 {
 "source":"Bidding rounds",
 "kind":"topic",
 "ok":true,
-"found":50,
-"kept":46
+"found":47,
+"kept":43
 },
 {
 "source":"Block awards",
@@ -880,8 +880,8 @@
 "source":"Fiscal & regulation",
 "kind":"topic",
 "ok":true,
-"found":14,
-"kept":11
+"found":15,
+"kept":12
 },
 {
 "source":"Discoveries",
@@ -894,35 +894,35 @@
 "source":"Exploration wells",
 "kind":"topic",
 "ok":true,
-"found":54,
-"kept":54
+"found":55,
+"kept":55
 },
 {
 "source":"FIDs",
 "kind":"topic",
 "ok":true,
 "found":100,
-"kept":93
+"kept":92
 },
 {
 "source":"First oil & gas",
 "kind":"topic",
 "ok":true,
-"found":52,
-"kept":50
+"found":51,
+"kept":49
 },
 {
 "source":"Upstream M&A",
 "kind":"topic",
 "ok":true,
 "found":53,
-"kept":31
+"kept":32
 },
 {
 "source":"Farm-ins",
 "kind":"topic",
 "ok":true,
-"found":57,
+"found":58,
 "kept":37
 },
 {
@@ -936,22 +936,22 @@
 "source":"Start-ups",
 "kind":"topic",
 "ok":true,
-"found":27,
+"found":29,
 "kept":12
 },
 {
 "source":"Seismic",
 "kind":"topic",
 "ok":true,
-"found":46,
-"kept":45
+"found":47,
+"kept":46
 },
 {
 "source":"Rig contracts",
 "kind":"topic",
 "ok":true,
-"found":68,
-"kept":60
+"found":69,
+"kept":62
 },
 {
 "source":"ExxonMobil (sec)",
@@ -1209,6 +1209,58 @@
 }
 ],
 "items":[
+{
+"id":"3900d6652ce9",
+"title":"PetroChina Eyes Environmentally Friendly Oil Fields in Iraq",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxNVmVfeVQxdkxRUTFPR05SX1BtNDJ1c3EtYjdtM1ZnV09SMkp1RENuaDItOFJ2UmVjRXdOemtyU0pjY1NXbk9iQ2dzNERTZVh0M3hHQmdYWHlnT0pBTHBWTDA1Q2p4TkNPRVN4MjlrQm5ZSDc2WXRabkdUaDdyZnNhWmlCdmZWcXlQTUdPUkxxS1lzMmE0?oc=5",
+"source":"Egypt Oil & Gas",
+"date":"2026-12-27T15:12:17Z",
+"first_seen":"2026-12-27T18:38:31Z",
+"ttags":[
+"PetroChina"
+],
+"qtags":[
+"PetroChina"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"PetroChina"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"805f4500b963",
+"title":"Egypt’s General Petroleum Company Partners With Baker Hughes To Revive Abu Sennan Oil Well",
+"url":"https://news.google.com/rss/articles/CBMi2AFBVV95cUxNaDMxLUY1eHg1cmxRczZ2cXBFV2hKdlBtRG13TWNWUTdDNVdKT0RpdzhJaGhuUkY0eG52TDNUOEpUWVh1LVBWT0dsN2J2NmpTTzg3UC1NQzJTMWxVeXdsVDlXODEyZnBGMlZPQnN3SUlQVzdoNHJveVJab185QXFxMDVPSEN0d2g1OURyNFhPQmpkUFgzMWY2Y0ozMFp2c21MNUZEcGpteTQ5LUp6OXdHeC1ueUFyZnAyRnRreXZGS3pSSmVHclkzNkdON0V6NWNKSEhJcUE5djM?oc=5",
+"source":"Forbes Middle East",
+"date":"2026-12-27T12:58:10Z",
+"first_seen":"2026-12-27T18:41:36Z",
+"ttags":[
+"Baker Hughes"
+],
+"qtags":[
+"Baker Hughes"
+],
+"cats0":[
+"Service"
+],
+"via":[
+"google"
+],
+"tags":[
+"Baker Hughes"
+],
+"categories":[
+"Service"
+]
+},
 {
 "id":"fea54639a2d0",
 "title":"88 Energy (ASX:88E) Monetises Icewine Seismic Data Ahead of Augusta-1 Drilling",
@@ -1504,6 +1556,58 @@
 "source":"TipRanks",
 "date":"2026-12-26T14:02:28Z",
 "first_seen":"2026-12-26T20:33:15Z",
+"ttags":[
+"Repsol"
+],
+"qtags":[
+"Repsol"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Repsol"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"cb608f51f4bf",
+"title":"Borgland Dolphin commences contract with Repsol – both owned rigs now on long-term contracts",
+"url":"https://news.google.com/rss/articles/CBMi7AFBVV95cUxQb01JODcyamJxUktpM1gzcWZuWkZGdXlFSzlXNzNHSW9ERXpGQ0VnSmoxQ2c1YVN5VDNqTXlpS0hNY25VTVN2YWlRYTJwRUVYVGhib0k5UTlsMk9ENkxhNFlaODhLYkRYTkJnNzlSU0NYUVV0R2NkcEhFT1pjQnlXdVFpRm9lMWxLbi0wSGRyY2lnOWZObndaY2psbkYyTjhocVJlemo4OFFzLTFpMHNLU0FSSm5obF9BRHdjUVdldlpJTWVwYVdvYllnRkQ2bk5PQi1jbFVSaEQzWjJpOENyOTcwUzVOYU1YRnJ3eQ?oc=5",
+"source":"TradingView",
+"date":"2026-12-26T13:32:00Z",
+"first_seen":"2026-12-27T18:38:43Z",
+"ttags":[
+"Repsol"
+],
+"qtags":[
+"Repsol"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Repsol"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"0d606c346b4b",
+"title":"Dolphin Drilling AS (DDRIL) Starts Repsol Contract; Both Owned Rigs Contracted Through 2030–31",
+"url":"https://news.google.com/rss/articles/CBMi6AFBVV95cUxPU2pxWXY5UE1TazhLZkVVd2hUVWE0UlVialNUMDlCbk1JRzB0OTNXNW5OS2xZaXhkX25qUTZEMFoycGRKaDlZU0xZdjRCYVd1UzBVY1ZiVWtFaFVuWTFEdnFxQmhhNlJFTnRmMkw2QkhuZUQzM1pwcGMwNi1WSkxCeU0yMXIyR19Oenk5MXJkaEpaMlRIbHBHaGZMbUs5SE5nV1hvdWV6Si01MVBIaXNNQURjelFLdzNPdjBvQm1KdFY5a29vQ29pamJRZTZOeWVtLVVyWWhpZVI3NnBVTTVVNkJKNW1YRTV0?oc=5",
+"source":"TradingView",
+"date":"2026-12-26T13:32:00Z",
+"first_seen":"2026-12-27T18:38:43Z",
 "ttags":[
 "Repsol"
 ],
@@ -2428,6 +2532,30 @@
 ]
 },
 {
+"id":"63e297420c22",
+"title":"Adnoc Drilling Company",
+"url":"https://news.google.com/rss/articles/CBMiZkFVX3lxTFA4QWdIUHhlbEFaWXFuMWxMeDY2bGFxZzdubnlhLWZMelVHTEpWNTh1TGpUWi04al8wR1V4NHdXb1FjRzRGdWJ2bnIwUTJXNHhfcFB6VUQyVlVMc0hYcjVwcG1SM0U1Zw?oc=5",
+"source":"Reuters",
+"date":"2026-12-25T12:46:58Z",
+"first_seen":"2026-12-27T18:38:19Z",
+"ttags":[],
+"qtags":[
+"ADNOC"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADNOC"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"f1f3c96965e7",
 "title":"ExxonMobil to Exit South West Crete Block in Helleniq Deal",
 "url":"https://news.google.com/rss/articles/CBMinAFBVV95cUxQRmV3VHFPWnBrNGZ4ZThyQVM3VnB4LVc4Ul9fOVRTZ05PTmZBcDJuVVlmOUJUOTFidWJVOVRXUEt6N0w5YU94MS1FR3RPa0N3TEoxRkJaenBqelF4cERTSmdIM2g0MjBHMTNsaXdOdEdqNUxNTnBTU3pkUG9FMlJOUkI2UjA0OWdYNmw4WWJCeWpIWWdEb2ZQTHNRNVg?oc=5",
@@ -2546,6 +2674,32 @@
 ],
 "categories":[
 "Service"
+]
+},
+{
+"id":"a280d291dd6d",
+"title":"Saudi Steel Pipe wins SAR 174 million Aramco order for oil and gas pipes",
+"url":"https://news.google.com/rss/articles/CBMiekFVX3lxTE9nc1FfNVZTZjFiYV9LcVVld2hiVlpsam9GanJ0NUtqWFNWU2dpRmRCLWVKaWs2dEtHTFZsTjB1SVBTUXdUSXROaUx6WXE4MW9taVpaZmNyUTJpcEthZGNFMEp3ZUNzMWtpWUpxZjNxR1RETTJva0lkdDRB?oc=5",
+"source":"Oil & Gas Middle East",
+"date":"2026-12-25T11:35:00Z",
+"first_seen":"2026-12-27T18:38:16Z",
+"ttags":[
+"Saudi Aramco"
+],
+"qtags":[
+"Saudi Aramco"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Saudi Aramco"
+],
+"categories":[
+"Major"
 ]
 },
 {
@@ -3400,6 +3554,32 @@
 ]
 },
 {
+"id":"4e4069e9fbb1",
+"title":"Kosmos Energy Ltd. (KOS) Stock Forecast & Price Prediction 2026–2030",
+"url":"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1KQTFrQzhoZFNjaW04R05Vcnh2SjBHOVRaTWxZQzcxVmVXVUw3RmRBbzhNM09nTGlYWlVmdkdxSUZXejhLRUczMlduNUw3dG9aUUE3dzAxZFd5b0tfcnc?oc=5",
+"source":"CoinCodex",
+"date":"2026-12-24T21:03:00Z",
+"first_seen":"2026-12-27T18:39:35Z",
+"ttags":[
+"Kosmos Energy"
+],
+"qtags":[
+"Kosmos Energy"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kosmos Energy"
+],
+"categories":[
+"Independent"
+]
+},
+{
 "id":"a303c1210595",
 "title":"Reconnaissance Energy Africa Ltd. (RECAF) Stock Price, News, Quote & History",
 "url":"https://news.google.com/rss/articles/CBMiU0FVX3lxTFBuM0o1VDBOVUdPbWFBSzcyUFVON0d5NV9DbW9yZnVQdTEzSm5ua3hqR0pkRXo5dDJFcnA0cTdUZmc2RFJIbTdZQnV4WmhfYzdmNmh3?oc=5",
@@ -3620,6 +3800,32 @@
 ],
 "tags":[
 "Vaalco"
+],
+"categories":[
+"Independent"
+]
+},
+{
+"id":"b38032570499",
+"title":"Gulf Keystone Petroleum Stock Price Forecast. Should You Buy GKP.L?",
+"url":"https://news.google.com/rss/articles/CBMiSkFVX3lxTE9ZZTFfbFFwODJWRkFuUjMyRC1vV040UjBPLWpzLXllUC1Icy1HSVFHMjdLVzhKMjhhSE9pTEJtOTY1YmJnWGF3VlZn?oc=5",
+"source":"StockInvest.us",
+"date":"2026-12-24T18:23:53Z",
+"first_seen":"2026-12-27T18:40:37Z",
+"ttags":[
+"Gulf Keystone"
+],
+"qtags":[
+"Gulf Keystone"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"Gulf Keystone"
 ],
 "categories":[
 "Independent"
@@ -4978,6 +5184,30 @@
 ]
 },
 {
+"id":"cb3302535bc8",
+"title":"Conflict puts pipelines back at heart of Middle East supply plans",
+"url":"https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNU9NUkFpbTZKRk00emFwUmpURU5TdmNXVWdzY28zV3E0Y1NWOV9ONldmRTZFdEgtVk0wTFVhYnNxNjBmcmpLSWZIclZLUGZHUHUyRFdsWkxwVFNiZDFRTHZqc2ZYN1hjVTIxLUxQS210ak05RGlramZQeEtoVGkyRGFpUjEySzRQSGhKZGQxMlZ2SmVnUW83X01aU3lnWkp0VnFReTdMZm9kY1p1TWU1ci16UzdNZ1A3dnpUeE9kN2ZVUQ?oc=5",
+"source":"Upstream Online",
+"date":"2026-12-24T10:43:29Z",
+"first_seen":"2026-12-27T18:38:16Z",
+"ttags":[],
+"qtags":[
+"Saudi Aramco"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Saudi Aramco"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"34b537c7f317",
 "title":"Woodside Energy (ASX:WDS): First Scarborough LNG Cargo Leaves for Japan",
 "url":"https://news.google.com/rss/articles/CBMipAFBVV95cUxPSUsxdFV4WUlkclJ1VUhrdWRTOWl0YTNMMHVOR1NHaS0xaHQ2V1ZqYkVZVzIwcDJ5ZVk1aWZfVm1qV3cwdjVOZ1VyNWZCQUJoNlJhSU5DZEhQT0dYalFta280ZnBBcWRWRmxOTjdtNmJ2X1MyNmZhVVN4ai12Sk1ILXBfbzd0ckhRVUZXeEdCZnJTQkZyeHlnZkNFRlBvalNEUnZ6eg?oc=5",
@@ -5610,6 +5840,30 @@
 ]
 },
 {
+"id":"b8f3310839af",
+"title":"OneSubsea and Trident Oceanus hired for $574 million Southeast Asian oil development",
+"url":"https://news.google.com/rss/articles/CBMizAFBVV95cUxOUnBvWUE0eDh2eEowRVc4cEVFQjFydUl2emhseXhEMmxtZzFkRFhPdVdTTGhiQ1ltZkNoR2h5X2tMNzNGZXhCTGI2eVB1dm96Z2JuTWItM3dZOFJralVvbGFXQm5qeTBSUXBEc0hPSzNLRVZVazMxcFV0Rm9sUmV6Vjc4aFZrcktHV2tURTk4QUQwcDRITzFOWXZJQnV4NllYSjlaeWhfQ0Q5VHFXRTRVNnpKazBQWDlFd0ZhcTZVSUZ5OEE3Y1EtVndxRzA?oc=5",
+"source":"Offshore Energy",
+"date":"2026-12-24T08:52:07Z",
+"first_seen":"2026-12-27T18:41:30Z",
+"ttags":[],
+"qtags":[
+"SLB"
+],
+"cats0":[
+"Service"
+],
+"via":[
+"google"
+],
+"tags":[
+"SLB"
+],
+"categories":[
+"Service"
+]
+},
+{
 "id":"4719db6de181",
 "title":"South Korea’s Posco International buys Harbour Energy’s three Indonesian gas blocks for US$120 million",
 "url":"https://news.google.com/rss/articles/CBMi8AFBVV95cUxNOVVQaWxCcGlpVjBzYkxTOGxNYVNJUHRyWGZzVG1FWXRJQTJlX2dmeTl5NjJFd19rN3cyZkZmdHVrR191QVdHbENsUGJxZDVZWHBDUFg3YzB4VnBRUXBLWjBEZV9TNVUtZGt5eVRVaHdKeHZHNFVMVm96eEZiVDRhY2o1cUhNX3cyMFZOZ2hkb3Y3MUFlbGhLS2dubXpzNGx4dllwd1lTaFVjdV9vYWhWcGtrYjhiRVQxUzlDeERUVDNRVVE4NDhiR1h3ZHNpbnp4RmlrcDVlNW9HZzFRSVFHSmNmcG56UjhmRm1nMFktajc?oc=5",
@@ -5909,6 +6163,58 @@
 ]
 },
 {
+"id":"2c6641340396",
+"title":"Petronas names third FLNG unit ahead of 2027 production start",
+"url":"https://news.google.com/rss/articles/CBMiswFBVV95cUxQU21GbFlHNUhyczVMTEVBNzROU3RWejV1Si1WWlVsNG5zbG5PeVVLRVZ2LU0xVG9ZRU1XZWxONWJIZzh2RmtHeHZvLXJmZEl4U1JqUWhlc2hTZTlSa3hRcU9Fcjl4Sk9tc2l3NkM2dktrOTdmSTJjVjBWcmdsUXZPeGtxd2lhdnlEM0ZjUHJXTXJJdGxnOXgxZElZYjAzVzZveDR2Y2xSQWJJUE5Bb2dWXzBraw?oc=5",
+"source":"Shipping Telegraph",
+"date":"2026-12-24T08:00:00Z",
+"first_seen":"2026-12-27T18:38:25Z",
+"ttags":[
+"Petronas"
+],
+"qtags":[
+"Petronas"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Petronas"
+],
+"categories":[
+"Major"
+]
+},
+{
+"id":"84a0ecf43a42",
+"title":"Arrow Exploration (TSXV:AXL) - Stock Analysis",
+"url":"https://news.google.com/rss/articles/CBMifEFVX3lxTE5kOU1MSEpZRGhheGFsQUphaDV6TFN2YUpvdXZrZVgwRVhHSFRtaXptcGZLZHhHNF9zRUJnYXhrTUt3VFI0V3JvZ2VQb2lfN05kVXpRYlZaNEJ1eG8tZkg1WUF0NE8wNGM2LVpGc1lZZzNNVUprODY5VTVKWWc?oc=5",
+"source":"Simply Wall St",
+"date":"2026-12-24T08:00:00Z",
+"first_seen":"2026-12-27T18:40:52Z",
+"ttags":[
+"Arrow Exploration"
+],
+"qtags":[
+"Arrow Exploration"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"Arrow Exploration"
+],
+"categories":[
+"Independent"
+]
+},
+{
 "id":"7517df33cc61",
 "title":"Centre offers seven oil, gas blocks for bidding under OALP-IV",
 "url":"https://news.google.com/rss/articles/CBMinwFBVV95cUxOb21pZFY3bHRlaFRSOEpjbVBtSGduNE42bFNTYTRIbjRMbWhLSld2eUp2YU9VYWxKcTdoVGlhTmQ3R1BQdVVWS1paWFZYeUVpY0NRSWtrbUdLTDFoVlRKSWFjTFowNDhPNndIWURGY05OSG44dVBfZTMybEQzbTN0ejA4ZldUcVpRNTVCeEFOQ2xfWXpkdzBKazkxbEdmR2s?oc=5",
@@ -6082,6 +6388,32 @@
 ],
 "categories":[
 "Major"
+]
+},
+{
+"id":"2f14ccfd64dc",
+"title":"UK’s Kistos advances $148mln Oman oil deal",
+"url":"https://news.google.com/rss/articles/CBMimgFBVV95cUxNRDhTdkllZElFb2pLSDZZSVhTb21vTERrRllYSm1hdEtlNjBlTXQ0ZDVIbEtEckl3d18taTlyVk91d00yN0s2ZHZRVVh3T215Wk8wbmdKQjlYNjhkb1RVeGdRNjFRWG5TZ3ZiU1dJR1ZRME9wTXdlSDdKWVFhbmFiWk8yQ2RGdHhVT0tRTW03VWw3Z1FSSzl6VXJB?oc=5",
+"source":"Zawya",
+"date":"2026-12-24T06:55:36Z",
+"first_seen":"2026-12-27T18:40:23Z",
+"ttags":[
+"Kistos"
+],
+"qtags":[
+"Kistos"
+],
+"cats0":[
+"Independent"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kistos"
+],
+"categories":[
+"Independent"
 ]
 },
 {
@@ -7445,6 +7777,33 @@
 ]
 },
 {
+"id":"aef2859df47e",
+"title":"Weak mag. 2.3 earthquake - Province of Negros Occidental, Western Visayas, 10.8 km northwest of Canlaon, Philippines, on Thursday, Dec 24, 2026, at 05:06 am (Manila time)",
+"url":"https://news.google.com/rss/articles/CBMi5wFBVV95cUxPOExLY2ZkVE9yYkR1aFhGUHRUZExvNl9KaGJLeXNpRjlZTEJFcUlLaVhpclNUTU9PMTVHZVhYYWpVZlowWS1NNGc4T2VxX1UxeUF5d24tTHg1TF9OTXJELWR1ZDY5TFFVbFI5UXZESGVBQ1pNamxUSGRsLXlxLThyVzU0Zjl2N215c2FqR0JoRE1YUjdnZ1hmVkhPaDJzU1cyUEloNDlpYkRocy1HX0xyVWhQTDRJRktMN2ZobkRTUThrSVdDWkFTTHdlRmEzakpfRDVDcTVoN19vTTE3TkZfT0RlRnJUYk0?oc=5",
+"source":"Volcano Discovery",
+"date":"2026-12-23T21:17:00Z",
+"first_seen":"2026-12-27T18:38:57Z",
+"ttags":[
+"Occidental"
+],
+"qtags":[
+"Occidental"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Occidental"
+],
+"categories":[
+"Major"
+],
+"dupe_of":"2a88a49e8b2c"
+},
+{
 "id":"21627e1f792c",
 "title":"Vedanta Oil and Gas Q1FY27 gross operated production falls 17% YoY",
 "url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxNOHc4MDRrMWNtMFdabXpnc3lpeVdVTG9WNHBjN3hnTEhYUm5SU0c5SnJ2QmJCNGhGM2hHYTdpbkg4MmpJcFJnWlAwOG51dFg2Qk9WT2hTd2pjWUtPU3ZfaXl1MEwyMThEQmtIOFRRdzJ1dWcxdWtnUlJwRk5XeWFIbGNZWUp6SXZkYV9LOXNIalBUejNvblRFcWRLUHVXQ3paS2stOTRua0d5VlR5YUVmb21fOXdJbmtVeHc?oc=5",
@@ -7691,7 +8050,8 @@
 "PetroChina"
 ],
 "cats0":[
-"Major"
+"Major",
+"Market"
 ],
 "via":[
 "google"
@@ -7700,7 +8060,8 @@
 "PetroChina"
 ],
 "categories":[
-"Major"
+"Major",
+"Market"
 ]
 },
 {
@@ -7779,7 +8140,8 @@
 ],
 "categories":[
 "Independent"
-]
+],
+"dupe_of":"2f14ccfd64dc"
 },
 {
 "id":"70042124ea32",
@@ -11384,6 +11746,32 @@
 ],
 "categories":[
 "Independent"
+]
+},
+{
+"id":"6ff6893566bf",
+"title":"SLB begins well intervention programme",
+"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZks5S2hjMU15ZUszTVlpX3gwOG5BNTVJd3J2b01zMzFTUEItNzVQZUYxT1d3NE03T2h5OEkyc0JNZ3AwdWpja0RpX0xyVUk0TkZPNEh3VGFDVEw1VF83MXdLdDdqX1dPbnZzZ1U1QUd3WE00MHM1S3JoRUpyazJpV2R2VHlvRUh4eHRta3JaUjBpczRSS3NUNExkdlV4eTZteUFGZFFnYTZBZW8?oc=5",
+"source":"Oilfield Technology",
+"date":"2026-12-23T08:47:09Z",
+"first_seen":"2026-12-27T18:41:30Z",
+"ttags":[
+"SLB"
+],
+"qtags":[
+"SLB"
+],
+"cats0":[
+"Service"
+],
+"via":[
+"google"
+],
+"tags":[
+"SLB"
+],
+"categories":[
+"Service"
 ]
 },
 {
@@ -15141,6 +15529,32 @@
 ]
 },
 {
+"id":"2c92e78590fd",
+"title":"Sinopec Oilfield Service Corporation Class A Market Cap – SSE:600871",
+"url":"https://news.google.com/rss/articles/CBMieEFVX3lxTE0zalJNQW1EVmNLX19HMU5uRFJHTEJZMy1sSzhNeGRyX0RuOEw2U2hBdHdjaHQ1OWxlMUNTSjVUell2VTNqc1NTNjZRbVJJWE9USlhQQ0Z1YkNDcXBqenYwbTY1UmV4c0pBQndBenVmWXZMSHlza0xxYg?oc=5",
+"source":"TradingView",
+"date":"2026-12-22T19:00:33Z",
+"first_seen":"2026-12-27T18:38:34Z",
+"ttags":[
+"Sinopec"
+],
+"qtags":[
+"Sinopec"
+],
+"cats0":[
+"Major"
+],
+"via":[
+"google"
+],
+"tags":[
+"Sinopec"
+],
+"categories":[
+"Major"
+]
+},
+{
 "id":"0d52dd9bcd84",
 "title":"ExxonMobil starts drilling critical appraisal well on Cyprus discovery",
 "url":"https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWEpHRllBdWJXaEZpQ2F1dW9DOHNJWFYxemlnN21qYnlJR0FydS15ZGg3ZzZxTk1wWlVaWlR1NnJRYWFBN25QaG5icTkzWHRsWnphaFBwRF9DWEkxcFMybHJGd2JlTEI4NDNENlpnNHNUdHJKQlQzUVhSZzAxMDBGOFM1NUJ3c3EwQ2kzV0QtUy0zaV9XN1VZSVpkTkpOTzNEWDNGTXNPWDVXSm9NUW9LUkFVNGhTempRTWw0WFN6cVF2NXM?oc=5",
@@ -15502,7 +15916,8 @@
 ],
 "categories":[
 "Major"
-]
+],
+"dupe_of":"2c92e78590fd"
 },
 {
 "id":"48f35bdbbb80",
@@ -39341,399 +39756,6 @@
 ],
 "categories":[
 "Independent"
-]
-},
-{
-"id":"4072bdfb4134",
-"title":"Tekmar wins $1.65 of oil & gas-related contract awards in Middle East",
-"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxONGo0VXBSRExrcHlVMjZTczFRckF4c09wcGtiOHR5ay1SSlZfQmlhZWVNbUJ1YmdHVTA3NXdyOXdfOUV2ZnBoTEQyMDJZN19GWVMxeXEzVno4SFZNMnNoZm5zOHhYM1V5ZGQ0a3NYamxvdk1mWUw3U1UtWU1vWG0tNG5RblBpNjNPaTU0cUtka1BXM1JPNk9WOUx1SldqY09sNUM5bG0tMnJnSV9MOW9DYVBUa2JmMDJldWc?oc=5",
-"source":"Offshore Energy",
-"date":"2026-12-17T08:21:40Z",
-"first_seen":"2026-12-23T12:02:44Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Service"
-]
-},
-{
-"id":"cc0504e0531b",
-"title":"Harriet Alpha 1,600t topsides lifted",
-"url":"https://news.google.com/rss/articles/CBMie0FVX3lxTFBnbl9pYVphaFJFWEN0WEp1enJ2S2Q0M2NmM3Y5Tk9rMFUwSkF4eUxOMVR6dGVnaTNsb3EzN3M5RXFyTjF4Tk9tWHY5MjFlcnZGRGVOU25BalpDbmpYSmgydkFmcE9FT0pWOElvcnBuSVMtNFk4ZDNCZVd4cw?oc=5",
-"source":"Oil & Gas Middle East",
-"date":"2026-12-17T08:20:00Z",
-"first_seen":"2026-12-17T20:51:54Z",
-"ttags":[],
-"qtags":[
-"Santos"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Santos"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"f442b27dc1f2",
-"title":"YINSON: Operating cash flow rebounded as production growth and new FPSO milestones advanced",
-"url":"https://news.google.com/rss/articles/CBMigwJBVV95cUxOcXNlOGxrSlQtLWtoUHNhYWZmMlFwbHA0a3BwYWMwQ0hISkxJenBWeGJsTHVlSmRnNWtQR29rOHNmWThkbm1vb1lFcDc3clF1N2h3Slp4aXZnVkpMX2IyMDhOQlpJdllmTTRJaDFYN0lCN09TOW9aaWRySmNSQ1p4SERRZ3dOcFRmbk5yeEwxTlg3YXRXRHp6YjNIdzJHdGJMVGVpcDZZamE4SDViSVdDX2ZYVTFxUzd6R3JCTHFiS2hZUnVYNDRoRGJTZmVLTlB1NlhWQ3l1bUZqVGVSck12WTBDdEp4LUtjZm9VSS00d19vSUxmZkJndmwzYXdnYzdxc01Z?oc=5",
-"source":"TradingView",
-"date":"2026-12-17T08:19:55Z",
-"first_seen":"2026-12-17T14:45:58Z",
-"ttags":[],
-"qtags":[
-"Yinson"
-],
-"cats0":[
-"Service"
-],
-"via":[
-"google"
-],
-"tags":[
-"Yinson"
-],
-"categories":[
-"Service"
-]
-},
-{
-"id":"bd4ddbbd768d",
-"title":"ExxonMobil moves forward with $13.85 billion LNG project in Oceania",
-"url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxQOUlrLTVaSTNzNDcySkVzZjEzUHRuOW10X1dPQ0hzd21rSzFQOUVQMUJjbS1kUE1ZM2IyekRQUG1QUnJSX01IN2ZSMFRhVTNGSklUbnl1X0s5ZjdwdnhrYmJSUmJpblNwNWZPNlktUTRhOWJRNHRocmdNU2ZmaURCaHp0N0d6ZW95OTJaWnFXeVhWcDV0Yl9PUzY5c2JVVHllZXQ2YXh2T3htZC1kY2ViU1NzcEE?oc=5",
-"source":"Offshore Energy",
-"date":"2026-12-17T08:17:03Z",
-"first_seen":"2026-12-17T14:40:38Z",
-"ttags":[
-"ExxonMobil"
-],
-"qtags":[
-"ExxonMobil"
-],
-"cats0":[
-"Major",
-"Market"
-],
-"via":[
-"google"
-],
-"tags":[
-"ExxonMobil"
-],
-"categories":[
-"Major",
-"Market"
-]
-},
-{
-"id":"c253d1447370",
-"title":"Iraq signs preliminary oil agreements with ExxonMobil and Chevron",
-"url":"https://news.google.com/rss/articles/CBMilgFBVV95cUxNODVlYlh4Ym9ESGFsVEp3aWVRdDdQZjdQNGVIZWN6Mks0ZEVoWUtCODNfejNWZDF5Sm5JVi1KT210QmQ2MnpQVHNyS095N1pWNnJ6ZjMyOFFWMmNheHQ4RVF6Si1SQ256Z0lGX0JoeVBWOVk3azdMVS1BdHI4MFRkY253T3NGZmJRNjJPRk1TLVg2ME9NU0E?oc=5",
-"source":"energynews.pro",
-"date":"2026-12-17T08:16:54Z",
-"first_seen":"2026-12-18T01:50:24Z",
-"ttags":[
-"ExxonMobil",
-"Chevron"
-],
-"qtags":[
-"ExxonMobil"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"ExxonMobil",
-"Chevron"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"2563a1751d48",
-"title":"PTTEP begins development of five more petroleum fields off Malaysia",
-"url":"https://news.google.com/rss/articles/CBMiakFVX3lxTE9POUQ5WGpHLWdwQ2Y1NjJXUXh6ZWc1YWMzaS1SSXh0NTY4blZ2YU9xYmZiSThWbVVURVVmenhPd1YwVHVoS1lrYTNJUlZWa1kzSnZIU2Q2NnV0WEVhTEtFb1I4SUU0azAxWHc?oc=5",
-"source":"Nation Thailand",
-"date":"2026-12-17T08:13:00Z",
-"first_seen":"2026-12-17T14:43:15Z",
-"ttags":[
-"PTTEP"
-],
-"qtags":[
-"PTTEP"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"PTTEP"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"7bcfcd844af0",
-"title":"Final investment decision on Papua LNG",
-"url":"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT2Y5Y244cVlGNlVnWE1ZRFlvd1ByRldoRzJ5SFFBMm9ZS1J6TTcxRzh2Z2RHeUdCUzliOHdoLUJLVFlnMExDRnZLNU1jeHpvMllZOXBFM1RyRVpLX3hSVDVkbG40MzRhbmNYNVh6WDNmQjBhaTQ2cktkY1FGclhnbGxyYUJacmhfNHRPejlVXzA0Y1BBWG8xWU5wS1M3b3R0YzNTU2pvWmp0X29NUWxfclItbDR0d0gwZGtB?oc=5",
-"source":"ExxonMobil",
-"date":"2026-12-17T08:11:52Z",
-"first_seen":"2026-12-17T14:40:38Z",
-"ttags":[],
-"qtags":[
-"ExxonMobil"
-],
-"cats0":[
-"Major",
-"Market"
-],
-"via":[
-"google"
-],
-"tags":[
-"ExxonMobil"
-],
-"categories":[
-"Major",
-"Market"
-],
-"dupe_of":"d277c32c7644"
-},
-{
-"id":"ea1428823e4f",
-"title":"Reliance, ONGC, and Repsol sign pact for Venezuelan oil project",
-"url":"https://news.google.com/rss/articles/CBMinwFBVV95cUxPWDEyMzNrMi1NS2lNSjNRek5HTm1vckVHM1BHNFVGY0VlVzFuLWVBRzBvX1ZvOTdMQmpkc2hHS05XeUMyLS1pSVQ4YjVoUjMxbTZzTkFKY19qajJMaWR0eWczTnpzWmxIc0Eya2ZzSDZoLUVDMGdVNVNhZXJLRG1lTW92UjZuQkdjVXg0Y3ZaWmctYnNJQU5sY0g0Y3Y0bHc?oc=5",
-"source":"India News Network",
-"date":"2026-12-17T08:10:31Z",
-"first_seen":"2026-12-17T14:48:17Z",
-"ttags":[
-"Repsol",
-"ONGC"
-],
-"qtags":[],
-"cats0":[
-"Regulator"
-],
-"via":[
-"google"
-],
-"tags":[
-"Repsol",
-"ONGC"
-],
-"categories":[
-"Regulator",
-"Major"
-]
-},
-{
-"id":"1f837721aaa2",
-"title":"Saudi Aramco Maintained Resilient Operations During War, Sustaining High Export Flows Through Multiple Routes and Flexibly Managing Production: Fitch",
-"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQdUNGZ1h5ZzF0elpYV1RZLTdhdDh5OWJ6Z1BtTWlpRnJlS290Rm00LTFJblhJNkYzcWlZVEx2SmlzRldQcE5CRG9mYVl3ZE44TWxza0M2ZDVwNUhCMld5V2NjeEt0Nk5oUXprWEFfY0dydXVsVVBwemFfQXRPYk9laGZHNU1pZmdsY3dOZUZQR29lS0lS?oc=5",
-"source":"صحيفة مال",
-"date":"2026-12-17T08:09:00Z",
-"first_seen":"2026-12-17T14:41:05Z",
-"ttags":[
-"Saudi Aramco"
-],
-"qtags":[
-"Saudi Aramco"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Saudi Aramco"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"485dbb974d99",
-"title":"Reliance, ONGC And Repsol Join Hands For Venezuela Oil Block",
-"url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxNTlN2bTBMSHB5c1dkYnhLX29KYWpiSklhT0lGYXRtZ0VHSFlWWTVLYjRxT0M2alZvWTNNRVowWl80Z1RGMzVzdV9TSlJ6Y3RtREtEUDFBMTZyOTlqUjZTeTVfTWtlR1F4TUR5NnY0MnF6aERLV2NUY2V5ZlFDdlRjT0pyanZ5WmpGa191UF9UQmRTR0RienpVMy1adEppTFA1MmZTSUVhRjNsOFMzNzI4Q1BxNEQ?oc=5",
-"source":"BW Businessworld",
-"date":"2026-12-17T08:07:15Z",
-"first_seen":"2026-12-17T14:42:02Z",
-"ttags":[
-"Repsol",
-"ONGC"
-],
-"qtags":[
-"Repsol",
-"ONGC"
-],
-"cats0":[
-"Major"
-],
-"via":[
-"google"
-],
-"tags":[
-"Repsol",
-"ONGC"
-],
-"categories":[
-"Major"
-]
-},
-{
-"id":"2addf2c0e021",
-"title":"What Does the Latest Alaska Update Mean for 88 Energy (ASX:88E)?",
-"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEIwRHZDcmpQQ2hYSmltWTYyM3hBWXZtS2NLeWRqM3V0Rm9JcmZyMVU3RVE3enJUczVMQS1JcTFVM0Q1OEV4RFpTZ1M4b3lxQ3FCTEEweHZUWXd2YndjTnNNRS1aN016STJVdVdiNzY1bnBzbjBXaWtsVF94WmQzTnMyRVdlOUhRTU1VbGxHUmF2dUtpbGRKTDZ3bWxfeDQ2ZWlF?oc=5",
-"source":"Kalkine",
-"date":"2026-12-17T08:06:00Z",
-"first_seen":"2026-12-17T14:43:40Z",
-"ttags":[
-"88 Energy"
-],
-"qtags":[
-"88 Energy"
-],
-"cats0":[
-"Independent"
-],
-"via":[
-"google"
-],
-"tags":[
-"88 Energy"
-],
-"categories":[
-"Independent"
-]
-},
-{
-"id":"d31a77398e5a",
-"title":"What Does Australian Oil Company's (ASX:AOK) Emu Apple First Oil Mean for the Explorer?",
-"url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUXBHcFB5TURtYzlMOEJ1eFRCb3R0b2Y1MXhTQlk5NExCOFdTX0dzRWI0QWhHamdnRzU3VWlJUGl1d21tZUtBdi1GMmNIN2FOaU5pU0Z2YzdQcjM4ZlpDR0dzQ3pUdFBWTUNTUTI0MG9YZEh2T0c2ZGZaTzJaSEFrMURXajNvM2N3R1ZycVlMaExJVFN1UGRRb1hhVHhZU1JRbDdobDBMZWhOa2UwcDBubXp1Q2d5bmVkRWg2OTJEa1E?oc=5",
-"source":"Kalkine",
-"date":"2026-12-17T08:06:00Z",
-"first_seen":"2026-12-17T14:48:31Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Market",
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Market",
-"Finance"
-]
-},
-{
-"id":"ad5df9c6a979",
-"title":"What Does AXP Energy's (ASX:AXP) Syria Farm-In and Entitlement Offer Mean for the Oil and Gas Producer?",
-"url":"https://news.google.com/rss/articles/CBMi1gFBVV95cUxNelZQX1lxNlctamk1eTBSN09zckwtREVrM051UU1KMk9sZ21raVo5TUFLLWV2SExiYUJOOXNBS2VNTW5YUDlrVjhzTHdyN2RhNi0wV2FCOVBVVDZaM0U3d0h1cjRSMi02OVR1Nm9wbThTOVVWTTZTTkdnM2Q0a3MyS0tQS0tVbUtwVzVDd3dMUmJrUWdlcVVFSERuWE9PUW5XV0ppWEtZSndJOUZOZ216WEpFZTBYT0JtTkhvTlhVbFo3bzhwQ0tCRHVBd3JmaWx2OVVTaDhR?oc=5",
-"source":"Kalkine",
-"date":"2026-12-17T08:06:00Z",
-"first_seen":"2026-12-17T14:48:37Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Finance"
-]
-},
-{
-"id":"c84857f72972",
-"title":"What Does Bass Oil's (ASX:BAS) Vanessa Acquisition and Bunian 6 Well Mean for the Producer?",
-"url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxQMXdQaVQza1N1M09ublRWdGVLUzhybHRIY2M5Qmg1aTdtamt5TDFYVEs0akhWbGp3TFhwNHZ2eGpyQXhvUUJVY3VIakxTU05pa0FrYUNjanM5U0RGXzdDejctXzhjVHB1eFRuS0hNNm9vTnMxOWc1UGFiWGt2QV9lYWhTTGVBRzZuOHRSNW5lODV0d2xoRkM2V1dpVjZXQW9jSE1Sd1pGMzZBck1CVVA0dDMxZnRMNzcwa0RVZm1kb3lxSUNjVlE?oc=5",
-"source":"Kalkine",
-"date":"2026-12-17T08:06:00Z",
-"first_seen":"2026-12-17T14:48:37Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Finance"
-]
-},
-{
-"id":"6b5103d84d64",
-"title":"What Do Beach Energy's (ASX:BPT) FY26 Results and Taroom Trough Farmout Mean for the Gas Producer?",
-"url":"https://news.google.com/rss/articles/CBMixwFBVV95cUxOMGVENktlX3Z2R3FTWld1aENjdHhoTm45SmFCUWVraEtqUFhHTG9Ra0ljQlhPeGhROVNTSEtLNmJzUnJRWjFLZEhpU0RncUJFSmpjTUFRcmtVV3Q0eDR0SFprSG8wSFUweGhwTldKVmNSSC1jSmdMWHRxYVUtaERxUzYtbTNQazZUckFDVkJCTk9aNnpEZ09nYWlobmdxQXVaQ2NDMWJfZHdnX25kaksybEJJZ3lEOEQyYldHeVl4SzRNemcyajRz?oc=5",
-"source":"Kalkine",
-"date":"2026-12-17T08:06:00Z",
-"first_seen":"2026-12-17T14:48:37Z",
-"ttags":[],
-"qtags":[],
-"cats0":[
-"Finance"
-],
-"via":[
-"google"
-],
-"tags":[],
-"categories":[
-"Finance"
-]
-},
-{
-"id":"e2f13db5a16f",
-"title":"Pushkin will complete the production of pharmaceutical substances by the spring of 2027 · EIA",
-"url":"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQN2l4WllNV2wxR1R0ZUQxb3NIWE1aNDltZy1zRTAzQlptT3ZWVHpiTGl4Q2l5RU9rN3dJOXJvVGNoYUd6S0NiaGtrUHNoaW9JMHdwNjNDZFAxUGVDZC1PVC1LNjlTTzVnQ3g0X3FMYzVtUUs1M25HVldqQ0pRdVpqbFhsU1BuUHV3dTJjVlV6WHBpMjdXcVIxcmxxY19rOVd6dlZ5QW02WkQ1eDQ?oc=5",
-"source":"eia.media",
-"date":"2026-12-17T08:05:54Z",
-"first_seen":"2026-12-17T14:47:25Z",
-"ttags":[
-"EIA"
-],
-"qtags":[
-"EIA"
-],
-"cats0":[
-"Intelligence"
-],
-"via":[
-"google"
-],
-"tags":[
-"EIA"
-],
-"categories":[
-"Intelligence"
 ]
 }
 ]
