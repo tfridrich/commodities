@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-27T06:00:00Z",
+"updated":"2026-12-27T13:37:33Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Kyon Energy",
@@ -182,8 +182,8 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":7
+"found":10,
+"kept":6
 },
 {
 "source":"Alpiq",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":24,
-"kept":24
+"found":22,
+"kept":22
 },
 {
 "source":"Voltworks",
@@ -252,22 +252,22 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":20,
+"found":19,
 "kept":4
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":14,
-"kept":11
+"found":12,
+"kept":8
 },
 {
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":7,
+"kept":6
 },
 {
 "source":"Trianel",
@@ -280,7 +280,7 @@
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":9,
 "kept":1
 },
 {
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
@@ -448,7 +448,7 @@
 "source":"Santander",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -483,8 +483,8 @@
 "source":"LBBW",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":1
+"found":1,
+"kept":0
 },
 {
 "source":"Commerzbank",
@@ -511,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":31,
-"kept":18
+"found":29,
+"kept":17
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":9
+"found":8,
+"kept":8
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":25
+"found":25,
+"kept":24
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":41,
-"kept":17
+"found":38,
+"kept":15
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
 "found":70,
-"kept":43
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -8088,6 +8088,32 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"1a3abdb5b396",
+"title":"LEAG und Sungrow wollen Deutschland mit einer 1.000-MW-Batterie ausstatten",
+"url":"https://news.google.com/rss/articles/CBMiogFBVV95cUxNUFhOYVhHNkFDZDF5YzRQUVd1RjFueDFUUE1UTjhYZTFzdE5TOXJ3ZXVhdFFGYVF2blBpR3JYbm5qUm1ZT3VQZUVyeVI1Z3pkaHhpVWJtN2xzeV9DZGc0VXUzcHlwRTR2UlZUbDZHZVNZUW1IVzRWUE55ZjE0ZEVDaHBoYXp5OXFDbmJ3LVJPb0x4M01ReGJQTHhiaDVYaHA3bFE?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-07T08:00:00Z",
+"first_seen":"2026-12-27T13:35:33Z",
+"ttags":[
+"LEAG"
+],
+"qtags":[
+"LEAG"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"LEAG"
+],
+"categories":[
+"Utility"
 ]
 },
 {
