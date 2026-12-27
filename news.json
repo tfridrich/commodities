@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-27T13:37:33Z",
-"sources_ok":77,
+"updated":"2026-12-27T19:54:24Z",
+"sources_ok":76,
 "sources_total":78,
 "status":[
 {
@@ -69,9 +69,8 @@
 {
 "source":"KfW",
 "kind":"feed",
-"ok":true,
-"found":10,
-"kept":0
+"ok":false,
+"error":"HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
 },
 {
 "source":"Mirai Power",
@@ -224,8 +223,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"Enertrag",
@@ -238,8 +237,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":22,
-"kept":22
+"found":24,
+"kept":24
 },
 {
 "source":"Voltworks",
@@ -273,14 +272,14 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":1
 },
 {
@@ -364,7 +363,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -427,7 +426,7 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":7
 },
 {
@@ -448,14 +447,14 @@
 "source":"Santander",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":2
 },
 {
@@ -497,7 +496,7 @@
 "source":"UniCredit",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -525,15 +524,15 @@
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":24
+"found":24,
+"kept":23
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":38,
-"kept":15
+"found":37,
+"kept":14
 },
 {
 "source":"Germany BESS (English)",
@@ -550,6 +549,26 @@
 }
 ],
 "items":[
+{
+"id":"78050a10131c",
+"title":"Germany Passes 3 Million Battery Storage Systems",
+"url":"https://news.google.com/rss/articles/CBMiakFVX3lxTE9nbVZwbl9xT291SEhnWElMQ1lwNjFGX1o1Rk9wak1mYW80SUhaSUtRRE5lSlVuSVJqQWlBZmlXcklQTW1ueTZvVEQ3TUdMcDd4M0RIOWE5WkszYmczbXdtWEZjeTlybjRIX0E?oc=5",
+"source":"ESG News",
+"date":"2026-12-27T17:44:56Z",
+"first_seen":"2026-12-27T19:54:22Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"806e2db33957",
 "title":"Drei Millionen Batteriespeicher: Boom überholt alle Prognosen",
