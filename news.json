@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-28T11:51:10Z",
+"updated":"2026-12-28T22:41:20Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":2
+"kept":1
 },
 {
 "source":"Energy-Storage.news",
@@ -57,7 +57,7 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":12
+"kept":13
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":1
 },
 {
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":5,
+"kept":5
 },
 {
 "source":"Noveria Energy",
@@ -182,8 +182,8 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":4,
+"kept":1
 },
 {
 "source":"Alpiq",
@@ -266,8 +266,8 @@
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":5,
+"kept":4
 },
 {
 "source":"Trianel",
@@ -287,7 +287,7 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":3
 },
 {
@@ -301,7 +301,7 @@
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -448,14 +448,14 @@
 "source":"Santander",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":2
 },
 {
@@ -497,7 +497,7 @@
 "source":"UniCredit",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -511,7 +511,7 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":28,
+"found":27,
 "kept":16
 },
 {
@@ -533,7 +533,7 @@
 "kind":"topic",
 "ok":true,
 "found":39,
-"kept":17
+"kept":18
 },
 {
 "source":"Germany BESS (English)",
@@ -551,12 +551,56 @@
 ],
 "items":[
 {
+"id":"0971c3428a8c",
+"title":"Weihnachtsgeschenk fürs Tierheim: Dr. Metje spendet Batteriespeicher",
+"url":"https://www.solarserver.de/2026/12/28/weihnachtsgeschenk-fuers-tierheim-dr-metje-spendet-batteriespeicher/",
+"source":"Solarserver",
+"date":"2026-12-28T12:30:00Z",
+"first_seen":"2026-12-28T22:38:45Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"c487e48bab09",
 "title":"Neuartiger Großspeicher in der Oberpfalz: Diese Batterie bringt Strom aus Sonne und Wind verlässlich und sicher ins Netz",
 "url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxQa1Z2RjJwWjdvbGlhSjNDN09ZNXBUSWFkRGVVdE40UEhzSDc0ckpNX3NVNDhQMnk3SWdwUEM0aWNaaHB6dGFxcTJ3cjV3MHBaU1h6TzZ3dFcwMlpZbWdfZVh3azFxT2pNSVpIVFdXbUJWcHh2Sm9zOUMweHJxc1FRcVh6WWlRRVNXSWkxaHBVMUlvTnJOV202U1JsTkVPNWMyUkdSOXJyd19CeGJhc2VQeWpQU3drQVdCT3c?oc=5",
 "source":"agrarheute.com",
 "date":"2026-12-28T09:55:00Z",
 "first_seen":"2026-12-28T11:50:07Z",
+"ttags":[],
+"qtags":[
+"N-ERGIE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"N-ERGIE"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"95678060129a",
+"title":"Gute Nachricht für Energie-Landwirte: Neuer 5 MW-Batteriespeicher soll Bayerns Stromnetz stabilisieren",
+"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxQa1Z2RjJwWjdvbGlhSjNDN09ZNXBUSWFkRGVVdE40UEhzSDc0ckpNX3NVNDhQMnk3SWdwUEM0aWNaaHB6dGFxcTJ3cjV3MHBaU1h6TzZ3dFcwMlpZbWdfZVh3azFxT2pNSVpIVFdXbUJWcHh2Sm9zOUMweHJxc1FRcVh6WWlRRVNXSWkxaHBVMUlvTnJOV202U1JsTkVPNWMyUkdSOXJyd19CeGJhc2VQeWpQU3drQVdCT3c?oc=5",
+"source":"agrarheute.com",
+"date":"2026-12-28T09:55:00Z",
+"first_seen":"2026-12-28T22:40:16Z",
 "ttags":[],
 "qtags":[
 "N-ERGIE"
@@ -788,6 +832,26 @@
 "tags":[],
 "categories":[
 "Trade press"
+]
+},
+{
+"id":"a3b78a715565",
+"title":"Redelfi sichert 15-Jahres-Vertrag für Batterieprojekt mit 95 MW",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxNTkt2OUdqeGFxYkZsSjREOXJ4SDdPQWVGVFZPOF9mVThvQW1VVzJiMUg1NFFiTzdFVzVkb21OMkVCWnpVa3VjNEx1ME1uSU5Gcl9zY3pBUkZBemxLSThhQ1ZkcDk1ZmNIQURfTkFVMkJYdjkwMzZDNnJ1dnEycnlnUDRxZ0pTVDl0cFJZMjVQOUszdEgx?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-25T07:04:12Z",
+"first_seen":"2026-12-28T22:41:14Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -1333,7 +1397,8 @@
 "Utility",
 "Optimiser",
 "Stadtwerke",
-"Market"
+"Market",
+"Bank"
 ],
 "via":[
 "google"
@@ -1343,7 +1408,8 @@
 "Utility",
 "Optimiser",
 "Stadtwerke",
-"Market"
+"Market",
+"Bank"
 ]
 },
 {
