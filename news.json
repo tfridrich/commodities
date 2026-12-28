@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-28T01:21:57Z",
+"updated":"2026-12-28T11:51:10Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -64,7 +64,7 @@
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":3
+"kept":2
 },
 {
 "source":"KfW",
@@ -77,15 +77,15 @@
 "source":"Mirai Power",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":2
+"found":8,
+"kept":1
 },
 {
 "source":"Terra One",
@@ -182,15 +182,15 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":6,
 "kept":5
 },
 {
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":1
+"found":3,
+"kept":2
 },
 {
 "source":"Akaysha",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":22,
-"kept":22
+"found":21,
+"kept":21
 },
 {
 "source":"Voltworks",
@@ -259,8 +259,8 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":12,
-"kept":9
+"found":11,
+"kept":8
 },
 {
 "source":"LEAG",
@@ -301,7 +301,7 @@
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
@@ -350,8 +350,8 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":9,
-"kept":6
+"found":10,
+"kept":7
 },
 {
 "source":"Stadtwerke München",
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
@@ -413,8 +413,8 @@
 "source":"energy2market",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Next Kraftwerke",
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":2
 },
 {
@@ -511,8 +511,8 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":29,
-"kept":18
+"found":28,
+"kept":16
 },
 {
 "source":"Großbatteriespeicher",
@@ -526,21 +526,21 @@
 "kind":"topic",
 "ok":true,
 "found":24,
-"kept":23
+"kept":24
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":40,
+"found":39,
 "kept":17
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":72,
-"kept":46
+"found":70,
+"kept":43
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,118 @@
 }
 ],
 "items":[
+{
+"id":"c487e48bab09",
+"title":"Neuartiger Großspeicher in der Oberpfalz: Diese Batterie bringt Strom aus Sonne und Wind verlässlich und sicher ins Netz",
+"url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxQa1Z2RjJwWjdvbGlhSjNDN09ZNXBUSWFkRGVVdE40UEhzSDc0ckpNX3NVNDhQMnk3SWdwUEM0aWNaaHB6dGFxcTJ3cjV3MHBaU1h6TzZ3dFcwMlpZbWdfZVh3azFxT2pNSVpIVFdXbUJWcHh2Sm9zOUMweHJxc1FRcVh6WWlRRVNXSWkxaHBVMUlvTnJOV202U1JsTkVPNWMyUkdSOXJyd19CeGJhc2VQeWpQU3drQVdCT3c?oc=5",
+"source":"agrarheute.com",
+"date":"2026-12-28T09:55:00Z",
+"first_seen":"2026-12-28T11:50:07Z",
+"ttags":[],
+"qtags":[
+"N-ERGIE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"N-ERGIE"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"7afe37717f02",
+"title":"Jahresrückblick 2026: Maxsolar und Energy2market schließen Hybrid-PPA mit garantiertem Mindesterlös ab",
+"url":"https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSU5BNGpuUGxXNG9IZjZDNGIyanRiT1R1TnNHUTRjN0QwT1hwR1lvM3dfdGMxb2RURDJ5ZXlKanNQMXYwQ2xYZFRuZGFVWHZqemNWdDlqZS1BYnlXWTFqUVd1cFN1X3Vzb1JManRFZW1iS01wMEJwSVZXZGVZenBlbjlfZnpYd0xCWFdrTmFlVU5vUUVhcWRHd2RmVTB5bmxTZXBPcHU5bVlTUmNDRjlhWWY1b211dUt5MktabmgwY2llT2JqZjUwVVB0MkIzYkw4VC1PZ2pTblNXb1k?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-28T09:43:00Z",
+"first_seen":"2026-12-28T11:50:27Z",
+"ttags":[],
+"qtags":[
+"energy2market"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"energy2market"
+],
+"categories":[
+"Optimiser"
+]
+},
+{
+"id":"f8362b59f2f2",
+"title":"Zelestra starts building 422-MWh German BESS after tolling deal",
+"url":"https://news.google.com/rss/articles/CBMipgFBVV95cUxPckNhVFJ3YVRvVnlROEpRLW4yLXFEUzQ5cFVmcnZ0YXdBaGZXa1psUV9mdl9aeG03YnBlbVdJR1o3LVlVSWtSNURGOWJkby1rRjZULU1oOVJVWkM0Nm4xdzVDZVN3TUlPM1hGY2ZaVmlkc0hqT3c2alZzTFM5TnZPVXVhbDJOdERYUzhrZ1hWTWh1QWw2TWp2ZFhHYVMtVnZERjU0QUVB?oc=5",
+"source":"Renewables Now",
+"date":"2026-12-28T09:13:59Z",
+"first_seen":"2026-12-28T11:51:07Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"ecb93f1f3dbf",
+"title":"Großbatteriespeicher zunehmend gefragt",
+"url":"https://news.google.com/rss/articles/CBMiS0FVX3lxTE1aT2s5XzRLbUhMZHdHeG9jNFRlVnQ4Y1ZzRlI0dTRBRVo5NUNYTG1lQkdzenZzby1ZZTYtNVR4ZTZDN1hEeVlmNm5zcw?oc=5",
+"source":"noe.ORF.at",
+"date":"2026-12-28T08:20:50Z",
+"first_seen":"2026-12-28T11:51:03Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"fab9d3779e42",
+"title":"Solothurn will Grossbatterien fördern: Kanton setzt auf neue Speicher",
+"url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxQTDl5UzVPZ2F6dF90cmxUenl5VENNZXhwdmM1MVplamZxTXYyNDNMU0llc1ZiRDVQWi1OXy0tRWRzaktaenJXcDFVNklOZ21uM25TUXVSUVVNS2dfa2ZEVXZ1a1FYT3BNMkduUWI0X3ZfRHJLSFo3dVRIa2YzcHZDVGVDazBiNk5pTlU5UTZCWjBHSG0tcnotRzI5Z0NDQkE3MzFYSzY2OVhZX192X1Q0?oc=5",
+"source":"Solothurner Zeitung",
+"date":"2026-12-28T04:00:00Z",
+"first_seen":"2026-12-28T11:49:16Z",
+"ttags":[],
+"qtags":[
+"Alpiq"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Alpiq"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"78050a10131c",
 "title":"Germany Passes 3 Million Battery Storage Systems",
@@ -1844,9 +1956,12 @@
 "ttags":[
 "ADS-TEC Energy"
 ],
-"qtags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
 "cats0":[
-"Stadtwerke"
+"Stadtwerke",
+"Developer"
 ],
 "via":[
 "google"
@@ -2669,16 +2784,22 @@
 "date":"2026-12-21T08:44:00Z",
 "first_seen":"2026-12-21T21:12:47Z",
 "ttags":[],
-"qtags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
 "cats0":[
-"Bank"
+"Bank",
+"Developer"
 ],
 "via":[
 "google"
 ],
-"tags":[],
+"tags":[
+"ADS-TEC Energy"
+],
 "categories":[
-"Bank"
+"Bank",
+"Developer"
 ]
 },
 {
@@ -3594,10 +3715,13 @@
 "ttags":[
 "ADS-TEC Energy"
 ],
-"qtags":[],
+"qtags":[
+"ADS-TEC Energy"
+],
 "cats0":[
 "Stadtwerke",
-"Bank"
+"Bank",
+"Developer"
 ],
 "via":[
 "google"
