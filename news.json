@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-27T19:54:24Z",
-"sources_ok":76,
+"updated":"2026-12-28T01:21:57Z",
+"sources_ok":77,
 "sources_total":78,
 "status":[
 {
@@ -69,8 +69,9 @@
 {
 "source":"KfW",
 "kind":"feed",
-"ok":false,
-"error":"HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+"ok":true,
+"found":10,
+"kept":0
 },
 {
 "source":"Mirai Power",
@@ -97,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Kyon Energy",
@@ -181,8 +182,8 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":6
+"found":9,
+"kept":5
 },
 {
 "source":"Alpiq",
@@ -237,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":24,
-"kept":24
+"found":22,
+"kept":22
 },
 {
 "source":"Voltworks",
@@ -259,7 +260,7 @@
 "kind":"entity",
 "ok":true,
 "found":12,
-"kept":8
+"kept":9
 },
 {
 "source":"LEAG",
@@ -272,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"E.ON",
@@ -300,7 +301,7 @@
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -363,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -447,14 +448,14 @@
 "source":"Santander",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":2
 },
 {
@@ -503,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -511,7 +512,7 @@
 "kind":"topic",
 "ok":true,
 "found":29,
-"kept":17
+"kept":18
 },
 {
 "source":"Großbatteriespeicher",
@@ -531,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":37,
-"kept":14
+"found":40,
+"kept":17
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":70,
-"kept":44
+"found":72,
+"kept":46
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -635,6 +636,26 @@
 "tags":[],
 "categories":[
 "Trade press"
+]
+},
+{
+"id":"d3fced0144a1",
+"title":"Neue EU-Regel für Batterien: Was sich schon ab Februar 2027 ändert",
+"url":"https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcXQ1a0FCVU5DNUc0YzJma1JfUWlwVUg1b2dwMVVEbVJFVnkxc3NtekVxaUtpN0ZHbFdCcWtlOVptSjc3WEpXYTEwV2V1bENmbWhhOFpkcEMtbkhiaTJOWThwekZnUlhVRGRRcWlETzVMc3lYZnNSOHIyVmlwdHRVUDBzMkJLTmd3aER4N2I2WUFHLW1nRUp2TmRYZVZVdXdZR0NCLUh0aGpNanJLeDJnMmlMTnVqWGFiSm55QnVPTGF2cVhmZnhGMDBBVlN4MVlTS2ZSTmlEc09tbExsNnBhZmhFTjNPcVFMTnc?oc=5",
+"source":"CHIP",
+"date":"2026-12-25T13:00:00Z",
+"first_seen":"2026-12-28T01:21:52Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -2709,6 +2730,26 @@
 "categories":[
 "Trade press",
 "Developer"
+]
+},
+{
+"id":"27677aa9a7b2",
+"title":"Leclanché: Schweizer Batteriehersteller beantragt Nachlassstundung",
+"url":"https://news.google.com/rss/articles/CBMijwFBVV95cUxOdkFpNFQwSW04U0J5LS1ZVFZ6czZjN0pCNTM1Vk44T0tOWjFqTVM0T1JPUVpIckhVY3F3UkFQa01sZERRLTlRTkM4SHV3Zm4zMVBPTmdyZVY1ZVdxNGNoVWRxVGs2QmZXSTQya1BjaWlhZDJUTFdfWHQyaGRuZGdoUk5oeXRaZTVwLThkc2d5Zw?oc=5",
+"source":"ee-news.ch",
+"date":"2026-12-21T07:31:31Z",
+"first_seen":"2026-12-28T01:21:52Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -7272,6 +7313,27 @@
 "categories":[
 "Developer"
 ]
+},
+{
+"id":"7dc44477b911",
+"title":"Batteriespeicher im Unternehmen: Lage, Stromherkunft, Fahrplan und Finanzierung entscheiden über die Wirtschaftlichkeit",
+"url":"https://news.google.com/rss/articles/CBMingJBVV95cUxQZWRWMzFKd0poRk82V19NdXotVTJQSENleWIzakNkYXlPdDVmaHZrcnRwWUxHRnMwdDlocE1fQ2dlaEZiWUtEdTBIWjlWSmxld3BnODlXLUw2WmxMS09sRHc4WTFoYmpsZk1sSTYwN2VnTnVaYjZtei1hV2JYbEZOaDAzRkRTZ0F3eFpCTlU1cFFSM05pUzRPeVdVdzFWd2RSVGRXZ2hfOWdLUmNERmh3c3RHLWZOU2l4V2pmYi1LVVd6NlZhZG1pMm9LeEFXQnpuOVBWaEc2UEhFbFpPa29lREJKTWRYLUNTT0xYWlVwOXVObEQ0d1pScEtRNGpGSlFsRDFTYWJMTDZqZlNpeXoxUFpTcGJsVmlPSFlKelZn?oc=5",
+"source":"PresseBox",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2026-12-28T01:21:52Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+],
+"dupe_of":"1c8211ea69d6"
 },
 {
 "id":"7bbbcb328f4f",
