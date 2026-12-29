@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-28T22:41:20Z",
+"updated":"2026-12-29T07:23:53Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -43,7 +43,7 @@
 "kind":"feed",
 "ok":true,
 "found":10,
-"kept":1
+"kept":2
 },
 {
 "source":"Energy-Storage.news",
@@ -84,7 +84,7 @@
 "source":"ABO Energy",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":1
 },
 {
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"Noveria Energy",
@@ -140,8 +140,8 @@
 "source":"Giga Storage",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"ju:niz Energy",
@@ -182,7 +182,7 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":1
 },
 {
@@ -231,7 +231,7 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":1
 },
 {
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":19,
+"found":20,
 "kept":4
 },
 {
@@ -266,15 +266,15 @@
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":4
+"found":6,
+"kept":5
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"E.ON",
@@ -287,14 +287,14 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":9,
 "kept":3
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":8,
 "kept":4
 },
 {
@@ -336,22 +336,22 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":2
+"found":2,
+"kept":1
 },
 {
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":7
+"found":7,
+"kept":5
 },
 {
 "source":"Stadtwerke München",
@@ -364,7 +364,7 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -427,14 +427,14 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":7
+"found":7,
+"kept":6
 },
 {
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":3,
 "kept":0
 },
 {
@@ -511,22 +511,22 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":27,
+"found":28,
 "kept":16
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":24,
-"kept":24
+"found":23,
+"kept":23
 },
 {
 "source":"Finance",
@@ -539,8 +539,8 @@
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":70,
-"kept":43
+"found":69,
+"kept":41
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,50 @@
 }
 ],
 "items":[
+{
+"id":"b179653423de",
+"title":"Jahresrückblick 2026: Batteriespeicher werden Gaskraftwerke bis 2035 nicht vollständig ersetzen können",
+"url":"https://www.pv-magazine.de/2026/12/29/jahresrueckblick-2026-batteriespeicher-werden-gaskraftwerke-bis-2035-nicht-vollstaendig-ersetzen-koennen/",
+"source":"pv magazine",
+"date":"2026-12-29T07:00:00Z",
+"first_seen":"2026-12-29T07:21:21Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"630f61e7e472",
+"title":"Klein, aber oho: Warum 2026 in Neuenkirchen alles eine Nummer größer ausfiel",
+"url":"https://news.google.com/rss/articles/CBMivwFBVV95cUxNQTJQLVpXLTFtV3lMeXFxRUJDTnNqQ1pnajd0NUMyaEtXeUgwZ3JJbGdkOWNWTXlyVThrTlB0TGtBS2luemVHeTRTa0d0V2JRY3NIWEhiSTRrTkN3Rm5PdWNrSEdUa3JiN1dXSU9sSW1KSHBhS0U2Qko2ZGFva2lQMDFFZGt4UHJiMjl4RHVYVU14R1RjT1E5Yko4TEdwWmtrYUh6UU82Q3d2ZFBZV2xoZC1yS3M5VGxHcjJ2YTFONA?oc=5",
+"source":"noz.de",
+"date":"2026-12-29T04:50:00Z",
+"first_seen":"2026-12-29T07:21:45Z",
+"ttags":[],
+"qtags":[
+"Giga Storage"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Giga Storage"
+],
+"categories":[
+"Developer"
+]
+},
 {
 "id":"0971c3428a8c",
 "title":"Weihnachtsgeschenk fürs Tierheim: Dr. Metje spendet Batteriespeicher",
@@ -727,6 +771,26 @@
 ]
 },
 {
+"id":"2405ae19f8aa",
+"title":"Neue EU-Regeln für Batterien: Was sich schon ab Februar 2027 ändert",
+"url":"https://news.google.com/rss/articles/CBMi6wFBVV95cUxPMm5GVExOaTd4Wlp0REZBY2w3YVl4VUFpaGQ4ellDMVpoLW0zeVpRV1VjblJYOTgxVmtqdnN6YWJTSWJJM3dGV3A5a05DeXZEN25ua2N0T0UwaFcwbDJaV2RJZ3RMcjNyY0k2aTdYUmtpM1VaRHVKai1xRGpON1QzX2RkY0xIdnVMcWY1UjlJZTE1TVJXN1dSbGdFVDJKVEFKYVdoQUh5aFl3NFhmNTU1ZnFpN240bzVURHpQWmRCT1hiejhjYmpHNk1teU4wTDVVUldJa3d6MElyU1pESHliNGN0cjJ1UGlDQTB3?oc=5",
+"source":"CHIP",
+"date":"2026-12-27T12:00:00Z",
+"first_seen":"2026-12-29T07:23:47Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"806e2db33957",
 "title":"Drei Millionen Batteriespeicher: Boom überholt alle Prognosen",
 "url":"https://news.google.com/rss/articles/CBMipwFBVV95cUxPc0dvb2k0U2hDcWkyU1RBNFJCRC1HOVk0VVZCRHlyNTRVcnhSYmVCNWVOM2tuWTktSHhycFh2Z1NsSURIaGI3emZDV0lwWHJCUWptT2ZzZTZmUUdVSkJ6a2hRaE5wNnBuWUJsM2RCNFBsbFJuTEVDN1VsS0U5NnNOV1p2MkhkZW9Id040MlZSYm5uTUcwb2VWXzZsMWp5U2dWLVpYN0t5Yw?oc=5",
@@ -812,7 +876,8 @@
 "tags":[],
 "categories":[
 "Bank"
-]
+],
+"dupe_of":"2405ae19f8aa"
 },
 {
 "id":"d5e35ca9196a",
@@ -8103,6 +8168,30 @@
 "tags":[],
 "categories":[
 "Bank"
+]
+},
+{
+"id":"7810e7a45ba5",
+"title":"TotalEnergies-Chef Pouyanné droht Deutschland mit Klage im Offshore-Streit",
+"url":"https://news.google.com/rss/articles/CBMi3gFBVV95cUxQUzg0Q1lpTkdWSFFVcEF0dHVOcXppN2hxY3FmNUlhdHk1NXQ2c2xKUnF6OEVPTFZsTnJjX2Ytc3VEOUJRWnpvQUVhOXVSTDJDN3R2T1BzZkJqZWtQQlgxYlZERGU2LTZGVUJxYXBZVV9MVE9ZLVIxRHg0bFJ2U2RNbDNuYjVZLWRhOEFnSjRvRTdGMnd4RUFXdEJ3WDM2cF96TVFMZTVQR0RsQjVVbWhfcTNwU3UzdmkzM1NpcXJSQ25ybDR3SjRIb01pS29PUDQyUlM3YnM1NW9uY1plcHc?oc=5",
+"source":"FAZ",
+"date":"2026-12-08T08:00:00Z",
+"first_seen":"2026-12-29T07:21:34Z",
+"ttags":[],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
 ]
 },
 {
