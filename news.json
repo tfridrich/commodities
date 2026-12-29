@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-29T07:23:53Z",
+"updated":"2026-12-29T17:25:55Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -57,14 +57,14 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":13
+"kept":14
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":2
+"kept":3
 },
 {
 "source":"KfW",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":7,
+"kept":7
 },
 {
 "source":"Noveria Energy",
@@ -133,8 +133,8 @@
 "source":"BW ESS",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":3,
+"kept":3
 },
 {
 "source":"Giga Storage",
@@ -189,8 +189,8 @@
 "source":"Alpiq",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":2
+"found":4,
+"kept":3
 },
 {
 "source":"Akaysha",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":21,
-"kept":21
+"found":20,
+"kept":20
 },
 {
 "source":"Voltworks",
@@ -252,15 +252,15 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":20,
-"kept":4
+"found":21,
+"kept":3
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":11,
-"kept":8
+"found":12,
+"kept":9
 },
 {
 "source":"LEAG",
@@ -273,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"E.ON",
@@ -287,7 +287,7 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":3
 },
 {
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":6,
 "kept":2
 },
 {
@@ -351,7 +351,7 @@
 "kind":"entity",
 "ok":true,
 "found":7,
-"kept":5
+"kept":6
 },
 {
 "source":"Stadtwerke München",
@@ -364,14 +364,14 @@
 "source":"Mainova",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":2,
 "kept":0
 },
 {
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -511,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":28,
-"kept":16
+"found":26,
+"kept":15
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":23,
-"kept":23
+"found":24,
+"kept":24
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":39,
+"found":38,
 "kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":69,
-"kept":41
+"found":62,
+"kept":40
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,197 @@
 }
 ],
 "items":[
+{
+"id":"202b3ffac09e",
+"title":"Fraunhofer ISE: Preissimulator zeigt Einfluß von Batteriespeichern",
+"url":"https://www.solarserver.de/2026/12/29/fraunhofer-ise-preissimulator-zeigt-einfluss-von-batteriespeichern/",
+"source":"Solarserver",
+"date":"2026-12-29T15:40:00Z",
+"first_seen":"2026-12-29T17:23:23Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"f1ee2a51bd59",
+"title":"Jahresrückblick 2026: FCA-Rechner – je nach Modell sinken Batteriespeicher-Erlöse bis zu 29 Prozent",
+"url":"https://www.pv-magazine.de/2026/12/29/jahresrueckblick-2026-fca-rechner-je-nach-modell-sinken-batteriespeicher-erloese-bis-zu-29-prozent/",
+"source":"pv magazine",
+"date":"2026-12-29T15:27:00Z",
+"first_seen":"2026-12-29T17:23:21Z",
+"ttags":[],
+"qtags":[
+"N-ERGIE"
+],
+"cats0":[
+"Trade press",
+"Utility"
+],
+"via":[
+"pv-magazine",
+"google"
+],
+"tags":[
+"N-ERGIE"
+],
+"categories":[
+"Trade press",
+"Utility"
+]
+},
+{
+"id":"3ec1a858d0d6",
+"title":"Zelestra and BKW sign financial tolling agreement for Thunder battery storage project in Germany",
+"url":"https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVjhYbTN5SkE1WFBYclhuLVZueTlkZVFKYkJnZUd4TE1ING5SOHBVSmFtN2NGdlpvM01kMTNuU1RwV1JWQm04Rl9VSHNTVHd2OHFQVHdXZmI0T2F1dEJsXzN5ZGlBTEtGSVB5b1czVmo3NnliU3JrSDRIUmp2ejNsS29FaHNFV2YxaXRJT0RFY1dtZ1lxTExLb3M2aDN5b0RsZU1NODBPVlRhcWs1SkU4SDRQU2hwakdUU0w1XzR6RlNYWkhuU3Z3cEZOdlY5Ykh5TW80dXpQNEFmR1hFQm9TRnBJTFI?oc=5",
+"source":"Energy Global",
+"date":"2026-12-29T15:06:19Z",
+"first_seen":"2026-12-29T17:25:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"602e59281f79",
+"title":"Amper wins €4.8 million battery storage contract in Germany ...",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxQeEFFMTIzRlZ0eEdmck45VllvR19WVTJZUjZlYVR3bGVnUlF0N0FyelVNQ2VFOVB1UlF1dGhxT0dYc0FYZW85NUhpTUNPaFRsd1BwUEVIc3k2WlA5WHIyM0w5b2pGQ2pIRVJWc0RDWTlHNVFieERiZmlIeEJzM1JwQm9BZUtuNUdfTFNPRkg2MGR4MTI4RXk0?oc=5",
+"source":"eeNews Europe",
+"date":"2026-12-29T14:58:48Z",
+"first_seen":"2026-12-29T17:25:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"11befd378220",
+"title":"Emerald-Horizon-Tochter verkauft ab sofort Batteriespeicher und bekommt neue Geschäftsführer",
+"url":"https://news.google.com/rss/articles/CBMie0FVX3lxTE4xQUdUTkhRM3lVWklOY0thdVRMdUthZE9hWF9xOXJMZnRhbjhMclExeVhyTFgxX1B4T1dBQVJCcF9DNFdMcklHWWR4X1k1bWtQNlhzajJNQnlEXzI2c0ZqUjlEQ0lzYi1iakRjX3BSaUZnVzNhS24weWFXVQ?oc=5",
+"source":"brutkasten",
+"date":"2026-12-29T13:49:24Z",
+"first_seen":"2026-12-29T17:25:50Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"c9e5a56a13cf",
+"title":"Netzentgeltreform stößt auf Kritik in der Solar- und Speicherbranche",
+"url":"https://www.erneuerbareenergien.de/transformation/netze/netzentgeltreform-stoesst-auf-kritik-der-solar-und-speicherbranche",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-29T12:00:06Z",
+"first_seen":"2026-12-29T17:23:24Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"ce14be918380",
+"title":"Germany to charge standalone batteries for grid capacity from 2029",
+"url":"https://news.google.com/rss/articles/CBMi5gFBVV95cUxOR0pOV1ltbk1JRnl3ZFlTSHBkRW1yNFh0NWJxcUZrMzJLNl9RRF8zTmhfTVRDLVJKYkU3NVlUMTZIZHZybFJHaVZoOVdKcFREMHl6RTljUHVjRzBpTEdXYXBoTnM3ZWhKRDU5bmxjMk8wY0g0emRiWUVSOTk0NHhXMUJKbHlQc3pqaEdRQ3JCR05vZlBlVkpYWERxTFBwa2FsT2VYaTBDWVJ6YkVQblVsUHVwWjRTcFMza0ItS1RyVE4xc3o5ZDVTYVBOOU5WTWdxamdLcndvYVkyM2N1blNudF9LYkE5QQ?oc=5",
+"source":"Solarbytes",
+"date":"2026-12-29T11:32:39Z",
+"first_seen":"2026-12-29T17:25:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"5b31ec886a81",
+"title":"Jahresrückblick 2026: Wie werden flexible Netzanschlussvereinbarungen fair für alle? – pv magazine Podcast",
+"url":"https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRTZJc0dhTGc1SzhHUll6OEQyTHMtZk1GNFRsaG92Vmw4WnZSV19BX1ZkR3FLakM2VE1ac3ZFV1lKd1NsMU5fNENlbV9fenlnYXdhb2lTQ0FLNDdiQlcyX1BKSU5vVkFkRVEzMnhWeHVONWlkY3hXNlVxUVJNTlAwZ3ptbm1YYldZVWFBYXFFeUlwbTRUVkRhMl9WQmZfTGR0dERNcFJpSzdhRElpMExmdjF1R1U3UF9felhkUlNHM25XWXp0cnF0QmlzOEhJY0VSXzZPX1pGbnFwdG8?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-29T11:15:00Z",
+"first_seen":"2026-12-29T17:23:36Z",
+"ttags":[],
+"qtags":[
+"Green Flexibility"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Green Flexibility"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"80b1217c4a8d",
+"title":"Metlen sells 155 MW battery storage projects in Germany to Nofar",
+"url":"https://news.google.com/rss/articles/CBMixAFBVV95cUxOTnh6R2NoY0Rtd19WbjNPOFFSVXVfejhMdWtJXy1PVDVpclZDV0llY1lwYUZzbzZtTEJwajBFZ3FlS0dOSUk3S2FzV3dLZDBQQV9IRnc3Q3UxcVE3WjBLS1lCaml3djJIU09Nb0Z3Q24zazhRYmxVZ1AtYTltSFlFOGwxdFZwQzJvWUcwTG1nNzJXc2VsZFBoQnlrQXlXaWZmaVR4dlFpMjdESFhRUnp4SldqSWtyZ2dHOE1XdVctV01DX1pK?oc=5",
+"source":"Investing.com",
+"date":"2026-12-29T11:06:04Z",
+"first_seen":"2026-12-29T17:25:53Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"b179653423de",
 "title":"Jahresrückblick 2026: Batteriespeicher werden Gaskraftwerke bis 2035 nicht vollständig ersetzen können",
@@ -6743,7 +6934,8 @@
 "EnBW"
 ],
 "cats0":[
-"Utility"
+"Utility",
+"Market"
 ],
 "via":[
 "google"
@@ -6752,7 +6944,8 @@
 "EnBW"
 ],
 "categories":[
-"Utility"
+"Utility",
+"Market"
 ]
 },
 {
@@ -7589,6 +7782,32 @@
 "Bank"
 ],
 "dupe_of":"1c8211ea69d6"
+},
+{
+"id":"47c79b3afb12",
+"title":"Kyon Energy startet den Bau eines 100-MW-Speichers in Weingarten",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQT00zMEFEWXhGb0hmTGQ2a2h2WlhuMmdLaEFWRXRnUWh0ZWcxSzZkV1hfVmFvbFRQZzh2MjFqbmdHWGVHM0RUcF9MeGtSdm5mS1lIZkd6YWhmazU3Y0hTaElwM2h1NTZFSE9FVEsyaVZFQzl0UEJESHdoNnlfdWVGZmJlYko2TDVpRksyN3ZzWVA0VU1r?oc=5",
+"source":"Energynews.pro",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2026-12-29T17:23:34Z",
+"ttags":[
+"Kyon Energy"
+],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
+]
 },
 {
 "id":"7bbbcb328f4f",
