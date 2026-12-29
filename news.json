@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-29T17:25:55Z",
+"updated":"2026-12-29T23:48:35Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -147,8 +147,8 @@
 "source":"ju:niz Energy",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":1,
+"kept":1
 },
 {
 "source":"SUNOTEC",
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":20,
-"kept":20
+"found":19,
+"kept":19
 },
 {
 "source":"Voltworks",
@@ -273,21 +273,21 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":4
+"found":5,
+"kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":6,
 "kept":1
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":3
 },
 {
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":7,
 "kept":2
 },
 {
@@ -504,7 +504,7 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":4,
 "kept":0
 },
 {
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":38,
-"kept":18
+"found":37,
+"kept":16
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":62,
-"kept":40
+"found":61,
+"kept":37
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -1097,6 +1097,26 @@
 "source":"energynews.pro",
 "date":"2026-12-25T07:04:12Z",
 "first_seen":"2026-12-28T22:41:14Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"90f2e0941f26",
+"title":"EIB und PGE unterzeichnen Batteriespeicherabkommen im Wert von 650 Millionen PLN",
+"url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRzZ3VEdYVVliVlk1TllCbmk0TTZ1ZE1XTTA3eHc3OXFGcnRzdHN0dzBUc1dWYXhVVGs3TzRVTjN1ejZLQ1I5YU1VRGc2aTAycHROZ2tiYzRya3BTdFZuOEN4SHY2TVc5dEZ2WmJBVl8zeHlzellOaHZuNzVOeUhiaEh3bWthLWs1?oc=5",
+"source":"The European Times",
+"date":"2026-12-24T16:05:29Z",
+"first_seen":"2026-12-29T23:48:30Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
@@ -8411,6 +8431,32 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"fb07c34d74d7",
+"title":"re:cap global investors übernimmt 103 MW Batteriespeicherprojekt von Trianel",
+"url":"https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSGhNSlUtUDVGdGhZbXhaMTQ4M010ZVZnek5xQTFKWS1wcEo1R2VQRG9wTmFlVXpTYTRmU1pPLXlZcnRuQkFZNEZOVTBSWC1FMm96cGdoMF9laE0zZmFaN1k2alpsTDFLWnRrYkNaaktVZ2xwR0t4TGQ4b2VsU2YyNkRSTHUtTlc0dl9NTmdzdXRhVFYzdWlFN2kzcC13bUEyRFFzVkZvRmh5bjJyVUItZUEydUNVTzhJeW9tQVlGRkMyNjd5Y3JyQ3gteEZ2R1E3?oc=5",
+"source":"PresseBox",
+"date":"2026-12-08T08:00:00Z",
+"first_seen":"2026-12-29T23:47:09Z",
+"ttags":[
+"Trianel"
+],
+"qtags":[
+"Trianel"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel"
+],
+"categories":[
+"Utility"
 ]
 },
 {
