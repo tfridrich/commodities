@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-29T23:48:35Z",
+"updated":"2026-12-30T06:49:24Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -98,8 +98,8 @@
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":8,
-"kept":8
+"found":7,
+"kept":7
 },
 {
 "source":"Kyon Energy",
@@ -126,8 +126,8 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"BW ESS",
@@ -147,8 +147,8 @@
 "source":"ju:niz Energy",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"SUNOTEC",
@@ -182,8 +182,8 @@
 "source":"Prime Capital",
 "kind":"entity",
 "ok":true,
-"found":3,
-"kept":1
+"found":1,
+"kept":0
 },
 {
 "source":"Alpiq",
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":21,
+"found":22,
 "kept":3
 },
 {
@@ -260,7 +260,7 @@
 "kind":"entity",
 "ok":true,
 "found":12,
-"kept":9
+"kept":8
 },
 {
 "source":"LEAG",
@@ -273,8 +273,8 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"E.ON",
@@ -287,14 +287,14 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":10,
 "kept":3
 },
 {
 "source":"Uniper",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":4
 },
 {
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":5,
 "kept":2
 },
 {
@@ -336,14 +336,14 @@
 "source":"Thüga",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":1
+"found":1,
+"kept":0
 },
 {
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -357,7 +357,7 @@
 "source":"Stadtwerke München",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":3,
 "kept":0
 },
 {
@@ -385,8 +385,8 @@
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":6,
+"kept":6
 },
 {
 "source":"Entrix",
@@ -427,8 +427,8 @@
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":6,
+"kept":5
 },
 {
 "source":"Elli",
@@ -504,15 +504,15 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":4,
-"kept":0
+"found":5,
+"kept":1
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":26,
-"kept":15
+"found":25,
+"kept":14
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":37,
-"kept":16
+"found":38,
+"kept":15
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":61,
-"kept":37
+"found":60,
+"kept":38
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -739,6 +739,46 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"dba62cd1c484",
+"title":"Metlen to Sell Two German Battery Storage Projects Under Asset Rotation Strategy",
+"url":"https://news.google.com/rss/articles/CBMizgFBVV95cUxQejllOFdXZkJEZFVWN2xPbFM5VWRXZGs5a2M5U0FTdW1nRXRXSmRUWmJaQTJvak5rUzJEbTk4Ykl5WGRjcVQ0TndOWXNCNzdUUnNjeUdmTjhVd1VuZl83M0VqN05TQVRCdHFZcTM4cGVPXzZTZEJ1enFoc243VEpYcEdROXk1RVBwa2s1QTVnRndXNDVmeGVfTGcyWUJ6Snl4UlRvYXB4N00wV1p5ak9WOXFvZ2hJbVFOTmk3a3NxSU5CNnVoMFlwTHl6Qld4Zw?oc=5",
+"source":"www.marketscreener.com",
+"date":"2026-12-29T08:54:18Z",
+"first_seen":"2026-12-30T06:49:21Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"f5a40924dbc5",
+"title":"Neue EU-Regeln gelten für Batterien: Was sich schon ab Februar 2027 ändert",
+"url":"https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUXJ4NElma3RJazM0QU1TNUtaNDctd2ktallDaTdvVVZwYnd1a0g0bFU5cWs5b2xYcVlrTFBpQnYxako1SFZFN2Y3ZmtVdHNwcVY1ZlZKb0J4bTVOQUlzLUZWWFVUUzJYM0NlMHlUeTVpZkFEeTRqVGNjUld3eDR0TDhCdnhySnYxamNnbG56SHpkWXU0a1lPSzZrdk1WSThsbFRUa0ZmSllibXI1UGg4Q2xUaGtfVnJyY1ZTWi1NNEtIRVZTanZ3dHB6VkkzU3c5b3pFMEdaTzA3cnVqYXlCVkgwTm9wcElnTVh4bUpORDgxSGpR?oc=5",
+"source":"CHIP",
+"date":"2026-12-29T07:05:00Z",
+"first_seen":"2026-12-30T06:49:19Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -979,7 +1019,8 @@
 "tags":[],
 "categories":[
 "Bank"
-]
+],
+"dupe_of":"f5a40924dbc5"
 },
 {
 "id":"806e2db33957",
@@ -1068,7 +1109,7 @@
 "categories":[
 "Bank"
 ],
-"dupe_of":"2405ae19f8aa"
+"dupe_of":"f5a40924dbc5"
 },
 {
 "id":"d5e35ca9196a",
@@ -1730,6 +1771,30 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"56452b819c68",
+"title":"Anchor Energy übernimmt Mehrheit an finnischem Speicherprojekt mit 308 MWh",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxPaEtlMW5PbUhrdjR2ajBFNlNtOGNmRkUwMjR1Y2hiejE0a29FcFRrazFNanVjNmlZbk14aXJUeG1GT05xTC1sUC1GY0JYUzhjOTlLbHJ2YUNLbks2bUJ1eEdoRTNtbmEyRm1wWFpaNmNGbUlSbDJxR0g4WGNSV3p2R0l0ODZlLXZINXNxdzM5OXZ5RklsLTl4QjdwVTV6T2phVVVj?oc=5",
+"source":"Energynews.pro",
+"date":"2026-12-22T22:05:18Z",
+"first_seen":"2026-12-30T06:49:09Z",
+"ttags":[],
+"qtags":[
+"Triodos / UmweltBank / GLS"
+],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"Triodos / UmweltBank / GLS"
+],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -7280,6 +7345,32 @@
 ]
 },
 {
+"id":"77e570758d8b",
+"title":"Trianel verkauft 103-MW-Batterieprojekt an Fonds",
+"url":"https://news.google.com/rss/articles/CBMif0FVX3lxTE1oNWhZOXdLV3FYeDkwaXZucmVOV3NMaWphQzl1eWpPX05MLUlpdTRvblBDNjRncDN3aWx3ODRRMm91c1M2dHhiNWFCTXVUUGNuX3h4eGNsQVRPczFibTlJTEk0ak50bW9JTEgzdXZHaHZhaEFCOW9jRWxNaDFxMEU?oc=5",
+"source":"Energynews.pro",
+"date":"2026-12-10T08:00:00Z",
+"first_seen":"2026-12-30T06:46:56Z",
+"ttags":[
+"Trianel"
+],
+"qtags":[
+"Trianel"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"Trianel"
+],
+"categories":[
+"Utility"
+]
+},
+{
 "id":"8e2525cfa4da",
 "title":"German firm offers support for battery storage projects in LESCO, MEPCO to tackle surplus solar power, grid constraints",
 "url":"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQU2NrdVBoaWNNZDVZUjJKbS12dnh0SndDblFCQ2MyNXBUNUdFY01EcTJKUERoYV94c0JBdnoxZEk2MUlFZ1lPaHJKTVZaOWlnUmtDcnZEaF83N2JITDRrZEJ3UjZsYkdOcENTaFFTa1dPTkg2QXJodkpWSEdRaFN2Y0prRzBqRWNxRnNSQVpxRlJIVDlpYnZiWVhCWW5VM3J6NldlT2xKUGhsMG9XQnJ2M2RCRGlrYXYtV0N1QUlVTVJqelFleW95c3dzTnFDVHM4NWg1N2NMZlVmTG1jQm54MVV6aGJSWHI1S1RDVDVXRzBFSHp5YU5r?oc=5",
@@ -10476,6 +10567,32 @@
 ],
 "categories":[
 "Optimiser"
+]
+},
+{
+"id":"356934f46879",
+"title":"Zwei Großbatteriespeicher nehmen Meilensteine",
+"url":"https://news.google.com/rss/articles/CBMilwFBVV95cUxONWctRmN6Z0x5cnY3ZDFuNUJzbzFyaTZpOHRtU0NTd1V2aUp3ZEktUjhocEQzUzZHdWJzb2ZKeVFGRnU5ZVRvSmNTWW9SX291T3NYX1cyUkVyQlJ2SWlnYU5ya2VKTXV6TmxPb2l1NkY5QlJsZW1yd3ptM3hfLWRIOGlGM0Z4UWN1X1VaNVFkSFcza0h2Q0VF?oc=5",
+"source":"energate messenger",
+"date":"2026-11-30T11:06:00Z",
+"first_seen":"2026-12-30T06:46:10Z",
+"ttags":[],
+"qtags":[
+"Elements Green"
+],
+"cats0":[
+"Developer",
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[
+"Elements Green"
+],
+"categories":[
+"Developer",
+"Market"
 ]
 },
 {
