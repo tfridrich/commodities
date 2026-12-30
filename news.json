@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-30T06:49:24Z",
+"updated":"2026-12-30T17:10:31Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -57,7 +57,7 @@
 "kind":"feed",
 "ok":true,
 "found":75,
-"kept":14
+"kept":13
 },
 {
 "source":"ERNEUERBARE ENERGIEN",
@@ -91,8 +91,8 @@
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Eco Stor",
@@ -112,8 +112,8 @@
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":5,
+"kept":5
 },
 {
 "source":"Noveria Energy",
@@ -126,8 +126,8 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":0,
+"kept":0
 },
 {
 "source":"BW ESS",
@@ -224,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":2,
+"kept":2
 },
 {
 "source":"Enertrag",
@@ -259,8 +259,8 @@
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":12,
-"kept":8
+"found":10,
+"kept":7
 },
 {
 "source":"LEAG",
@@ -273,21 +273,21 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":5,
+"kept":5
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":8,
 "kept":1
 },
 {
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":3
 },
 {
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":7,
 "kept":2
 },
 {
@@ -350,8 +350,8 @@
 "source":"N-ERGIE",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":6,
+"kept":5
 },
 {
 "source":"Stadtwerke München",
@@ -378,15 +378,15 @@
 "source":"enviaM",
 "kind":"entity",
 "ok":true,
-"found":0,
-"kept":0
+"found":1,
+"kept":1
 },
 {
 "source":"Suena",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":5,
+"kept":5
 },
 {
 "source":"Entrix",
@@ -420,8 +420,8 @@
 "source":"Next Kraftwerke",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":0
+"found":10,
+"kept":1
 },
 {
 "source":"Flower",
@@ -434,7 +434,7 @@
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":2,
 "kept":0
 },
 {
@@ -504,15 +504,15 @@
 "source":"Triodos / UmweltBank / GLS",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":4,
 "kept":1
 },
 {
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":25,
-"kept":14
+"found":24,
+"kept":13
 },
 {
 "source":"Großbatteriespeicher",
@@ -532,15 +532,15 @@
 "source":"Finance",
 "kind":"topic",
 "ok":true,
-"found":38,
+"found":37,
 "kept":15
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":60,
-"kept":38
+"found":58,
+"kept":36
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,210 @@
 }
 ],
 "items":[
+{
+"id":"701109f42ae0",
+"title":"Solarstrom speichern: Neue Technik könnte klassische Wechselrichter ablösen",
+"url":"https://news.google.com/rss/articles/CBMi8AFBVV95cUxQWm1QdGlhZkgyaTRnT3k4VDNOeXFOV2VteHdoMmFXZ1ItaE9fUm5tbHJXTThlSkVjcy16WDFDTkVHTmh1WjBEMDRqbGJPVDdZUXhtdDZ4Rk5YX2Vkc1hlOFhSdHh2TnNSb0dISGZSS2RWaENNX280TUR0UG8wV09wT2dVdFFmbDdiNGs5VE4xSF8wbHR6MEJSR3p3QUZXUDJDNXJaQnVvWFhwdTJfeTRyc3djcWxRX3BNYndNczYtellIWG94VHhqRHpsZDZRYVFFLWFQNWlzSU5IZlNLdVVxUm1BdVBmdDF0MVpMbnR4RkE?oc=5",
+"source":"CHIP",
+"date":"2026-12-30T17:00:00Z",
+"first_seen":"2026-12-30T17:09:06Z",
+"ttags":[],
+"qtags":[
+"enviaM"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"enviaM"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"bdd0b7bde656",
+"title":"Rottendorf: Baugebiet Am Sand West: Investor stellt Bauantrag für Großbatteriespeicher am Umspannwerk",
+"url":"https://news.google.com/rss/articles/CBMi9wFBVV95cUxNeEZTTDFQVlh4UHBqUUhqQ25Pa1NWYkJTRy1xRU5sM0JDWWZUalNfcUhfa0VLbVUxd3RCZk5McmJsd18xd19HbzlScUFQRlM5dnh5UE1KTkJUQTJVcEQ4TDZKdVdFS1VnUFlkY1g4VGM2WEdHanRwcVhwTVNVdTB2SkVWTXktQXdfQy1TS0J3NWQwZTEtTW9GNlJiVjRHSFRNYnFuMjJLRDU3bzlTcWJTdmROZ1VaVDhPQ2Q1U2E5UVpYSHFfUC1QNHE0WEt6TEM3TXhzOVV5Yko3c0c0ZVBXa3NzRFI1MzRiZE5MLXMwc2l5Y1gzUGY4?oc=5",
+"source":"Main-Post",
+"date":"2026-12-30T16:00:00Z",
+"first_seen":"2026-12-30T17:10:24Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"9b7273a528eb",
+"title":"Jahresrückblick 2026: Langzeit-Batteriespeicher können günstiger als Gaskraftwerke zur Versorgungssicherheit beitragen",
+"url":"https://www.pv-magazine.de/2026/12/30/jahresrueckblick-2026-langzeit-batteriespeicher-koennen-guenstiger-als-gaskraftwerke-zur-versorgungssicherheit-beitragen/",
+"source":"pv magazine",
+"date":"2026-12-30T13:38:00Z",
+"first_seen":"2026-12-30T17:07:27Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"8b4703013025",
+"title":"Franz-Josef Feilmeier von Fenecon: „Ein Speicher an jedem Netzanschluss“",
+"url":"https://www.erneuerbareenergien.de/transformation/speicher/franz-josef-feilmeier-von-fenecon-ein-speicher-jedem-netzanschluss",
+"source":"ERNEUERBARE ENERGIEN",
+"date":"2026-12-30T13:03:11Z",
+"first_seen":"2026-12-30T17:07:30Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"ee"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"2f20a394db22",
+"title":"Metlen Offloads 155 MW German Battery Storage Projects to Nofar Energy",
+"url":"https://news.google.com/rss/articles/CBMidkFVX3lxTE5iZzBNMmVEQlhhSzBWck9jbVFta3lvMnJTT3JQVThIcFdQbEFoa0VzMG5Jc0F0eHR2Sktmdlg4M1Y0TzdJN3BjNEkwbzR2S0lVb0o3NWREUGE5Zy1Rc01TcGtXajA0LXFnLUdRTUNqVlh3UXBQclE?oc=5",
+"source":"BigGo Finance",
+"date":"2026-12-30T10:35:00Z",
+"first_seen":"2026-12-30T17:10:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"e23c4392315b",
+"title":"METLEN sells 155 MW BESS projects in Germany",
+"url":"https://news.google.com/rss/articles/CBMiekFVX3lxTE5CNzYtOXBhOWxvZWh1bjZPVFRZMTFzb1ZONklKbDg5eHU2emZXbkgtYkJpVHRieHh1QXBuN0x4MEs4WG1SMlBJWEtYcENUbXFTVjkzQzRaT3NVbFhGRXFwSElMN0tpNTVZTnhZb0FmdnRScWxrN2NkeEVR?oc=5",
+"source":"Urban Acres",
+"date":"2026-12-30T10:15:55Z",
+"first_seen":"2026-12-30T17:10:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"9e7fa4ca8f6a",
+"title":"Jahresrückblick 2026: Fraunhofer-Simulation zeigt, Batteriespeicher könnten EEG-Förderbedarf stark senken",
+"url":"https://www.pv-magazine.de/2026/12/30/jahresrueckblick-2026-fraunhofer-simulation-zeigt-batteriespeicher-koennten-eeg-foerderbedarf-stark-senken/",
+"source":"pv magazine",
+"date":"2026-12-30T09:37:00Z",
+"first_seen":"2026-12-30T17:07:27Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"721b621c54f2",
+"title":"METLEN to sell 155MW German BESS portfolio to Nofar Energy",
+"url":"https://news.google.com/rss/articles/CBMigwFBVV95cUxNLTREX1BmeWRNNHk1ZXdlckF0eURIT3g5d3NEYWg4UDBnS1hNUVZuYmxnZkdWTDVnWGJNNm8yUU1wTk9ia0RZdlVpOXlST1kyWlhmbGZpWEhrY0hmenkzOXkzUTZEMEhOMzRPTWtzYXB3Sm1vaTdPWExFdTVsOTQzZjBMQQ?oc=5",
+"source":"Energy Monitor",
+"date":"2026-12-30T09:20:24Z",
+"first_seen":"2026-12-30T17:10:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"d69232120c70",
+"title":"Emerald Horizon Aktie: Neues Speichergeschäft – kommt 2027 der große Durchbruch?",
+"url":"https://news.google.com/rss/articles/CBMirgFBVV95cUxQQnJMX2hseXRGLXdQTGo2ajVfUUVMdXRFQXlOS3A0VWpmdU5OeWZDX3FPMFBoUWlsSmg5LWN2NUxDYU9sNzhzN1ZPdmVsZ04tNzVjSl9mWEdEcmFPSjEzcG9VRnpnaEtaY3VHNl9CRHZ3bEhiUFBEUFpJV3p1cms5d0RScHNOOGV0ZUZtdFNCNTVmX1hVRnphUXBBZ3pIdHdweWhraUVmR2dQdHprRXc?oc=5",
+"source":"AktienCheck.de",
+"date":"2026-12-30T08:17:56Z",
+"first_seen":"2026-12-30T17:10:26Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"096e327872d6",
+"title":"Metlen Takes Its Battery Storage Play Into Germany With a 155MW Deal (LSE:MTLN)",
+"url":"https://news.google.com/rss/articles/CBMirwFBVV95cUxPemd0TF9hbHp4T3JwMFQzZllLQXlwNWV6dDl3dFVqaEdyMU04TWZpYk9ya0xpV001WmdGbVNYWFYxdVR3ZGN1UE95OV9FdTQ3SUJ6d3BSX3BaSHZaaFF3bENlNzlVMURuelc4RTg2b1hiQ2xVUWZYYVNkcmpaeWVKMGVGcEFDTkdyMVdjbmxTQTNiQkw0Qng4WGpob1J1MlU2TnRfcUZtOUFzbVU0ZXZn?oc=5",
+"source":"kalkine.co.uk",
+"date":"2026-12-30T07:41:00Z",
+"first_seen":"2026-12-30T17:10:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
 {
 "id":"202b3ffac09e",
 "title":"Fraunhofer ISE: Preissimulator zeigt Einfluß von Batteriespeichern",
@@ -1021,6 +1225,30 @@
 "Bank"
 ],
 "dupe_of":"f5a40924dbc5"
+},
+{
+"id":"cb18aa4d0f53",
+"title":"Feststoffbatterie: Hybrid-König Toyota plant den großen Sprung",
+"url":"https://news.google.com/rss/articles/CBMifEFVX3lxTFBwUmFNNFUxT3JHVDdyNFZ1SEhUY2hmM1hjOXd2YWxuaFJodDUyMDQ1R1NDYTdmZWhMWF81ZTA3ZlBxZU9pRHpQNXV2eV9VaDItdmNuUlVnSlRPdFo1NWN5QzVXRlBiYVRSOEtndXdaZERZc0dCSTJobVRuYmI?oc=5",
+"source":"Trending Topics",
+"date":"2026-12-27T04:30:48Z",
+"first_seen":"2026-12-30T17:09:50Z",
+"ttags":[],
+"qtags":[
+"Next Kraftwerke"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Next Kraftwerke"
+],
+"categories":[
+"Optimiser"
+]
 },
 {
 "id":"806e2db33957",
@@ -6125,6 +6353,26 @@
 ]
 },
 {
+"id":"8a89e57cd89d",
+"title":"AMPIN erhält 25 Millionen Euro von der OeEB für Solarzellen und Batterien",
+"url":"https://news.google.com/rss/articles/CBMiowFBVV95cUxOMFpSQS01MnZyaFQ1RkpjRUZkdUJCR2FmTEFrY01tb05WRENkX0IydWplbDdQYVFYN3QxTjZJR3ZWSk1XVkF1Sl8zbjJlSEZ2Y0l1Ty1BOWtWN0xzaUJVNmk2em4xV3ZpT3JRVE80enRCYkZ4bmpaOF9BRkpQWHZUM2xpOTJtN2FpbVU1VUNkU3NKR3FTQmVGY1dHd2xEdXFOTGlR?oc=5",
+"source":"Energynews.pro",
+"date":"2026-12-14T08:00:00Z",
+"first_seen":"2026-12-30T17:10:26Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
 "id":"b02db1d3108c",
 "title":"Verkauf von baureifem Batteriespeicherprojekt",
 "url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQbEZ4UGtSOXl0YTlVbmRrelNtQS1jbzdnVG85NWJ5eTkxdU5aVmVzZFdwQ043Tlc2S084bjNfX25oYW5SOExfang1TkktUUw0WTQzMHczTTlnOVZFR0hBTi1JT2RneTlqRGNDOUJEYjJyVk1GMWVsT3diRU1Zc3lLSElVczEyNzlZOVJlWGpMRDZUMUg0?oc=5",
@@ -6240,6 +6488,26 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"84cecbe577dd",
+"title":"Strompreise trotz Steuersenkung: Biogas und Speicher bleiben außen vor",
+"url":"https://news.google.com/rss/articles/CBMimgFBVV95cUxNZEVMeXBCVEg5RFFGYTNVaVR5blNBb2p6aDVlS1kzZUxjVEhuMGtMWUhnMlVBRUZXRzk4bFR0dXcwM3BMSFlpZ0FEcnFMM3dUMDF0Rkp0NGp2cG9SVC13WkxRcTRzbHBEY2luTHdJQVVWcnNjTkJJS3d2MmdvbXBRd2RmWloySjRCZmpYOU9MX0pTZ2FWOVJtdS1n?oc=5",
+"source":"aktien.news",
+"date":"2026-12-13T08:00:00Z",
+"first_seen":"2026-12-30T17:10:19Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Stadtwerke"
 ]
 },
 {
