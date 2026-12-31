@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-30T23:47:52Z",
+"updated":"2026-12-31T06:47:05Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -238,8 +238,8 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":19,
-"kept":19
+"found":18,
+"kept":18
 },
 {
 "source":"Voltworks",
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":22,
+"found":21,
 "kept":3
 },
 {
@@ -266,8 +266,8 @@
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":6
+"found":6,
+"kept":5
 },
 {
 "source":"Trianel",
@@ -308,7 +308,7 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":7,
+"found":6,
 "kept":2
 },
 {
@@ -420,7 +420,7 @@
 "source":"Next Kraftwerke",
 "kind":"entity",
 "ok":true,
-"found":10,
+"found":9,
 "kept":1
 },
 {
@@ -511,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":24,
-"kept":14
+"found":23,
+"kept":13
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":9
+"found":8,
+"kept":8
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":22,
-"kept":22
+"found":20,
+"kept":20
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":36,
-"kept":14
+"kept":16
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":59,
-"kept":39
+"found":67,
+"kept":43
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,26 @@
 }
 ],
 "items":[
+{
+"id":"2400a57d0a94",
+"title":"Intesa Sanpaolo Aktie: Finanziert Batteriespeicher in Kalifornien",
+"url":"https://news.google.com/rss/articles/CBMi0gFBVV95cUxPa0hfeThNVWZyVUtmVFFQLXpJVWkyRG9VWFBxNGlTRjVqSm9UZGo5NHI0NGxHdnExdUh0cC1ZV3R6SkllUmxCczJUN2hxQUdDZHIxd0syblhHaF9PR2VXSlpXSWpQYnU2bVNRUWNLSGRTNWRYOURnd2U1cHFyQ3BVeDVOb0hadkR1bmdXM3NLTUlEYUdKdnh1QU9USUtLZFZLaTl0VjE0amF5YnZvdWNqY2Q2OEhPN19qdzZYV3FZLU1vRXdFUjVWUUZqYlc5RUxVOUE?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-31T04:54:22Z",
+"first_seen":"2026-12-31T06:47:00Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
 {
 "id":"701109f42ae0",
 "title":"Solarstrom speichern: Neue Technik könnte klassische Wechselrichter ablösen",
@@ -661,6 +681,26 @@
 "source":"Urban Acres",
 "date":"2026-12-30T10:15:55Z",
 "first_seen":"2026-12-30T17:10:28Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"fd27a95e81ac",
+"title":"Orrön Energy secures grid connection for 780 MW battery in Germany",
+"url":"https://news.google.com/rss/articles/CBMi1gFBVV95cUxNZ09RQkdYODUzS2J2RVN3YXJkaHJSeU54M3BsRkJaTGNLUG5YeWMyNFlOVlM0bUpfaDJhNUw5NmVnQUJrVWhnRV92aFBuYkhaOEo2UTZ1WWVmV3hPTjF3TS03S0hpZ0htUHJ1TnhrUmNIOWF6djl1Rmx6UTI2YTgzUGo2ekdjdUt1d294S3I1Z2FwYlkxZjBxNEp1WUFidGswSC1jTDBYZUpwZEFXV19oaF9maGVCemdCUFRCZmdxTHlzM3JDcTBEMXd6aFkwMVA5dl9YSWJ3?oc=5",
+"source":"Solarbytes",
+"date":"2026-12-30T09:41:04Z",
+"first_seen":"2026-12-31T06:47:03Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
@@ -952,6 +992,26 @@
 "source":"www.marketscreener.com",
 "date":"2026-12-29T08:54:18Z",
 "first_seen":"2026-12-30T06:49:21Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Market"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Market"
+]
+},
+{
+"id":"6424b6c74e11",
+"title":"Metlen Energy & Metals plc Extends Asset Rotation Strategy to Germany with Battery Storage Projects",
+"url":"https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVTByd2loQ1kzS1RQN3ZXOUxBNjN3SVBHSFdOOFNMNDBpaEpsbTdsV1E5Vk9hZG1FQ3M1ck5xWGRaQUo0dFdoM0xCVXNXV1dodVEzZlM4aXU3OXNEVTFNRHhKTjhxZVVTeWNIckt4anJVZWZwZUV0TkZGM3ROc19USHZJSDc2M0c0WmwtLTBRdUJDV01nbzFFVVBlNlBLTG5sZ2Z3dzNvbVdTLUdnV3BKUGZRTUFlNjlTVldfZE5VR2xleXBLMGVQbnN4cV9aNFBwVWUzY3ZFSGV2ZGhCbWpjNlUtZE4?oc=5",
+"source":"www.marketscreener.com",
+"date":"2026-12-29T07:50:41Z",
+"first_seen":"2026-12-31T06:47:03Z",
 "ttags":[],
 "qtags":[],
 "cats0":[
