@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-31T06:47:05Z",
+"updated":"2026-12-31T17:23:12Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -64,7 +64,7 @@
 "kind":"feed",
 "ok":true,
 "found":20,
-"kept":3
+"kept":2
 },
 {
 "source":"KfW",
@@ -210,8 +210,8 @@
 "source":"Harmony Energy",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"Suncatcher",
@@ -224,8 +224,8 @@
 "source":"Be.storaged",
 "kind":"entity",
 "ok":true,
-"found":2,
-"kept":2
+"found":3,
+"kept":3
 },
 {
 "source":"Enertrag",
@@ -238,7 +238,7 @@
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":18,
+"found":19,
 "kept":18
 },
 {
@@ -252,7 +252,7 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":21,
+"found":20,
 "kept":3
 },
 {
@@ -266,15 +266,15 @@
 "source":"LEAG",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":7,
+"kept":6
 },
 {
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":4,
+"kept":4
 },
 {
 "source":"E.ON",
@@ -287,7 +287,7 @@
 "source":"Vattenfall",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":8,
 "kept":3
 },
 {
@@ -301,14 +301,14 @@
 "source":"Statkraft",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":4,
 "kept":0
 },
 {
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":7,
 "kept":2
 },
 {
@@ -329,7 +329,7 @@
 "source":"MVV Energie",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -420,7 +420,7 @@
 "source":"Next Kraftwerke",
 "kind":"entity",
 "ok":true,
-"found":9,
+"found":7,
 "kept":1
 },
 {
@@ -455,7 +455,7 @@
 "source":"KfW",
 "kind":"entity",
 "ok":true,
-"found":8,
+"found":7,
 "kept":2
 },
 {
@@ -476,14 +476,14 @@
 "source":"Helaba",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"LBBW",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -511,36 +511,36 @@
 "source":"Stadtwerke",
 "kind":"topic",
 "ok":true,
-"found":23,
-"kept":13
+"found":22,
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":8,
-"kept":8
+"found":9,
+"kept":9
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
 "found":20,
-"kept":20
+"kept":19
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":36,
-"kept":16
+"kept":14
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":67,
-"kept":43
+"found":64,
+"kept":41
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -550,6 +550,68 @@
 }
 ],
 "items":[
+{
+"id":"b55bd373e95b",
+"title":"Siemens-Aktie: Siemens erhält Auftrag für drei Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMixgFBVV95cUxOWlhYUkZTNGxHTmZUWjJ5eFNmMXcwTVpRUFBEanZ6eGVONTBCejBGX3pDOWo1c1pfRGhqanM0b0lDcDhfRGxXY3VoSjVSc24zdjhBNDZFc210RU1OQUc5dnRtZXhTdXlZTjFrUHVKY0xzLXhGNk1JMF9GRGxhdGdkRE55bVlnd3FPSFJOZFNUQ1hlUE5CUkxzcXR0Si1SU0c1VjJYR1hDTmpVUkpyUWJGM2lBNVZFT0t3X2ZsYy1GcmZUVEpNdHc?oc=5",
+"source":"AD HOC NEWS",
+"date":"2026-12-31T15:27:35Z",
+"first_seen":"2026-12-31T17:22:30Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Stadtwerke",
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Stadtwerke",
+"Bank"
+]
+},
+{
+"id":"3df58b2659c3",
+"title":"Jahresrückblick 2026: Neue und mehr Testsieger bei der „Stromspeicher-Inspektion“ 2026: Fox ESS, SMA, SAX Power, Kostal und BYD überzeugen mit hoher Effizienz",
+"url":"https://www.pv-magazine.de/2026/12/31/neue-und-mehr-testsieger-bei-der-stromspeicher-inspektion-2026-fox-ess-sma-sax-power-kostal-und-byd-ueberzeugen-mit-hoher-effizienz/",
+"source":"pv magazine",
+"date":"2026-12-31T10:13:00Z",
+"first_seen":"2026-12-31T17:19:07Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"809c4dc775e1",
+"title":"Jahresrückblick 2026: Natrium-Ionen-Batteriezellen nähern sich der Kostenparität mit Lithium-Eisenphosphat",
+"url":"https://www.pv-magazine.de/2026/12/31/jahresrueckblick-2026-natrium-ionen-batteriezellen-naehern-sich-der-kostenparitaet-mit-lithium-eisenphosphat/",
+"source":"pv magazine",
+"date":"2026-12-31T07:33:00Z",
+"first_seen":"2026-12-31T17:19:07Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
 {
 "id":"2400a57d0a94",
 "title":"Intesa Sanpaolo Aktie: Finanziert Batteriespeicher in Kalifornien",
@@ -1386,16 +1448,23 @@
 "date":"2026-12-25T15:24:00Z",
 "first_seen":"2026-12-25T18:48:49Z",
 "ttags":[],
-"qtags":[],
+"qtags":[
+"Eco Stor"
+],
 "cats0":[
-"Trade press"
+"Trade press",
+"Developer"
 ],
 "via":[
-"pv-magazine"
+"pv-magazine",
+"google"
 ],
-"tags":[],
+"tags":[
+"Eco Stor"
+],
 "categories":[
-"Trade press"
+"Trade press",
+"Developer"
 ]
 },
 {
