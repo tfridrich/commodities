@@ -1,5 +1,5 @@
 {
-"updated":"2027-01-01T07:14:23Z",
+"updated":"2027-01-01T17:37:34Z",
 "sources_ok":77,
 "sources_total":78,
 "status":[
@@ -91,29 +91,29 @@
 "source":"Terra One",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":8,
+"kept":8
 },
 {
 "source":"Eco Stor",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":7
+"found":5,
+"kept":5
 },
 {
 "source":"Kyon Energy",
 "kind":"entity",
 "ok":true,
-"found":10,
-"kept":10
+"found":7,
+"kept":7
 },
 {
 "source":"Green Flexibility",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":6
+"found":5,
+"kept":5
 },
 {
 "source":"Noveria Energy",
@@ -126,7 +126,7 @@
 "source":"Elements Green",
 "kind":"entity",
 "ok":true,
-"found":0,
+"found":1,
 "kept":0
 },
 {
@@ -231,15 +231,15 @@
 "source":"Enertrag",
 "kind":"entity",
 "ok":true,
-"found":4,
+"found":5,
 "kept":1
 },
 {
 "source":"ADS-TEC Energy",
 "kind":"entity",
 "ok":true,
-"found":18,
-"kept":18
+"found":17,
+"kept":17
 },
 {
 "source":"Voltworks",
@@ -252,14 +252,14 @@
 "source":"RWE",
 "kind":"entity",
 "ok":true,
-"found":21,
+"found":19,
 "kept":3
 },
 {
 "source":"EnBW",
 "kind":"entity",
 "ok":true,
-"found":11,
+"found":12,
 "kept":8
 },
 {
@@ -273,14 +273,14 @@
 "source":"Trianel",
 "kind":"entity",
 "ok":true,
-"found":5,
-"kept":5
+"found":4,
+"kept":4
 },
 {
 "source":"E.ON",
 "kind":"entity",
 "ok":true,
-"found":6,
+"found":5,
 "kept":1
 },
 {
@@ -308,8 +308,8 @@
 "source":"EWE",
 "kind":"entity",
 "ok":true,
-"found":7,
-"kept":2
+"found":9,
+"kept":4
 },
 {
 "source":"SWB Bremen",
@@ -343,7 +343,7 @@
 "source":"enercity",
 "kind":"entity",
 "ok":true,
-"found":3,
+"found":1,
 "kept":0
 },
 {
@@ -371,7 +371,7 @@
 "source":"RheinEnergie",
 "kind":"entity",
 "ok":true,
-"found":1,
+"found":0,
 "kept":0
 },
 {
@@ -399,8 +399,8 @@
 "source":"enspired",
 "kind":"entity",
 "ok":true,
-"found":1,
-"kept":1
+"found":0,
+"kept":0
 },
 {
 "source":"FlexPower",
@@ -420,21 +420,21 @@
 "source":"Next Kraftwerke",
 "kind":"entity",
 "ok":true,
-"found":5,
+"found":3,
 "kept":1
 },
 {
 "source":"Flower",
 "kind":"entity",
 "ok":true,
-"found":6,
-"kept":5
+"found":7,
+"kept":6
 },
 {
 "source":"Elli",
 "kind":"entity",
 "ok":true,
-"found":2,
+"found":1,
 "kept":0
 },
 {
@@ -512,35 +512,35 @@
 "kind":"topic",
 "ok":true,
 "found":21,
-"kept":12
+"kept":11
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":9,
-"kept":9
+"found":10,
+"kept":10
 },
 {
 "source":"Großbatteriespeicher",
 "kind":"topic",
 "ok":true,
-"found":21,
-"kept":21
+"found":20,
+"kept":20
 },
 {
 "source":"Finance",
 "kind":"topic",
 "ok":true,
 "found":35,
-"kept":15
+"kept":18
 },
 {
 "source":"Germany BESS (English)",
 "kind":"topic",
 "ok":true,
-"found":65,
-"kept":40
+"found":67,
+"kept":44
 },
 {
 "source":"ADS-TEC Energy (sec)",
@@ -570,6 +570,46 @@
 "categories":[
 "Stadtwerke",
 "Bank"
+]
+},
+{
+"id":"3df58b2659c3",
+"title":"Jahresrückblick 2026: Neue und mehr Testsieger bei der „Stromspeicher-Inspektion“ 2026: Fox ESS, SMA, SAX Power, Kostal und BYD überzeugen mit hoher Effizienz",
+"url":"https://www.pv-magazine.de/2026/12/31/neue-und-mehr-testsieger-bei-der-stromspeicher-inspektion-2026-fox-ess-sma-sax-power-kostal-und-byd-ueberzeugen-mit-hoher-effizienz/",
+"source":"pv magazine",
+"date":"2026-12-31T10:13:00Z",
+"first_seen":"2027-01-01T17:34:27Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"809c4dc775e1",
+"title":"Jahresrückblick 2026: Natrium-Ionen-Batteriezellen nähern sich der Kostenparität mit Lithium-Eisenphosphat",
+"url":"https://www.pv-magazine.de/2026/12/31/jahresrueckblick-2026-natrium-ionen-batteriezellen-naehern-sich-der-kostenparitaet-mit-lithium-eisenphosphat/",
+"source":"pv magazine",
+"date":"2026-12-31T07:33:00Z",
+"first_seen":"2027-01-01T17:34:27Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"pv-magazine"
+],
+"tags":[],
+"categories":[
+"Trade press"
 ]
 },
 {
@@ -814,6 +854,50 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"202b3ffac09e",
+"title":"Fraunhofer ISE: Preissimulator zeigt Einfluß von Batteriespeichern",
+"url":"https://www.solarserver.de/2026/12/29/fraunhofer-ise-preissimulator-zeigt-einfluss-von-batteriespeichern/",
+"source":"Solarserver",
+"date":"2026-12-29T15:40:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"f1ee2a51bd59",
+"title":"Jahresrückblick 2026: FCA-Rechner - je nach Modell sinken Batteriespeicher-Erlöse bis zu 29 Prozent",
+"url":"https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSkFkMWxxY2ZOalY0YmExV3Y4T096RTBBMzV3eFNNSUxfTF9HaGpZbHhNYmVDTGlpcGYtNkVxb19YeHNPX2JXVDdXZnZDZzU2QVdQMmYyc1dIdzFnMEM1LU02NUdfdU1IMlBUei02cXM3ay1GbTF4Y2J4dkMtUWVOTjFSbXBhUVBQUG9BVDJkVEJNaWpBUjRmTEV5MUlwZEk1Tkt6UXpUTUVybk5YRGhHb1F5djJlMC03ZGlIcGFvS2F3MjFERF9kTDNLemppenF4NGJn?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-29T15:27:00Z",
+"first_seen":"2027-01-01T17:35:59Z",
+"ttags":[],
+"qtags":[
+"N-ERGIE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"N-ERGIE"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -1066,6 +1150,26 @@
 ]
 },
 {
+"id":"0971c3428a8c",
+"title":"Weihnachtsgeschenk fürs Tierheim: Dr. Metje spendet Batteriespeicher",
+"url":"https://www.solarserver.de/2026/12/28/weihnachtsgeschenk-fuers-tierheim-dr-metje-spendet-batteriespeicher/",
+"source":"Solarserver",
+"date":"2026-12-28T12:30:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"c487e48bab09",
 "title":"Neuartiger Großspeicher in der Oberpfalz: Diese Batterie bringt Strom aus Sonne und Wind verlässlich und sicher ins Netz",
 "url":"https://news.google.com/rss/articles/CBMiugFBVV95cUxQa1Z2RjJwWjdvbGlhSjNDN09ZNXBUSWFkRGVVdE40UEhzSDc0ckpNX3NVNDhQMnk3SWdwUEM0aWNaaHB6dGFxcTJ3cjV3MHBaU1h6TzZ3dFcwMlpZbWdfZVh3azFxT2pNSVpIVFdXbUJWcHh2Sm9zOUMweHJxc1FRcVh6WWlRRVNXSWkxaHBVMUlvTnJOV202U1JsTkVPNWMyUkdSOXJyd19CeGJhc2VQeWpQU3drQVdCT3c?oc=5",
@@ -1315,6 +1419,30 @@
 ]
 },
 {
+"id":"311a2ae26c05",
+"title":"Jahresrückblick 2026: 54 neue Netzanschlüsse im ersten Reifegradverfahren der Übertragungsnetzbetreiber vergeben – davon 35 für große Batteriespeicher und 12 für Rechenzentren",
+"url":"https://news.google.com/rss/articles/CBMivgJBVV95cUxQQ21Jdm9ybWRKXzFQUkhTb2U4eWFsRktqVWdwcVRsODlpTnh0ejBiSWlJaGl2NWVJcEd1cUZWblM3dWw4YXFmRE5PeGpKZ1hVMXhzMnY4aEhZMUtuU2JkLXEtd1FLVDBVZU1IZXJZUXNVcmd3Z3RwX055RFIzcmxJN3docVJFVHd4eDdjX2FDYy1jbC1LN2dMcThUcUg1cDlxdUN2NWRTWGhqMEstVFZtblp6X0EwNTBSOEJrUnJ6VEVvUFl1cDBDX01BNWo3dEduWUhtMDY4YWZLT3puNjBwRnRZZi1lejljSDdWeTlBRnFxZlFsVWVNQW9VYTh5RnNxa3VLVEFScGdOWVVJOG1vSnBFVEpBXzdqUXl3ZVctb1RKWlJmb0lRdVJTYTR5Qk9nTWxyY000aXpjWHRfSFE?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-25T15:24:00Z",
+"first_seen":"2027-01-01T17:34:38Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"d3fced0144a1",
 "title":"Neue EU-Regel für Batterien: Was sich schon ab Februar 2027 ändert",
 "url":"https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcXQ1a0FCVU5DNUc0YzJma1JfUWlwVUg1b2dwMVVEbVJFVnkxc3NtekVxaUtpN0ZHbFdCcWtlOVptSjc3WEpXYTEwV2V1bENmbWhhOFpkcEMtbkhiaTJOWThwekZnUlhVRGRRcWlETzVMc3lYZnNSOHIyVmlwdHRVUDBzMkJLTmd3aER4N2I2WUFHLW1nRUp2TmRYZVZVdXdZR0NCLUh0aGpNanJLeDJnMmlMTnVqWGFiSm55QnVPTGF2cVhmZnhGMDBBVlN4MVlTS2ZSTmlEc09tbExsNnBhZmhFTjNPcVFMTnc?oc=5",
@@ -1332,6 +1460,52 @@
 "tags":[],
 "categories":[
 "Bank"
+]
+},
+{
+"id":"19c117102514",
+"title":"Baltic Storage Platform erhält 85,6 Mio. € für ein doppeltes Batterieprojekt in Estland",
+"url":"https://news.google.com/rss/articles/CBMisgFBVV95cUxNcmxvNXhBU2RvcHFLN2RENlNlSVY0ZzJmMWVlZkNHUk5tcDNJMHRKdGVOSENSVXg1dzh0aDdqZTJleHh0RTMwY1JxcDBGVDdyYVlVem4xclctQXlwYzBETHNUSW93akZndVBRRW0yTFJ6eE9pcEc5R3E0aUUza0RLdlhYc0I2dlZzZTE2Wm9TU01XVDk2ZWxnMzhRZ2hEdEhTalItdVZxUFh6ZXh6RjhQVVR3?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-25T10:19:57Z",
+"first_seen":"2027-01-01T17:37:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
+]
+},
+{
+"id":"56bfa9582abc",
+"title":"Übernahme von JBM Solar: RWE stärkt seine Solar- und Speicherkapazitäten",
+"url":"https://news.google.com/rss/articles/CBMioAFBVV95cUxNZnYwcGh4V0lhOTc5WmdlMUh5RkR5cGNUTGVTbGkwRXJoRXJOd0Z6b3lTUEdqRjVXWV8yOGpiMjNJVUVNRWFXclRVUlIxejVHcWttMWdEZm03LTBSUExwXzBhVWZLcXhuRE5fQWc2ekExbWk0c0xJYlpGVTFHSjdMSDdFTGxzOXBPcXhTX2V3X1Y5ckQyczc3NjBNb21vTXhi?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-25T09:34:29Z",
+"first_seen":"2027-01-01T17:35:28Z",
+"ttags":[
+"RWE"
+],
+"qtags":[
+"RWE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"RWE"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -2520,6 +2694,30 @@
 ]
 },
 {
+"id":"4e7384a4d302",
+"title":"Winterliche Marktbedingungen: Batterieerlöse im November",
+"url":"https://news.google.com/rss/articles/CBMimwFBVV95cUxOU0RORjdSYXJEVmlzOEtUQ0NrN3BMMUpZbVRfaEo2MzhYSkVjbXlsOWY0UExSZGh5eEQ1M3RnNlpaeE5JU2RCVUw1dXdxTmRxM2liUFU0Q3NzQ0RIVGxJa0VYN3Z0akVKcVRadmE1ZUhyaWxwWVlKRVNucjZDN1J0bk9vb0NLcWI4cVVEWVEyUjUwdzNjTGxaSzlwYw?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-22T08:00:00Z",
+"first_seen":"2027-01-01T17:36:41Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Optimiser"
+]
+},
+{
 "id":"50a6a7e58c32",
 "title":"Germany Surpasses 3 Million Battery Storage Systems as Installed Capacity Exceeds 36 GWh",
 "url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxQU0JhSFpIQTZIVXZoY1RBWDlnQUtTZ2VKWmNiOHpXaEtJdDd6aGZiWG9hMlM3YUF3NWxhV1JUZ20yUnRwcWk5OWVMWUxlZm1lSUVNamZJTjZTanpGNTdlZDB2RFJGbE1PWldIcGhKeGhHLUk4U1VsZ01LSkdjVTlERmFMRFJZcWRuZU5wZzVCV3hKZTIzYWNtcGIzMFJ1bW5VYWZmRExsZWV5MUdnU3plNy1MNV9HZHJqdDMtT2hnRVJNd0d6UXFDTnA1TQ?oc=5",
@@ -2870,6 +3068,26 @@
 ]
 },
 {
+"id":"79b1c95735c6",
+"title":"Eisen und Zink ersetzen Nickel in Salzbatterie",
+"url":"https://www.solarserver.de/2026/12/21/eisen-und-zink-ersetzen-nickel-in-salzbatterie/",
+"source":"Solarserver",
+"date":"2026-12-21T13:06:04Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"b86b817c5671",
 "title":"Drei Millionen Batteriespeicher in Deutschland installiert",
 "url":"https://www.erneuerbareenergien.de/transformation/speicher/drei-millionen-batteriespeicher-deutschland-installiert",
@@ -2890,6 +3108,27 @@
 ]
 },
 {
+"id":"446f363c5254",
+"title":"Deutschland: Mehr als drei Millionen Batteriespeicher installiert",
+"url":"https://www.solarserver.de/2026/12/21/deutschland-mehr-als-drei-millionen-batteriespeicher-installiert/",
+"source":"Solarserver",
+"date":"2026-12-21T12:04:41Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+],
+"dupe_of":"b86b817c5671"
+},
+{
 "id":"b8e7551f28e9",
 "title":"Germany’s Battery Storage Additions Double In 2026",
 "url":"https://news.google.com/rss/articles/CBMihAFBVV95cUxQRjl2MWt5RUlRYTBVcFY5TjI5eUVKQURnU3FaMDlwM0V1UDBucVdqRFdNLXlFd1BrYlRBMTdwaklOblRDZ0pqWjlzX2JRVjlOdkU0Q1hUaTNRT2QxT05LNGpLVHpwU2hUemc1c2NKa2VrYzlnbDk1T1A1dWJYemJ0MXc3SkM?oc=5",
@@ -2907,6 +3146,26 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"e4e9f88c3799",
+"title":"Schluchseewerk AG baut Pumpspeicher aus",
+"url":"https://www.solarserver.de/2026/12/21/schluchseewerk-ag-baut-pumpspeicher-aus/",
+"source":"Solarserver",
+"date":"2026-12-21T10:20:58Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
 ]
 },
 {
@@ -3987,7 +4246,8 @@
 "ADS-TEC Energy"
 ],
 "cats0":[
-"Developer"
+"Developer",
+"Market"
 ],
 "via":[
 "google"
@@ -3996,7 +4256,8 @@
 "ADS-TEC Energy"
 ],
 "categories":[
-"Developer"
+"Developer",
+"Market"
 ]
 },
 {
@@ -4199,6 +4460,32 @@
 "dupe_of":"9db7571cea24"
 },
 {
+"id":"3fcf1b539e0d",
+"title":"ADS-TEC Energy steigert Auftragseingang für Batteriespeicher um mehr als 300 Prozent | Corporate",
+"url":"https://news.google.com/rss/articles/CBMi_AFBVV95cUxOUDhCdTB1NGZyaHN1MkE2U3NpN3lYVWV2RmhpYmRBZ1ltWG5ZYWpTNjd1M202NDNiVW4xZXpaSzE3R0VoUlE2TFhCY0xwT1NMTUhXZmxnSDdCZ0c3NDdCRDBrVjVETUxiLTVJQWhjRF9fa2o1dlo2TmU5NUFvczN4NmxLbTVlM1diekJ2WEI5RkVVTEVieGxId3VHNE1ZMG9QYWNsVFRBTmNaRWxTOFRQdVpDMW5HZUd0ZHM3ZWE0eUNjNXFwbVVrV3VOeS00YWFJX05vNzZiaTZCRUsyQU9BT1RaYzk2Sk5HM1Z3alAxbGtZR3cxUThpeTBMQjM?oc=5",
+"source":"EQS News",
+"date":"2026-12-18T13:01:00Z",
+"first_seen":"2027-01-01T17:37:22Z",
+"ttags":[
+"ADS-TEC Energy"
+],
+"qtags":[],
+"cats0":[
+"Stadtwerke"
+],
+"via":[
+"google"
+],
+"tags":[
+"ADS-TEC Energy"
+],
+"categories":[
+"Stadtwerke",
+"Developer"
+],
+"dupe_of":"9db7571cea24"
+},
+{
 "id":"2d0018f005bb",
 "title":"ADS-TEC Energy plc",
 "url":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPY0lZb19XMk4wR3MyZHNYeFZINjdXbldPZndTR1JwRnI1TGRTZ0ZZc1hGMk9zWGJONXZtb2lIQ1pmREZlYXRUREZkLTJPQ2VXNWNfcHJyVkZDd0VhT1pxQ2N3ZjNJSjNzUUlQWFBJWWY1TGVrVkFmMjBhMTNhTGMtUXM5QVZXWEQt?oc=5",
@@ -4270,6 +4557,26 @@
 ],
 "categories":[
 "Utility"
+]
+},
+{
+"id":"d00ba0f439ee",
+"title":"EWS nimmt Speicher von Dyness ins Sortiment",
+"url":"https://www.solarserver.de/2026/12/18/ews-nimmt-speicher-von-dyness-ins-sortiment/",
+"source":"Solarserver",
+"date":"2026-12-18T10:00:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
 ]
 },
 {
@@ -4638,6 +4945,26 @@
 ]
 },
 {
+"id":"6eb2daca74cb",
+"title":"Banner-Kontron: Neustart für Varta Batteriespeicher in Nördlingen",
+"url":"https://www.solarserver.de/2026/12/17/banner-kontron-neustart-fuer-varta-batteriespeicher-in-noerdlingen/",
+"source":"Solarserver",
+"date":"2026-12-17T12:30:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"779a205d1b3b",
 "title":"EnBW to build 2.7 GWh battery storage system in Germany",
 "url":"https://news.google.com/rss/articles/CBMigAFBVV95cUxORGRKNE1yc3NEazVUNXV4WktoWHFTNGhVSnZrcmkwTWxZbDRMLVk3aWVTbkpOZ3BfbU50dmpxb0dBanVGc3dyalVRMGVxNEt4R2JQY1lUWmpyWFZLUmtGUGpaVFkyVXV3QXN6aW9Ebnp5eGg2WGVZTTNJSVlDV3pFSA?oc=5",
@@ -4784,6 +5111,26 @@
 ]
 },
 {
+"id":"32b72a0eaafc",
+"title":"Fenecon: Gewerbespeicher sorgen 2026 für Rekordumsatz",
+"url":"https://www.solarserver.de/2026/12/17/fenecon-gewerbespeicher-sorgen-2026-fuer-rekordumsatz/",
+"source":"Solarserver",
+"date":"2026-12-17T09:29:06Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"65401e6ac3dd",
 "title":"EnBW-Speicher",
 "url":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWXgwQXVHMVJaVU4wb192aFM0N3VLbjJGa3BuYS04UDJIRlZfWmJFS1Bvb195cnFvRmo3eENjN01obWtWbU9wZVlUWkduYlRCcmxDWVh5UXRwTFA4c0xZOXF5cFg4dGE5QUhZbFhFNHBieWRLaTVQZFA4ZDVGLUNUVWxTTXhXMUsxaXBmMm5ybzBaQi1HVGVBODVjM2Z0UF9pTVBQZHNKMG1sck10MWtCMDcwcExrRHBNX2x5Rkc2eFc?oc=5",
@@ -4873,6 +5220,30 @@
 "tags":[],
 "categories":[
 "Market"
+]
+},
+{
+"id":"8567010d9d4d",
+"title":"Strom: Speicherboom stellt Prognosen der Bundesnetzagentur infrage",
+"url":"https://news.google.com/rss/articles/CBMiywFBVV95cUxNYXRmbXRkOFFyWGZiOE0zTGRyOE9QLURmUWJSa250enhCeUJlYWVZUktScWh2OGRpQ3JITHJ1a3l5Qk9pczByUHRXaXQwaV9nMDNMNUVlUlo5WkZRTnhUTVhSUTc5WWRZNzlXenAtY2FQRUxpV21JdGlFOE9CaUVvZ1p1cnlYNDhrQkhzRHNxZ3FZZkJhN3ZSUzY1MU5EOVJaMnM1U3I0TjhBVFE2TjVvdF9OWVJrdHkxQlJKeVdGTzZsWjJlOUQ5azc1QQ?oc=5",
+"source":"Energie & Management",
+"date":"2026-12-17T08:00:00Z",
+"first_seen":"2027-01-01T17:37:04Z",
+"ttags":[],
+"qtags":[
+"KfW"
+],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[
+"KfW"
+],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -5399,6 +5770,50 @@
 ]
 },
 {
+"id":"2d277ee8b946",
+"title":"Marcley: gemeinschaftliche Gebäudeversorgung mit Speicher ab 2027 Standard",
+"url":"https://www.solarserver.de/2026/12/15/marcley-gemeinschaftliche-gebaeudeversorgung-mit-speicher-ab-2027-standard/",
+"source":"Solarserver",
+"date":"2026-12-15T09:00:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
+"id":"319832d04d64",
+"title":"10-Jahres-Hybrid-PPA für 58 Megawatt Solarpark kombiniert mit 130 Megawattstunden-Speicher",
+"url":"https://news.google.com/rss/articles/CBMiygFBVV95cUxQWFlxVXQwRjU4MVNoSUd3WUxBMDlkblRXXzFfSW1lU293SFFIZERrZXh3WnhGZHRkM0dMbmd5Z2NuMXNfV09hNnNuajBHUERuS1UzMFl4ZC03NXVYbjRodFpjaUR3T3hoX2U1RXZzQjlVQ0JDZ2xUZzJTMHdULURhbmpMUG82S2NvVTY5MXVxRmVQOHpaem5rdjFHUDFkMDRicFdOZlBMRV8xUHEwSWRuQnZDS1BLbi1fSlNDVkxsaTNyY3E2bzhqSWFn?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-15T08:00:00Z",
+"first_seen":"2027-01-01T17:34:35Z",
+"ttags":[],
+"qtags":[
+"Terra One"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Terra One"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"d46a69b51e98",
 "title":"Scatec schließt Finanzierung für südafrikanische Batterieanlage Haru mit 123 MW ab",
 "url":"https://news.google.com/rss/articles/CBMisAFBVV95cUxNajUxcjlvRHN5aTVMMkFtOWVEWExvUWR5Q3I4OHZJa1Z0ZGJoWVNQMkxqaVN0ZjRTZDR6WmZDZHJaZXNEUDdSbkNWMTdxOWVQUkhEaElzZE16TWVTaFlUYmluaWVSemN3OXV3RlVxUW92b3RlOEtQOEI0TlJlRHhhcDhJUTB0Vl8tZkw1bUtvY2U3N0txWEd6ZUFNQ2xId2t2LVZZSXMyN3JtYnRlQnJ4bg?oc=5",
@@ -5552,6 +5967,26 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"0774bd8991ce",
+"title":"Mitnetz Strom: Erstmals flexible Netzanschlussverträge für Speicher",
+"url":"https://www.solarserver.de/2026/12/14/mitnetz-strom-erstmals-flexible-netzanschlussvertraege-fuer-speicher/",
+"source":"Solarserver",
+"date":"2026-12-14T11:30:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
 ]
 },
 {
@@ -6063,6 +6498,34 @@
 ]
 },
 {
+"id":"50b7ec1a60cc",
+"title":"Uniper sichert sich 96 MW Batterieflexibilität von Flower",
+"url":"https://www.solarserver.de/2026/12/11/uniper-sichert-sich-96-mw-batterieflexibilitaet-von-flower/",
+"source":"Solarserver",
+"date":"2026-12-11T12:30:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Trade press",
+"Utility",
+"Optimiser"
+]
+},
+{
 "id":"398574e54ae7",
 "title":"Uniper-Aktie: Uniper unterzeichnet Vertrag über sieben Jahre Batteriespeicher",
 "url":"https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVFdTUzBKRW53SlVTM2hSMXE3R045MHV1dmhCak9BRXBWenpzQ2djNkhULXhCbHppQlNqa2tUYXpYYzY0akxRMGI4N0FQTXh4Zy1XUnlnWl9lNHpmODJMam1XTUJBU1pOVFVDVXFBeTFmbnU0djlIMDU0R3NFbnFNLWQzV2Y5YnIyNzA3RDNSd0pHZ0c2eEw3MWxGRVZadVY2T3hWUjU4TFc0bU9lZkYwelljbVBqSmc1SzB5UTNGZGt1NHF0WE42QlZyMXJtUndsVHVGa2dIUQ?oc=5",
@@ -6232,6 +6695,26 @@
 ]
 },
 {
+"id":"282ff4df3442",
+"title":"EAG-Novelle in Österreich verlagert PV-Förderung auf Speicher",
+"url":"https://www.solarserver.de/2026/12/11/eag-novelle-in-oesterreich-rueckt-speicher-in-den-foerderfokus/",
+"source":"Solarserver",
+"date":"2026-12-11T10:00:49Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"c6df6277612b",
 "title":"Flower and Uniper Sign 7-Year Battery Flexibility Agreement in Germany",
 "url":"https://news.google.com/rss/articles/CBMi1wFBVV95cUxQR1E4VkhfMVZwY0VGbEliUkJLclZmTks5bmVScFFzNFpkLXh0TWt1VEdwdUxXdjJWc0V1dUMwMkJoWWVTN043VnNpOEp5Wl9FOVQyemJSVkZGWk5IVXpFRUMwd1lQdWFUR0VjLU1ZN3lMblJuek9MN3dIS001NUJMUlVadHBBTFF3LVhuZGFXMzF5LTJQRk1NbEhzdUx4SUtlU3V0UjZrMWZRZTZaODdQYnc1bkNXbjRtU3lBRjF4eERfSTg4X0Y3ZUNTWnNKTk1Gb3E5VGxUSQ?oc=5",
@@ -6314,6 +6797,26 @@
 "dupe_of":"e9582c9f147e"
 },
 {
+"id":"994464890d4b",
+"title":"GAIA und Voltfang planen Batteriespeicher für Solarpark",
+"url":"https://www.solarserver.de/2026/12/11/batteriespeicher-fuer-solarpark-mit-5-mw-geplant/",
+"source":"Solarserver",
+"date":"2026-12-11T09:00:00Z",
+"first_seen":"2027-01-01T17:34:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Trade press"
+],
+"via":[
+"solarserver"
+],
+"tags":[],
+"categories":[
+"Trade press"
+]
+},
+{
 "id":"a27265ead0e7",
 "title":"Solarfinanzierung & Rechtsfragen | pv magazine Deutschland",
 "url":"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ENXV3MlZOYUV3OGJqdHMtV0tianpnNm5GTXlZTVJtNFBxUkp1QXd6RzJ1d3BHM1ZETHBxUGprSzJMZU5JR0xLZ2NRNkpFT2R0aTZJSkpjb1Y5SGdyakEw?oc=5",
@@ -6359,6 +6862,81 @@
 ],
 "categories":[
 "Developer"
+]
+},
+{
+"id":"01879c9150a7",
+"title":"Finaler Countdown für Batterie-Investitionen mit Bestandsschutz",
+"url":"https://news.google.com/rss/articles/CBMipgFBVV95cUxNc0tUc0g5NUlVTFhQa3hYRVRsQnFXbWhhQldTc0xtZDZjZHVoRlhLY0V1dk1NRHcxZ0hRNTBJZlp3eElsaUgzTVVZQWFzZl9UVDQzdGgwNFZCVjV4aTJoRURFVHp4ajF2LWZBb3AyNmdoTXJEeGoyNzd5cFZLSVZUcXdrd0RmRGt6Ynd4WWhRcGNGa1A1TjRIdWUtS0NOWkRHT2hVU2R3?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-11T08:00:00Z",
+"first_seen":"2027-01-01T17:34:38Z",
+"ttags":[],
+"qtags":[
+"Eco Stor"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Eco Stor"
+],
+"categories":[
+"Developer"
+]
+},
+{
+"id":"ef0cb60989b4",
+"title":"Uniper und Flower unterzeichnen virtuellen FPA für 96 Megawatt Speicherleistung",
+"url":"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSTE2YXFWVTI5SHZqbDdDMG9EUmxTTklHRmFxSm43SG9fZGZqdnVfaVhndlBmMGpFY1djSDA1XzNPTG5YWlRxS1ZxUW5td2pvcngwWEZEejhoSEM4SWRveFVsT255dGMwdFpqX04tQ2U2SUpfTDRFWVVkckM2SmdVTEdwVWdaTFd0Sk5XalVhbk92Z2hUTmxTU1AyV1ljd0RSczJvZmNHNElUeWJxUFhuLXYxN0NSMDJBNHA4?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-11T08:00:00Z",
+"first_seen":"2027-01-01T17:35:41Z",
+"ttags":[
+"Uniper",
+"Flower"
+],
+"qtags":[
+"Uniper",
+"Flower"
+],
+"cats0":[
+"Utility",
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Uniper",
+"Flower"
+],
+"categories":[
+"Utility",
+"Optimiser"
+]
+},
+{
+"id":"7fd0813a55b5",
+"title":"BESS-as-a-Service als Finanzierungsmodell für Co-Location und Repowering",
+"url":"https://news.google.com/rss/articles/CBMisgFBVV95cUxNSGRkYVJDYjhtMzVQalJOb1R4QXRuVi1BZk80MkZtbF9wbVlOOGliMVEwWGJVSUlWei03SEpHS3dKNENMbEc2emVLblFRZG12QV84TnJyb21FbDF2RE8zVW8xWVlFLWRxNldXZXpuQjVxdENFaHpMc3pwYm1qWGtYbjNWQXVvSVI3MmY1UkNTQkUxbWZMajZJMEdUQzktNTNic3pncXE0Z1lFNXJHYUd4Wi1R?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-11T08:00:00Z",
+"first_seen":"2027-01-01T17:37:29Z",
+"ttags":[],
+"qtags":[],
+"cats0":[
+"Bank"
+],
+"via":[
+"google"
+],
+"tags":[],
+"categories":[
+"Bank"
 ]
 },
 {
@@ -6667,6 +7245,37 @@
 ],
 "categories":[
 "Utility"
+]
+},
+{
+"id":"266891b24d3c",
+"title":"Terra One, Mirai Power, Greentech und Aukera sichern sich große Anteile an den 12,4-Gigawatt-Netzanschlusszusagen für Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMiggJBVV95cUxPNlpmbTVHbk9WSkpITGNuMTc3ZTVEeUljN3lGelZqb1BYS2Z1Z1NkM1BuWDVHVU9ic2x0T094WVp0SVBRaXA1U3hoTjBvNHVJblFDYnZvcmdKOFh6OHJ4SVhUTEZheTFKLWpkNFBxclRDZE13eTUzcEdxYlBjSzRGRVFCV1BPczEyUVhnelpTcWNZSDUzS01RTFAwUkR6bGZQNm41YjBZTEJjV2dVMHhOZnVpNU04OFhHc21QWlROWHk3ekYtWnBjWTBxQkdXQmdLUHJ3cnJJcV8zU1FtN2FVU1RRN0REQjc1ZGN2NjJqWFB2dmpXUDZIeC1zX2tjRk1nZFE?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-10T08:00:00Z",
+"first_seen":"2027-01-01T17:34:31Z",
+"ttags":[
+"Mirai Power",
+"Terra One"
+],
+"qtags":[
+"Mirai Power",
+"Terra One",
+"BW ESS"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Mirai Power",
+"Terra One",
+"BW ESS"
+],
+"categories":[
+"Developer"
 ]
 },
 {
@@ -7191,6 +7800,30 @@
 ]
 },
 {
+"id":"1fd375457cde",
+"title":"Suena-Studie: Graustrom-Batteriespeicher mit Photovoltaik erzielen fast gleich hohe Erlöse wie Stand-alone",
+"url":"https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYWZsMDVteGZtRWt3Mm5iWENZWEwzTXFsbkppWFRDeHU1SU10QnhYenA2ZzhQOVJwbkpDMkdNeWJPZVFCS0x2XzZSZW9KY2FkZ2pfdEVNTEtnd2t6cHZoYlZUYjMxWU10WnZqb0RWdl9KZjQwN1dyUmVrbm1PSlFEeFcxaDVKTTNIQWtqQ3ZrMldIRVA5bjZMWFFmc1JmamxfSi1WSldwaUQxam1FRnliR09WMmI4aWQ3VGhza294QnJXUDZfa0tKNjlOdFgtYTRoemRrNHVmQ1lVODNpOFE?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-09T08:00:00Z",
+"first_seen":"2027-01-01T17:36:41Z",
+"ttags":[],
+"qtags":[
+"Suena"
+],
+"cats0":[
+"Optimiser"
+],
+"via":[
+"google"
+],
+"tags":[
+"Suena"
+],
+"categories":[
+"Optimiser"
+]
+},
+{
 "id":"7bbbcb328f4f",
 "title":"Einspeisesteckdose: Wie eine bayerische Erfindung die Energiewende in ganz Deutschland vorantreiben könnte",
 "url":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPYTlJbDBSTWhoeWN1VmYyOHh3R2xRX09yR1o5UHF3Y09EQndkd29tUE1CZHlBM1Y2MnJLTGI4R0Vaam40NWowTXVjVjNOR0NVT1h3Tzk0REtXXzZWSzkyYVlhR2xqMHZUYldRZFM4VlhYc3M5bXlBbEJpZU81Qm9LbzhwWTVobWpFYjZsbHkxcEJDYW1HY2dXeWxURXBWTEdNVnQ1czV4OFhhMzgycFQ0VkFUejVDb3g1aDFDX3lXM3RlQ19qOWN2ZXNib1lkUVhJNU84UUgtbGJOMFBuc0dR?oc=5",
@@ -7595,6 +8228,32 @@
 ]
 },
 {
+"id":"1b4d7cb34608",
+"title":"Kyon Energy realisiert weiteren 203-Megawattstunden-Speicher in Deutschland",
+"url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxNNWNVOVpESnFhQnY0al9DS1I5ckdMY3A1b2laWjhHR3NQMll3bTBwNGM0NkxHMUlzU3piX3Z6aHR0Tjd3dmh0OG9wQnF2UG1PMHlrZERVeDJ4MmlKblo2RXpEcFBNaUlxUUotRTg2OHJRRWphcUZ4VEMxbTFwM21fSUNVb09qSEN4R0xzM0E4VmdyUF9oSnhPNFUwT3Z3dEl1MDlMRFduVXdGUlNnY2NxSURmdm8?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-08T09:38:00Z",
+"first_seen":"2027-01-01T17:34:40Z",
+"ttags":[
+"Kyon Energy"
+],
+"qtags":[
+"Kyon Energy"
+],
+"cats0":[
+"Developer"
+],
+"via":[
+"google"
+],
+"tags":[
+"Kyon Energy"
+],
+"categories":[
+"Developer"
+]
+},
+{
 "id":"4f732829356c",
 "title":"MaxSolar GmbH und Bayernwerk Netz nehmen ersten netzdienlichen Großbatteriespeicher im Verteilnetz in Betrieb",
 "url":"https://news.google.com/rss/articles/CBMigwJBVV95cUxNMUd2b2tHQmV0MEhWZDhUVmYwZ0NUZ0k5dG1fbWhaY3BEU1k5V1dDS3dRekJVYU5SUVp6Qi1OUkpma1cyeEdUdEk1bFZwR0VGbEdhWFE1VDdMQ0k5d1F6T2ROQ2Y3ZGVpMExpUTZnbXhETW43cHBIVE8tMno2blk4SHpYeE14VWxtSk1MOUc1YVJFNkIwalJZWVI0ZndhdlpxN0Z0S19NNE1JcUVGUnNRQ3VqdUxBLWwxN2hCTEZrWWJMMHJYem1JRFFCc1FYOTZPV2FPYmxFaVpmTnVib1o5a2dsSnhFbFBidTVvSXJ0b3dPQmJsYTI0bWEtWnFiOUlCUDE0?oc=5",
@@ -7802,6 +8461,30 @@
 "tags":[],
 "categories":[
 "Bank"
+]
+},
+{
+"id":"58218392e469",
+"title":"Netzdienlicher 5-Stunden-Speicher in Bayern am Netz",
+"url":"https://news.google.com/rss/articles/CBMilAFBVV95cUxQRUZZTUZBVDFQZzdNUHRHOHJja0xERDBLbnlEdUhud2o4Z1JnMjRwbGUxNWlMQk41a21EeUoybFF3VjZHX0wzUHdMUFdESVZmOGY2UnQ5NUlPdVdCV2NGV3J1MGFYTkp1Y2NtcHc2R1lJOXIyVUxkeWcxdjFMTlZWUzZmSDQzdVpmTEREaGRIVkFNME0w?oc=5",
+"source":"pv magazine Deutschland",
+"date":"2026-12-08T08:00:00Z",
+"first_seen":"2027-01-01T17:35:59Z",
+"ttags":[],
+"qtags":[
+"N-ERGIE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"N-ERGIE"
+],
+"categories":[
+"Utility"
 ]
 },
 {
@@ -8061,6 +8744,30 @@
 ],
 "tags":[
 "LEAG"
+],
+"categories":[
+"Utility"
+]
+},
+{
+"id":"2bcdbc4c32de",
+"title":"Eurowind startet Solarpark mit 262 MWp und 440 MWh Batteriespeicher",
+"url":"https://news.google.com/rss/articles/CBMimAFBVV95cUxPM255dFVZOTNwRXU1aksxX0xhVUkyNXZRaG5BMEc0SnFIR1lZLThsajZja015czc4Y0hTczB0a3VQWks1MUtKbDByS2R2TVFSY1BjMzJBRnF6elluMU9Fa054SGY0MjhwTVgxR2d4TU5LaDYtRmUyRVkyOXdTQmd0T3BvbU1wRWNiY3ZYOEJVMV9Dd29IUWU3UA?oc=5",
+"source":"energynews.pro",
+"date":"2026-12-07T08:00:00Z",
+"first_seen":"2027-01-01T17:35:46Z",
+"ttags":[],
+"qtags":[
+"EWE"
+],
+"cats0":[
+"Utility"
+],
+"via":[
+"google"
+],
+"tags":[
+"EWE"
 ],
 "categories":[
 "Utility"
@@ -8412,11 +9119,13 @@
 "date":"2026-12-04T09:02:56Z",
 "first_seen":"2026-12-09T12:30:54Z",
 "categories":[
-"Developer"
+"Developer",
+"Utility"
 ],
 "tags":[
 "Alpiq",
-"ABO Energy"
+"ABO Energy",
+"EWE"
 ],
 "via":[
 "google"
@@ -8426,10 +9135,12 @@
 ],
 "qtags":[
 "ABO Energy",
-"Alpiq"
+"Alpiq",
+"EWE"
 ],
 "cats0":[
-"Developer"
+"Developer",
+"Utility"
 ]
 },
 {
